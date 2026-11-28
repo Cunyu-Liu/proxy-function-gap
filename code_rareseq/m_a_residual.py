@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    args.folds = str(args.fold)
     os.makedirs(args.out, exist_ok=True)
     dev = require_cuda()
     torch.manual_seed(args.seed)
@@ -145,6 +146,24 @@ def main():
         if stale >= args.patience:
             break
     model.load_state_dict(best_state)
+    model.eval()
+    # per-task TEST evaluation (isolated; only after training/selection frozen)
+    from sklearn.metrics import roc_auc_score, average_precision_score
+    Xte, yte, rte, tidte = collect(2)
+    Xte_t = torch.from_numpy(Xte)
+    with torch.no_grad():
+        zte = torch.cat([model(Xte_t[s:s + 8192].to(dev), torch.from_numpy(rte[s:s + 8192]).to(dev)).cpu()
+                         for s in range(0, len(Xte_t), 8192)]).numpy()
+    rows = []
+    for ti, t in enumerate(tasks):
+        m = tidte == ti
+        if m.sum() == 0 or len(np.unique(yte[m])) < 2:
+            continue
+        rows.append({"experiment": t["experiment"], "rbp": rbp_of(t["experiment"]),
+                     "tier": tiers[rbp_of(t["experiment"])], "track": t["track"], "fold": args.fold,
+                     "auroc": roc_auc_score(yte[m], zte[m]), "auprc": average_precision_score(yte[m], zte[m]),
+                     "n_eval": int(m.sum())})
+    pd.DataFrame(rows).to_csv(os.path.join(args.out, "test_metrics.tsv"), sep="	", index=False)
     torch.save({"state_dict": best_state, "rank": args.rank, "shrink": args.shrink, "seed": args.seed,
                 "best_epoch": best_epoch, "rbps": rbps, "fold": args.fold}, os.path.join(args.out, "best.pt"))
     pd.DataFrame(history).to_csv(os.path.join(args.out, "history.tsv"), sep="\t", index=False)
