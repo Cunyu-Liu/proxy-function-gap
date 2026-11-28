@@ -17,6 +17,23 @@ from sklearn.metrics import roc_auc_score, r2_score
 from sklearn.preprocessing import StandardScaler
 
 
+
+
+def fit_logistic(X, y, seed=0, cap=20000):
+    rng = np.random.default_rng(seed)
+    if len(X) > cap:
+        idx = rng.choice(len(X), cap, replace=False)
+        X, y = X[idx], y[idx]
+    sc = StandardScaler().fit(X)
+    Xs = sc.transform(X)
+    if len(np.unique(y)) > 2:
+        clf = LogisticRegression(max_iter=300, C=1.0, solver="saga", n_jobs=4)
+    else:
+        clf = LogisticRegression(max_iter=300, C=1.0, solver="liblinear")
+    clf.fit(Xs, y)
+    return sc, clf
+
+
 def load_emb(emb_dir, name, model):
     out = {}
     for kind in ("pos", "neg"):
@@ -113,14 +130,13 @@ def main():
     Xi = np.concatenate([data[e]["Xpos"] for e in sel_exps])
     yi = np.concatenate([np.full(len(data[e]["Xpos"]), i) for i, e in enumerate(sel_exps)])
     tr, te = split(len(Xi))
-    sc = StandardScaler().fit(Xi[tr])
-    clf = LogisticRegression(max_iter=2000, C=1.0).fit(sc.transform(Xi[tr]), yi[tr])
-    acc = float(clf.score(sc.transform(Xi[te]), yi[te]))
-    proba = clf.predict_proba(sc.transform(Xi[te]))
+    sci, clf = fit_logistic(Xi[tr], yi[tr], seed=args.seed)
+    acc = float(clf.score(sci.transform(Xi[te]), yi[te]))
+    proba = clf.predict_proba(sci.transform(Xi[te]))
     auroc = float(roc_auc_score(yi[te], proba, multi_class="ovo", average="macro"))
     yperm = rng.permutation(yi)
-    clfp = LogisticRegression(max_iter=2000, C=1.0).fit(sc.transform(Xi[tr]), yperm[tr])
-    acc_perm = float(clfp.score(sc.transform(Xi[te]), yperm[te]))
+    scp, clfp = fit_logistic(Xi[tr], yperm[tr], seed=args.seed + 1)
+    acc_perm = float(clfp.score(scp.transform(Xi[te]), yperm[te]))
     report["rbp_identity"] = {"accuracy": acc, "macro_auroc": auroc, "permutation_accuracy": acc_perm,
                               "chance": 1.0 / len(sel_exps)}
 
@@ -131,8 +147,7 @@ def main():
             X = np.concatenate([d["Xpos"], Xn])
             y = np.concatenate([np.ones(len(d["Xpos"])), np.zeros(len(Xn))])
             tr, te = split(len(X))
-            sc = StandardScaler().fit(X[tr])
-            clf = LogisticRegression(max_iter=2000, C=1.0).fit(sc.transform(X[tr]), y[tr])
+            sc, clf = fit_logistic(X[tr], y[tr], seed=args.seed)
             au = float(roc_auc_score(y[te], clf.predict_proba(sc.transform(X[te]))[:, 1]))
             report["binding"].setdefault(e, {})[track] = au
 
@@ -142,8 +157,7 @@ def main():
         d = data[e]
         X = np.concatenate([d["Xpos"], d["Xn1"]])
         y = np.concatenate([np.ones(len(d["Xpos"])), np.zeros(len(d["Xn1"]))])
-        sc = StandardScaler().fit(X)
-        clf = LogisticRegression(max_iter=2000, C=1.0).fit(sc.transform(X), y)
+        sc, clf = fit_logistic(X, y, seed=args.seed)
         models[e] = (sc, clf)
     transfer = np.zeros((len(sel_exps), len(sel_exps)))
     for i, a in enumerate(sel_exps):
