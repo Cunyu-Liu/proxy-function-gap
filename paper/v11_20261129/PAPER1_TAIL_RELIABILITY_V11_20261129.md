@@ -136,7 +136,7 @@ The coverage intervention (paper1_p2b_opportunity_coverage_v1) reused frozen T-c
 
 **Figure 5 | Cross-scenario functional value and boundaries.** Equal-budget cap16 BoN−RandomN regret faceted by endpoint unit (no cross-unit pooling); color/marker encode evidence status. TEM-1 rows lack cluster intervals. Source: `deliverables/figures/v8/Figure5_v8_cross_scenario_forest.pdf`.
 
-**Figure 6 | Unified tail-reliability diagnostic.** (a) Global Spearman versus relative regret reduction; (b) unified top-decile tail recall versus relative regret reduction (ρ = 0.88, permutation p = 0.0008); (c) leave-one-scenario-out robustness. Associational, retrospective. Independent-study rows (Cao PC3; Ogden tropism) are overlaid where pre-registered. Source: `deliverables/figures/v8/Figure6_v8_unified_tail_diagnostic.pdf`.
+**Figure 6 | Unified tail-reliability diagnostic.** (a) Global Spearman versus relative regret reduction; (b) unified top-decile tail recall versus relative regret reduction (ρ = 0.88, permutation p = 0.0008); (c) leave-one-scenario-out robustness. Associational, retrospective; the independent-study rows from this version are shown in Fig. 7c. Source: `deliverables/figures/v8/Figure6_v8_unified_tail_diagnostic.pdf`.
 
 **Figure 7 | Independent studies.** (a) Cao PC3 endogenous TE: equal-budget cap16 regret effect with gene-cluster interval and the pre-registered 10% magnitude marker; (b) Ogden AAV2 liver tropism: cap 4/16/64 effects with component-bootstrap intervals (CNN ensemble and additive ridge arms); (c) unified diagnostic placement of both independent rows. Retrospective independent studies; endpoints not interchangeable. Source: `deliverables/figures/v11/Figure7_v11_independent_studies.pdf`.
 
