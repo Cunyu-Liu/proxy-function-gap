@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--patience", type=int, default=20)
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--skip-test", action="store_true")
     args = ap.parse_args()
     args.folds = str(args.fold)
     os.makedirs(args.out, exist_ok=True)
@@ -147,6 +148,12 @@ def main():
             break
     model.load_state_dict(best_state)
     model.eval()
+    if args.skip_test:
+        pd.DataFrame(history).to_csv(os.path.join(args.out, "history.tsv"), sep="\t", index=False)
+        json.dump({"best_epoch": best_epoch, "stopped_epoch": epoch, "val_tail_auprc": best_auc, "rank": args.rank, "shrink": args.shrink, "n_train": len(Xtr)}, open(os.path.join(args.out, "train_metrics.json"), "w"), indent=2)
+        torch.save({"state_dict": best_state, "rank": args.rank, "shrink": args.shrink, "seed": args.seed, "best_epoch": best_epoch, "rbps": rbps, "fold": args.fold}, os.path.join(args.out, "best.pt"))
+        print(f"M_A_TRAIN_DONE best={best_epoch} stop={epoch} val_tail_auprc={best_auc:.5f} (skip-test)", flush=True)
+        return
     # per-task TEST evaluation (isolated; only after training/selection frozen)
     from sklearn.metrics import roc_auc_score, average_precision_score
     Xte, yte, rte, tidte = collect(2)
