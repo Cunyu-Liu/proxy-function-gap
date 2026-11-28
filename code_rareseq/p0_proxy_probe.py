@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.multiclass import OneVsRestClassifier
 from sklearn.metrics import roc_auc_score, r2_score
 from sklearn.preprocessing import StandardScaler
 
@@ -27,7 +28,7 @@ def fit_logistic(X, y, seed=0, cap=20000):
     sc = StandardScaler().fit(X)
     Xs = sc.transform(X)
     if len(np.unique(y)) > 2:
-        clf = LogisticRegression(max_iter=300, C=1.0, solver="saga", n_jobs=4)
+        clf = OneVsRestClassifier(LogisticRegression(max_iter=300, C=1.0, solver="liblinear"), n_jobs=4)
     else:
         clf = LogisticRegression(max_iter=300, C=1.0, solver="liblinear")
     clf.fit(Xs, y)
