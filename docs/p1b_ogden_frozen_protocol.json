@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_independent_ogden_v1",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_training_or_scoring": true,
+  "retrospective": true,
+  "evidence_boundary": "New-task extension of the decision-focused evaluation framework to in vivo AAV2 liver tropism. The proxy is newly trained on a train split of the Ogden library (the frozen AAV9 production CNN is structurally incompatible: it requires 7-aa inputs, the Ogden region is 28 aa). This is NOT an external transfer of a frozen proxy, NOT a blind test, and NOT a prospective confirmation.",
+  "scientific_question": "Does the equal-budget decision framework (BoN vs RandomN with a unified tail diagnostic) extend to a new endpoint (in vivo liver tropism) when the proxy is trained and selected only on train/dev splits and evaluated once on a Hamming-isolated frozen test split?",
+  "source": {
+    "study": "Ogden et al. 2019, AAV2 VP1 positions 561-588 multi-mutant library, in vivo mouse liver tropism",
+    "geo": "GSE139657",
+    "file": "GSE139657_AAV2VP1_Pos561_588_multi-mutants_LiverTropism.csv.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139657/suppl/GSE139657_AAV2VP1_Pos561_588_multi-mutants_LiverTropism.csv.gz",
+    "local_sha256": "290d16adf921e23ddbcd35685c4a2c4e8fd98bab331511c9ebc569eb1878ebc8",
+    "endpoint": "log2_mean_sel_m1m2: log2 mean liver selection across two mouse replicates (m1, m2)",
+    "endpoint_semantics": "In vivo mouse liver tropism selection. NOT AAV production, NOT infectivity, NOT transgene expression, NOT clinical efficacy. Regret computed only within this endpoint.",
+    "inclusion": "Canonical 28-aa region variants: uppercase 20-letter amino-acid alphabet, no insertions (lowercase residues in the source mark insertions relative to the reference backbone and are excluded from the primary pool), finite endpoint",
+    "replicate_aggregation": "Duplicate sequences aggregated by arithmetic mean endpoint; the variant is the biological unit (1,072 duplicate rows aggregated into 599 variant groups; 596 groups had differing replicate endpoints, median replicate SD 0.64 log2)",
+    "excluded_reported": "1 nonfinite endpoint row; 5,591 insertion/invalid-length rows"
+  },
+  "isolation": {
+    "unit": "Variant sequence; connected components under Hamming distance <= 1 (equal length only)",
+    "giant_component": "assigned to train",
+    "split_fractions": {"train": 0.70, "dev": 0.15, "test": 0.15},
+    "component_shuffle_seed": 20261129,
+    "cross_isolation": "No dev or test variant is Hamming<=1 of any train variant (asserted at preparation)",
+    "test_labels_used_for_model_or_pool_tuning": false,
+    "result_driven_reconfiguration_allowed": false
+  },
+  "model": {
+    "architecture": "SequenceCNN adapted from scenario_aav_v1: one-hot(20) -> Conv1d(20,64,k=3,pad=1) -> GELU -> Conv1d(64,64,k=3,pad=1) -> GELU -> flatten(64*28) -> Linear(448,128) -> GELU -> Dropout(0.1) -> Linear(128,1)",
+    "loss": "MSE on train-mean/train-standard-deviation normalized endpoint",
+    "optimizer": "AdamW lr=0.001 weight_decay=0.0001 batch_size=512",
+    "max_epochs": 300,
+    "early_stopping": {"patience": 20, "min_delta": 1e-06, "metric": "dev MSE only"},
+    "seeds": [11, 23, 37],
+    "ensemble": "arithmetic mean of three best-dev checkpoint scores",
+    "cuda": {"device": "cuda:0", "dtype": "float32", "deterministic_algorithms": true,
+             "cublas_workspace_config": ":4096:8", "tf32": false,
+             "cpu_fallback": "Forbidden; assert model parameters, inputs and outputs are CUDA"},
+    "training_forbidden_after_freeze": true
+  },
+  "baselines": {
+    "additive_ridge": "Position-additive one-hot ridge (560 features), regularization selected on dev only",
+    "random": "Uniform random selection from the same proposals",
+    "oracle": "Maximum measured endpoint in the same pool with the tie rule"
+  },
+  "evaluation": {
+    "pool": "Frozen test split (796 variants); all eligible test constructs after preparation",
+    "primary_cap": 16,
+    "secondary_caps": [4, 64],
+    "sanity_cap": 1,
+    "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+    "proposal": "For each seed, PCG64 permutation of construct-row indices; Random selects index 0; BoN selects the maximum proxy mean among the first cap nested proposal rows",
+    "ties": "Lexicographically smallest sequence, then lowest row position",
+    "regret": "Oracle measured log2 tropism minus selected measured log2 tropism; nonnegative",
+    "effect": "BoN-minus-Random realized-tropism regret for the same seed; negative favors BoN",
+    "estimand": "Arithmetic mean paired effect over all 200 algorithm seeds",
+    "bootstrap": {"unit": "Variant component (Hamming<=1 component)", "replicates": 2000,
+                  "seed": 20261130, "interval": "percentile [2.5,97.5] of replicate mean paired effects"},
+    "significance": "Two-sided bootstrap sign p; significant only if the 95% percentile CI is entirely below zero and p<0.05",
+    "secondary_multiplicity": "Holm across caps 4 and 64",
+    "success_rule": "Point estimate < 0 AND 95% component percentile CI entirely below 0 AND sign p < 0.05 AND relative_regret_reduction_pct >= 10.0",
+    "relative_regret_reduction_pct": "100 * (mean Random regret - mean BoN regret) / mean Random regret"
+  },
+  "unified_tail_diagnostic": {
+    "tail_recall_decile": "k = ceil(0.1 * n_test); recall = |proxy top-k intersect measured top-k| / k on the frozen test pool",
+    "global_spearman": "Spearman(proxy mean, measured endpoint) on the frozen test pool",
+    "purpose": "Join the V10 cross-scenario association table as a new row; associational not causal"
+  },
+  "validation": {
+    "round1": "Raw hashes, preparation/isolation audit, tests, actual CUDA training and inference, frozen statistical execution",
+    "round2": "Independent recomputation of features, training statistics and the full evaluation",
+    "round3": "Delivery hash and report-number verification after synchronization",
+    "negative_results": "Retain null and unfavorable results; no outer tuning after test metrics"
+  },
+  "forbidden_claims": [
+    "Ogden liver tropism as AAV production",
+    "Ogden liver tropism as clinical efficacy",
+    "New-task extension as external transfer of a frozen proxy",
+    "Retrospective analysis as prospective blind test",
+    "Universal validity across endpoints"
+  ]
+}

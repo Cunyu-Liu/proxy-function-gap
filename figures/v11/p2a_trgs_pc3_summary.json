@@ -1,0 +1,131 @@
+{
+ "analysis_id": "paper1_p2a_trgs_v1",
+ "pool": "pc3",
+ "gate": {
+  "dev_constructs": 7111,
+  "dev_genes": 2314,
+  "k_decile": 712,
+  "proxy_tail_recall": 0.15308988764044945,
+  "ridge_tail_recall": 0.27247191011235955,
+  "proxy_dev_bon16_regret": 65.5180493785574,
+  "ridge_dev_bon16_regret": 65.06373484821813,
+  "random_dev_regret": 65.71723088938629,
+  "g1_reliability": false,
+  "g2_decision": false,
+  "gate_trusts": false,
+  "ridge_alpha": 1.0,
+  "ridge_dev_select_mse": 1.5486891465412331,
+  "recorded_before_test_evaluation": true
+ },
+ "test_constructs": 7158,
+ "test_genes": 2314,
+ "algorithm_seeds": 200,
+ "bootstrap_replicates": 10000,
+ "arms": {
+  "blind_proxy_bon": {
+   "mean_regret": 61.251715023094,
+   "regret_ci95": [
+    32.76107688279066,
+    61.34478431747387
+   ],
+   "random_regret_mean": 61.37009362879189,
+   "relative_regret_reduction_pct": 0.19289298532592458
+  },
+  "random_n": {
+   "mean_regret": 61.37009362879189,
+   "regret_ci95": [
+    33.03796930417943,
+    61.581117547647544
+   ],
+   "random_regret_mean": 61.37009362879189,
+   "relative_regret_reduction_pct": 0.0
+  },
+  "ridge_bon": {
+   "mean_regret": 60.785212264677305,
+   "regret_ci95": [
+    32.29473550438725,
+    61.12592963788527
+   ],
+   "random_regret_mean": 61.37009362879189,
+   "relative_regret_reduction_pct": 0.9530397128809146
+  },
+  "trgs": {
+   "mean_regret": 60.785212264677305,
+   "regret_ci95": [
+    32.29473550438725,
+    61.12592963788527
+   ],
+   "random_regret_mean": 61.37009362879189,
+   "relative_regret_reduction_pct": 0.9530397128809146
+  }
+ },
+ "contrasts": {
+  "trgs_minus_blind_proxy": {
+   "delta": -0.466502758416695,
+   "ci95": [
+    -1.181541122984369,
+    0.17570419885491342
+   ],
+   "p_two_sided_sign": 0.1725827417258274,
+   "significant": false
+  },
+  "trgs_minus_random": {
+   "delta": -0.5848813641145867,
+   "ci95": [
+    -1.5689875109385256,
+    -0.24878198393211362
+   ],
+   "p_two_sided_sign": 0.0027997200279972004,
+   "significant": true
+  },
+  "trgs_minus_ridge": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_two_sided_sign": 1.0,
+   "significant": false
+  },
+  "blind_proxy_minus_ridge": {
+   "delta": 0.466502758416695,
+   "ci95": [
+    -0.1757041988549135,
+    1.1815411229843689
+   ],
+   "p_two_sided_sign": 0.1725827417258274,
+   "significant": false
+  },
+  "blind_proxy_minus_random": {
+   "delta": -0.11837860569789171,
+   "ci95": [
+    -0.9324312274649346,
+    0.052902158170835156
+   ],
+   "p_two_sided_sign": 0.07939206079392061,
+   "significant": false
+  },
+  "ridge_minus_random": {
+   "delta": -0.5848813641145867,
+   "ci95": [
+    -1.5689875109385256,
+    -0.24878198393211362
+   ],
+   "p_two_sided_sign": 0.0027997200279972004,
+   "significant": true
+  }
+ },
+ "unified_diagnostic_test": {
+  "tail_recall_decile": 0.17737430167597765,
+  "k_decile": 716,
+  "relative_regret_reduction_pct": 0.19289298532592458
+ },
+ "success_rule": {
+  "gate_trusts_branch": "If the gate trusts the proxy, TRGS equals the blind proxy arm by construction; the positive claim then requires the blind proxy to beat the ridge fallback and RandomN on the test half with CI excluding zero and relative regret reduction >= 10%, i.e. the dev calibration correctly identified the reliable proxy",
+  "gate_rejects_branch": "If the gate rejects the proxy, the positive claim requires TRGS (ridge) to achieve lower regret than the blind proxy arm with the CI excluding zero and relative reduction >= 10%, i.e. the diagnostic correctly flagged the unreliable proxy and the gate avoided its harm; if the blind proxy is merely null (not harmful), report the null and the gate's conservative value without claiming a significant benefit",
+  "common": "Point estimate direction + 95% gene-cluster CI excluding zero + relative regret reduction >= 10% (pre-registered material magnitude)"
+ },
+ "statistical_compute": "CPU only",
+ "outer_tuning": false,
+ "negative_results_retained": true
+}

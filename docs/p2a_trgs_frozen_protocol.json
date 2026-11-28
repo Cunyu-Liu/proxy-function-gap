@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_p2a_trgs_v1",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_p1a_regret_or_tail_results": true,
+  "retrospective": true,
+  "evidence_boundary": "Pre-registered gated-selection intervention evaluated once on a frozen held-out half of the Cao PC3 independent pool. The gate is calibrated only on the dev half. This is a retrospective independent study, NOT a blind test or prospective confirmation.",
+  "scientific_question": "Does acting on the unified tail diagnostic improve real decisions? Specifically: if the decision to trust a proxy for best-of-N selection is gated by dev-calibrated tail reliability (against a simple additive fallback), does the gated policy achieve lower true functional regret than blindly trusting the proxy?",
+  "intervention": {
+    "name": "TRGS (tail-reliability gated selection)",
+    "gate_conditions": [
+      "G1 reliability: dev top-decile tail recall of the frozen proxy > dev top-decile tail recall of the additive ridge fallback",
+      "G2 decision: dev mean BoN-16 regret of the frozen proxy < dev mean BoN-16 regret of the additive ridge fallback"
+    ],
+    "gate_rule": "Trust the frozen proxy BoN on the test half iff BOTH G1 and G2 hold on the dev half; otherwise fall back to the additive ridge BoN",
+    "gate_unit": "Study-level (one binary decision per evaluated pool); the same frozen gate outcome applies to every test proposal",
+    "threshold_calibration_data": "Dev half only; test labels are never read during calibration"
+  },
+  "data": {
+    "pool": "Cao PC3 eligible pool from paper1_independent_cao_v1 (14,269 constructs, 4,628 gene clusters, zero leakage conflicts)",
+    "endpoint": "Endogenous translation efficiency TE = rpkm_riboseq / rpkm_rnaseq (not protein production, not MRL)",
+    "gene_split": {"fraction": 0.5, "seed": 20261202, "rule": "Deterministic sha256(seed:gene_symbol) ordering; first half dev, second half test; all constructs of a gene stay in one half", "unit": "gene cluster"},
+    "proxy": "Frozen 3-seed 4-mer MLP ensemble (identical checkpoints to paper1_independent_cao_v1; no retraining)",
+    "fallback": "Position-and-kmer additive ridge trained on the dev half only; regularization chosen on a dev-internal split (seed 20261203); the same 4-mer feature representation as the frozen proxy"
+  },
+  "arms": {
+    "blind_proxy_bon": "Frozen proxy BoN-16 on the test half (the blind-trust arm)",
+    "random_n": "Random selection from the same proposals on the test half",
+    "ridge_bon": "Additive ridge BoN-16 on the test half (the fallback arm)",
+    "trgs": "Proxy BoN-16 if the gate trusts, else ridge BoN-16 (the gated arm)"
+  },
+  "evaluation": {
+    "cap": 16,
+    "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+    "proposal": "PCG64 permutation of test-half construct rows; BoN selects the maximum score among the first 16 rows; Random selects row 0",
+    "ties": "Lexicographically smallest transcript_id, then lowest row position",
+    "regret": "Oracle measured TE (max over the test half, same tie rule) minus selected measured TE",
+    "estimand": "Arithmetic mean paired effect over 200 seeds; all arms share the same proposals within a seed",
+    "bootstrap": {"unit": "gene cluster", "replicates": 10000, "seed": 20261204, "interval": "percentile [2.5,97.5]"},
+    "significance": "Two-sided bootstrap sign p; significant only if the 95% CI excludes zero",
+    "primary_contrast": "TRGS minus blind proxy BoN regret (negative favors the gate)",
+    "secondary_contrasts": ["TRGS minus RandomN", "TRGS minus ridge BoN", "blind proxy minus ridge BoN", "blind proxy minus RandomN"]
+  },
+  "success_rule": {
+    "gate_trusts_branch": "If the gate trusts the proxy, TRGS equals the blind proxy arm by construction; the positive claim then requires the blind proxy to beat the ridge fallback and RandomN on the test half with CI excluding zero and relative regret reduction >= 10%, i.e. the dev calibration correctly identified the reliable proxy",
+    "gate_rejects_branch": "If the gate rejects the proxy, the positive claim requires TRGS (ridge) to achieve lower regret than the blind proxy arm with the CI excluding zero and relative reduction >= 10%, i.e. the diagnostic correctly flagged the unreliable proxy and the gate avoided its harm; if the blind proxy is merely null (not harmful), report the null and the gate's conservative value without claiming a significant benefit",
+    "common": "Point estimate direction + 95% gene-cluster CI excluding zero + relative regret reduction >= 10% (pre-registered material magnitude)"
+  },
+  "secondary_replication": {
+    "pool": "Cao HEK_Andrev2015 eligible pool",
+    "rule": "Same frozen gate procedure with a HEK-specific gene split and HEK-specific dev calibration; reported as a replication, not pooled with PC3"
+  },
+  "unified_diagnostic_check": {
+    "quantity": "On the test half: tail_recall_decile, global Spearman, and relative regret reduction of the blind proxy arm",
+    "claim": "Descriptive join to the V10 cross-scenario association table; associational not causal; the Cao rows were pre-registered for this purpose in paper1_independent_cao_v1"
+  },
+  "validation": {
+    "round1": "Split hashes, gate audit (dev values recorded before test evaluation), arm isolation, frozen statistical execution",
+    "round2": "Independent recomputation of the gate, arms and bootstrap",
+    "round3": "Delivery hash and report-number verification",
+    "negative_results": "Retain null and unfavorable results; if the gate is wrong in either direction, report it"
+  },
+  "forbidden_claims": [
+    "The gate as a universally optimal policy",
+    "Cao TE as protein production or MRL",
+    "Retrospective intervention as prospective validation",
+    "Causal determination across all tasks",
+    "Re-claiming the P1a full-pool analysis as the P2a test (different estimand and unit)"
+  ]
+}

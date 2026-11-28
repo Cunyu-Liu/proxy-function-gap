@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_independent_cao_v1",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_proxy_scoring": true,
+  "retrospective": true,
+  "evidence_boundary": "Independent-study retrospective external evaluation of a proxy frozen on Sample 2019 MRL. Cao labels were never used for proxy training, calibration, selection or tuning. This is NOT a blind test, NOT a prospective confirmation, and NOT a causal intervention proof.",
+  "scientific_question": "Does the decision value of a proxy frozen on random-synthetic 5'UTR MRL data transfer to an independent study with a different endpoint (endogenous translation efficiency), a different sequence distribution (endogenous variable-length UTRs), and a different cell line (PC3)? Is the transfer predicted by the unified top-decile tail diagnostic?",
+  "source": {
+    "study": "Cao et al. 2021, 5UTR_Optimizer (bioRxiv 2020.03.24.006486)",
+    "url": "https://codeload.github.com/zzz2010/5UTR_Optimizer/tar.gz/refs/heads/master",
+    "local_tarball": "raw/cao_5utr_optimizer_master.tar.gz",
+    "tarball_sha256": "0cc85d7a6a8039f15854ea3ce1c9409f909ad88afe8995a9b3cadead9313167b",
+    "tarball_bytes": 17468388,
+    "endpoint": "Endogenous translation efficiency TE = rpkm_riboseq / rpkm_rnaseq (Ribo-seq RPKM divided by RNA-seq RPKM, per transcript).",
+    "endpoint_semantics": "TE is a ribosome-occupancy-per-mRNA ratio from Ribo-seq/RNA-seq. It is NOT protein production, NOT MRL, and NOT a clinical measure. Regret is computed only within the same endpoint and same cell line; no cross-endpoint raw-effect pooling.",
+    "filters": {
+      "min_rna_rpkm": 5.0,
+      "min_riboseq_rpkm": 0.1,
+      "filter_source": "5UTR_Optimizer README run_pipeline examples (repo-standard)",
+      "fasta_dedup": "Per FeatureExtraction_final.py: skip sequences <30bp, require ATG, keep the longest sequence per transcript id",
+      "join_key": "Versioned Ensembl transcript id (fasta header token = annotation table row index)"
+    }
+  },
+  "pools": {
+    "primary": {
+      "cell": "pc3",
+      "rationale": "Maximal independence: cross-study (Cao 2021 vs Sample 2019), cross-endpoint (TE vs MRL), cross-distribution (endogenous variable-length UTR+15bpCDS vs random synthetic 50nt UTR), and cross-cell-line (PC3 prostate carcinoma vs HEK293T proxy training)."
+    },
+    "secondary": {
+      "cell": "HEK_Andrev2015",
+      "rationale": "Same cell line as proxy training data (HEK293T); isolates the contributions of study, endpoint and distribution independent of cell line."
+    },
+    "tertiary": {
+      "cell": "Muscle",
+      "rationale": "Cross-tissue robustness with smaller n; reported descriptively with power caveat."
+    }
+  },
+  "leakage_exclusion": {
+    "training_universe": "Sample 2019 gate0_fresh_proxy_v1 build_a train/dev/calibration utr50 (330,677 rows) plus Castillo-Hair 2024 GSE232927 full library (16,505,772 rows across 6 files)",
+    "exact": "Exclude the entire conflict group if the exact sequence occurs in any training role",
+    "hamming1": "For equal-length sequences only (Cao 50nt vs training 50nt): exclude if Hamming distance 1 occurs against any training sequence; unequal lengths are never Hamming-1 matches",
+    "propagation": "One conflict excludes all rows sharing the exact sequence AND all rows sharing the gene symbol; no row-wise rescue, no subset tuning",
+    "minimum_eligible": {"rows": 500, "genes": 100, "action": "STOP before prediction-label metrics and preserve evidence"}
+  },
+  "model": {
+    "architecture": "Frozen 4-mer MLP ensemble; 256 normalized 4-mer counts plus GC fraction, binary uAUG and longest_poly_u/50; Linear(259,32)-ReLU-Linear(32,1)",
+    "training": "Forbidden; use existing frozen weights only",
+    "input": "Cao sequence exactly as provided by the source study (5'UTR plus the first 15bp of CDS); no truncation, no N-padding, no sequence alteration, no length filter beyond the repo rules",
+    "checkpoints": [
+      {"seed": 101, "path": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/kmer_proxy_v1_retry1/training/seed_101/best.pt", "sha256": "147a86970d37cd58f0b8810b661d18c4c8eb1d8ac2a3cdd7c91b54af0654fcba", "model_hash": "b830b6a01126001968e437af28617a252a57529e2cf3342fb04abcf180942a47"},
+      {"seed": 202, "path": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/kmer_proxy_v1_retry1/training/seed_202/best.pt", "sha256": "9c1c1cbbff726b985a5a1bdbcf55b8f65458165c30bf8b9f634b35f048864a28", "model_hash": "0519824f352de2153a034ba27b1b9089dc0dbe81cb9a30e3304ba60de7655b2f"},
+      {"seed": 303, "path": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/kmer_proxy_v1_retry1/training/seed_303/best.pt", "sha256": "0b09912e887ce490089645512d742628f4df28dc347b90886486b00f241214f3", "model_hash": "204e25d62fec471b3d7e5fe12811ea85bee000dbb9e39ef04ce66676acbc7b35"}
+    ],
+    "aggregation": "Unweighted arithmetic mean of three member predictions on the native endpoint scale",
+    "cuda": {
+      "device": "cuda:0",
+      "dtype": "float32",
+      "deterministic_algorithms": true,
+      "cublas_workspace_config": ":4096:8",
+      "tf32": false,
+      "cpu_fallback": "Forbidden; assert model parameters, inputs and outputs are CUDA and record GPU identity",
+      "seed": 20261129
+    }
+  },
+  "primary": {
+    "pool": "All eligible PC3 constructs after frozen leakage exclusion",
+    "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+    "proposal": "For each seed, PCG64 permutation of construct-row indices; Random selects index 0; BoN selects the maximum frozen proxy mean among the first cap=16 nested proposal rows",
+    "cap": 16,
+    "ties": "Lexicographically smallest transcript_id, then lowest row position",
+    "oracle": "Maximum measured endpoint_te in the same fixed/resampled pool with the same tie rule",
+    "regret": "Oracle measured TE minus selected measured TE; nonnegative",
+    "effect": "BoN-minus-Random realized-TE regret for the same seed; negative favors BoN",
+    "estimand": "Arithmetic mean paired effect over all 200 algorithm seeds",
+    "relative_regret_reduction_pct": "100 * (mean Random regret - mean BoN regret) / mean Random regret",
+    "significance": "Two-sided bootstrap sign p=2*min((#delta>=0+1)/10001,(#delta<=0+1)/10001), capped at 1; significant only if the 95% percentile CI is entirely below zero and p<0.05; no directional or subset rewrite",
+    "success_rule": "Point estimate < 0 AND 95% gene-cluster percentile CI entirely below 0 AND sign p < 0.05 AND relative_regret_reduction_pct >= 10.0 (pre-registered material magnitude; the weakest positive V10 scenario is 17.7%)",
+    "minimum_magnitude_basis": "10% relative regret reduction, fixed before any Cao scoring; consistent with the unit-free relative_regret_reduction_pct metric used across the V10 scenario table"
+  },
+  "bootstrap": {
+    "unit": "Gene symbol (external_gene_id); all transcripts of a resampled gene are carried together",
+    "replicates": 10000,
+    "cluster_seed": 20261130,
+    "proposal_seed": "PCG64 SeedSequence entropy [20261131, zero_based_bootstrap_index, algorithm_seed]",
+    "rebuild": "Rebuild Random/BoN proposals and measured-TE oracle in every resample; duplicate gene copies remain distinct rows",
+    "interval": "Percentile [2.5,97.5] of 10000 replicate mean paired effects"
+  },
+  "secondary": {
+    "construct_level_metrics": ["global Spearman", "Pearson", "MAE on the native TE scale", "Random/BoN top1 regret", "Random/BoN exact oracle-TE coverage"],
+    "unified_tail_diagnostic": {
+      "tail_recall_decile": "k = ceil(0.1 * n_eligible); recall = |proxy top-k intersect measured top-k| / k on the full eligible pool",
+      "global_spearman": "Spearman(proxy mean, measured TE) on the full eligible pool",
+      "purpose": "Join the V10 cross-scenario association table (n=10) as new independent rows; descriptive for the new data, associational not causal"
+    },
+    "sensitivity": [
+      "CDS-stripped input: sequence minus the last 15bp (pure 5'UTR) with the same frozen protocol",
+      "Exact-sequence cluster bootstrap instead of gene cluster",
+      "Top-1% recall as alternative tail metric (descriptive)"
+    ],
+    "uncertainty": "Same gene-cluster resamples; recompute each metric on resampled constructs",
+    "independence": "Algorithm seeds are repeated stochastic proposals, not independent biological replicates; inference uses gene clusters"
+  },
+  "validation": {
+    "round1": "Raw hashes, eligibility/exclusion audit, tests, actual CUDA inference, frozen statistical execution",
+    "round2": "Independently written feature/CUDA/statistical recomputation including all 10000 bootstrap replicates",
+    "round3": "Delivery hash and report-number verification after synchronization",
+    "negative_results": "Retain null and unfavorable results; no outer tuning, subset changes or protocol edits after metrics"
+  },
+  "forbidden_claims": [
+    "Cao endogenous TE as protein production",
+    "Cao endogenous TE as MRL",
+    "Retrospective independent study as prospective blind test",
+    "Association as causal determination across all tasks",
+    "Universal validity of the proxy across cell types"
+  ]
+}

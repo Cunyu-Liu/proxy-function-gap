@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_p2b_opportunity_coverage_v1",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_coverage_analysis": true,
+  "retrospective": true,
+  "evidence_boundary": "Retrospective CPU mechanism verification on frozen T-cell scores and labels. This is a NEW pre-registered estimand (coverage-to-regret curve). It does NOT re-claim, rewrite or re-threshold the original fixed-prefix BoN test on the T-cell data; the original frozen analysis remains the primary T-cell evidence.",
+  "scientific_question": "In the equal-budget selection setting, is the regret decomposition additive (opportunity loss + within-tail loss), and does expanding proposal coverage C at a fixed selection protocol causally reduce the opportunity component while leaving the within-tail component approximately unchanged?",
+  "data": {
+    "contexts": ["defined_tcell_r1", "defined_tcell_r2"],
+    "pools_per_context": 16,
+    "constructs_per_pool": 64,
+    "proxy": "Frozen CNN ensemble mean (proxy_mean) from paper1_v3_strict_h1_retry1 cnn_scores artifacts; no retraining, no re-scoring",
+    "endpoint": "measured_rl (MRL) from the frozen evaluator labels",
+    "compute": "CPU only; frozen scores reused as-is"
+  },
+  "estimand": {
+    "coverage_levels": [16, 32, 48, 64],
+    "replicates": "200 algorithm seeds 20261129-20261328, crossed with the 16 pools (3200 pool-replicates per context)",
+    "subset": "For each replicate, a PCG64 permutation of the 64 pool rows; S_C is the first C rows (nested prefixes, matching the frozen BoN proposal convention)",
+    "selection": "The proxy's top-1 construct within S_C by proxy_mean; ties broken by lexicographically smallest sequence_id then lowest row position",
+    "oracle": "Maximum measured_rl in the full 64-construct pool with the same tie rule",
+    "regret_C": "oracle minus measured_rl of the selected construct; nonnegative",
+    "opportunity_C": "oracle minus max measured_rl within S_C; the coverage limit that even a perfect selector cannot beat",
+    "within_tail_C": "max measured_rl within S_C minus measured_rl of the selected construct; the proxy ranking loss inside the scored set",
+    "decomposition_identity": "regret_C = opportunity_C + within_tail_C (exact, per replicate; asserted numerically)",
+    "primary_contrast": "opportunity_64 minus opportunity_16 (expected negative: coverage reduces opportunity loss)",
+    "contrast_contrast": "within_tail_64 minus within_tail_16 (expected small in magnitude relative to the opportunity contrast)",
+    "total_contrast": "regret_64 minus regret_16 (expected negative)"
+  },
+  "hypotheses": {
+    "H-COV-1_primary": "opportunity_C decreases monotonically with C; the C=16 to C=64 contrast is negative with a pool-cluster 95% CI excluding zero",
+    "H-COV-2_contrast": "the within-tail component is approximately invariant: |within_tail_64 - within_tail_16| is smaller than |opportunity_64 - opportunity_16|, i.e. the opportunity component dominates the total regret change",
+    "H-COV-3_total": "total regret_C decreases with C; the C=16 to C=64 contrast is negative"
+  },
+  "statistics": {
+    "unit": "Pool (16 pools per context); algorithm seeds are repeated stochastic proposals, not independent replicates",
+    "bootstrap": {"replicates": 10000, "seed": 20261201, "method": "resample pools with replacement, recompute each contrast", "interval": "percentile [2.5,97.5]"},
+    "significance": "Two-sided bootstrap sign p; significant only if the 95% percentile CI excludes zero",
+    "monotonicity": "Report the full C curve; the monotone-decrease claim requires each successive contrast (16->32, 32->48, 48->64) to be negative in point estimate, with the primary 16->64 contrast carrying the CI"
+  },
+  "success_rule": "H-COV-1 significant (primary 16->64 opportunity contrast CI excludes 0, negative) AND H-COV-2 holds (opportunity dominates) AND H-COV-3 direction negative; failure of any component is reported as such without packaging",
+  "validation": {
+    "round1": "Frozen score/label hashes, join audit, decomposition identity assertion on all replicates, CPU execution",
+    "round2": "Independent recomputation of the contrasts and bootstrap",
+    "round3": "Delivery hash and report-number verification",
+    "negative_results": "Retain null and unfavorable results"
+  },
+  "forbidden_claims": [
+    "Rewriting the original fixed-prefix BoN T-cell result",
+    "Prospective or blind validation",
+    "Causal determination across all tasks",
+    "Coverage gains as an already-implemented method improvement (the 64-vs-16 comparison is not equal-budget in proposal cost)"
+  ]
+}

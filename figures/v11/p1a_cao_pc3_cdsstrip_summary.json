@@ -1,0 +1,90 @@
+{
+ "analysis_id": "paper1_independent_cao_v1",
+ "tag": "pc3_cdsstrip",
+ "pool": "pc3",
+ "cds_stripped": true,
+ "evidence_boundary": "Independent-study retrospective external evaluation of a proxy frozen on Sample 2019 MRL. Cao labels were never used for proxy training, calibration, selection or tuning. This is NOT a blind test, NOT a prospective confirmation, and NOT a causal intervention proof.",
+ "endpoint": "Endogenous translation efficiency TE = rpkm_riboseq / rpkm_rnaseq (Ribo-seq RPKM divided by RNA-seq RPKM, per transcript).",
+ "constructs": 11797,
+ "gene_clusters": 4286,
+ "unique_sequences": 8899,
+ "algorithm_seeds": 200,
+ "bootstrap_replicates": 10000,
+ "primary": {
+  "bon_minus_random_regret": -0.6946525442212167,
+  "random_regret_mean": 61.60416201683494,
+  "bon_regret_mean": 60.90950947261373,
+  "relative_regret_reduction_pct": 1.1276065146887018,
+  "ci95": [
+   -1.0680992129141118,
+   -0.06526143393383615
+  ],
+  "p_two_sided_sign": 0.024397560243975602,
+  "significant_benefit": true,
+  "meets_preregistered_magnitude": false,
+  "pre_registered_success_rule": "Point estimate < 0 AND 95% gene-cluster percentile CI entirely below 0 AND sign p < 0.05 AND relative_regret_reduction_pct >= 10.0 (pre-registered material magnitude; the weakest positive V10 scenario is 17.7%)",
+  "pre_registered_min_magnitude_note": "Point estimate < 0 AND 95% gene-cluster percentile CI entirely below 0 AND sign p < 0.05 AND relative_regret_reduction_pct >= 10.0 (pre-registered material magnitude; the weakest positive V10 scenario is 17.7%)",
+  "direction": "BoN favored"
+ },
+ "secondary": {
+  "spearman": {
+   "value": 0.3164483251360954,
+   "ci95": [
+    0.28198824071764395,
+    0.3494107613783123
+   ]
+  },
+  "pearson": {
+   "value": 0.18873954616964195,
+   "ci95": [
+    0.16045832346149394,
+    0.23360223848716585
+   ]
+  },
+  "mae": {
+   "value": 5.006720552809222,
+   "ci95": [
+    4.9649932686734,
+    5.0503050567898615
+   ]
+  },
+  "random_top1_regret": {
+   "value": 61.60416201683494,
+   "ci95": [
+    48.92963309384055,
+    61.60457042128325
+   ]
+  },
+  "bon_top1_regret": {
+   "value": 60.90950947261373,
+   "ci95": [
+    48.448289412001145,
+    61.34128490217482
+   ]
+  },
+  "random_oracle_coverage": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.005
+   ]
+  },
+  "bon_oracle_coverage": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.005
+   ]
+  }
+ },
+ "unified_tail_diagnostic": {
+  "tail_recall_decile": 0.17457627118644067,
+  "k_decile": 1180,
+  "global_spearman": 0.3164483251360954,
+  "top1pct_recall": 0.01694915254237288,
+  "member_std_mean": 0.09297847747802734
+ },
+ "statistical_compute": "CPU only; CUDA was used exclusively for frozen model inference",
+ "outer_tuning": false,
+ "negative_results_retained": true
+}
