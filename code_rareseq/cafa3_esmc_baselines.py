@@ -373,6 +373,11 @@ class Cafa3Run:
         return probability
 
     def evaluate_selected(self, model, seed, val_probability, t1_probability, fmax_threshold, smin_threshold):
+        # Materialize probability memmaps into RAM: macro_auprc reads columns probability[:, j],
+        # which on a /teams network memmap causes one strided network read per label (hours).
+        # In RAM this is minutes. Scientific computation unchanged.
+        val_probability = np.asarray(val_probability)
+        t1_probability = np.asarray(t1_probability)
         rows, label_tables = [], []
         fieldnames = ["model", "seed", "split", "ontology", "role", "slice_type", "slice_value",
                       "frequency_bucket", "n_proteins", "official_role_proteins", "macro_auprc", "n_labels",
