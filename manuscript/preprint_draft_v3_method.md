@@ -145,6 +145,50 @@ Other accepted beds delimit the claim. **PAR-CLIP** (nine overlapping RBPs, desc
 
 On twelve whole-RBP holdouts (72 RBP×track×seed pairs), deep-kNN attained the best AUROC-OOD and FPR95 yet both were near-useless in absolute terms (AUROC-OOD 0.507697/0.508286; FPR95 0.947266/0.945827), while the best AURC belonged to energy (neg1c, 0.155127) and MSP (neg2, 0.473079). **23 of 24 RBP×track groups exhibit metric-winner conflicts.** Ranking, operating-point, and risk-curve questions therefore cannot be answered by a single "rejection score"; all three are reported jointly, per RBP, without significance claims (three-seed descriptive). This is the OOD-side manifestation of the same lesson as R1: what a score measures depends on the protocol, and aggregate winners hide it.
 
-## Discussion 【to be written after verdicts】
+## Discussion
 
-【PENDING: mechanism interpretation, honest boundary of method fixes, limitations (probe correlational not interventional; computational not biological replicates; pretraining contamination not excludable), and what would falsify the gap account.】
+The central finding is a mechanism, not a model ranking. Under strict contracts, the binding discrimination of frozen RNA representations is carried largely by a composition proxy that does not transfer across RBPs or negative-reference protocols. This single account explains observations that otherwise look contradictory: a closed-set tail advantage (the proxy is available), a collapse against composition-matched negatives (the proxy is removed), a reversal under whole-RBP holdout (the proxy does not transfer), and metric-dependent rejection winners (different scores read different fractions of the proxy). The measurement contracts are what make the mechanism visible at all; without them, leakage and negative construction manufacture or mask the same effects.
+
+The gap also reframes a standard assumption of the long-tail literature. Decoupling representation learning from classifier balancing [@kang2020decoupling] presumes the representation is functional and the classifier is the biased component. Our probes show the opposite emphasis for frozen RNA encoders on rare RBPs: the representation itself is proxy-dominated, so balancing a classifier on top cannot recover a functional mapping that the representation does not linearly expose. This is why we test interventions that share statistical strength across tasks (M-A) or move decision boundaries during training (M-LDAM), rather than post-hoc offsets, which are exact no-ops for ranking metrics.
+
+The first M-A configuration illustrates the discipline the mechanism demands. It helped exactly where the mechanism predicts help is possible (neg1c tail, +0.012 AUROC) and hurt where the proxy is removed (neg2, every tier) — a mechanism-consistent pattern, but not a method win. Reporting this as a victory would repeat the error the paper diagnoses: letting a favorable slice stand in for a functional claim. 【PENDING: selection verdicts and, if all candidates fail, the explicit statement that the contribution is the mechanism plus the demonstrated boundary of intuitive fixes.】
+
+Two further boundaries deserve emphasis. The probe suite is correlational: it shows what is linearly decodable and what transfers, not what an intervention on the representation would cause. And the fourth registered prediction (consensus strength predicting whole-RBP OOD degradation) is not yet closed; the mechanism account of the OOD reversal is therefore supported by the transfer structure, not by a completed per-RBP linkage.
+
+## Limitations
+
+The mechanism evidence is linear-probe decodability on a 12-RBP representative subset (six tail, six head, K562) of the 146-experiment main set, replicated on a second encoder; it is not an interventional causal estimate, and high composition R² is partly a trivial property of mean pooling — the load-bearing evidence is the neg2 collapse and the similarity-governed transfer, not R² alone. P0-4 (consensus–OOD linkage) remains open. Method-candidate results to date are single-fold, single-seed, unselected configurations; no method claim is made before three-seed dual-track paired-bootstrap gates pass.
+
+The accepted eCLIP comparison remains limited to frozen RNA-FM BCE and cluster-deduplicated cosine kNN (RiNALMo replication accepted); LoRA/full and CAFA3 matrices are completing and contribute no claim until accepted. All seed-based variability describes computational repetition, not independent biological replication. PAR-CLIP is external and descriptive; whole-RBP OOD is pilot descriptive without bootstrap; protein cross-split summaries are equally weighted descriptions.
+
+Negative labels remain imperfect: neg2 sites can include unobserved target-RBP binding events, and replacement sampling retains duplicates; AUPRC comparisons across tracks or filtered slices are sensitive to class priors. RNAcompete measures normalized in-vitro intensities for short RNAs, not in-vivo crosslink sites; SetA/SetB are not biological replicates, and whole-RBP-OOD correlations are weak with a shared rather than target-specific kNN consensus. Pretraining contamination cannot be excluded for RNA-FM, RiNALMo, or ESMC-300M: the id90 split controls realized training-fold assignment, not pretraining exposure; low-homology stratification is descriptive, not causal. GRIMM Test-2 is pseudo-OOD (304 of 694 split-1 labels also occur in training; per-label clustering is not global sequence exclusivity). AURC has task-specific semantics (RNA: classification errors; protein pseudo-OOD: accumulated OOD proportion), so cross-modal AURC comparison is inappropriate.
+
+## Conclusion 【verdict slot pending】
+
+Frozen RNA sequence models read composition more than function on rare RBP targets, and strict measurement contracts are required to see it. The proxy–function gap is identified by a prespecified, cross-encoder probe suite and predicts where closed-set advantages survive and where they reverse. 【PENDING: one-paragraph verdict on whether principled long-tail interventions close the gap, written only after acceptance gates.】 Whether or not a fix succeeds, the contribution is a mechanism with directional predictions, an honest boundary of intuitive repairs, and the evaluation contracts that keep both visible.
+
+## Reproducibility and Data Availability
+
+The repository is [Cunyu-Liu/proxy-function-gap](https://github.com/Cunyu-Liu/proxy-function-gap). It contains analysis code, accepted small aggregate artifacts, verification reports, and the figure set (mechanism Fig. 1 = `Fig9_P0_proxy_function_mechanism_v2_20261129`, method-verdict Fig. 2 = `Fig10_M_A_fold0_verdict_20261129`, plus the accepted benchmark figures). Large embeddings, checkpoints, and per-window arrays are not claimed to be included in the repository snapshot. Source datasets and annotations are available from the [RBP benchmark](https://github.com/mhorlacher/Benchmark-RBP), [GENCODE release 42](https://www.gencodegenes.org/human/release_42.html), [GRIMM](https://huggingface.co/datasets/HoarfrostLab/GRIMM), and the [RNAcompete Eukarya supplementary data](https://hugheslab.ccbr.utoronto.ca/supplementary-data/RNAcompete_eukarya/); original publications are cited above.
+
+Figures regenerate from the repository root:
+
+```bash
+python3 figures/make_figures_v2_20261128.py   # accepted benchmark figures
+python3 figures/make_p0_figure.py            # Fig. 1 mechanism (P0)
+python3 figures/make_ma_figure.py            # Fig. 2 M-A verdict
+```
+
+**Accepted run ledger.** Aggregate runs identify the exact evidence packages; legacy runs are not reaccepted.
+
+| Evidence | Accepted run identifiers |
+|---|---|
+| RNA process audit | `E0-leakage-quant-20261122-102238-ZDLg6Y`; `E0-window-identity-20261122-104517-ZDLg6Y`; `E0-frozen-probe-20261122-100702-ZDLg6Y` |
+| strict3train audit and aggregation | `E1-main-independent-audit-20261126-032635-ZDLg6Y`; `E1-cv-prediction-combine-20261126-064253-ZDLg6Y`; `E1-cv-summary-20261126-065042-ZDLg6Y`; `E1-paired-bootstrap-20261126-065044-ZDLg6Y`; `E1-stratified-analysis-20261126-104609-ZDLg6Y`; `E1-main-independent-recalculation-20261126-105611-ZDLg6Y` |
+| P0 mechanism probes | `p0_proxy_probe_v1/p0_report.json`; `p0_report_rinalmo.json`; `p0_kmer_transfer.json` (triple-verified: permutation, independent recompute, cross-encoder) |
+| PAR-CLIP patience 20 | `E5-parclip-cross-protocol-contract-p20-20261125-065228/065619/065953-ZDLg6Y` |
+| Whole-RBP OOD | `E5-holdout-convergence-summary-20261126-112101-ZDLg6Y` |
+| RNAcompete five-fold acceptance | `final_gate.json` SHA256 `83ec4cfef1c25c91839e8e51d40dc34272bb901f76d681d61ad6c199b41fe15b` (70/70) |
+| Protein five-split | `E6-grimm-frozen-baselines-20261124-*` (5 splits); `E6-ood-metric-recompute-v2-20261125-072246-ZDLg6Y`; `E6-five-split-summary-20261125-080318-ZDLg6Y`; `E6-five-split-independent-verification-20261125-080348-ZDLg6Y` |
+
+Method-candidate runs (M-A, M-LDAM, capacity) are logged to the append-only experiment log with config, code hash, data version, and CUDA device probe; they enter this ledger only after acceptance gates pass.
