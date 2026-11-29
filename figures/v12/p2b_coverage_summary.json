@@ -1,0 +1,289 @@
+{
+ "analysis_id": "paper1_p2b_opportunity_coverage_v1",
+ "contexts": {
+  "defined_tcell_r1": {
+   "pools": 16,
+   "replicates_per_pool": 200,
+   "pool_means": {
+    "16": {
+     "regret": 3.527718664016634,
+     "opportunity": 1.4182315123473619,
+     "within_tail": 2.1094871516692715
+    },
+    "32": {
+     "regret": 3.453996207102983,
+     "opportunity": 0.623569685483252,
+     "within_tail": 2.8304265216197306
+    },
+    "48": {
+     "regret": 3.3910176028620893,
+     "opportunity": 0.21181981319235674,
+     "within_tail": 3.179197789669733
+    },
+    "64": {
+     "regret": 3.315826448847611,
+     "opportunity": 0.0,
+     "within_tail": 3.315826448847611
+    }
+   },
+   "contrasts": {
+    "opportunity_16_to_32": {
+     "delta": -0.7946618268641097,
+     "ci95": [
+      -0.9071760150162396,
+      -0.6785920426736703
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "opportunity_32_to_48": {
+     "delta": -0.4117498722908952,
+     "ci95": [
+      -0.5036035248822139,
+      -0.3219676515843688
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "opportunity_48_to_64": {
+     "delta": -0.21181981319235674,
+     "ci95": [
+      -0.3075481352423786,
+      -0.1322142600821947
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "opportunity_16_to_64": {
+     "delta": -1.4182315123473619,
+     "ci95": [
+      -1.6705232902071818,
+      -1.1668115794127822
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "within_tail_16_to_32": {
+     "delta": 0.7209393699504588,
+     "ci95": [
+      0.5297504966601637,
+      0.9126981401736748
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "within_tail_32_to_48": {
+     "delta": 0.3487712680500022,
+     "ci95": [
+      0.19508705629183948,
+      0.5188794176197474
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "within_tail_48_to_64": {
+     "delta": 0.13662865917787836,
+     "ci95": [
+      -0.0011327734776736672,
+      0.2762481904057419
+     ],
+     "p_two_sided_sign": 0.052394760523947606,
+     "significant": false
+    },
+    "within_tail_16_to_64": {
+     "delta": 1.2063392971783395,
+     "ci95": [
+      0.7844281160107541,
+      1.666327418335637
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "regret_16_to_32": {
+     "delta": -0.073722456913651,
+     "ci95": [
+      -0.26118362664211786,
+      0.08378005177790789
+     ],
+     "p_two_sided_sign": 0.408959104089591,
+     "significant": false
+    },
+    "regret_32_to_48": {
+     "delta": -0.0629786042408933,
+     "ci95": [
+      -0.21637805199107116,
+      0.08836075430468997
+     ],
+     "p_two_sided_sign": 0.41575842415758424,
+     "significant": false
+    },
+    "regret_48_to_64": {
+     "delta": -0.07519115401447829,
+     "ci95": [
+      -0.27366985369530905,
+      0.10004925399635285
+     ],
+     "p_two_sided_sign": 0.43815618438156184,
+     "significant": false
+    },
+    "regret_16_to_64": {
+     "delta": -0.21189221516902262,
+     "ci95": [
+      -0.6491516287763931,
+      0.20851675374970524
+     ],
+     "p_two_sided_sign": 0.33256674332566744,
+     "significant": false
+    }
+   },
+   "monotone_opportunity_decrease": true,
+   "opportunity_dominates_within_tail": true,
+   "h_cov_1": true,
+   "h_cov_2": true,
+   "h_cov_3": true,
+   "success_rule": "H-COV-1 significant (primary 16->64 opportunity contrast CI excludes 0, negative) AND H-COV-2 holds (opportunity dominates) AND H-COV-3 direction negative; failure of any component is reported as such without packaging"
+  },
+  "defined_tcell_r2": {
+   "pools": 16,
+   "replicates_per_pool": 200,
+   "pool_means": {
+    "16": {
+     "regret": 5.066659279528026,
+     "opportunity": 1.7378624534135259,
+     "within_tail": 3.3287968261145005
+    },
+    "32": {
+     "regret": 4.78471979486703,
+     "opportunity": 0.7082688966999515,
+     "within_tail": 4.076450898167078
+    },
+    "48": {
+     "regret": 4.358268179846991,
+     "opportunity": 0.2491711931022118,
+     "within_tail": 4.109096986744779
+    },
+    "64": {
+     "regret": 4.0705708474667865,
+     "opportunity": 0.0,
+     "within_tail": 4.0705708474667865
+    }
+   },
+   "contrasts": {
+    "opportunity_16_to_32": {
+     "delta": -1.0295935567135743,
+     "ci95": [
+      -1.1548882057254133,
+      -0.9005598045492851
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "opportunity_32_to_48": {
+     "delta": -0.45909770359773977,
+     "ci95": [
+      -0.5825843600149849,
+      -0.34370954795889275
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "opportunity_48_to_64": {
+     "delta": -0.2491711931022118,
+     "ci95": [
+      -0.389411649156192,
+      -0.1349358326087761
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "opportunity_16_to_64": {
+     "delta": -1.7378624534135259,
+     "ci95": [
+      -2.0717268742599115,
+      -1.4153383953331784
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "within_tail_16_to_32": {
+     "delta": 0.747654072052578,
+     "ci95": [
+      0.5356910060633212,
+      0.9600689881641449
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "within_tail_32_to_48": {
+     "delta": 0.03264608857770063,
+     "ci95": [
+      -0.18772983738951998,
+      0.23864226054615584
+     ],
+     "p_two_sided_sign": 0.7517248275172482,
+     "significant": false
+    },
+    "within_tail_48_to_64": {
+     "delta": -0.038526139277991894,
+     "ci95": [
+      -0.22273563597706456,
+      0.13958460819373017
+     ],
+     "p_two_sided_sign": 0.7115288471152885,
+     "significant": false
+    },
+    "within_tail_16_to_64": {
+     "delta": 0.7417740213522868,
+     "ci95": [
+      0.17389891750128045,
+      1.2804719808236142
+     ],
+     "p_two_sided_sign": 0.012798720127987202,
+     "significant": true
+    },
+    "regret_16_to_32": {
+     "delta": -0.2819394846609961,
+     "ci95": [
+      -0.4715680268811861,
+      -0.10308784057147066
+     ],
+     "p_two_sided_sign": 0.0011998800119988001,
+     "significant": true
+    },
+    "regret_32_to_48": {
+     "delta": -0.42645161502003914,
+     "ci95": [
+      -0.6350553425342745,
+      -0.23897348917439407
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    },
+    "regret_48_to_64": {
+     "delta": -0.2876973323802036,
+     "ci95": [
+      -0.4908437559560497,
+      -0.1064871190944972
+     ],
+     "p_two_sided_sign": 0.0005999400059994001,
+     "significant": true
+    },
+    "regret_16_to_64": {
+     "delta": -0.9960884320612389,
+     "ci95": [
+      -1.5111685753467852,
+      -0.5180591064727496
+     ],
+     "p_two_sided_sign": 0.00019998000199980003,
+     "significant": true
+    }
+   },
+   "monotone_opportunity_decrease": true,
+   "opportunity_dominates_within_tail": true,
+   "h_cov_1": true,
+   "h_cov_2": true,
+   "h_cov_3": true,
+   "success_rule": "H-COV-1 significant (primary 16->64 opportunity contrast CI excludes 0, negative) AND H-COV-2 holds (opportunity dominates) AND H-COV-3 direction negative; failure of any component is reported as such without packaging"
+  }
+ }
+}

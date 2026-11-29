@@ -1,0 +1,117 @@
+{
+ "analysis_id": "paper1_gse349290_quasiprospective_v1",
+ "quasi_prospective_note": "GSE349290 was public on 2026-11-13, outside the Sample/Castillo/Leppek/Schlusser/Cao/Ogden training family, and had not been inspected by this project before this protocol was written. The frozen proxy never trained on it. This is the closest-to-prospective external test available without wet-lab work; it is NOT a prospective blind test.",
+ "constructs": 1669,
+ "tiles": 627,
+ "test_constructs": 841,
+ "test_tiles": 314,
+ "gate": {
+  "dev_constructs": 828,
+  "k_decile": 83,
+  "proxy_tail_recall": 0.060240963855421686,
+  "ridge_tail_recall": 0.21686746987951808,
+  "proxy_dev_regret": 3.5617232753598693,
+  "ridge_dev_regret": 3.115331068214351,
+  "gate_trusts": false,
+  "ridge_alpha": 0.1,
+  "recorded_before_test_evaluation": true
+ },
+ "arms": {
+  "blind_frozen_bon": {
+   "mean_regret": 4.559841812591893,
+   "regret_ci95": [
+    4.447823503158726,
+    4.659405712557079
+   ],
+   "random_regret_mean": 4.610677499000768,
+   "relative_regret_reduction_pct": 1.102564350247702,
+   "tail_recall_decile": 0.09411764705882353,
+   "k_decile": 85,
+   "global_spearman": 0.10789107134160039
+  },
+  "random_n": {
+   "mean_regret": 4.610677499000768,
+   "regret_ci95": [
+    4.4908837290693935,
+    4.734128372172644
+   ],
+   "random_regret_mean": 4.610677499000768,
+   "relative_regret_reduction_pct": 0.0
+  },
+  "ridge_bon": {
+   "mean_regret": 4.497887522790628,
+   "regret_ci95": [
+    4.353536318601864,
+    4.7599423358819966
+   ],
+   "random_regret_mean": 4.610677499000768,
+   "relative_regret_reduction_pct": 2.4462777159014837,
+   "tail_recall_decile": 0.15294117647058825,
+   "k_decile": 85,
+   "global_spearman": 0.050435536974170844
+  },
+  "rgs": {
+   "mean_regret": 4.497887522790628,
+   "regret_ci95": [
+    4.353536318601864,
+    4.7599423358819966
+   ],
+   "random_regret_mean": 4.610677499000768,
+   "relative_regret_reduction_pct": 2.4462777159014837,
+   "tail_recall_decile": 0.15294117647058825,
+   "k_decile": 85,
+   "global_spearman": 0.050435536974170844
+  }
+ },
+ "contrasts": {
+  "blind_frozen_minus_random": {
+   "delta": -0.050835686408874814,
+   "ci95": [
+    -0.21175755412948855,
+    0.08372041323551464
+   ],
+   "p_two_sided_sign": 0.3675632436756324,
+   "significant": false
+  },
+  "rgs_minus_blind_frozen": {
+   "delta": -0.06195428980126483,
+   "ci95": [
+    -0.2056253783414504,
+    0.2306781902244561
+   ],
+   "p_two_sided_sign": 0.9355064493550644,
+   "significant": false
+  },
+  "rgs_minus_random": {
+   "delta": -0.11278997621013964,
+   "ci95": [
+    -0.26640736676938226,
+    0.15289591958372106
+   ],
+   "p_two_sided_sign": 0.5801419858014198,
+   "significant": false
+  },
+  "ridge_minus_random": {
+   "delta": -0.11278997621013964,
+   "ci95": [
+    -0.26640736676938226,
+    0.15289591958372106
+   ],
+   "p_two_sided_sign": 0.5801419858014198,
+   "significant": false
+  },
+  "blind_frozen_minus_ridge": {
+   "delta": 0.06195428980126483,
+   "ci95": [
+    -0.2306781902244561,
+    0.20562537834145034
+   ],
+   "p_two_sided_sign": 0.9355064493550644,
+   "significant": false
+  }
+ },
+ "same_endpoint_transfer_positive": false,
+ "success_rule": "A positive same-endpoint transfer finding requires blind_frozen minus random negative with the 95% tile CI excluding zero AND relative regret reduction >= 10.0; the RGS branch rules follow paper1_p2a_trgs_v1 (trust branch: trusted arm beats fallback and random; reject branch: fallback beats blind proxy). Failure is reported as failure.",
+ "statistical_compute": "CPU only; CUDA used exclusively for frozen model inference",
+ "negative_results_retained": true
+}

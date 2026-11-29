@@ -1,0 +1,116 @@
+{
+ "analysis_id": "paper1_p1c_cao_adaptation_v1",
+ "pool": "pc3",
+ "seen_data_note": "Pool-level P1a full-pool results (tail recall 0.166, effect -0.252) and P2a gate results were seen before this protocol was written. This experiment is therefore a PRESCRIPTION TEST of the diagnostic (does training on data representative of the deployment endpoint restore decision value?), not a blind test. The train/dev/test split, the adapted-proxy metrics, and the adaptation contrast have not been computed before.",
+ "split_sizes": {
+  "train": 9990,
+  "dev": 2141,
+  "test": 2138
+ },
+ "test_constructs": 2138,
+ "test_genes": 707,
+ "algorithm_seeds": 200,
+ "bootstrap_replicates": 10000,
+ "arms": {
+  "frozen_incumbent": {
+   "mean_regret": 48.62271711350397,
+   "regret_ci95": [
+    22.443607040275605,
+    49.08691989480752
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 0.21433696031541422,
+   "tail_recall_decile": 0.09345794392523364,
+   "global_spearman": 0.2070382277588846
+  },
+  "adapted_mlp": {
+   "mean_regret": 48.75771588830454,
+   "regret_ci95": [
+    22.128941074582514,
+    48.89012656732998
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": -0.0627134196864641,
+   "tail_recall_decile": 0.1542056074766355,
+   "global_spearman": 0.20403132037767546
+  },
+  "adapted_ridge": {
+   "mean_regret": 48.227198775176184,
+   "regret_ci95": [
+    22.098298434760448,
+    48.82354885194595
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 1.0260369634695143,
+   "tail_recall_decile": 0.1542056074766355,
+   "global_spearman": 0.21032416616184124
+  },
+  "random_n": {
+   "mean_regret": 48.727157421569466,
+   "regret_ci95": [
+    22.565352002900276,
+    49.12519580855706
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 0.0
+  }
+ },
+ "contrasts": {
+  "adapted_mlp_minus_frozen": {
+   "delta": 0.13499877480057165,
+   "ci95": [
+    -1.1876982103595517,
+    0.24726858465837365
+   ],
+   "p_two_sided_sign": 0.25077492250774924,
+   "significant": false
+  },
+  "adapted_ridge_minus_frozen": {
+   "delta": -0.3955183383277827,
+   "ci95": [
+    -1.5256405712337595,
+    0.1440078264813316
+   ],
+   "p_two_sided_sign": 0.15578442155784422,
+   "significant": false
+  },
+  "adapted_mlp_minus_random": {
+   "delta": 0.030558466735072898,
+   "ci95": [
+    -1.289878048903322,
+    0.0866220911840507
+   ],
+   "p_two_sided_sign": 0.10118988101189881,
+   "significant": false
+  },
+  "adapted_ridge_minus_random": {
+   "delta": -0.49995864639328147,
+   "ci95": [
+    -1.662880780427972,
+    0.020017746824152867
+   ],
+   "p_two_sided_sign": 0.05959404059594041,
+   "significant": false
+  },
+  "frozen_minus_random": {
+   "delta": -0.10444030806549875,
+   "ci95": [
+    -0.6804952703587756,
+    0.36934845078922696
+   ],
+   "p_two_sided_sign": 0.6297370262973703,
+   "significant": false
+  }
+ },
+ "ridge_alpha": 10.0,
+ "prescription_met": false,
+ "diagnostic_alignment_met": false,
+ "success_rule": {
+  "prescription": "At least one adapted proxy achieves relative_regret_reduction_pct >= 10.0 AND 95% CI entirely below zero AND sign p < 0.05 on the frozen test split, AND the primary contrast (adapted_mlp minus frozen_incumbent) is negative with its 95% CI excluding zero",
+  "diagnostic_alignment": "The adapted proxy's test-split tail recall must exceed the frozen incumbent's (0.166 pool-level) by a pre-registered margin of 0.10",
+  "failure": "If no adapted proxy meets the rule, report the null honestly: the prescription is not sufficient with these features at this sample size"
+ },
+ "statistical_compute": "CPU only; CUDA used exclusively for model training and inference",
+ "outer_tuning": false,
+ "negative_results_retained": true
+}

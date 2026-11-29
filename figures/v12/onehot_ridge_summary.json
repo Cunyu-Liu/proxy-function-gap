@@ -1,0 +1,28 @@
+{
+ "analysis_id": "paper1_onehot_ridge_baseline_v1",
+ "alpha": 1000.0,
+ "dev_mse": 3.2490344105884077,
+ "contexts": {
+  "defined_tcell_r1": {
+   "ridge_minus_random": -0.20071896951881266,
+   "cnn_minus_random": -1.3362389145041147,
+   "ridge_minus_cnn": 1.135519944985302
+  },
+  "defined_tcell_r2": {
+   "ridge_minus_random": -0.8316347147686921,
+   "cnn_minus_random": -1.2703245044992708,
+   "ridge_minus_cnn": 0.4386897897305787
+  },
+  "n50_hek293t_r1": {
+   "ridge_minus_random": -0.40783729854032796,
+   "cnn_minus_random": -0.10653590056272577,
+   "ridge_minus_cnn": -0.3013013979776022
+  },
+  "defined_hepg2_r1": {
+   "ridge_minus_random": -0.6504332053823838,
+   "cnn_minus_random": -0.7831216372541443,
+   "ridge_minus_cnn": 0.1326884318717605
+  }
+ },
+ "note": "pure one-hot ridge trained on identical Sample train data; supplement, not a re-claim"
+}
