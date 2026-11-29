@@ -1,0 +1,18 @@
+{
+ "analysis_id": "paper1_ogden_insertion_sensitivity_v1",
+ "canonical_rows": 6377,
+ "insertion_rows": 5519,
+ "insertion_unique": 5042,
+ "insertion_endpoint": {
+  "mean": -4.712682355725492,
+  "median": -4.9211466364663465,
+  "std": 1.151887857284195,
+  "min": -7.278188584497576,
+  "max": 4.097640369297205
+ },
+ "canonical_endpoint": {
+  "mean": -3.663551860970123,
+  "median": -4.778406464350264
+ },
+ "status": "descriptive characterization; a powered insertion-inclusive equal-budget evaluation requires a length-agnostic proxy and a non-overshooting component split (future work); the earlier padded-ridge attempt yielded an underpowered test split (n=27) and is not reported as a result"
+}
