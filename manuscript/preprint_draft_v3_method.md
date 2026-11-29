@@ -114,13 +114,23 @@ Two boundaries are essential. First, high composition R² is partly a trivial pr
 
 **Figure 1 | The proxy–function gap.** (a) Composition probe R² and RBP-identity accuracy versus permutation, cross-encoder. (b) Per-RBP paired binding-probe drop from neg1c to neg2. (c) Cross-RBP transfer AUROC against k-mer spectrum similarity (ρ = 0.440). Data: `p0_report.json`, `p0_report_rinalmo.json`, `p0_kmer_transfer.json`.
 
-### R2. Method candidates derived from the gap 【PENDING — gates not yet passed】
+### R2. Method candidates derived from the gap: head-level fixes do not close it
 
-【PENDING: M-A rank/shrink selection verdict; M-LDAM margin-grid verdict; M-B conditional. The first unselected M-A configuration (fold 0, seed 0, rank 8, shrinkage 1) is mechanism-consistent but not a clear win: neg1c tail ΔAUROC/ΔAUPRC +0.0124/+0.0115 with head cost −0.009; neg2 loses at every tier (tail −0.0373/−0.0532). This is reported as boundary evidence, not a method claim (Fig. 2).】
+Two prespecified head-level interventions were tested under the strict contract and both failed to produce a clear improvement, consistent with the mechanism.
+
+**M-A (shared proxy + low-rank residual).** The first unselected configuration (fold 0, seed 0, rank 8, shrinkage 1) is mechanism-consistent but not a win: neg1c tail ΔAUROC/ΔAUPRC +0.0124/+0.0115 with head cost −0.009; neg2 loses at every tier (tail −0.0373/−0.0532) (Fig. 2). The full rank/shrinkage selection is completing; the verdict is reserved until the selected configuration passes the three-seed paired-bootstrap gate.
+
+**M-LDAM (frequency-aware within-class margin).** All three margins (0.5/1.0/2.0) completed 292 tasks; validation tail AUPRC is essentially identical across margins (~0.7799), and every test-tier difference against the same-fold baseline is |Δ|≤0.004 (Fig. 3). The margin was verified to be applied (frequency-ordered Δ_r), so the near-baseline result is genuine, not an implementation artifact. **Archived as a negative result.**
+
+The shared root cause is the mechanism of R1: when the frozen representation is proxy-dominated and does not linearly expose the functional mapping, neither a shared residual nor a moved decision boundary at the head can recover it. This directional failure — fixes help only where the proxy is available — is itself evidence for the gap account. 【PENDING: M-A selected-config verdict; if all head-level candidates fail, the test-agnostic aggregation candidate (M-B) is triggered.】
 
 ![Figure 2](../figures/Fig10_M_A_fold0_verdict_20261129.png)
 
 **Figure 2 | First M-A configuration: mechanism-consistent, not a clear win.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0, unselected rank/shrinkage). Green/red bands mark gain/loss.
+
+![Figure 3](../figures/Fig11_LDAM_near_baseline_20261129.png)
+
+**Figure 3 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across margins.
 
 ### R3. Capacity control 【PENDING — LoRA/full five-fold matrix running】
 
