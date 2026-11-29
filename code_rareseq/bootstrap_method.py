@@ -37,6 +37,8 @@ def main():
     ap.add_argument("--knn", required=True, help="E1 knn_results.tsv (per-task, split col)")
     ap.add_argument("--method-extra", nargs="*", default=[], help="additional seed test_metrics.tsv (same order as --bce-extra)")
     ap.add_argument("--bce-extra", nargs="*", default=[], help="additional seed E1 modern_results.tsv")
+    ap.add_argument("--extra-baseline", nargs="*", default=[],
+                    help="additional per-task baseline TSVs included in the strongest-reference max (e.g. LDAM for M-B gate)")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--n-boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
@@ -45,16 +47,20 @@ def main():
     if len(args.method_extra) != len(args.bce_extra):
         raise ValueError("--method-extra and --bce-extra must have equal length")
     k = load_tasks(args.knn, args.fold)
+    extras = [load_tasks(p, args.fold) for p in args.extra_baseline]
     pairs = [(load_tasks(args.method, args.fold), load_tasks(args.bce, args.fold))]
     for mp, bp in zip(args.method_extra, args.bce_extra):
         pairs.append((load_tasks(mp, args.fold), load_tasks(bp, args.fold)))
     common = k.index
     for m, b in pairs:
         common = common.intersection(m.index).intersection(b.index)
+    for e in extras:
+        common = common.intersection(e.index)
     if len(common) == 0:
         raise ValueError("no paired tasks among method/bce/knn")
     pairs = [(m.loc[common], b.loc[common]) for m, b in pairs]
     k = k.loc[common]
+    extras = [e.loc[common] for e in extras]
     tiers = pd.read_csv(args.bce, sep="\t")
     if "fold" in tiers.columns:
         tiers = tiers[tiers.fold == args.fold]
@@ -70,12 +76,13 @@ def main():
             n = len(idx)
             for metric in ("auroc", "auprc"):
                 kv = k.loc[idx, metric].to_numpy()
+                ref = np.maximum(kv, np.max([e.loc[idx, metric].to_numpy() for e in extras], axis=0)) if extras else kv
                 db_list, dbest_list = [], []
                 for m, b in pairs:
                     mv = m.loc[idx, metric].to_numpy()
                     bv = b.loc[idx, metric].to_numpy()
                     db_list.append(mv - bv)
-                    dbest_list.append(mv - np.maximum(bv, kv))
+                    dbest_list.append(mv - np.maximum(bv, ref))
                 d_bce = np.mean(db_list, axis=0)
                 d_best = np.mean(dbest_list, axis=0)
                 lo, hi = boot_delta(d_best, args.n_boot, rng)
