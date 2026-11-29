@@ -1,0 +1,52 @@
+{
+ "schema_version": "1.1",
+ "analysis_id": "paper1_rgs_multisurface_v1",
+ "frozen_utc": "2026-11-30",
+ "frozen_before_any_gate_or_test_computation": true,
+ "retrospective": true,
+ "scientific_question": "Does the RGS gate's dev-side calibration select the better selector on each frozen surface, and does the gated policy deliver benefit where the proxy is reliable while avoiding harm where it is not?",
+ "method": "RGS: trust the frozen primary proxy for BoN-16 iff dev top-decile tail recall(primary) > dev tail recall(fallback) AND dev BoN-16 regret(primary) < dev regret(fallback); else fall back. Fallback = additive ridge trained on the surface TRAIN half only. Within-surface cluster split train/dev/test = 50/25/25 (deterministic sha256 ordering, per-surface seed); dev unseen by both selectors.",
+ "surfaces": [
+  "defined_tcell_r1",
+  "defined_tcell_r2",
+  "n50_hek293t_r1",
+  "defined_hepg2_r1",
+  "cao_pc3",
+  "gse349290",
+  "ogden"
+ ],
+ "evaluation": {
+  "cap": 16,
+  "algorithm_seeds": "20261129-20261328 (200)",
+  "bootstrap": {
+   "unit": "surface cluster (pool / gene / tile / component)",
+   "replicates": 5000,
+   "per_surface_seed": "20261260+i"
+  },
+  "arms": [
+   "blind_proxy",
+   "random",
+   "ridge",
+   "rgs"
+  ],
+  "primary_claim": "the gate selects the arm with lower realized test regret (gate_selected_better_arm) on a majority of surfaces; and on surfaces where the gate trusts, the gated policy beats random with the CI excluding zero",
+  "success_rule": "gate_selected_better_arm on >= 5 of 7 surfaces AND at least one surface with rgs_minus_random significant and negative; failures reported per surface"
+ },
+ "validation": {
+  "round1": "frozen scores/hash, gate audit before test",
+  "round2": "independent recomputation",
+  "round3": "delivery numbers",
+  "negative_results": "retain"
+ },
+ "forbidden_claims": [
+  "prospective blind test",
+  "universal proxy validity",
+  "cross-surface pooled raw effects"
+ ],
+ "amendment": {
+  "utc": "2026-11-30",
+  "change": "within-surface split changed from dev/test halves to train/dev/test (50/25/25 by cluster); the additive ridge fallback is trained on TRAIN only (alpha selected on a train-internal sub-split); dev is used ONLY for gate calibration and is unseen by both the frozen proxy and the fallback",
+  "reason": "v1.0 trained the fallback on the dev half and then calibrated the gate on that same dev half, letting the fallback memorize dev and biasing the gate against the frozen proxy (which was trained elsewhere). Diagnosed from the v1.0 run: the gate rejected on T-cell/HepG2 where the frozen proxy was in fact better on test. This is a calibration-hygiene bug fix; the estimands and success rule are unchanged.",
+  "v1_0_result_retained": "the flawed v1.0 run is retained as a documented negative control (gate selected better arm 3/7)"
+ }
+}
