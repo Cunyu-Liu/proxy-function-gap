@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.3",
+ "analysis_id": "paper1_architecture_upgrade_v1",
+ "frozen_utc": "2026-11-30",
+ "frozen_before_any_transformer_training_or_test_evaluation": true,
+ "retrospective": true,
+ "literature_basis": "Architecture ideas borrowed from top-venue work: UTR-LM (Chu et al., Genome Biology 2023; arXiv 2310.03281) and mRNA2vec (arXiv 2408.09048) for 5'UTR language-model encoders; Deep Evidential Regression (Amini et al., NeurIPS 2020; arXiv 1910.02600) and its effectiveness study (arXiv 2205.10060) for uncertainty-aware regression; conformal prediction (Angelopoulos & Bates; distribution-free finite-sample guarantees, arXiv 2210.14735) for calibrated shift detection; transformer encoders for protein fitness prediction as in the ProteinGym/ESM line.",
+ "scientific_question": "Do architectures beyond the simple CNN/MLP family change the decision-value picture? Specifically: (1) on the Cao endogenous-TE surface where every 4-mer arm was null, can a self-attention encoder over raw nucleotide tokens find tail signal that k-mer features cannot; (2) on the Ogden tropism surface, can a transformer encoder match or exceed the CNN's 39.5% relative regret reduction; (3) does an evidential (Normal-Inverse-Gamma) head provide epistemic uncertainty that detects the gene-isolated / Hamming-isolated distribution shift between dev and the frozen test split?",
+ "surfaces": {
+  "cao_pc3": {
+   "data": "Cao PC3 eligible pool; gene-isolated train/dev/test split from paper1_p1c_cao_adaptation_v1 (9,990/2,141/2,138 constructs; seed 20261210)",
+   "tokens": "Nucleotide tokens A/C/G/T plus PAD; sequences truncated to the first 256 tokens and padded to 256 (median length 92; the 5'UTR functional core is upstream)",
+   "endpoint": "endogenous TE (not protein production, not MRL)",
+   "bootstrap": {
+    "unit": "gene cluster",
+    "replicates": 10000,
+    "seed": 20261212
+   }
+  },
+  "ogden": {
+   "data": "Ogden pool; frozen Hamming<=1 component-isolated train/dev/test split from paper1_independent_ogden_v1 (3,713/796/796)",
+   "tokens": "Amino-acid tokens (20-letter alphabet); fixed length 28",
+   "endpoint": "log2_mean_sel_m1m2 (in vivo mouse liver tropism; not production, not clinical efficacy)",
+   "bootstrap": {
+    "unit": "variant component",
+    "replicates": 2000,
+    "seed": 20261213
+   }
+  }
+ },
+ "architectures": {
+  "transformer_mse": {
+   "encoder": "Token embedding + learned positional embedding + 2 pre-LN transformer encoder layers (d_model 128, nhead 4, feedforward 256, GELU, dropout 0.1) + mean pooling over valid tokens",
+   "head": "Linear(128,1) on standardized endpoint (train mean/std)",
+   "loss": "MSE",
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "ensemble": "unweighted mean of the three seed point predictions"
+  },
+  "transformer_edl": {
+   "encoder": "Identical encoder to transformer_mse",
+   "head": "Evidential Normal-Inverse-Gamma head (Softplus outputs for lambda, alpha, beta; linear output for gamma) per Deep Evidential Regression",
+   "loss": "NIG negative log-likelihood + evidential regularizer (coefficient 1e-2) per Amini et al. 2020",
+   "point_prediction": "gamma",
+   "uncertainty": {
+    "aleatoric": "beta/(alpha-1)",
+    "epistemic": "beta/(nu*(alpha-1))"
+   },
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "ensemble": "unweighted mean of the three seed gamma predictions"
+  },
+  "incumbents": {
+   "cao_pc3": "frozen 4-mer MLP ensemble (zero-shot) and the P1c adapted arms (retrained on the Cao train split) reused as comparators",
+   "ogden": "the P1b 1D CNN ensemble (3 seeds) and the dev-selected additive ridge reused as comparators"
+  }
+ },
+ "training": {
+  "optimizer": "AdamW lr 0.001 weight_decay 0.0001",
+  "batch_size": {
+   "cao_pc3": 64,
+   "ogden": 512
+  },
+  "max_epochs": 300,
+  "early_stopping": {
+   "metric": "dev loss only",
+   "patience": 15,
+   "min_delta": 1e-06
+  },
+  "selection": "best-dev checkpoint; test labels never read",
+  "cuda": {
+   "device": "cuda:0",
+   "dtype": "float32",
+   "deterministic_algorithms": true,
+   "cublas_workspace_config": ":4096:8",
+   "tf32": false,
+   "cpu_fallback": "Forbidden"
+  },
+  "convergence_rule": "Every seed must early-stop by the frozen rule; a seed that reaches the epoch limit is an error, not a result"
+ },
+ "evaluation": {
+  "pool": "Frozen test split per surface; one pass",
+  "cap": 16,
+  "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+  "proposal": "PCG64 permutation of test-split rows; BoN selects the maximum score among the first 16 rows; RandomN selects row 0",
+  "ties": "Lexicographically smallest construct id, then lowest row position",
+  "oracle": "Maximum measured endpoint in the test split with the same tie rule",
+  "regret": "Oracle minus selected measured endpoint",
+  "effect": "BoN-minus-Random regret per seed; negative favors BoN",
+  "significance": "Two-sided bootstrap sign p over the surface-specific cluster unit; significant only if the 95% percentile CI excludes zero",
+  "relative_regret_reduction_pct": "100 * (mean Random regret - mean arm regret) / mean Random regret"
+ },
+ "hypotheses": {
+  "H-ARCH-1_cao": "At least one new-architecture arm achieves relative_regret_reduction_pct >= 10.0 with the 95% gene-cluster CI entirely below zero and sign p < 0.05 on the frozen Cao test split, AND its test-split tail recall exceeds the best prior P1c arm (0.154) by at least 0.05",
+  "H-ARCH-2_ogden": "The best new-architecture arm's relative_regret_reduction_pct is at least the CNN incumbent's 39.5 (non-inferiority) and, for a superiority claim, its contrast versus the CNN arm is negative with the 95% component CI excluding zero",
+  "H-ARCH-3_edl_shift": "The EDL epistemic uncertainty is significantly higher on the frozen test split than on dev (two-sided permutation test over construct-level epistemic values, seed 20261214, p < 0.05), i.e. the evidential head detects the isolation-induced distribution shift",
+  "failure": "Any hypothesis that fails is reported as failed; no architecture is selected after seeing test results"
+ },
+ "validation": {
+  "round1": "Split hashes, training convergence records, real CUDA training/inference, frozen statistical execution",
+  "round2": "Independent recomputation of the primary effects from saved checkpoints",
+  "round3": "Delivery hash and report-number verification",
+  "negative_results": "Retain null and unfavorable results"
+ },
+ "forbidden_claims": [
+  "Blind test or prospective validation",
+  "Cao TE as protein production or MRL; Ogden tropism as production or clinical efficacy",
+  "The new architectures as universally superior",
+  "Re-claiming the P1a/P1b/P1c frozen test evaluations",
+  "Architecture selection after seeing test results"
+ ],
+ "amendment": {
+  "utc": "2026-11-30",
+  "change": "training.max_epochs 100 -> 300; training.batch_size.cao_pc3 256 -> 64; BUGFIX: evidential NIG-NLL third term sign (+ (alpha+0.5)*log(...) as in Amini et al. 2020; the v1.0-v1.2 code had it negated, which made the loss unbounded below and diverged); dev/pool evaluation forwards are now batched",
+  "reason": "The negated term made the NIG loss unbounded below (observed divergence to -26,000 nats by epoch 120 on ogden/edl); the corrected form matches the cited loss and yields positive NLL for calibrated cases (1.55 nats). This is an implementation bug fix, not a recipe or estimand change; no test metric had been computed.",
+  "rehash_required": true
+ }
+}

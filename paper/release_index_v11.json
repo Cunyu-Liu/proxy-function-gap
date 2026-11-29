@@ -1,43 +1,43 @@
 {
  "release": "paper1_v11",
- "built_utc": "2026-11-29T14:05:03Z",
+ "built_utc": "2026-11-29T16:34:42Z",
  "status": "DRAFT_NOT_SUBMITTED",
  "three_round_hash_consistency": "PASS",
  "artifacts": [
   {
    "local_path": "paper/PAPER1_TAIL_RELIABILITY_V11_20261129.md",
-   "sha256": "622e6ceabbea47ad62541e6c54e8d25073f5759b4b38a5570fdc9b0df09bfa33",
-   "bytes": 52468
+   "sha256": "84a7a1ce7f925854b1bc2dc586c760cd505a12d1a5985650a3fbcd89cbb6792b",
+   "bytes": 59679
   },
   {
    "local_path": "paper/PAPER1_TAIL_RELIABILITY_V11_20261129.pdf",
-   "sha256": "18f041d4986f3d79bf01241e7d72528f0c1d972e27524934cbe67c4eb4db78e0",
-   "bytes": 116567
+   "sha256": "c92742832dbe05cb1e4c7d9e75efe37d785ecbe1fbdf0cbc5b58daccdc31cc9f",
+   "bytes": 123179
   },
   {
    "local_path": "ppt/proxy_function_gap_paper1_v11_20261129.pptx",
-   "sha256": "871d3d19dbde213438eac28732e60bcc66644895dc5ce5cbd2005755d75105e9",
-   "bytes": 958033
+   "sha256": "17997e13209fd96d6551ac1b6b01927d8b05c3ad4bc7569ed6c5a9ebaa5f0e7d",
+   "bytes": 944639
   },
   {
    "local_path": "ppt/build_paper1_v11_deck.py",
-   "sha256": "8a600188f63e1d7d59164a0fc0603d872a189e2eaea8dd7d870a58262538c97a",
-   "bytes": 10393
+   "sha256": "f6b4a3c50b29a1783ab1c9480db68723bfe59e0b64a1fd7da116dcd469cba029",
+   "bytes": 10781
   },
   {
    "local_path": "figures/v11/Figure7_v11_independent_studies.png",
-   "sha256": "859337a2200e7eabb6f3c3df9ffc780e8a0373cb2ed75b6a67a1e3dc09122ab4",
-   "bytes": 236320
+   "sha256": "915e000115550829292b765edf19d3c9674f8452832f67bfc33615ebabd0be8e",
+   "bytes": 358701
   },
   {
    "local_path": "figures/v11/Figure7_v11_independent_studies.pdf",
-   "sha256": "28462a1b2076c8148c345d71876d06292a445056305807b9c0bf5e360f67e520",
-   "bytes": 45237
+   "sha256": "bccfaa812b63a28e925577cc839a72e3dd512db6d228733f6b3ab7c3f30cdd81",
+   "bytes": 48360
   },
   {
    "local_path": "figures/v11/Figure7_v11_independent_studies.svg",
-   "sha256": "bacbc36d3d479872788f5fef56d4e6d8d522a62d643fcb04dd02c5d06cf03c0b",
-   "bytes": 57596
+   "sha256": "cbd33c6fb0a3010da3064931c2a8b0158470e33116d873848189802690f1b434",
+   "bytes": 79060
   },
   {
    "local_path": "figures/v11/Figure8_v11_opportunity_coverage_decomposition.png",
@@ -56,8 +56,8 @@
   },
   {
    "local_path": "figures/v11/build_v11_fig7_independent.py",
-   "sha256": "3363203e1a689b77c6cb2456e659f77597f5e2f68400550c11281fff2163b112",
-   "bytes": 6335
+   "sha256": "6699a3518309100c930f4e1221867a4742f5270ccca2da27cf02a4816f52bf42",
+   "bytes": 8340
   },
   {
    "local_path": "figures/v11/build_v11_fig8_coverage.py",
@@ -111,8 +111,8 @@
   },
   {
    "local_path": "figures/v11/v11_round3_delivery.json",
-   "sha256": "7a7ea397e0d072e92abcb363347671d2b9d9b108cc04f14b66a3d2b0f43d3d76",
-   "bytes": 8682
+   "sha256": "11a9c890731d7f1a8ff61da3be93e70f9496747df9dc21e7023d52c7ca0cad86",
+   "bytes": 11034
   },
   {
    "local_path": "figures/v11/round2_independent_recomputation.json",
@@ -138,6 +138,31 @@
    "local_path": "figures/v11/tail_audit_v2_extension.json",
    "sha256": "9f2b61b791d8a1793780e74da266ff10e7072f9c017670858dbf8d49f10235c5",
    "bytes": 9482
+  },
+  {
+   "local_path": "figures/v11/tail_audit_v3_extension.json",
+   "sha256": "b19594a9d43fd313f8d7ea19e0cfa4d8dc3d9ddcd938690384fec3df4c895bc1",
+   "bytes": 11168
+  },
+  {
+   "local_path": "figures/v11/tail_association_v3_extension_summary.json",
+   "sha256": "eba4b64a02af85ec6cdae2fe7a139c951dae436b0e97b1c55058f26d87ca93ef",
+   "bytes": 14950
+  },
+  {
+   "local_path": "figures/v11/p1c_architecture_cao_summary.json",
+   "sha256": "b7b1045578ddc325fe44fd813ccc12dfaa76ef431e8bb42b2b149dd0ceb41d0f",
+   "bytes": 3579
+  },
+  {
+   "local_path": "figures/v11/p1c_architecture_ogden_summary.json",
+   "sha256": "a2b55f5297c870b92bccf92fa08ffded788fc24395bdb8bb5a3ba927ec7a3183",
+   "bytes": 3831
+  },
+  {
+   "local_path": "figures/v11/gate_signal_summary.json",
+   "sha256": "01d5686fcc08d116920fafbf656debbd88fba7be8594c47c0bb8ca808ddf4fe8",
+   "bytes": 2238
   }
  ],
  "remote_evidence_bundles": [
@@ -147,5 +172,5 @@
   "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_p2b_opportunity_coverage_v1",
   "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_v11_verification"
  ],
- "github_commit": "ce28a6d (+ round-2 experiments pending)"
+ "github_commit": "753f7b4 (+ round-3 experiments pending)"
 }

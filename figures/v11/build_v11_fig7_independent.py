@@ -19,10 +19,14 @@ import numpy as np
 from figure_style_v11 import C, apply_style, panel_label, clean, save
 
 HERE = Path(__file__).resolve().parent
-V10 = json.loads((HERE / "tail_audit_v2_extension.json").read_text())
+V10 = json.loads((HERE / "tail_audit_v3_extension.json").read_text())
 ROWS = V10["rows"] if isinstance(V10, dict) and "rows" in V10 else V10
 NEW_SCENARIOS = {"Cao PC3 endogenous TE (frozen proxy)", "Cao HEK293T endogenous TE (frozen proxy)",
-                 "Cao muscle endogenous TE (frozen proxy)", "Ogden AAV2 liver tropism (new-task CNN)"}
+                 "Cao muscle endogenous TE (frozen proxy)", "Ogden AAV2 liver tropism (new-task CNN)",
+                 "Cao PC3 frozen incumbent (gene-isolated test split)",
+                 "Cao PC3 adapted mlp (gene-isolated test split)",
+                 "Cao PC3 adapted ridge (gene-isolated test split)",
+                 "Cao PC3 CDS-stripped (frozen proxy)"}
 CAO = json.loads((HERE / "p1a_cao_pc3_summary.json").read_text())
 OGDEN_CNN = json.loads((HERE / "p1b_ogden_cnn_summary.json").read_text())
 OGDEN_RIDGE = json.loads((HERE / "p1b_ogden_ridge_summary.json").read_text())
@@ -30,8 +34,8 @@ OGDEN_RIDGE = json.loads((HERE / "p1b_ogden_ridge_summary.json").read_text())
 
 def main():
     apply_style()
-    fig = plt.figure(figsize=(7.2, 6.6))
-    gs = fig.add_gridspec(3, 1, height_ratios=[1.0, 1.0, 1.35], hspace=0.52)
+    fig = plt.figure(figsize=(7.2, 9.2))
+    gs = fig.add_gridspec(4, 1, height_ratios=[0.82, 0.82, 1.25, 0.95], hspace=0.42)
 
     # (a) Cao pools
     ax = fig.add_subplot(gs[0])
@@ -98,9 +102,9 @@ def main():
         else:
             ax.scatter(row["tail_recall_decile"], row["relative_regret_reduction_pct"],
                        s=34, color=color, zorder=3, alpha=0.85)
-    extension = json.loads((HERE / "tail_association_extension_summary.json").read_text())
-    ax.text(0.365, 88, f"extended table n=14: ρ = {extension['rho_tail']:.3f}, "
-            f"p = {extension['p_tail']:.5f}", fontsize=7, color=C["sub"])
+    extension = json.loads((HERE / "tail_association_v3_extension_summary.json").read_text())
+    ax.text(0.30, 88, f"extended table n=18: ρ_tail = {extension['rho_tail']:.3f} (p = {extension['p_tail']:.5f}); "
+            f"ρ_global = {extension['rho_global']:.3f}; superiority not established", fontsize=7, color=C["sub"])
     ax.axhline(0, color=C["gray"], lw=0.8, ls="--", zorder=2)
     ax.axvline(0.15, color=C["gray"], lw=0.8, ls=":", zorder=2)
     ax.text(0.152, 92, "low-reliability\ncluster", fontsize=6.5, color=C["sub"])
@@ -115,6 +119,34 @@ def main():
     ax.legend(handles=handles, loc="lower right", fontsize=6.8)
     clean(ax)
     panel_label(ax, "c")
+
+    # (d) Cao gene-isolated test split: architecture arms
+    ax = fig.add_subplot(gs[3])
+    arch = json.loads((HERE / "p1c_architecture_cao_summary.json").read_text())
+    adapt = json.loads((HERE / "p1c_cao_adaptation_summary.json").read_text())
+    arms_d = [("frozen 4-mer MLP", adapt["arms"]["frozen_incumbent"], C["gray"]),
+              ("adapted ridge", adapt["arms"]["adapted_ridge"], C["gold"]),
+              ("adapted MLP", adapt["arms"]["adapted_mlp"], C["blue2"]),
+              ("transformer (MSE)", arch["arms"]["transformer_mse"], C["teal"]),
+              ("transformer + evidential", arch["arms"]["transformer_edl"], C["green"])]
+    for i, (label, arm, color) in enumerate(arms_d):
+        y = len(arms_d) - 1 - i
+        value = arm["relative_regret_reduction_pct"]
+        ax.scatter([value], [y], s=52, color=color, zorder=4)
+        ax.plot([0, value], [y, y], color=color, lw=1.4, zorder=3, alpha=0.65)
+        recall = arm.get("tail_recall_decile")
+        ax.text(value + 0.12, y,
+                f"{value:+.2f}%  (recall {recall:.3f})" if recall is not None else f"{value:+.2f}%",
+                va="center", ha="left", fontsize=7, color=C["sub"])
+    ax.axvline(0, color=C["gray"], lw=0.9, zorder=2)
+    ax.axvline(10, color=C["red"], lw=1.0, ls=":", zorder=2)
+    ax.text(10.06, -0.62, "pre-registered 10% magnitude", fontsize=6.5, color=C["red"])
+    ax.set_yticks(range(len(arms_d)))
+    ax.set_yticklabels([a[0] for a in arms_d][::-1], fontsize=7.5)
+    ax.set_xlabel("Relative regret reduction vs RandomN (%, Cao gene-isolated test split, cap 16)")
+    ax.set_xlim(-1.4, 14.5)
+    clean(ax)
+    panel_label(ax, "d")
 
     save(fig, "Figure7_v11_independent_studies", HERE)
     print("built Figure7_v11_independent_studies")

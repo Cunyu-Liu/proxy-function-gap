@@ -71,7 +71,7 @@ def main():
     s = slide(prs); bar(s, 0, 0, W, 0.18, "blue")
     txt(s, 0.9, 1.75, 11.5, 1.4, "Decision value of sequence proxies tracks\nhigh-score tail reliability", size=33, color="ink", bold=True, ls=1.05)
     txt(s, 0.9, 3.25, 11.3, 0.8, "A connected question-to-evidence chain across biological design tasks — now tested on independent studies and pre-registered interventions", size=16, color="sub", ls=1.15)
-    txt(s, 0.9, 4.25, 11.0, 0.5, "Paper 1 · V11 · evaluation/position · 2026-11-29 (round 2)", size=14, color="blue", bold=True)
+    txt(s, 0.9, 4.25, 11.0, 0.5, "Paper 1 · V11 · evaluation/position · 2026-11-30 (round 3)", size=14, color="blue", bold=True)
     x = 0.9; x = chip(s, x, 5.0, "retrospective", "violet"); x = chip(s, x, 5.0, "independent studies", "gold"); chip(s, x, 5.0, "DRAFT_NOT_SUBMITTED", "red")
     txt(s, 0.9, 6.2, 11.5, 0.6, "T-cell · GB1 · GFP · AAV9 production · TEM-1 · mRNA · Cao endogenous TE · Ogden AAV2 liver tropism", size=13, color="sub")
 
@@ -102,7 +102,7 @@ def main():
 
     s = slide(prs); header(s, "Q7 · NEW IN V11 · INDEPENDENT STUDIES", "The diagnostic survives contact with independent data — the proxy's value does not")
     picture(s, FIG11 / "Figure7_v11_independent_studies.png", 0.8, 1.7, 8.3)
-    txt(s, 9.3, 1.8, 3.25, 5.2, "Cao endogenous TE (frozen 4-mer MLP, zero-shot; zero leakage vs 16.79M training sequences): PC3 −0.252 [−0.749, +0.063] (0.38%); HEK −0.118 (0.03%); muscle −0.084 (0.17%). All fail the pre-registered 10% magnitude.\nTail recall 0.166/0.131/0.067 — in the low-reliability cluster where the V10 map predicts weak benefit. The diagnostic anticipated the transfer failure.\nPrescription test: retraining on Cao's own gene-isolated train split lifts recall only 0.093→0.154; every arm null — an intrinsic endpoint limit, not a fixable mismatch.\nOgden AAV2 liver tropism (new-task, Hamming-isolated): cap16 −3.685, 39.5%; tail recall 0.70 = evidence-map maximum. Additive ridge −3.151 (33.8%).\nExtended association n=14: ρ = 0.864, p = 0.00009.", size=10.5, color="ink", ls=1.16)
+    txt(s, 9.3, 1.8, 3.25, 5.4, "Cao endogenous TE (frozen 4-mer MLP, zero-shot; zero leakage vs 16.79M training sequences): PC3 −0.252 [−0.749, +0.063] (0.38%); HEK −0.118 (0.03%); muscle −0.084 (0.17%). All fail the pre-registered 10% magnitude.\nTail recall 0.166/0.131/0.067 — in the low-reliability cluster where the V10 map predicts weak benefit. The diagnostic anticipated the transfer failure.\nPrescription test: retraining on Cao's own gene-isolated train split lifts recall only 0.093→0.154; every arm null — an intrinsic endpoint limit.\nArchitecture ladder (panel d): transformer + evidential head is the first arm significant over random (2.20%, p=0.023) — 10× the frozen proxy, still far below the 10% threshold; recall stays 0.14.\nOgden: cap16 −3.685, 39.5%; tail recall 0.70 = evidence-map maximum; transformer-EDL 40.28% ≈ CNN 39.51%.\nExtended association n=18: ρ_tail = 0.818 (p=0.00004); ρ_global = 0.831 — superiority NOT established (reported honestly).", size=10, color="ink", ls=1.14)
 
     s = slide(prs); header(s, "Q8 · NEW IN V11 · PRE-REGISTERED INTERVENTIONS", "Acting on the decomposition changes decisions — with a quantified boundary")
     picture(s, FIG11 / "Figure8_v11_opportunity_coverage_decomposition.png", 0.8, 1.7, 7.6)

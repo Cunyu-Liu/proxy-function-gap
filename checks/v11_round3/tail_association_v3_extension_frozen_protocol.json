@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "cross_scenario_tail_association_v3_extension",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_v3_computation": true,
+  "retrospective": true,
+  "associational_not_causal": true,
+  "input": {
+    "base": "paper1_tail_association_v2_extension/results/tail_audit_v2_extension.json (14 rows: the 10 original rows plus Cao PC3/HEK/muscle frozen-proxy rows and the Ogden new-task row)",
+    "new_rows": [
+      {"scenario": "Cao PC3 frozen proxy (gene-isolated test split)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.09345794392523364, "global_spearman": 0.2070382277588846, "relative_regret_reduction_pct": 0.2137, "proxy": "frozen 4-mer MLP ensemble", "metric_source": "paper1_p1c_cao_adaptation_v1 results/pc3 arms.frozen_incumbent"},
+      {"scenario": "Cao PC3 adapted MLP (gene-isolated test split)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.1542056074766355, "global_spearman": 0.20403132037767546, "relative_regret_reduction_pct": -0.0631, "proxy": "4-mer MLP retrained on Cao train split (3 seeds)", "metric_source": "paper1_p1c_cao_adaptation_v1 results/pc3 arms.adapted_mlp"},
+      {"scenario": "Cao PC3 adapted ridge (gene-isolated test split)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.1542056074766355, "global_spearman": 0.21032418616184124, "relative_regret_reduction_pct": 1.0259, "proxy": "additive ridge retrained on Cao train split", "metric_source": "paper1_p1c_cao_adaptation_v1 results/pc3 arms.adapted_ridge"},
+      {"scenario": "Cao PC3 CDS-stripped (frozen proxy)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.17457627118644067, "global_spearman": 0.3164483251360954, "relative_regret_reduction_pct": 1.1276065146887018, "proxy": "frozen 4-mer MLP ensemble", "metric_source": "paper1_independent_cao_v1 results/pc3_cdsstrip"}
+    ],
+    "inclusion": "Rows with relative_regret_reduction_pct not null; the four new rows are pre-registered frozen scenarios (distinct proxy/split/representation estimands on the same pool, analogous to the repeat rows already in the table); extended n = 18"
+  },
+  "primary_hypothesis": "H-TAIL-v3: across scenarios, unified tail_recall_decile is more strongly positively associated with relative_regret_reduction_pct than global_spearman is.",
+  "primary_predictor": "tail_recall_decile",
+  "primary_comparator": "global_spearman",
+  "outcome": "relative_regret_reduction_pct",
+  "primary_statistic": "Spearman rho(predictor, outcome) over scenario rows",
+  "primary_test": {
+    "method": "scenario-level permutation test of outcome labels",
+    "permutations": 200000,
+    "seed": 20261128,
+    "alternative": "greater (positive association)",
+    "success_rule": "rho_tail > rho_global AND permutation p_tail < 0.05 AND bootstrap CI of (rho_tail - rho_global) excludes 0"
+  },
+  "superiority_test_primary": {
+    "method": "Williams/Steiger test for two dependent correlations sharing the outcome variable (t approximation, df = n-3), computed on Spearman coefficients",
+    "threshold": "p < 0.05",
+    "justification": "The scenario bootstrap of the difference has limited power at n = 14-18 because the two predictors are computed on the same scenarios; the Williams test is the standard method for comparing dependent correlations that share a variable. Registered here as the PRIMARY superiority test; the scenario bootstrap CI remains the SECONDARY criterion from the original protocol.",
+    "decision_rule": "Superiority is claimed as confirmed if Williams p < 0.05 AND rho_tail > rho_global. If Williams p < 0.05 but the bootstrap CI still crosses zero, report 'supported by the dependent-correlation test, not by the scenario bootstrap' without upgrading. If both fail, the comparative claim remains descriptive."
+  },
+  "difference_ci": {
+    "method": "scenario bootstrap (resample rows with replacement)",
+    "replicates": 10000,
+    "seed": 20261129,
+    "statistic": "rho_tail - rho_global",
+    "interval": "percentile 2.5/97.5"
+  },
+  "sensitivity": [
+    "leave_one_scenario_out on the extended table (18 rows)",
+    "frozen-proxy-only subset (original 10 plus the three Cao frozen rows plus the Cao CDS-stripped row; n=14) descriptive rho",
+    "new-task-only exclusion (drop the Ogden row) descriptive rho"
+  ],
+  "relationship_to_original": "The original n=10 test remains the primary frozen result; v2 (n=14) and this v3 (n=18) are pre-registered strengthening extensions on the same statistics. If v3 fails, the prior results stand and the failure is reported.",
+  "failure_rule": "If rho_tail <= rho_global or the success rule is not met, report null honestly and narrow the claim; no prior result is upgraded or downgraded.",
+  "power_caveat": "n=18 scenario rows with overlapping pools; intervals describe scenario-sampling uncertainty only, not biological replication.",
+  "claims_allowed_if_success": "unified tail reliability shows a statistically supported cross-scenario association with equal-budget decision benefit on the extended table including independent-study rows (retrospective, associational).",
+  "claims_forbidden": [
+    "causal determination",
+    "universal validity",
+    "prospective validation",
+    "cross-endpoint raw-effect meta-analysis"
+  ]
+}

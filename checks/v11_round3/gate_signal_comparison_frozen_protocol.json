@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_gate_signal_comparison_v1",
+  "frozen_utc": "2026-11-30",
+  "frozen_before_any_dev_spearman_computation": true,
+  "retrospective": true,
+  "seen_data_note": "The frozen test-half outcomes of both surfaces are known from the prior pre-registered analyses (Cao: blind proxy null versus random, ridge significant; Ogden: CNN beats ridge significantly). The dev-side global-Spearman values and the resulting Gate-S decisions have NOT been computed. This is therefore a prescription test of which reliability signal makes the better deployment choice, not a blind test.",
+  "scientific_question": "The scenario-level association cannot establish that tail recall beats global correlation as a reliability signal (the n=18 pre-registered extension reversed the point estimate: rho_tail 0.818 versus rho_global 0.831, Williams p = 0.88). Is the tail-recall signal nevertheless the better DEPLOYMENT signal? We compare two pre-registered gates that differ only in their reliability signal: Gate-T (unified top-decile tail recall, the TRGS rule) and Gate-S (global Spearman), each calibrated on dev only and applied once to the frozen test split.",
+  "surfaces": {
+    "cao_pc3": {
+      "data": "paper1_p2a_trgs_v1 results: eligible PC3 pool, gene split (dev 7,111 / test 7,158), frozen proxy predictions (from paper1_independent_cao_v1), dev-trained ridge fallback predictions",
+      "primary": "frozen 4-mer MLP ensemble", "fallback": "dev-trained additive ridge",
+      "known_test_outcomes": {"blind_proxy_minus_random": [-0.9324, 0.0529], "ridge_minus_random": [-1.569, -0.2488]}
+    },
+    "ogden": {
+      "data": "paper1_p2a_ogden_gate_v1 results: Ogden pool, Hamming-isolated split (dev 796 / test 796), frozen CNN ensemble and dev-selected ridge predictions",
+      "primary": "3-seed 1D CNN ensemble", "fallback": "dev-selected additive ridge",
+      "known_test_outcomes": {"cnn_minus_ridge": [-1.2093, -0.2600], "cnn_minus_random": [-4.4712, -3.0972]}
+    }
+  },
+  "gates": {
+    "gate_T": {
+      "reliability_signal": "top-decile tail recall of the primary exceeds that of the fallback on dev",
+      "decision_signal": "dev BoN-16 regret of the primary is lower than that of the fallback on dev",
+      "rule": "Trust the primary for BoN-16 on the frozen test split iff BOTH signals favor the primary; otherwise fall back"
+    },
+    "gate_S": {
+      "reliability_signal": "global Spearman of the primary exceeds that of the fallback on dev",
+      "decision_signal": "identical to gate_T",
+      "rule": "Trust the primary for BoN-16 on the frozen test split iff BOTH signals favor the primary; otherwise fall back"
+    },
+    "estimand": "For each surface and gate: the realized frozen-test BoN-16 regret of the arm the gate selects (200 algorithm seeds 20261129-20261328; oracle = frozen-test maximum with the lexicographic tie rule)",
+    "comparison": "Gate-T selected-arm regret minus Gate-S selected-arm regret on the same surface; negative favors the tail-recall signal",
+    "bootstrap": {"unit": "gene cluster (cao) / variant component (ogden)", "replicates": {"cao_pc3": 10000, "ogden": 2000}, "seeds": {"cao_pc3": 20261220, "ogden": 20261221}, "interval": "percentile [2.5,97.5]"}
+  },
+  "hypotheses": {
+    "H-GATE-1": "On at least one surface the two gates select DIFFERENT arms (i.e., the dev Spearman comparison disagrees with the dev tail-recall comparison), making the comparison informative",
+    "H-GATE-2": "On every surface where the gates disagree, the Gate-T selected arm achieves lower frozen-test regret than the Gate-S selected arm (point estimate), and on the pooled disagreement contrast the 95% cluster bootstrap CI excludes zero",
+    "failure": "If the gates never disagree, the comparison is uninformative and is reported as such. If Gate-S selects better, report that the tail signal is not the better deployment signal on these surfaces."
+  },
+  "validation": {
+    "round1": "Dev signal values recorded before any test-side computation; gate decisions frozen in an audit file",
+    "round2": "Independent recomputation of the dev signals, gate decisions and selected-arm regrets",
+    "round3": "Delivery hash and report-number verification",
+    "negative_results": "Retain null and unfavorable results"
+  },
+  "forbidden_claims": [
+    "Blind test or prospective validation",
+    "The gate-signal comparison as a re-claim of the scenario-level association",
+    "Universal superiority of the tail signal across all tasks",
+    "Cao TE as protein production or MRL; Ogden tropism as production or clinical efficacy"
+  ]
+}
