@@ -1,0 +1,10 @@
+{
+  "ckpt": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/m_a_functional_calibration_v1/f0_neg1c_r16_sh0.1_s0/best.pt",
+  "rank": 16,
+  "shrink": 0.1,
+  "fold": 0,
+  "best_epoch": 35,
+  "n_tasks": 292,
+  "shuffle_rbp": true,
+  "shuffle_seed": 20261129
+}

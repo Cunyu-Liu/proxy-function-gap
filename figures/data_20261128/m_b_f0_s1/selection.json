@@ -1,0 +1,13 @@
+{
+  "selected_method": "A1_confidence",
+  "val_tail_auprc_by_method": {
+    "A0_uniform": 0.7791143671189631,
+    "A1_confidence": 0.7802428415634237,
+    "A2_agreement": 0.7794022885541725
+  },
+  "experts": [
+    "bce",
+    "knn",
+    "ldam"
+  ]
+}
