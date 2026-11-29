@@ -16,7 +16,7 @@ for R in 4 8 16; do
       echo "SKIP $TAG (done)"
     else
       echo "START $TAG $(date -Is)"
-      $PY m_a_residual.py --fold 0 --tracks neg1c --rank $R --shrink $SH --seed 0 --skip-test --out "$OUT" > "$LOGDIR/$TAG.log" 2>&1
+      $PY m_a_residual.py --fold 0 --tracks neg1c --rank $R --shrink $SH --seed 0 --skip-test --min-delta 0.001 --out "$OUT" > "$LOGDIR/$TAG.log" 2>&1
       echo "END $TAG rc=$? $(date -Is)"
     fi
     VAL=$($PY -c "import json;print(json.load(open('$OUT/train_metrics.json'))['val_tail_auprc'])" 2>/dev/null || echo -1)

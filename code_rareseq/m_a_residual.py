@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--epochs", type=int, default=1000)
     ap.add_argument("--patience", type=int, default=20)
+    ap.add_argument("--min-delta", type=float, default=1e-4)
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--out", required=True)
     ap.add_argument("--skip-test", action="store_true")
@@ -137,7 +138,7 @@ def main():
                 va_auc.append(average_precision_score(yva_np[m], zva[m]))
         val_metric = float(np.mean(va_auc)) if va_auc else 0.0
         history.append({"epoch": epoch, "train_loss": loss_sum / len(order), "val_tail_auprc": val_metric})
-        if val_metric > best_auc + 1e-4:
+        if val_metric > best_auc + args.min_delta:
             best_auc, best_epoch, stale = val_metric, epoch, 0
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
