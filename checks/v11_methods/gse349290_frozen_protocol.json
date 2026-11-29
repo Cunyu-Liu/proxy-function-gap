@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_gse349290_quasiprospective_v1",
+  "frozen_utc": "2026-11-30",
+  "frozen_before_any_endpoint_aggregation_inspection_or_evaluation": true,
+  "retrospective": true,
+  "quasi_prospective_note": "GSE349290 was public on 2026-11-13, outside the Sample/Castillo/Leppek/Schlusser/Cao/Ogden training family, and had not been inspected by this project before this protocol was written. The frozen proxy never trained on it. This is the closest-to-prospective external test available without wet-lab work; it is NOT a prospective blind test.",
+  "scientific_question": "Does the frozen MRL-trained proxy's decision value transfer to a newly public, independent, SAME-ENDPOINT (polysome-derived ribosome load) surface of human disease-relevant 5'UTR variants? Does the RGS gate make the correct trust decision there?",
+  "data": {
+    "source": "GEO GSE349290 (2026-11-13), 5'UTR libraries LIB-5 batches 1-3 runs 1-2",
+    "raw_sha256": "recorded at download (GSE349290_RAW.tar)",
+    "reconstruction": "genomic GRCh38 tiles (155 nt) fetched per tile; WT/Mut constructs built per strand; SNV variants applied at the genomic offset with reference-allele assertion; indel/complex variants excluded and recorded",
+    "endpoint": "polysome-derived mean ribosome load = sum(i * Pol_i) / (Free + 40S + sum(Pol_i)), i=1..8, averaged across runs per construct; MRL-like, same endpoint family as the frozen proxy's training endpoint; NOT protein production, NOT clinical",
+    "pool": "Mut variants grouped by (tile, allele); WT grouped by tile (one WT per tile, no pseudo-replication)",
+    "cluster_unit": "tile (genomic tile = one regulatory locus); gene symbol secondary"
+  },
+  "proxies": {
+    "frozen_incumbent": "frozen 3-seed 4-mer MLP ensemble (kmer_proxy_v1_retry1), zero-shot, no retraining",
+    "fallback": "additive ridge on the same 259 features, trained on the dev split only, regularization dev-internal selected",
+    "rgs_gate": "trust the frozen proxy iff dev top-decile tail recall(proxy) > dev tail recall(fallback) AND dev BoN-16 regret(proxy) < dev BoN-16 regret(fallback); else fall back"
+  },
+  "split": {"unit": "tile", "fractions": {"dev": 0.5, "test": 0.5}, "seed": 20261240,
+            "rule": "deterministic sha256(seed:tile) ordering; first half dev, second half test; all constructs of a tile stay together"},
+  "evaluation": {
+    "pool": "frozen test half; one pass",
+    "cap": 16,
+    "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+    "proposal": "PCG64 permutation of test rows; BoN max score among first 16; RandomN row 0",
+    "ties": "lexicographically smallest construct id then lowest row position",
+    "oracle": "max endpoint in the test half with the same tie rule",
+    "regret": "oracle minus selected endpoint",
+    "bootstrap": {"unit": "tile", "replicates": 10000, "seed": 20261241, "interval": "percentile 2.5/97.5"},
+    "arms": ["blind_frozen_bon", "random_n", "ridge_bon", "rgs"],
+    "primary_contrast": "blind_frozen minus random (negative favors the frozen proxy); rgs minus blind_frozen",
+    "success_rule": "A positive same-endpoint transfer finding requires blind_frozen minus random negative with the 95% tile CI excluding zero AND relative regret reduction >= 10.0; the RGS branch rules follow paper1_p2a_trgs_v1 (trust branch: trusted arm beats fallback and random; reject branch: fallback beats blind proxy). Failure is reported as failure."
+  },
+  "validation": {
+    "round1": "reconstruction hashes, reference-allele assertions, real CUDA inference, frozen statistical execution",
+    "round2": "independent recomputation of the primary effects",
+    "round3": "delivery hash and report-number verification",
+    "negative_results": "retain null and unfavorable results"
+  },
+  "forbidden_claims": [
+    "prospective blind test",
+    "polysome MRL as protein production or clinical efficacy",
+    "universal proxy validity",
+    "indel constructs included in the primary SNV pool"
+  ]
+}
