@@ -17,6 +17,10 @@ import torch
 import torch.nn.functional as F
 
 from e1_frozen_baselines import TaskLoader, read_exps, rbp_of, load_tiers, metrics
+from e1_locked_logger import E1RunLogger
+from log_run import sha256_file
+
+_LG = None
 
 
 def require_cuda():
@@ -68,9 +72,16 @@ def main():
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--out", required=True)
     ap.add_argument("--skip-test", action="store_true")
+    ap.add_argument("--log", default="/home/ProxyFunctionGap/logs/experiments.jsonl")
     args = ap.parse_args()
     args.folds = str(args.fold)
     os.makedirs(args.out, exist_ok=True)
+    global _LG
+    lg = E1RunLogger(args.log, "M_A", "functional-calibration")
+    lg.start(config=vars(args), seed=args.seed, data_version="e0-v2-id90-strict3train-main",
+             inputs=[args.windows_dir, args.neg_dir, args.emb_dir],
+             code_version=sha256_file(os.path.abspath(__file__)))
+    _LG = lg
     dev = require_cuda()
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -154,6 +165,8 @@ def main():
         json.dump({"best_epoch": best_epoch, "stopped_epoch": epoch, "val_tail_auprc": best_auc, "rank": args.rank, "shrink": args.shrink, "n_train": len(Xtr)}, open(os.path.join(args.out, "train_metrics.json"), "w"), indent=2)
         torch.save({"state_dict": best_state, "rank": args.rank, "shrink": args.shrink, "seed": args.seed, "best_epoch": best_epoch, "rbps": rbps, "fold": args.fold}, os.path.join(args.out, "best.pt"))
         print(f"M_A_TRAIN_DONE best={best_epoch} stop={epoch} val_tail_auprc={best_auc:.5f} (skip-test)", flush=True)
+        lg.finish(metrics={"best_epoch": best_epoch, "stopped_epoch": epoch, "val_tail_auprc": best_auc},
+                  outputs=[args.out])
         return
     # per-task TEST evaluation (isolated; only after training/selection frozen)
     from sklearn.metrics import roc_auc_score, average_precision_score
@@ -179,7 +192,14 @@ def main():
                "rank": args.rank, "shrink": args.shrink, "n_train": len(Xtr)},
               open(os.path.join(args.out, "train_metrics.json"), "w"), indent=2)
     print(f"M_A_TRAIN_DONE best={best_epoch} stop={epoch} val_tail_auprc={best_auc:.5f}", flush=True)
+    lg.finish(metrics={"best_epoch": best_epoch, "stopped_epoch": epoch, "val_tail_auprc": best_auc,
+                       "n_test_tasks": len(rows)}, outputs=[args.out])
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        if _LG is not None and _LG.rec is not None and _LG.rec.get("status") == "running":
+            _LG.finish(status="failed", notes=f"{type(exc).__name__}: {exc}")
+        raise
