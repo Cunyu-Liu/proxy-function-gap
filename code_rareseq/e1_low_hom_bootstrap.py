@@ -100,7 +100,12 @@ def main():
         seeds_boot = np.random.SeedSequence(args.seed).generate_state(args.n_boot) + np.uint32(args.seed)
         if args.jobs > 1:
             with mp.Pool(args.jobs, initializer=init_worker, initargs=(groups,)) as pool:
-                boot = np.array(list(pool.imap_unordered(worker, seeds_boot, chunksize=20)))
+                draws = []
+                for i, d in enumerate(pool.imap_unordered(worker, seeds_boot, chunksize=20)):
+                    draws.append(d)
+                    if (i + 1) % 2000 == 0:
+                        print(f"PROGRESS {track} {i+1}/{args.n_boot}", flush=True)
+                boot = np.array(draws)
         else:
             boot = np.array([one_draw((s, groups)) for s in seeds_boot])
         np.savez_compressed(os.path.join(args.out, f"bootstrap_{track}_lowhom.npz"), deltas=boot)
