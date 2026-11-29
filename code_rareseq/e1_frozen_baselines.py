@@ -200,6 +200,9 @@ def train_modern(task, arrays, args, device):
             if args.loss == "bce":
                 target = target * (1 - args.label_smoothing) + 0.5 * args.label_smoothing
                 loss = F.binary_cross_entropy_with_logits(logits, target)
+            elif args.loss == "ldam":
+                delta = task.get("ldam_delta", 0.0)
+                loss = F.binary_cross_entropy_with_logits(logits - delta * target, target)
             elif args.loss == "nnpu":
                 positive = target > 0.5
                 loss_positive_as1 = F.binary_cross_entropy_with_logits(
@@ -294,6 +297,13 @@ def run_modern(loader, args, lg, device_info=None):
         _, device_info = require_cuda()
     device = torch.device("cuda:0")
     tasks = list(loader.tasks())
+    if args.loss == "ldam":
+        audit = pd.read_csv(args.positives_audit, sep="\t")
+        n_by_rbp = audit.groupby("rbp")["n_sites"].sum()
+        n_min = float(n_by_rbp.min())
+        for task in tasks:
+            task["ldam_delta"] = float(args.max_margin * (n_min / n_by_rbp[task["rbp"]]) ** 0.25)
+        print("LDAM_DELTAS " + json.dumps({t["experiment"]: round(t["ldam_delta"], 4) for t in tasks}), flush=True)
     histories, audit_rows = [], []
     rows, predictions, val_predictions = [], [], []
     os.makedirs(os.path.join(args.out, "checkpoints"), exist_ok=True)
@@ -341,6 +351,10 @@ def run_modern(loader, args, lg, device_info=None):
     config.update({"selection": "per-task validation AUPRC; patience=20, min_delta=1e-4; test excluded",
                    "cuda": device_info, "strict_train_folds": True,
                    "logit_adjustment": "analytic no-op: balanced binary pi=0.5 gives tau*log(pi/(1-pi))=0"})
+    if args.loss == "ldam":
+        config["ldam"] = {"max_margin": args.max_margin,
+                          "delta_rule": "Delta_r = max_margin*(n_min/n_r)^0.25, n_r from positives_audit n_sites; applied to positive logits only",
+                          "deltas": {t["experiment"]: t["ldam_delta"] for t in tasks}}
     with open(os.path.join(args.out, "modern_config.json"), "w") as handle:
         json.dump(config, handle, indent=2)
     test = results[results.split == "test"]
@@ -455,7 +469,8 @@ def main():
     ap.add_argument("--folds", default="0")
     ap.add_argument("--tracks", default="neg1c,neg2")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--loss", choices=["bce", "focal", "nnpu"], default="bce")
+    ap.add_argument("--loss", choices=["bce", "focal", "nnpu", "ldam"], default="bce")
+    ap.add_argument("--max-margin", type=float, default=0.5, help="LDAM: margin for the rarest RBP; Delta_r=max_margin*(n_min/n_r)^0.25")
     ap.add_argument("--pi", type=float, default=0.1, help="nnPU positive-class prior")
     ap.add_argument("--epochs", type=int, default=1000)
     ap.add_argument("--patience", type=int, default=20)
