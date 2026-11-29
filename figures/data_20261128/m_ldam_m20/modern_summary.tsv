@@ -1,0 +1,13 @@
+track	split	tier	auroc	auprc
+neg1c	test	head	0.89978	0.894918
+neg1c	test	mid	0.884787	0.880079
+neg1c	test	tail	0.855325	0.850715
+neg1c	val	head	0.906335	0.898331
+neg1c	val	mid	0.891824	0.883157
+neg1c	val	tail	0.859952	0.852323
+neg2	test	head	0.840489	0.82634
+neg2	test	mid	0.803349	0.790923
+neg2	test	tail	0.742858	0.724174
+neg2	val	head	0.838919	0.824852
+neg2	val	mid	0.795471	0.782001
+neg2	val	tail	0.72449	0.707409
