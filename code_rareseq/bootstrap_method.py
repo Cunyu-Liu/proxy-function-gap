@@ -35,18 +35,26 @@ def main():
     ap.add_argument("--method", required=True, help="method test_metrics.tsv (per-task)")
     ap.add_argument("--bce", required=True, help="E1 modern_results.tsv (per-task, split col)")
     ap.add_argument("--knn", required=True, help="E1 knn_results.tsv (per-task, split col)")
+    ap.add_argument("--method-extra", nargs="*", default=[], help="additional seed test_metrics.tsv (same order as --bce-extra)")
+    ap.add_argument("--bce-extra", nargs="*", default=[], help="additional seed E1 modern_results.tsv")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--n-boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    m = load_tasks(args.method, args.fold)
-    b = load_tasks(args.bce, args.fold)
+    if len(args.method_extra) != len(args.bce_extra):
+        raise ValueError("--method-extra and --bce-extra must have equal length")
     k = load_tasks(args.knn, args.fold)
-    common = m.index.intersection(b.index).intersection(k.index)
+    pairs = [(load_tasks(args.method, args.fold), load_tasks(args.bce, args.fold))]
+    for mp, bp in zip(args.method_extra, args.bce_extra):
+        pairs.append((load_tasks(mp, args.fold), load_tasks(bp, args.fold)))
+    common = k.index
+    for m, b in pairs:
+        common = common.intersection(m.index).intersection(b.index)
     if len(common) == 0:
         raise ValueError("no paired tasks among method/bce/knn")
-    m, b, k = m.loc[common], b.loc[common], k.loc[common]
+    pairs = [(m.loc[common], b.loc[common]) for m, b in pairs]
+    k = k.loc[common]
     tiers = pd.read_csv(args.bce, sep="\t")
     if "fold" in tiers.columns:
         tiers = tiers[tiers.fold == args.fold]
@@ -61,15 +69,20 @@ def main():
                 continue
             n = len(idx)
             for metric in ("auroc", "auprc"):
-                mv = m.loc[idx, metric].to_numpy()
-                bv = b.loc[idx, metric].to_numpy()
                 kv = k.loc[idx, metric].to_numpy()
-                d_bce = mv - bv
-                d_best = mv - np.maximum(bv, kv)
+                db_list, dbest_list = [], []
+                for m, b in pairs:
+                    mv = m.loc[idx, metric].to_numpy()
+                    bv = b.loc[idx, metric].to_numpy()
+                    db_list.append(mv - bv)
+                    dbest_list.append(mv - np.maximum(bv, kv))
+                d_bce = np.mean(db_list, axis=0)
+                d_best = np.mean(dbest_list, axis=0)
                 lo, hi = boot_delta(d_best, args.n_boot, rng)
                 n_pos = int((d_best > 0).sum())
                 p = float(binomtest(n_pos, n, 0.5).pvalue)
                 rows.append({"track": track, "tier": tier, "metric": metric, "n_tasks": n,
+                             "n_seeds": len(pairs),
                              "delta_vs_bce": float(d_bce.mean()),
                              "delta_vs_best": float(d_best.mean()),
                              "ci95_low": lo, "ci95_high": hi,
@@ -79,7 +92,8 @@ def main():
     df.to_csv(args.out, sep="\t", index=False)
     print(df.round(6).to_string(index=False))
     json.dump({"n_boot": args.n_boot, "seed": args.seed, "fold": args.fold,
-               "n_paired_tasks": len(common)}, open(args.out + ".json", "w"), indent=2)
+               "n_seeds": len(pairs), "n_paired_tasks": len(common)},
+              open(args.out + ".json", "w"), indent=2)
     print("BOOTSTRAP_DONE", args.out)
 
 
