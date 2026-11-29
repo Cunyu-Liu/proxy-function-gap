@@ -74,7 +74,7 @@ All candidates use the strict3train contract, frozen embeddings unless stated, v
 
 - **M-A (shared proxy + low-rank functional residual).** `z_r(x) = g(h(x)) + a_r^T U h(x)`: a shared proxy MLP `g`, shared low-rank directions `U` (rank ∈ {4,8,16}), and per-RBP coefficients `a_r` with shrinkage ∈ {0.1,1,10} selected on fold-0 validation tail AUPRC only. The residual is input-dependent, so it changes rankings (unlike post-hoc logit offsets, which are exact no-ops for AUROC/AUPRC).
 - **M-LDAM (frequency-aware within-class margin).** Following LDAM [@cao2019ldam], positive logits are trained with a per-RBP margin `Δ_r = m_max · (n_min/n_r)^{1/4}` (n_r from audited site counts; m_max ∈ {0.5,1,2} validation-selected), applied to positive targets only. This moves the decision boundary rather than rescaling the loss; a per-task scalar reweighting would approximate learning-rate rescaling and is not a valid frequency intervention for independent heads.
-- **M-B (test-agnostic expert aggregation; conditional).** If M-A and M-LDAM both fail their gates, diverse accepted experts (BCE, kNN, LDAM, LoRA) are aggregated at test time by self-supervised reliability signals following SADE [@zhang2022sade], with uniform averaging as the control lower bound. Aggregation never touches test labels; weights use test inputs and expert outputs only.
+- **M-B (test-agnostic expert aggregation; conditional).** If M-A and M-LDAM both fail their gates, diverse accepted experts (BCE, kNN, LDAM) are aggregated at test time by self-supervised reliability signals following SADE [@zhang2022sade], with uniform averaging as the control lower bound. Aggregation never touches test labels; weights use test inputs and expert outputs only. LoRA experts are excluded because the fine-tuning runs retain test predictions only, leaving no validation predictions for label-free selection.
 - **Capacity control (LoRA / full fine-tuning).** RNA-FM LoRA (rank ∈ {4,8,16}) and full fine-tuning under the same contract test whether additional parameters close the proxy–function mapping gap; five-fold extension is gated on fold-0 acceptance and the remaining-time rule.
 
 ### Baselines and statistical comparison
@@ -130,7 +130,7 @@ The shared root cause is the mechanism of R1: when the frozen representation is 
 
 ![Figure 3](../figures/Fig11_LDAM_near_baseline_20261129.png)
 
-**Figure 3 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across margins.
+**Figure 3 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
 
 ### R3. Capacity control 【PENDING — LoRA/full five-fold matrix running】
 
@@ -173,7 +173,7 @@ Two further boundaries deserve emphasis. The probe suite is correlational: it sh
 
 ## Limitations
 
-The mechanism evidence is linear-probe decodability on a 12-RBP representative subset (six tail, six head, K562) of the 146-experiment main set, replicated on a second encoder; it is not an interventional causal estimate, and high composition R² is partly a trivial property of mean pooling — the load-bearing evidence is the neg2 collapse and the similarity-governed transfer, not R² alone. P0-4 (consensus–OOD linkage) remains open. Method-candidate results to date are single-fold, single-seed, unselected configurations; no method claim is made before three-seed dual-track paired-bootstrap gates pass.
+The mechanism evidence is linear-probe decodability on a 12-RBP representative subset (six tail, six head, K562) of the 146-experiment main set, replicated on a second encoder; it is not an interventional causal estimate, and high composition R² is partly a trivial property of mean pooling — the load-bearing evidence is the neg2 collapse and the similarity-governed transfer, not R² alone. P0-4 (consensus–OOD linkage) remains open. Method-candidate evidence to date is fold-0: M-LDAM is an accepted negative after validation selection across three margins, and M-A's full rank/shrinkage selection verdict is pending; no method claim is made before three-seed dual-track paired-bootstrap gates pass.
 
 The accepted eCLIP comparison remains limited to frozen RNA-FM BCE and cluster-deduplicated cosine kNN (RiNALMo replication accepted); LoRA/full and CAFA3 matrices are completing and contribute no claim until accepted. All seed-based variability describes computational repetition, not independent biological replication. PAR-CLIP is external and descriptive; whole-RBP OOD is pilot descriptive without bootstrap; protein cross-split summaries are equally weighted descriptions.
 
@@ -193,6 +193,7 @@ Figures regenerate from the repository root:
 python3 figures/make_figures_v2_20261128.py   # accepted benchmark figures
 python3 figures/make_p0_figure.py            # Fig. 1 mechanism (P0)
 python3 figures/make_ma_figure.py            # Fig. 2 M-A verdict
+python3 figures/make_ldam_figure.py          # Fig. 3 LDAM verdict (three margins)
 ```
 
 **Accepted run ledger.** Aggregate runs identify the exact evidence packages; legacy runs are not reaccepted.

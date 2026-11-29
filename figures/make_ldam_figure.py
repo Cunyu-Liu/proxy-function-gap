@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig11: LDAM frequency-margin intervention is near-baseline (m0.5/m1.0, fold0 seed0 preview).
+"""Fig11: LDAM frequency-margin intervention is near-baseline (m0.5/m1.0/m2.0, fold0 seed0, full verdict).
 Tail test deltas vs E1 frozen BCE fold0; negligible effects across margins -> mechanism-consistent boundary.
 """
 from pathlib import Path
@@ -20,7 +20,7 @@ plt.rcParams.update({"font.family": "sans-serif",
                      "legend.frameon": False, "pdf.fonttype": 42, "svg.fonttype": "none"})
 
 rows = []
-for m, tag in (("0.5", "m_ldam_m05"), ("1.0", "m_ldam_m10")):
+for m, tag in (("0.5", "m_ldam_m05"), ("1.0", "m_ldam_m10"), ("2.0", "m_ldam_m20")):
     v = pd.read_csv(DATA / tag / "verdict.tsv", sep="\t")
     t = v[v.tier == "tail"]
     for _, r in t.iterrows():
@@ -29,7 +29,7 @@ df = pd.DataFrame(rows)
 print(df.round(5).to_string(index=False))
 
 fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=True)
-x = np.arange(2)  # two margins
+x = np.arange(3)  # three margins
 for ax, track in zip(axes, ("neg1c", "neg2")):
     sub = df[df.track == track]
     for off, metric, color in ((-0.19, "dAUROC", PAL["blue"]), (0.19, "dAUPRC", PAL["teal"])):
