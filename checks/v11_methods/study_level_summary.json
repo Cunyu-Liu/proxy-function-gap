@@ -1,0 +1,88 @@
+{
+ "analysis_id": "cross_scenario_tail_association_study_level_v1",
+ "n_studies": 10,
+ "study_rows": [
+  {
+   "study": "T-cell",
+   "n_scenarios": 2,
+   "tail_recall_decile": 0.19902912621359223,
+   "global_spearman": 0.560137051967251,
+   "relative_regret_reduction_pct": 25.07683615888916
+  },
+  {
+   "study": "Cao endogenous TE",
+   "n_scenarios": 7,
+   "tail_recall_decile": 0.13438713889722947,
+   "global_spearman": 0.17948706672449327,
+   "relative_regret_reduction_pct": 0.4128442598569933
+  },
+  {
+   "study": "Ogden AAV2 tropism",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.7,
+   "global_spearman": 0.458042992883034,
+   "relative_regret_reduction_pct": 39.512360407150595
+  },
+  {
+   "study": "GB1",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.18684603886397608,
+   "global_spearman": 0.34228151526326445,
+   "relative_regret_reduction_pct": 30.096283721593775
+  },
+  {
+   "study": "GFP",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.54625,
+   "global_spearman": 0.46044177879949505,
+   "relative_regret_reduction_pct": 88.27095599771282
+  },
+  {
+   "study": "AAV9 production",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.6089132134480063,
+   "global_spearman": 0.8209084839346245,
+   "relative_regret_reduction_pct": 65.49541532676167
+  },
+  {
+   "study": "HEK293T N50",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.1160714286,
+   "global_spearman": 0.1558926968,
+   "relative_regret_reduction_pct": -2.1297279398115347
+  },
+  {
+   "study": "HepG2 defined",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.1517857143,
+   "global_spearman": 0.2140928883,
+   "relative_regret_reduction_pct": 22.26934753205564
+  },
+  {
+   "study": "mRNA stability",
+   "n_scenarios": 1,
+   "tail_recall_decile": 0.0,
+   "global_spearman": -0.7655677656,
+   "relative_regret_reduction_pct": -36.85242775288236
+  },
+  {
+   "study": "TEM-1",
+   "n_scenarios": 2,
+   "tail_recall_decile": 0.13449543983524564,
+   "global_spearman": 0.14707703778529085,
+   "relative_regret_reduction_pct": 22.77346166782447
+  }
+ ],
+ "rho_tail": 0.9272727272727272,
+ "p_tail": 0.00012999935000325,
+ "rho_global": 0.8303030303030302,
+ "p_global": 0.0024549877250613747,
+ "difference_ci95": [
+  -0.1898734177215189,
+  0.41563784316948793
+ ],
+ "williams_p": 0.6213134832841085,
+ "bootstrap_ci_excludes_zero": false,
+ "superiority_confirmed": false,
+ "relationship_to_scenario_level": "The scenario-level tables (n=10/14/18) remain the primary frozen results; this study-level analysis is a pre-registered robustness check against pseudo-replication. If the study-level result differs, both are reported and the claim is narrowed to what both support."
+}
