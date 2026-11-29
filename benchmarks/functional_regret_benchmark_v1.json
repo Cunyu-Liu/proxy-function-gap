@@ -1,0 +1,25 @@
+{
+  "benchmark": "functional_regret_equal_budget_v1",
+  "version": "1.0",
+  "date": "2026-11-30",
+  "description": "Fixed-pool equal-budget functional-regret acceptance benchmark with the RGS gate. Each surface provides a frozen candidate pool with measured endpoint, a frozen proxy score, a cluster unit, and a pre-registered protocol. Metrics: BoN-B minus RandomN realized regret (endpoint units), relative regret reduction (%), top-decile tail recall, cluster-bootstrap 95% CI and two-sided sign p.",
+  "harness": "src/proxy_function_gap/rgs.py",
+  "algorithm_seeds": "20261129-20261328 (200)",
+  "default_cap": 16,
+  "surfaces": [
+    {"name": "defined_tcell_r1", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
+    {"name": "defined_tcell_r2", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
+    {"name": "n50_hek293t_r1", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
+    {"name": "defined_hepg2_r1", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
+    {"name": "gb1_binding", "family": "protein", "endpoint": "IgG-Fc binding lnW", "cluster": "position-pair pool", "protocol": "scenario_gb1_v1"},
+    {"name": "gfp_brightness", "family": "protein", "endpoint": "brightness", "cluster": "permanent pool", "protocol": "scenario_gfp_v1"},
+    {"name": "aav9_production", "family": "gene therapy", "endpoint": "VRPM/DRPM enrichment", "cluster": "disjoint pool", "protocol": "scenario_aav_v1"},
+    {"name": "tem1_amp", "family": "enzyme", "endpoint": "relative resistance", "cluster": "position", "protocol": "scenario_tem1_v1"},
+    {"name": "cao_pc3_te", "family": "mRNA", "endpoint": "endogenous TE", "cluster": "gene", "protocol": "paper1_independent_cao_v1/protocol/p1a_cao_frozen_protocol.json"},
+    {"name": "ogden_aav2_tropism", "family": "gene therapy", "endpoint": "log2 liver tropism", "cluster": "variant component", "protocol": "paper1_independent_ogden_v1/protocol/p1b_ogden_frozen_protocol.json"},
+    {"name": "gse349290_polysome", "family": "mRNA", "endpoint": "polysome MRL", "cluster": "tile", "protocol": "paper1_gse349290_quasiprospective_v1/protocol/gse349290_frozen_protocol.json", "note": "quasi-prospective external surface, public 2026-11-13"}
+  ],
+  "baselines": ["random_n", "additive_ridge", "one_hot_ridge", "com_style_conservative", "transformer_mse", "transformer_edl"],
+  "acceptance_rule": "a proxy is accepted on a surface only if its equal-budget BoN-B regret beats RandomN with the cluster-bootstrap 95% CI excluding zero and a pre-registered material magnitude; the RGS gate decides trust vs fallback on held-out dev data",
+  "license_note": "raw public datasets remain under their original licenses; only derived scores/protocols/metrics are released here"
+}
