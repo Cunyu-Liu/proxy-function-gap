@@ -44,9 +44,50 @@ Maximum softmax probability [@hendrycks2017baseline], energy scores [@liu2020ene
 
 GRIMM introduces genetically stratified, paired closed-/open-set enzyme-function tests [@babjac2026grimm]; CAFA3 provides time-staged community evaluation of protein-function annotation [@zhou2019cafa]. We use both as cross-modal and temporal boundary tests for the RNA-side observations, with pseudo-OOD and descriptive evidence explicitly labeled.
 
-## Methods 【to be ported from v2 with method-candidate additions】
+## Methods
 
-【PENDING: port strict3train contracts, probe suite protocol (P0 preregistration), M-A/M-LDAM/M-B designs and gates, convergence contract, CUDA-only policy.】
+### Study design and evidence labels
+
+The analysis is organized by inferential question, not execution chronology. The mechanism probe suite (P0) is the primary scientific object; method candidates derived from it are tested under prespecified falsification gates; the accepted benchmark matrix (eCLIP main, PAR-CLIP external, whole-RBP holdout, RNAcompete, GRIMM, CAFA3) is retained as secondary evaluation beds with the evidence labels of the v2 contract. Three training seeds quantify computational repeatability; they are not independent biological replicates. Every performance claim is tied to an accepted run identifier; prespecified gates, not post-hoc selection, decide promotion.
+
+### Data and measurement contracts
+
+The frozen eCLIP source set contains 223 experiments and 150 RBPs; the main set comprises the 73 RBPs measured in both K562 and HepG2 (146 experiments). Peak processing follows the source benchmark [@horlacher2023systematic]: replicate peaks intersected with transcript regions, reciprocal 50% same-strand intersections combined by union, SMInput fold-change ≥2 filtering, a 20,000-peak cap, and strand-oriented 101-nt windows (±50 nt) around the crosslink 5′ base on GRCh38/GENCODE v42 BASIC [@frankish2023gencode]. Positive windows were clustered at 90% identity with CD-HIT-EST [@li2006cdhit]; connected components of clusters were assigned as units to five folds (split seed 20261122; 2,168,739 windows, 1,117,660 clusters).
+
+Two negative tracks define separate tasks. **neg1c** samples BASIC-frame windows matched to the positive count, excluding ±300-nt neighborhoods of target-RBP sites; **neg2** uses other RBPs' observed sites (same-RBP sites in either cell line and 1-bp overlaps excluded), sampled with replacement 1:1. The tracks differ in negative population and class-conditional composition (positive-minus-negative U-fraction difference −0.041 vs −0.007); cross-track differences are not causal estimates of a sampling intervention. A legacy track (neg1f) is retained only for implementation auditing.
+
+An independent loader audit found 21,420 positive windows (0.9877%) with `fold=-1` entering every historical training fold; all affected claims were withdrawn. The repaired **strict3train** contract (`e0-v2-id90-strict3train-main`) trains on exactly three explicitly assigned folds, validates on `(f+1) mod 5`, tests on fold `f`, and admits no `fold=-1` example into training. Validation and test assignments are those of the frozen split.
+
+### P0 probe suite (mechanism identification)
+
+The probe suite was prespecified with four falsifiable predictions before execution (registration: `预注册/P0_代理功能探针预注册_2026-11-29.md`). Probes are linear and trained on cached frozen embeddings (RNA-FM 640-D masked-mean; RiNALMo 1280-D for cross-encoder replication); encoders are never trained. Probe train/test splits are window-random 80/20 with fixed seed — probes are representation analyses, not task evaluations, so id90 folds do not apply; cross-RBP transfer instead uses whole-RBP holdout. Measurements: (i) **composition probe** — linear regression of U-fraction/GC from embeddings (R²); (ii) **RBP-identity probe** — multi-class classification over positive windows, with a label-permutation control and chance reference; (iii) **binding probes** — per-RBP positives versus neg1c and versus neg2 (AUROC/AUPRC); (iv) **cross-RBP transfer matrix** — a binding probe trained on RBP A (positives vs neg1c) evaluated on RBP B, correlated against inter-RBP 3-mer spectrum similarity (Spearman). Predictions P0-1 (composition dominance), P0-2 (similarity-governed transfer, ρ>0.3), P0-3 (neg2 < neg1c for all RBPs) were confirmed on both encoders; P0-4 (consensus strength vs whole-RBP OOD degradation) remains an optional E5 linkage. Triple verification comprised independent metric recomputation, permutation controls, and cross-encoder replication. Probes establish linear decodability and transfer structure, not interventional causality.
+
+### Method candidates derived from the gap
+
+All candidates use the strict3train contract, frozen embeddings unless stated, validation-only selection, and the convergence contract below. Promotion requires a fold-0, three-seed, dual-track paired bootstrap against the strongest accepted baseline (frozen BCE and cluster-deduplicated kNN, best per metric), with head cost bounded at ≤1 point AUROC / ≤2 points AUPRC; any failed gate archives the candidate as a negative result.
+
+- **M-A (shared proxy + low-rank functional residual).** `z_r(x) = g(h(x)) + a_r^T U h(x)`: a shared proxy MLP `g`, shared low-rank directions `U` (rank ∈ {4,8,16}), and per-RBP coefficients `a_r` with shrinkage ∈ {0.1,1,10} selected on fold-0 validation tail AUPRC only. The residual is input-dependent, so it changes rankings (unlike post-hoc logit offsets, which are exact no-ops for AUROC/AUPRC).
+- **M-LDAM (frequency-aware within-class margin).** Following LDAM [@cao2019ldam], positive logits are trained with a per-RBP margin `Δ_r = m_max · (n_min/n_r)^{1/4}` (n_r from audited site counts; m_max ∈ {0.5,1,2} validation-selected), applied to positive targets only. This moves the decision boundary rather than rescaling the loss; a per-task scalar reweighting would approximate learning-rate rescaling and is not a valid frequency intervention for independent heads.
+- **M-B (test-agnostic expert aggregation; conditional).** If M-A and M-LDAM both fail their gates, diverse accepted experts (BCE, kNN, LDAM, LoRA) are aggregated at test time by self-supervised reliability signals following SADE [@zhang2022sade], with uniform averaging as the control lower bound. Aggregation never touches test labels; weights use test inputs and expert outputs only.
+- **Capacity control (LoRA / full fine-tuning).** RNA-FM LoRA (rank ∈ {4,8,16}) and full fine-tuning under the same contract test whether additional parameters close the proxy–function mapping gap; five-fold extension is gated on fold-0 acceptance and the remaining-time rule.
+
+### Baselines and statistical comparison
+
+The neural baseline is a 256-hidden-unit MLP trained with BCE, AdamW [@loshchilov2019adamw], and label smoothing 0.02; checkpoints are selected per task by validation AUPRC (patience 20, minimum improvement 1e-4; 1000 epochs is only a failsafe) and the best checkpoint restored. Retrieval retains one representative per frozen id90 cluster among training positives (negatives unchanged); cosine kNN uses k ∈ {5,10,20} selected by tail-RBP validation macro AUPRC (all main selections chose k=20). Head/mid/tail strata contain 100/28/18 experiments. For the primary comparison, five-fold test predictions are pooled within experiment, windows resampled pairwise 10,000 times, metrics averaged over three seeds, and differences macro-averaged over experiments; percentile 95% CIs and finite-sample-corrected two-sided sign tests are reported (minimum attainable p = 0.00019998). A low-homology descriptive slice (test positives d_hom<0.60) is reported without bootstrap and with its changed class prior noted.
+
+### Secondary evaluation beds
+
+**PAR-CLIP external (descriptive).** Nine overlapping RBPs; eCLIP folds 2/3/4 train, fold 1 validation; PAR-CLIP positives never participate in training or selection. Three negative references are reported separately (eCLIP fold-0 neg1c, eCLIP fold-0 neg2, same-protocol matched neg2); AUROC primary, nine-RBP macro within seed then mean±SD across seeds.
+
+**Whole-RBP holdout OOD (pilot descriptive).** Twelve RBPs each fully excluded from training/validation/known test; MSP [@hendrycks2017baseline], energy [@liu2020energy], and deep-kNN [@sun2022deepknn] evaluated for 12 RBPs × 2 tracks × 3 seeds (72 pairs). AUROC-OOD, FPR95 (95% OOD sensitivity), and AURC are reported jointly because they answer different questions; no OOD bootstrap is performed.
+
+**RNAcompete Ray2013 (accepted five-fold).** 219,990 short RNAs, 244 intensity outputs [@ray2013compendium]; frozen RNA-FM embeddings shared by regularized linear, shallow MLP, and masked cosine kNN regression; masked MSE; missing intensities neither imputed nor treated as negatives. Sequence track (exact dedup + id90 clusters, strict3train) and whole-RBP-OOD track (species-by-gene holdout) are separate; fold-0/seed-0 validation macro Spearman selects hyperparameters once, frozen thereafter; 70/70 evaluations accepted.
+
+**GRIMM EC_v2 (five-split) and CAFA3 (time holdout).** Frozen ESMC-300M 960-D embeddings [@hayes2025simulating]; linear BCE versus deep-kNN (k=20); validation macro AUPRC over labels with training support <100 controls early stopping and threshold selection. Test-1 frequency-bucket differences use within-split EC-label pairwise bootstrap (10,000 resamples); Test-2 is explicitly **pseudo-OOD**. CAFA3 adds a temporal axis (time-staged labels) with the same convergence contract; its matrix is completing and contributes no claim until accepted.
+
+### Training and compute contract
+
+All training and GPU evaluation run on CUDA with an explicit numeric device probe; CPU fallback is forbidden and any silent degradation halts the run with evidence preserved. Models train to convergence under early stopping (patience 20, min improvement 1e-4), never truncated by a step budget; the 1000-epoch failsafe must not trigger. Code and commits live in `/home`; large data, weights, and artifacts in `/teams/HoulabData_1788502323/liucunyu/`. Every run is logged (config, code hash, data version, device probe) to an append-only experiment log; accepted results pass independent audit and triple verification before entering any document.
 
 ## Results 【slots — fill only after acceptance gates】
 
