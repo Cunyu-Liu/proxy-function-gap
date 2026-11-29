@@ -1,5 +1,9 @@
 # Frozen sequence models read composition, not function: a proxy–function gap in long-tailed RNA-binding protein prediction
 
+**Authors:** [Author list to be finalized — e.g., Cunyu Liu¹, …, corresponding author¹]
+**Affiliations:** [¹ Zhejiang University; … to be finalized]
+**Correspondence:** [to be finalized]
+
 **Preprint draft v3 — method-paper structure (2026-11-29). Status: Introduction/Related Work drafted; Results slots marked 【PENDING】 await cluster acceptance gates. No unaccepted performance claim appears in this draft.**
 
 ![Graphical abstract](../figures/Fig0_graphical_abstract_proxy_function_gap_20261129.png)
@@ -194,3 +198,18 @@ python3 figures/make_ma_figure.py            # Fig. 2 M-A verdict
 | Protein five-split | `E6-grimm-frozen-baselines-20261124-*` (5 splits); `E6-ood-metric-recompute-v2-20261125-072246-ZDLg6Y`; `E6-five-split-summary-20261125-080318-ZDLg6Y`; `E6-five-split-independent-verification-20261125-080348-ZDLg6Y` |
 
 Method-candidate runs (M-A, M-LDAM, capacity) are logged to the append-only experiment log with config, code hash, data version, and CUDA device probe; they enter this ledger only after acceptance gates pass.
+## Author Contributions 【to be finalized】
+
+[Placeholder — e.g., C.L. conceived the study, designed the contracts and probe suite, ran experiments, and wrote the manuscript; …]
+
+## Funding 【to be finalized】
+
+[Placeholder — grant numbers to be added.]
+
+## Competing Interests
+
+The authors declare no competing interests. [To be confirmed by all authors.]
+
+## Acknowledgements 【to be finalized】
+
+[Placeholder — compute resources (matpool RTX 5090 cluster), ENCODE/eCLIP and RNAcompete data producers, benchmark authors.]
