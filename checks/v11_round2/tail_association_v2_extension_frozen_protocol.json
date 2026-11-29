@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "cross_scenario_tail_association_v2_extension",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_extended_computation": true,
+  "retrospective": true,
+  "associational_not_causal": true,
+  "input": {
+    "base": "cross_scenario_tail_audit_v2/tail_audit_v2.json (10 scenario rows with a defined relative regret reduction; Castillo indel excluded by the original rule)",
+    "new_rows": [
+      {"scenario": "Cao PC3 endogenous TE (frozen proxy)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.16608269096005607, "global_spearman": 0.2481177822149252, "relative_regret_reduction_pct": 0.3841057263825588, "proxy": "frozen 4-mer MLP ensemble", "metric_source": "paper1_independent_cao_v1 results/pc3"},
+      {"scenario": "Cao HEK293T endogenous TE (frozen proxy)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.13101767215112736, "global_spearman": 0.128857448874497, "relative_regret_reduction_pct": 0.03266267492252913, "proxy": "frozen 4-mer MLP ensemble", "metric_source": "paper1_independent_cao_v1 results/HEK_Andrev2015"},
+      {"scenario": "Cao muscle endogenous TE (frozen proxy)", "family": "mRNA", "endpoint": "endogenous TE", "status": "null", "tail_recall_decile": 0.06716417910447761, "global_spearman": -0.058407803452465865, "relative_regret_reduction_pct": 0.16787439890669886, "proxy": "frozen 4-mer MLP ensemble", "metric_source": "paper1_independent_cao_v1 results/Muscle"},
+      {"scenario": "Ogden AAV2 liver tropism (new-task CNN)", "family": "gene therapy", "endpoint": "log2 liver tropism", "status": "positive", "tail_recall_decile": 0.7, "global_spearman": 0.458042992883034, "relative_regret_reduction_pct": 39.512360407150595, "proxy": "3-seed 1D CNN ensemble", "metric_source": "paper1_independent_ogden_v1 results/summary.json"}
+    ],
+    "inclusion": "Rows with relative_regret_reduction_pct not null; the four new rows join the 10 original rows (extended n=14)"
+  },
+  "primary_hypothesis": "H-TAIL-ext: across scenarios, unified tail_recall_decile is more strongly positively associated with relative_regret_reduction_pct than global_spearman is.",
+  "primary_predictor": "tail_recall_decile",
+  "primary_comparator": "global_spearman",
+  "outcome": "relative_regret_reduction_pct",
+  "primary_statistic": "Spearman rho(predictor, outcome) over scenario rows",
+  "primary_test": {
+    "method": "scenario-level permutation test of outcome labels",
+    "permutations": 200000,
+    "seed": 20261128,
+    "alternative": "greater (positive association)",
+    "success_rule": "rho_tail > rho_global AND permutation p_tail < 0.05 AND bootstrap CI of (rho_tail - rho_global) excludes 0"
+  },
+  "difference_ci": {
+    "method": "scenario bootstrap (resample rows with replacement)",
+    "replicates": 10000,
+    "seed": 20261129,
+    "statistic": "rho_tail - rho_global",
+    "interval": "percentile 2.5/97.5"
+  },
+  "sensitivity": [
+    "leave_one_scenario_out on the extended table (14 rows)",
+    "frozen-proxy-only subset (original 10 rows plus the three Cao frozen rows; n=13) descriptive rho",
+    "top1pct_recall as alternative tail metric where finite (descriptive)"
+  ],
+  "relationship_to_original": "The original n=10 test (seed 20261128/20261129) remains the primary frozen result; this extension is a pre-registered strengthening analysis on the same pre-registered statistics with four additional rows whose metrics come from V11 frozen artifacts. If the extension fails, the original result stands and the failure is reported.",
+  "failure_rule": "If rho_tail <= rho_global or the success rule is not met on the extended table, report null honestly and narrow the claim; the original n=10 result is not upgraded or downgraded by the extension.",
+  "power_caveat": "n=14 scenario rows; limited power; intervals describe scenario-sampling uncertainty only, not biological replication.",
+  "claims_allowed_if_success": "unified tail reliability shows a statistically supported cross-scenario association with equal-budget decision benefit on the extended table including independent-study rows (retrospective, associational).",
+  "claims_forbidden": [
+    "causal determination",
+    "universal validity",
+    "prospective validation",
+    "cross-endpoint raw-effect meta-analysis"
+  ]
+}

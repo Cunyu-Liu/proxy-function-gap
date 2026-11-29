@@ -1,6 +1,6 @@
 {
  "verification": "V11 round-3 delivery number verification",
- "paper_sha256": "05d4abf46b1b6aba27a681712ea01c73042aafbf9abd5c3ddece9f5bacc20e50",
+ "paper_sha256": "622e6ceabbea47ad62541e6c54e8d25073f5759b4b38a5570fdc9b0df09bfa33",
  "all_pass": true,
  "checks": [
   {
@@ -174,6 +174,91 @@
    "detail": 7111
   },
   {
+   "name": "p1c_split_train",
+   "status": "PASS",
+   "detail": 9990
+  },
+  {
+   "name": "p1c_split_test",
+   "status": "PASS",
+   "detail": 2138
+  },
+  {
+   "name": "p1c_frozen_recall",
+   "status": "PASS",
+   "detail": 0.09345794392523364
+  },
+  {
+   "name": "p1c_adapted_recall",
+   "status": "PASS",
+   "detail": 0.1542056074766355
+  },
+  {
+   "name": "p1c_ridge_regret",
+   "status": "PASS",
+   "detail": 48.227198775176184
+  },
+  {
+   "name": "p1c_ridge_random_delta",
+   "status": "PASS",
+   "detail": -0.49995864639328147
+  },
+  {
+   "name": "p1c_mlp_random_delta",
+   "status": "PASS",
+   "detail": 0.030558466735072898
+  },
+  {
+   "name": "p2a_ogden_cnn_recall",
+   "status": "PASS",
+   "detail": 0.7125
+  },
+  {
+   "name": "p2a_ogden_ridge_recall",
+   "status": "PASS",
+   "detail": 0.475
+  },
+  {
+   "name": "p2a_ogden_cnn_dev_regret",
+   "status": "PASS",
+   "detail": 5.333341025604313
+  },
+  {
+   "name": "p2a_ogden_ridge_dev_regret",
+   "status": "PASS",
+   "detail": 6.27331955579667
+  },
+  {
+   "name": "p2a_ogden_cnn_minus_ridge",
+   "status": "PASS",
+   "detail": -0.53391777757047
+  },
+  {
+   "name": "extension_rho",
+   "status": "PASS",
+   "detail": 0.8637362637362638
+  },
+  {
+   "name": "extension_p",
+   "status": "PASS",
+   "detail": 9.499952500237499e-05
+  },
+  {
+   "name": "extension_diff_ci_lo",
+   "status": "PASS",
+   "detail": -0.07623746661964036
+  },
+  {
+   "name": "extension_diff_ci_hi",
+   "status": "PASS",
+   "detail": 0.2589326298701299
+  },
+  {
+   "name": "extension_n14",
+   "status": "PASS",
+   "detail": 14
+  },
+  {
    "name": "overclaim_scan",
    "status": "PASS",
    "detail": []
@@ -191,16 +276,16 @@
  ],
  "figure_manifest": {
   "Figure7_v11_independent_studies.pdf": {
-   "sha256": "413d422a23661e6bcc97c5fbe3d051d678527495ced88da9fcba45cc9985d105",
-   "bytes": 44568
+   "sha256": "28462a1b2076c8148c345d71876d06292a445056305807b9c0bf5e360f67e520",
+   "bytes": 45237
   },
   "Figure7_v11_independent_studies.png": {
-   "sha256": "33479913d600643d897d05a9de8aae66edc939e66f70475a2ab7c40ea5fe933c",
-   "bytes": 250915
+   "sha256": "859337a2200e7eabb6f3c3df9ffc780e8a0373cb2ed75b6a67a1e3dc09122ab4",
+   "bytes": 236320
   },
   "Figure7_v11_independent_studies.svg": {
-   "sha256": "b8de0d55aeb9948daf404e506d5c2a8545f2c7c1c253990d3a8045fe4e8900c7",
-   "bytes": 58650
+   "sha256": "bacbc36d3d479872788f5fef56d4e6d8d522a62d643fcb04dd02c5d06cf03c0b",
+   "bytes": 57596
   },
   "Figure8_v11_opportunity_coverage_decomposition.pdf": {
    "sha256": "df3eef02bd9591bbb0c2bd8b525f388289388f0b9152122c7e02a64098e55f1f",
@@ -215,8 +300,8 @@
    "bytes": 38384
   },
   "build_v11_fig7_independent.py": {
-   "sha256": "99f80371fbf41c984f215e66ff2c0f58428fc835a8bcad5e662b9c3e5b069436",
-   "bytes": 6852
+   "sha256": "3363203e1a689b77c6cb2456e659f77597f5e2f68400550c11281fff2163b112",
+   "bytes": 6335
   },
   "build_v11_fig8_coverage.py": {
    "sha256": "7597e42aa763781987c7b1b52cb209e72135e75faef7af2d46677e39104e0611",
@@ -250,6 +335,14 @@
    "sha256": "b23986e7dc4735678ef3506044cc0758540c08b01ee44de8e84bf73f702cae62",
    "bytes": 1396
   },
+  "p1c_cao_adaptation_summary.json": {
+   "sha256": "1f303e0aee30a73f89faf77ec711c1a0c6233c75263fb46cb98af08235fdc05a",
+   "bytes": 3781
+  },
+  "p2a_ogden_gate_summary.json": {
+   "sha256": "adc830c6e89e055a5692152012f6805d6d7782614d88fbe073aebbda98a0002a",
+   "bytes": 4092
+  },
   "p2a_trgs_pc3_summary.json": {
    "sha256": "9b82e87573a20145c57c85ff2d76ebabdd86538d06246abeba00f7b21d2e15ea",
    "bytes": 3924
@@ -258,17 +351,29 @@
    "sha256": "c94d1cbb130ea1d121308d4dc7f93da06da63b440e4e7dc29c34db30ca850856",
    "bytes": 7387
   },
+  "round2_independent_recomputation.json": {
+   "sha256": "908c2ab34428f312f800a8ac0c70ab6e4abd0224ec408205dfff18fc5135d254",
+   "bytes": 2225
+  },
+  "tail_association_extension_summary.json": {
+   "sha256": "530fb68e9e4c006d6f7568c6ca3483d0da3ae09b7a4eb35e41dc7a5c7c0aabc0",
+   "bytes": 13517
+  },
   "tail_audit_v2.json": {
    "sha256": "5117f7feb64765a7aac254d087ad165e2acd323ca30ccc8887d93d0b6cf3dc59",
    "bytes": 9750
   },
+  "tail_audit_v2_extension.json": {
+   "sha256": "9f2b61b791d8a1793780e74da266ff10e7072f9c017670858dbf8d49f10235c5",
+   "bytes": 9482
+  },
   "v11_round3_delivery.json": {
-   "sha256": "9228257aeeb38cb4172a1a6d543aaaa5c7991cf25f460c5b99c43e73a25821a5",
-   "bytes": 6442
+   "sha256": "14295f4131fd467f7d26c2cf2e1b94ae3d0924c28c9d8b52cf3da724dcfb0b76",
+   "bytes": 7120
   },
   "PAPER1_TAIL_RELIABILITY_V11_20261129.md": {
-   "sha256": "05d4abf46b1b6aba27a681712ea01c73042aafbf9abd5c3ddece9f5bacc20e50",
-   "bytes": 46259
+   "sha256": "622e6ceabbea47ad62541e6c54e8d25073f5759b4b38a5570fdc9b0df09bfa33",
+   "bytes": 52468
   }
  }
 }

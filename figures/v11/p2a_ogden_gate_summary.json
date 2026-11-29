@@ -1,0 +1,126 @@
+{
+ "analysis_id": "paper1_p2a_ogden_gate_v1",
+ "evidence_boundary": "Replication of the TRGS gated-selection intervention (paper1_p2a_trgs_v1) on the Ogden AAV2 liver tropism frozen test split. The Cao arm (paper1_p2a_trgs_v1) rejected the proxy; this arm tests the complementary branch on a different independent surface where the primary proxy is expected to be the better selector. New-task extension; not a blind test.",
+ "gate": {
+  "dev_constructs": 796,
+  "k_decile": 80,
+  "cnn_tail_recall": 0.7125,
+  "ridge_tail_recall": 0.475,
+  "cnn_dev_bon16_regret": 5.333341025604313,
+  "ridge_dev_bon16_regret": 6.27331955579667,
+  "random_dev_regret": 9.40795586773065,
+  "g1_reliability": true,
+  "g2_decision": true,
+  "gate_trusts": true,
+  "recorded_before_test_evaluation": true
+ },
+ "test_constructs": 796,
+ "test_components": 778,
+ "algorithm_seeds": 200,
+ "bootstrap_replicates": 2000,
+ "arms": {
+  "blind_cnn_bon": {
+   "mean_regret": 5.640541233988495,
+   "regret_ci95": [
+    4.4441011045764,
+    6.215249395895981
+   ],
+   "random_regret_mean": 9.325113811608043,
+   "relative_regret_reduction_pct": 39.512360407150595
+  },
+  "random_n": {
+   "mean_regret": 9.325113811608043,
+   "regret_ci95": [
+    8.27854558086363,
+    9.566446459717815
+   ],
+   "random_regret_mean": 9.325113811608043,
+   "relative_regret_reduction_pct": 0.0
+  },
+  "ridge_bon": {
+   "mean_regret": 6.174459011558965,
+   "regret_ci95": [
+    5.102426877022429,
+    7.008695944664313
+   ],
+   "random_regret_mean": 9.325113811608043,
+   "relative_regret_reduction_pct": 33.78677047487715
+  },
+  "trgs": {
+   "mean_regret": 5.640541233988495,
+   "regret_ci95": [
+    4.4441011045764,
+    6.215249395895981
+   ],
+   "random_regret_mean": 9.325113811608043,
+   "relative_regret_reduction_pct": 39.512360407150595
+  }
+ },
+ "contrasts": {
+  "trgs_minus_blind_cnn": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_two_sided_sign": 1.0,
+   "significant": false
+  },
+  "trgs_minus_random": {
+   "delta": -3.684572577619548,
+   "ci95": [
+    -4.471200975199385,
+    -3.097197707290321
+   ],
+   "p_two_sided_sign": 0.0009995002498750624,
+   "significant": true
+  },
+  "trgs_minus_ridge": {
+   "delta": -0.53391777757047,
+   "ci95": [
+    -1.2093021101877495,
+    -0.26004477748018623
+   ],
+   "p_two_sided_sign": 0.0009995002498750624,
+   "significant": true
+  },
+  "blind_cnn_minus_ridge": {
+   "delta": -0.53391777757047,
+   "ci95": [
+    -1.2093021101877495,
+    -0.26004477748018623
+   ],
+   "p_two_sided_sign": 0.0009995002498750624,
+   "significant": true
+  },
+  "blind_cnn_minus_random": {
+   "delta": -3.684572577619548,
+   "ci95": [
+    -4.471200975199385,
+    -3.097197707290321
+   ],
+   "p_two_sided_sign": 0.0009995002498750624,
+   "significant": true
+  },
+  "ridge_minus_random": {
+   "delta": -3.150654800049078,
+   "ci95": [
+    -3.9063294472355508,
+    -2.32299417090601
+   ],
+   "p_two_sided_sign": 0.0009995002498750624,
+   "significant": true
+  }
+ },
+ "branch": "trusts",
+ "success_rule_met": true,
+ "success_rule": {
+  "trusts_branch": "If the gate trusts the CNN: the pre-registered positive claim requires the trusted arm (CNN) to beat the fallback (ridge) AND RandomN on the test split with each contrast's 95% CI excluding zero and the CNN's relative regret reduction >= 10.0; i.e. the dev calibration selected the better arm",
+  "rejects_branch": "If the gate rejects the CNN: the pre-registered positive claim requires TRGS (ridge) to achieve lower regret than the blind CNN with the CI excluding zero and relative reduction >= 10.0",
+  "common": "Point estimate direction + 95% component CI excluding zero + relative regret reduction >= 10.0 (pre-registered material magnitude)",
+  "increment_note": "As in the Cao arm, if the gate trusts then TRGS equals the blind CNN by construction; the informative content is whether the dev calibration chose the arm that wins on test, reported together with the Cao arm's rejection case"
+ },
+ "statistical_compute": "CPU only; CUDA used exclusively for frozen model inference",
+ "outer_tuning": false,
+ "negative_results_retained": true
+}

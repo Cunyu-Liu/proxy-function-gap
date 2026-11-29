@@ -19,8 +19,10 @@ import numpy as np
 from figure_style_v11 import C, apply_style, panel_label, clean, save
 
 HERE = Path(__file__).resolve().parent
-V10 = json.loads((HERE / "tail_audit_v2.json").read_text())
+V10 = json.loads((HERE / "tail_audit_v2_extension.json").read_text())
 ROWS = V10["rows"] if isinstance(V10, dict) and "rows" in V10 else V10
+NEW_SCENARIOS = {"Cao PC3 endogenous TE (frozen proxy)", "Cao HEK293T endogenous TE (frozen proxy)",
+                 "Cao muscle endogenous TE (frozen proxy)", "Ogden AAV2 liver tropism (new-task CNN)"}
 CAO = json.loads((HERE / "p1a_cao_pc3_summary.json").read_text())
 OGDEN_CNN = json.loads((HERE / "p1b_ogden_cnn_summary.json").read_text())
 OGDEN_RIDGE = json.loads((HERE / "p1b_ogden_ridge_summary.json").read_text())
@@ -81,42 +83,35 @@ def main():
     clean(ax)
     panel_label(ax, "b")
 
-    # (c) unified diagnostic
+    # (c) unified diagnostic (extended table, n=14)
     ax = fig.add_subplot(gs[2])
     for row in ROWS:
         if row.get("relative_regret_reduction_pct") is None:
             continue
+        is_new = row["scenario"] in NEW_SCENARIOS
         family = row.get("family", "")
         color = {"mRNA": C["blue"], "protein": C["teal"], "gene therapy": C["violet"],
                  "enzyme": C["gold"]}.get(family, C["gray"])
-        ax.scatter(row["tail_recall_decile"], row["relative_regret_reduction_pct"],
-                   s=34, color=color, zorder=3, alpha=0.85)
-    new_points = [
-        ("Cao PC3 TE (this work)", CAO["unified_tail_diagnostic"]["tail_recall_decile"],
-         CAO["primary"]["relative_regret_reduction_pct"], C["red"], (10, 6)),
-        ("Cao HEK TE (this work)", json.loads((HERE / "p1a_cao_hek_summary.json").read_text())["unified_tail_diagnostic"]["tail_recall_decile"],
-         json.loads((HERE / "p1a_cao_hek_summary.json").read_text())["primary"]["relative_regret_reduction_pct"], C["red"], (-4, -14)),
-        ("Cao muscle TE (this work)", json.loads((HERE / "p1a_cao_muscle_summary.json").read_text())["unified_tail_diagnostic"]["tail_recall_decile"],
-         json.loads((HERE / "p1a_cao_muscle_summary.json").read_text())["primary"]["relative_regret_reduction_pct"], C["red"], (-52, 8)),
-        ("Ogden tropism (this work)", OGDEN_CNN["unified_tail_diagnostic"]["tail_recall_decile"],
-         OGDEN_CNN["primary_cap16"]["relative_regret_reduction_pct"], C["green"], (8, -2)),
-    ]
-    for label, recall, reduction, color, offset in new_points:
-        ax.scatter([recall], [reduction], s=90, color=color, marker="*", zorder=5,
-                   edgecolors=C["ink"], linewidths=0.5)
-        ax.annotate(label, (recall, reduction), textcoords="offset points", xytext=offset,
-                    fontsize=6.8, color=color)
+        if is_new:
+            ax.scatter(row["tail_recall_decile"], row["relative_regret_reduction_pct"],
+                       s=95, color=color, marker="*", zorder=5, edgecolors=C["ink"], linewidths=0.5)
+        else:
+            ax.scatter(row["tail_recall_decile"], row["relative_regret_reduction_pct"],
+                       s=34, color=color, zorder=3, alpha=0.85)
+    extension = json.loads((HERE / "tail_association_extension_summary.json").read_text())
+    ax.text(0.365, 88, f"extended table n=14: ρ = {extension['rho_tail']:.3f}, "
+            f"p = {extension['p_tail']:.5f}", fontsize=7, color=C["sub"])
     ax.axhline(0, color=C["gray"], lw=0.8, ls="--", zorder=2)
     ax.axvline(0.15, color=C["gray"], lw=0.8, ls=":", zorder=2)
     ax.text(0.152, 92, "low-reliability\ncluster", fontsize=6.5, color=C["sub"])
     ax.set_xlabel("Unified top-decile tail recall")
     ax.set_ylabel("Relative regret reduction (%)")
     ax.set_xlim(-0.03, 0.78)
-    ax.set_ylim(-45, 100)
+    ax.set_ylim(-45, 105)
     handles = [plt.Line2D([], [], marker="o", ls="", color=v, label=k, ms=5)
                for k, v in (("mRNA", C["blue"]), ("protein", C["teal"]),
                             ("gene therapy", C["violet"]), ("enzyme", C["gold"]))]
-    handles.append(plt.Line2D([], [], marker="*", ls="", color=C["red"], label="independent (this work)", ms=9))
+    handles.append(plt.Line2D([], [], marker="*", ls="", color=C["red"], label="independent / new-task (this work)", ms=9))
     ax.legend(handles=handles, loc="lower right", fontsize=6.8)
     clean(ax)
     panel_label(ax, "c")

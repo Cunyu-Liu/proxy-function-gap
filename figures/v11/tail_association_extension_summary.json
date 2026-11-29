@@ -1,0 +1,423 @@
+{
+ "analysis_id": "cross_scenario_tail_association_v2_extension",
+ "frozen_utc": "2026-11-29",
+ "n_rows": 14,
+ "rho_tail": 0.8637362637362638,
+ "p_tail": 9.499952500237499e-05,
+ "rho_global": 0.8021978021978022,
+ "p_global": 0.0004949975250123749,
+ "difference_ci95": [
+  -0.07623746661964036,
+  0.2589326298701299
+ ],
+ "success_rule_met": false,
+ "success_rule": "rho_tail > rho_global AND permutation p_tail < 0.05 AND bootstrap CI of (rho_tail - rho_global) excludes 0",
+ "leave_one_out": {
+  "rho_tail_min": 0.8296703296703297,
+  "rho_tail_max": 0.8846153846153846,
+  "rows": [
+   {
+    "dropped": 0,
+    "rho_tail": 0.8461538461538461,
+    "rho_global": 0.8076923076923077
+   },
+   {
+    "dropped": 1,
+    "rho_tail": 0.8791208791208791,
+    "rho_global": 0.8626373626373626
+   },
+   {
+    "dropped": 2,
+    "rho_tail": 0.8461538461538461,
+    "rho_global": 0.7802197802197801
+   },
+   {
+    "dropped": 3,
+    "rho_tail": 0.8516483516483516,
+    "rho_global": 0.8186813186813187
+   },
+   {
+    "dropped": 4,
+    "rho_tail": 0.8516483516483516,
+    "rho_global": 0.7692307692307693
+   },
+   {
+    "dropped": 5,
+    "rho_tail": 0.8626373626373626,
+    "rho_global": 0.7912087912087913
+   },
+   {
+    "dropped": 6,
+    "rho_tail": 0.8626373626373626,
+    "rho_global": 0.7967032967032966
+   },
+   {
+    "dropped": 7,
+    "rho_tail": 0.8296703296703297,
+    "rho_global": 0.7527472527472527
+   },
+   {
+    "dropped": 8,
+    "rho_tail": 0.8846153846153846,
+    "rho_global": 0.8076923076923077
+   },
+   {
+    "dropped": 9,
+    "rho_tail": 0.8791208791208791,
+    "rho_global": 0.8131868131868131
+   },
+   {
+    "dropped": 10,
+    "rho_tail": 0.8626373626373626,
+    "rho_global": 0.7912087912087913
+   },
+   {
+    "dropped": 11,
+    "rho_tail": 0.8626373626373626,
+    "rho_global": 0.7912087912087913
+   },
+   {
+    "dropped": 12,
+    "rho_tail": 0.8571428571428571,
+    "rho_global": 0.7912087912087913
+   },
+   {
+    "dropped": 13,
+    "rho_tail": 0.8736263736263737,
+    "rho_global": 0.8076923076923077
+   }
+  ]
+ },
+ "sensitivity_frozen_only_n13": {
+  "n": 13,
+  "rho_tail": 0.8736263736263737,
+  "rho_global": 0.8076923076923077
+ },
+ "relationship_to_original": "The original n=10 test (seed 20261128/20261129) remains the primary frozen result; this extension is a pre-registered strengthening analysis on the same pre-registered statistics with four additional rows whose metrics come from V11 frozen artifacts. If the extension fails, the original result stands and the failure is reported.",
+ "rows": [
+  {
+   "scenario": "T-cell MRL r1",
+   "family": "mRNA",
+   "endpoint": "measured MRL",
+   "status": "positive",
+   "relative_regret_reduction_pct": 32.42309444911089,
+   "cap16_delta": -1.7057596554698837,
+   "ci95": [
+    -2.163445256357177,
+    -1.2119135865532489
+   ],
+   "v1_global_spearman": 0.5910524812945454,
+   "v1_tail_metric": "top16 Spearman",
+   "v1_tail_value": 0.2060575502396873,
+   "n_eval": 1024,
+   "k_decile": 103,
+   "global_spearman": 0.5910524812945454,
+   "tail_recall_decile": 0.20388349514563106,
+   "tail_spearman_pred_decile": 0.0757574931489235,
+   "tail_spearman_true_decile": -0.03917396457094206,
+   "top1pct_recall": 0.0,
+   "proxy": "cnn_ensemble_proxy_mean",
+   "metric_source": "paper1_v3_strict_h1_retry1 + castillo_fixed_pools_v3_strict_h1_retry1"
+  },
+  {
+   "scenario": "T-cell MRL r2",
+   "family": "mRNA",
+   "endpoint": "measured MRL",
+   "status": "nominal",
+   "relative_regret_reduction_pct": 17.73057786866743,
+   "cap16_delta": -1.086940681749869,
+   "ci95": [
+    -1.833685155478184,
+    -0.31858892616080403
+   ],
+   "v1_global_spearman": 0.5292216226399566,
+   "v1_tail_metric": "top16 Spearman",
+   "v1_tail_value": 0.14398424206794905,
+   "n_eval": 1024,
+   "k_decile": 103,
+   "global_spearman": 0.5292216226399566,
+   "tail_recall_decile": 0.1941747572815534,
+   "tail_spearman_pred_decile": 0.3233367871339827,
+   "tail_spearman_true_decile": -0.24083181275557583,
+   "top1pct_recall": 0.0,
+   "proxy": "cnn_ensemble_proxy_mean",
+   "metric_source": "paper1_v3_strict_h1_retry1 + castillo_fixed_pools_v3_strict_h1_retry1"
+  },
+  {
+   "scenario": "GB1 binding",
+   "family": "protein",
+   "endpoint": "IgG-Fc lnW",
+   "status": "positive",
+   "relative_regret_reduction_pct": 30.096283721593775,
+   "cap16_delta": -0.16089381057826665,
+   "ci95": [
+    -0.28285336364321556,
+    -0.05051518912930951
+   ],
+   "v1_global_spearman": 0.3478596529400488,
+   "v1_tail_metric": "true top-decile recall",
+   "v1_tail_value": 0.14234654234654237,
+   "n_eval": 20063,
+   "k_decile": 2007,
+   "global_spearman": 0.34228151526326445,
+   "tail_recall_decile": 0.18684603886397608,
+   "tail_spearman_pred_decile": 0.021567244596446673,
+   "tail_spearman_true_decile": 0.15173275374297948,
+   "top1pct_recall": 0.004975124378109453,
+   "proxy": "additive_ridge_seed_mean",
+   "metric_source": "scenario_gb1_v1/predictions/test_predictions.npz + data/evaluator/test_labels.csv"
+  },
+  {
+   "scenario": "GFP brightness",
+   "family": "protein",
+   "endpoint": "log brightness",
+   "status": "positive",
+   "relative_regret_reduction_pct": 88.27095599771282,
+   "cap16_delta": -0.28001600485859346,
+   "ci95": [
+    -0.30945332718720536,
+    -0.2520728025988946
+   ],
+   "v1_global_spearman": 0.4604417787994951,
+   "v1_tail_metric": "true top5% lift at B16",
+   "v1_tail_value": 10.47,
+   "n_eval": 16000,
+   "k_decile": 1600,
+   "global_spearman": 0.46044177879949505,
+   "tail_recall_decile": 0.54625,
+   "tail_spearman_pred_decile": 0.28433437055370997,
+   "tail_spearman_true_decile": 0.18220485744003576,
+   "top1pct_recall": 0.175,
+   "proxy": "additive_ridge",
+   "metric_source": "scenario_gfp_v1/predictions/additive.npz + evaluator/high_order_labels.csv"
+  },
+  {
+   "scenario": "AAV9 production",
+   "family": "gene therapy",
+   "endpoint": "Production enrichment",
+   "status": "positive",
+   "relative_regret_reduction_pct": 65.49541532676167,
+   "cap16_delta": -4.206431097252901,
+   "ci95": [
+    -4.564111062543161,
+    -3.931098295982311
+   ],
+   "v1_global_spearman": 0.820908,
+   "v1_tail_metric": "true top1% recall",
+   "v1_tail_value": 0.1875,
+   "n_eval": 63941,
+   "k_decile": 6395,
+   "global_spearman": 0.8209084839346245,
+   "tail_recall_decile": 0.6089132134480063,
+   "tail_spearman_pred_decile": 0.3072487603938872,
+   "tail_spearman_true_decile": 0.27030390489691775,
+   "top1pct_recall": 0.1875,
+   "proxy": "cnn_ensemble_scores",
+   "metric_source": "scenario_aav_v1/evaluation/test_predictions.npz"
+  },
+  {
+   "scenario": "HEK293T N50 MRL",
+   "family": "mRNA",
+   "endpoint": "measured MRL",
+   "status": "null",
+   "relative_regret_reduction_pct": -2.1297279398115347,
+   "cap16_delta": 0.1359392963,
+   "ci95": [
+    -0.9893056525,
+    1.1351243682
+   ],
+   "v1_global_spearman": 0.1558926968,
+   "v1_tail_metric": "true top-decile recall",
+   "v1_tail_value": 0.1160714286,
+   "n_eval": 1024,
+   "k_decile": 103,
+   "global_spearman": 0.1558926968,
+   "tail_recall_decile": 0.1160714286,
+   "tail_spearman_pred_decile": NaN,
+   "tail_spearman_true_decile": NaN,
+   "top1pct_recall": NaN,
+   "proxy": "frozen_CNN/kmer_mlp",
+   "metric_source": "scenario_mrna_non_tcell_v1/results/unified_scenario_metrics.json (stored frozen global top-decile recall)"
+  },
+  {
+   "scenario": "HepG2 defined-end MRL",
+   "family": "mRNA",
+   "endpoint": "measured MRL",
+   "status": "nominal",
+   "relative_regret_reduction_pct": 22.26934753205564,
+   "cap16_delta": -1.0868857332,
+   "ci95": [
+    -2.084375,
+    -0.1181050198
+   ],
+   "v1_global_spearman": 0.2140928883,
+   "v1_tail_metric": "true top-decile recall",
+   "v1_tail_value": 0.1517857143,
+   "n_eval": 1024,
+   "k_decile": 103,
+   "global_spearman": 0.2140928883,
+   "tail_recall_decile": 0.1517857143,
+   "tail_spearman_pred_decile": NaN,
+   "tail_spearman_true_decile": NaN,
+   "top1pct_recall": NaN,
+   "proxy": "frozen_CNN/kmer_mlp",
+   "metric_source": "scenario_mrna_non_tcell_v1/results/unified_scenario_metrics.json (stored frozen global top-decile recall)"
+  },
+  {
+   "scenario": "mRNA stability",
+   "family": "mRNA",
+   "endpoint": "integrated abundance",
+   "status": "harmful",
+   "relative_regret_reduction_pct": -36.85242775288236,
+   "cap16_delta": 0.283767186261695,
+   "ci95": [
+    0.0824,
+    0.4435
+   ],
+   "v1_global_spearman": -0.7655677656,
+   "v1_tail_metric": "true top-decile recall",
+   "v1_tail_value": 0.0,
+   "n_eval": 27,
+   "k_decile": 3,
+   "global_spearman": -0.7655677656,
+   "tail_recall_decile": 0.0,
+   "tail_spearman_pred_decile": NaN,
+   "tail_spearman_true_decile": NaN,
+   "top1pct_recall": NaN,
+   "proxy": "frozen_CNN/kmer_mlp",
+   "metric_source": "scenario_mrna_non_tcell_v1/results/unified_scenario_metrics.json (stored frozen global top-decile recall)"
+  },
+  {
+   "scenario": "TEM-1 Amp\u2192Amp",
+   "family": "enzyme",
+   "endpoint": "relative resistance",
+   "status": "condition-dependent",
+   "relative_regret_reduction_pct": 43.746676135596665,
+   "cap16_delta": -0.19871157373951007,
+   "ci95": null,
+   "v1_global_spearman": 0.352772560132108,
+   "v1_tail_metric": "source top10% Spearman",
+   "v1_tail_value": 0.13745580091234874,
+   "n_eval": 1010,
+   "k_decile": 101,
+   "global_spearman": 0.3527725601321081,
+   "tail_recall_decile": 0.19255663430420708,
+   "tail_spearman_pred_decile": 0.13745580091234877,
+   "tail_spearman_true_decile": 0.13745580091234877,
+   "top1pct_recall": 0.11818181818181817,
+   "proxy": "source_condition_fitness",
+   "metric_source": "scenario_tem1_v1/raw/stiffler2015_*.csv + frozen_protocol.json (test split, recomputed)"
+  },
+  {
+   "scenario": "TEM-1 Amp\u2192cefotaxime",
+   "family": "enzyme",
+   "endpoint": "relative resistance",
+   "status": "null",
+   "relative_regret_reduction_pct": 1.800247200052279,
+   "cap16_delta": -0.0020504082729805354,
+   "ci95": null,
+   "v1_global_spearman": -0.05861848456152641,
+   "v1_tail_metric": "source top10% Spearman",
+   "v1_tail_value": 0.012648040734346005,
+   "n_eval": 1018,
+   "k_decile": 102,
+   "global_spearman": -0.05861848456152641,
+   "tail_recall_decile": 0.07643424536628421,
+   "tail_spearman_pred_decile": 0.012648040734346005,
+   "tail_spearman_true_decile": 0.13852429711106387,
+   "top1pct_recall": 0.0,
+   "proxy": "source_condition_fitness",
+   "metric_source": "scenario_tem1_v1/raw/stiffler2015_*.csv + frozen_protocol.json (test split, recomputed)"
+  },
+  {
+   "scenario": "Cao PC3 endogenous TE (frozen proxy)",
+   "family": "mRNA",
+   "endpoint": "endogenous TE",
+   "status": "null",
+   "relative_regret_reduction_pct": 0.3841057263825588,
+   "tail_recall_decile": 0.16608269096005607,
+   "global_spearman": 0.2481177822149252,
+   "proxy": "frozen 4-mer MLP ensemble",
+   "metric_source": "paper1_independent_cao_v1 results/pc3"
+  },
+  {
+   "scenario": "Cao HEK293T endogenous TE (frozen proxy)",
+   "family": "mRNA",
+   "endpoint": "endogenous TE",
+   "status": "null",
+   "relative_regret_reduction_pct": 0.03266267492252913,
+   "tail_recall_decile": 0.13101767215112736,
+   "global_spearman": 0.128857448874497,
+   "proxy": "frozen 4-mer MLP ensemble",
+   "metric_source": "paper1_independent_cao_v1 results/HEK_Andrev2015"
+  },
+  {
+   "scenario": "Cao muscle endogenous TE (frozen proxy)",
+   "family": "mRNA",
+   "endpoint": "endogenous TE",
+   "status": "null",
+   "relative_regret_reduction_pct": 0.16787439890669886,
+   "tail_recall_decile": 0.06716417910447761,
+   "global_spearman": -0.058407803452465865,
+   "proxy": "frozen 4-mer MLP ensemble",
+   "metric_source": "paper1_independent_cao_v1 results/Muscle"
+  },
+  {
+   "scenario": "Ogden AAV2 liver tropism (new-task CNN)",
+   "family": "gene therapy",
+   "endpoint": "log2 liver tropism",
+   "status": "positive",
+   "relative_regret_reduction_pct": 39.512360407150595,
+   "tail_recall_decile": 0.7,
+   "global_spearman": 0.458042992883034,
+   "proxy": "3-seed 1D CNN ensemble",
+   "metric_source": "paper1_independent_ogden_v1 results/summary.json"
+  }
+ ],
+ "new_rows": [
+  {
+   "scenario": "Cao PC3 endogenous TE (frozen proxy)",
+   "family": "mRNA",
+   "endpoint": "endogenous TE",
+   "status": "null",
+   "relative_regret_reduction_pct": 0.3841057263825588,
+   "tail_recall_decile": 0.16608269096005607,
+   "global_spearman": 0.2481177822149252,
+   "proxy": "frozen 4-mer MLP ensemble",
+   "metric_source": "paper1_independent_cao_v1 results/pc3"
+  },
+  {
+   "scenario": "Cao HEK293T endogenous TE (frozen proxy)",
+   "family": "mRNA",
+   "endpoint": "endogenous TE",
+   "status": "null",
+   "relative_regret_reduction_pct": 0.03266267492252913,
+   "tail_recall_decile": 0.13101767215112736,
+   "global_spearman": 0.128857448874497,
+   "proxy": "frozen 4-mer MLP ensemble",
+   "metric_source": "paper1_independent_cao_v1 results/HEK_Andrev2015"
+  },
+  {
+   "scenario": "Cao muscle endogenous TE (frozen proxy)",
+   "family": "mRNA",
+   "endpoint": "endogenous TE",
+   "status": "null",
+   "relative_regret_reduction_pct": 0.16787439890669886,
+   "tail_recall_decile": 0.06716417910447761,
+   "global_spearman": -0.058407803452465865,
+   "proxy": "frozen 4-mer MLP ensemble",
+   "metric_source": "paper1_independent_cao_v1 results/Muscle"
+  },
+  {
+   "scenario": "Ogden AAV2 liver tropism (new-task CNN)",
+   "family": "gene therapy",
+   "endpoint": "log2 liver tropism",
+   "status": "positive",
+   "relative_regret_reduction_pct": 39.512360407150595,
+   "tail_recall_decile": 0.7,
+   "global_spearman": 0.458042992883034,
+   "proxy": "3-seed 1D CNN ensemble",
+   "metric_source": "paper1_independent_ogden_v1 results/summary.json"
+  }
+ ]
+}

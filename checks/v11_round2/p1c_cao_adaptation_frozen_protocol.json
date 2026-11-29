@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_p1c_cao_adaptation_v1",
+  "frozen_utc": "2026-11-29",
+  "frozen_before_any_adaptation_training_or_test_evaluation": true,
+  "retrospective": true,
+  "seen_data_note": "Pool-level P1a full-pool results (tail recall 0.166, effect -0.252) and P2a gate results were seen before this protocol was written. This experiment is therefore a PRESCRIPTION TEST of the diagnostic (does training on data representative of the deployment endpoint restore decision value?), not a blind test. The train/dev/test split, the adapted-proxy metrics, and the adaptation contrast have not been computed before.",
+  "scientific_question": "The unified diagnostic attributes the frozen proxy's transfer failure on Cao endogenous TE to absent tail enrichment traceable to its training distribution (Sample 2019 random synthetic UTRs, MRL endpoint). The prescription that follows is: train the same architecture on data representative of the deployment endpoint. Does that restore equal-budget decision value on a held-out test split of the same independent pool?",
+  "data": {
+    "pool": "Cao PC3 eligible pool from paper1_independent_cao_v1 (14,269 constructs, 4,628 genes, zero leakage conflicts)",
+    "endpoint": "Endogenous translation efficiency TE = rpkm_riboseq / rpkm_rnaseq (not protein production, not MRL)",
+    "split": {"unit": "gene cluster", "fractions": {"train": 0.70, "dev": 0.15, "test": 0.15},
+              "seed": 20261210, "rule": "Deterministic sha256(seed:gene_symbol) ordering; genes filled into train until the 70% construct target, then dev, then test; all constructs of a gene stay in one split",
+              "isolation": "No train construct shares a gene with any dev or test construct"}
+  },
+  "proxies": {
+    "frozen_incumbent": {
+      "architecture": "Frozen 4-mer MLP ensemble (seeds 101/202/303, kmer_proxy_v1_retry1 checkpoints), zero-shot, no training",
+      "role": "The incumbent whose transfer failure motivated this experiment"
+    },
+    "adapted_mlp": {
+      "architecture": "Identical to the incumbent: Linear(259,32)-ReLU-Linear(32,1) on the same 259 features (256 normalized 4-mer counts + GC + uAUG + longest_poly_u/50)",
+      "training": "Train split only; MSE on train-mean/train-std normalized endpoint; Adam lr=0.001 weight_decay=0.0001 batch_size=512; max 300 epochs; early stopping on dev MSE (patience 20, min_delta 1e-6); best-dev checkpoint; seeds [11, 23, 37]; ensemble = unweighted mean",
+      "selection": "Dev only; test labels never read",
+      "cuda": {"device": "cuda:0", "dtype": "float32", "deterministic_algorithms": true,
+               "cublas_workspace_config": ":4096:8", "tf32": false, "cpu_fallback": "Forbidden"}
+    },
+    "adapted_ridge": {
+      "architecture": "Additive ridge on the same 259 features",
+      "selection": "Regularization from a dev-internal split (sha256 20261211 ordering, 80/20); alpha grid [0.1, 1, 10, 100, 1000]",
+      "role": "Simple-baseline arm adapted to the endpoint"
+    }
+  },
+  "evaluation": {
+    "pool": "Frozen test split only (one pass)",
+    "cap": 16,
+    "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+    "proposal": "PCG64 permutation of test-split construct rows; BoN selects the maximum score among the first 16 rows; RandomN selects row 0",
+    "ties": "Lexicographically smallest transcript_id, then lowest row position",
+    "oracle": "Maximum measured TE in the test split with the same tie rule (seed-independent)",
+    "regret": "Oracle measured TE minus selected measured TE",
+    "effect": "BoN-minus-Random regret per seed; negative favors BoN; estimand = mean over 200 seeds",
+    "bootstrap": {"unit": "gene cluster", "replicates": 10000, "seed": 20261212, "interval": "percentile [2.5,97.5]"},
+    "significance": "Two-sided bootstrap sign p; significant only if the 95% CI excludes zero",
+    "success_rule": {
+      "prescription": "At least one adapted proxy achieves relative_regret_reduction_pct >= 10.0 AND 95% CI entirely below zero AND sign p < 0.05 on the frozen test split, AND the primary contrast (adapted_mlp minus frozen_incumbent) is negative with its 95% CI excluding zero",
+      "diagnostic_alignment": "The adapted proxy's test-split tail recall must exceed the frozen incumbent's (0.166 pool-level) by a pre-registered margin of 0.10",
+      "failure": "If no adapted proxy meets the rule, report the null honestly: the prescription is not sufficient with these features at this sample size"
+    }
+  },
+  "validation": {
+    "round1": "Split hashes, training convergence records, real CUDA training/inference, frozen statistical execution",
+    "round2": "Independent recomputation of the split, the gate-free arms and the primary contrast",
+    "round3": "Delivery hash and report-number verification",
+    "negative_results": "Retain null and unfavorable results"
+  },
+  "forbidden_claims": [
+    "Blind test or prospective validation",
+    "Cao TE as protein production or MRL",
+    "Adaptation as a universally deployable method without endpoint-representative data",
+    "Re-claiming the P1a full-pool analysis"
+  ]
+}
