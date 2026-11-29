@@ -89,9 +89,61 @@ The neural baseline is a 256-hidden-unit MLP trained with BCE, AdamW [@loshchilo
 
 All training and GPU evaluation run on CUDA with an explicit numeric device probe; CPU fallback is forbidden and any silent degradation halts the run with evidence preserved. Models train to convergence under early stopping (patience 20, min improvement 1e-4), never truncated by a step budget; the 1000-epoch failsafe must not trigger. Code and commits live in `/home`; large data, weights, and artifacts in `/teams/HoulabData_1788502323/liucunyu/`. Every run is logged (config, code hash, data version, device probe) to an append-only experiment log; accepted results pass independent audit and triple verification before entering any document.
 
-## Results 【slots — fill only after acceptance gates】
+## Results
 
-【PENDING: R1 mechanism (P0, accepted — port from P0 report); R2 method-candidate verdicts; R3 capacity comparison; R4 secondary benchmark matrix (accepted, port from v2); R5 OOD metric conflicts (accepted).】
+### R1. A composition proxy carries most of the binding discrimination (mechanism, accepted)
+
+The prespecified probe suite confirmed three registered predictions on both encoders (Fig. 1; Table 1). Composition is almost linearly decodable: U-fraction probe R² = 0.9945 (RNA-FM) and 0.9979 (RiNALMo). RBP identity is decodable above chance but weakly — accuracy 0.431/0.448 against permutation controls 0.144/0.139 (chance 0.083) — so functional identity is present yet dwarfed by composition. Binding probes separate positives from composition-mismatched negatives (neg1c) at mean AUROC 0.867/0.893, but fall to 0.781/0.801 against composition-matched negatives (neg2), a drop shared by **12/12 RBPs**; the largest drops occur in tail RBPs (UTP18 −0.186, WDR43 −0.191), which have the least data to learn a functional mapping independently. Cross-RBP transfer is limited (off-diagonal mean 0.700/0.718 versus diagonal 0.923/0.945) and is governed by sequence-proxy similarity: transfer AUROC correlates with inter-RBP 3-mer spectrum similarity at Spearman ρ = 0.440 (p = 1.3×10⁻⁷).
+
+**Table 1. P0 probe suite, cross-encoder (accepted; triple-verified).**
+
+| Encoder | Composition R² | Identity acc / permutation | Binding neg1c→neg2 | Transfer off / diag |
+|---|---:|---:|---:|---:|
+| RNA-FM 640-D | 0.9945 | 0.431 / 0.144 | 0.867→0.781 | 0.700 / 0.923 |
+| RiNALMo 1280-D | 0.9979 | 0.448 / 0.139 | 0.893→0.801 | 0.718 / 0.945 |
+
+Two boundaries are essential. First, high composition R² is partly a trivial property of mean pooling; the mechanism claim is not "embeddings contain composition" but "binding discrimination *relies* on a composition proxy that does not transfer", which is carried by the neg2 collapse and the transfer structure, not by R² alone. Second, probes establish linear decodability and transfer structure, not interventional causality; the fourth registered prediction (consensus strength vs whole-RBP OOD degradation) remains an optional linkage. Within these boundaries, the gap explains the benchmark paradox directionally: evaluation protocols differ in how far they permit composition to substitute for function.
+
+![Figure 1](../figures/Fig9_P0_proxy_function_mechanism_v2_20261129.png)
+
+**Figure 1 | The proxy–function gap.** (a) Composition probe R² and RBP-identity accuracy versus permutation, cross-encoder. (b) Per-RBP paired binding-probe drop from neg1c to neg2. (c) Cross-RBP transfer AUROC against k-mer spectrum similarity (ρ = 0.440). Data: `p0_report.json`, `p0_report_rinalmo.json`, `p0_kmer_transfer.json`.
+
+### R2. Method candidates derived from the gap 【PENDING — gates not yet passed】
+
+【PENDING: M-A rank/shrink selection verdict; M-LDAM margin-grid verdict; M-B conditional. The first unselected M-A configuration (fold 0, seed 0, rank 8, shrinkage 1) is mechanism-consistent but not a clear win: neg1c tail ΔAUROC/ΔAUPRC +0.0124/+0.0115 with head cost −0.009; neg2 loses at every tier (tail −0.0373/−0.0532). This is reported as boundary evidence, not a method claim (Fig. 2).】
+
+![Figure 2](../figures/Fig10_M_A_fold0_verdict_20261129.png)
+
+**Figure 2 | First M-A configuration: mechanism-consistent, not a clear win.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0, unselected rank/shrinkage). Green/red bands mark gain/loss.
+
+### R3. Capacity control 【PENDING — LoRA/full five-fold matrix running】
+
+### R4. Secondary bed: the accepted strict3train benchmark matrix (accepted)
+
+Under the repaired contract, all 12 prespecified BCE-minus-kNN effects were positive with 95% CIs excluding zero (10,000 within-experiment paired window resamples; finite-sample-corrected p = 0.00019998, the minimum attainable). Tail pooled ΔAUROC/ΔAUPRC: neg1c +0.031365/+0.043649; neg2 +0.024114/+0.034854 (Table 2). The descriptive low-homology slice (d_hom<0.60) agreed in direction (neg1c ΔAUROC +0.044580; neg2 +0.038785) without bootstrap. Cross-encoder replication on RiNALMo confirmed 12/12 positive effects with smaller tail margins (neg1c +0.0207/+0.0322; neg2 +0.0196/+0.0297). These comparisons bound the claim to the two specified baselines; they do not rank fine-tuning or other model families, and — per R1 — a closed-set advantage is silent about whether the learned mapping is functional.
+
+**Table 2. Strict3train main-set paired bootstrap effects (BCE minus cluster-deduplicated cosine kNN).**
+
+| Track | Stratum | Metric | Difference | Percentile 95% CI |
+|---|---|---|---:|---:|
+| neg1c | Tail | AUROC | +0.031365 | [0.029428, 0.033362] |
+| neg1c | Tail | AUPRC | +0.043649 | [0.041139, 0.046228] |
+| neg1c | Middle | AUROC | +0.035647 | [0.034915, 0.036366] |
+| neg1c | Middle | AUPRC | +0.046167 | [0.045193, 0.047131] |
+| neg1c | Head | AUROC | +0.039102 | [0.038837, 0.039363] |
+| neg1c | Head | AUPRC | +0.051634 | [0.051269, 0.051988] |
+| neg2 | Tail | AUROC | +0.024114 | [0.021317, 0.026865] |
+| neg2 | Tail | AUPRC | +0.034854 | [0.031653, 0.038104] |
+| neg2 | Middle | AUROC | +0.032881 | [0.031925, 0.033836] |
+| neg2 | Middle | AUPRC | +0.045078 | [0.043893, 0.046283] |
+| neg2 | Head | AUROC | +0.036123 | [0.035800, 0.036436] |
+| neg2 | Head | AUPRC | +0.051136 | [0.050699, 0.051579] |
+
+Other accepted beds delimit the claim. **PAR-CLIP** (nine overlapping RBPs, descriptive): macro AUROC 0.646192/0.607869/0.655701 across the three negative references, highly heterogeneous per RBP — a fixed eCLIP head does not stably transfer across protocols. **RNAcompete** (70/70 accepted): sequence-track tail Spearman MLP 0.475605 > linear 0.430202 > kNN 0.352559, but whole-RBP-OOD reverses the ordering (kNN 0.185360 > MLP 0.111699 > linear 0.098188) with uniformly weak correlations. **GRIMM** (five official splits): BCE beats deep-kNN in 25/25 frequency buckets with per-bucket CIs excluding zero; Test-2 remains pseudo-OOD. The protein direction thus differs from the RNA retrieval reversal, bounding any cross-modal rule.
+
+### R5. Secondary bed: rejection has no uniform winner (accepted, descriptive)
+
+On twelve whole-RBP holdouts (72 RBP×track×seed pairs), deep-kNN attained the best AUROC-OOD and FPR95 yet both were near-useless in absolute terms (AUROC-OOD 0.507697/0.508286; FPR95 0.947266/0.945827), while the best AURC belonged to energy (neg1c, 0.155127) and MSP (neg2, 0.473079). **23 of 24 RBP×track groups exhibit metric-winner conflicts.** Ranking, operating-point, and risk-curve questions therefore cannot be answered by a single "rejection score"; all three are reported jointly, per RBP, without significance claims (three-seed descriptive). This is the OOD-side manifestation of the same lesson as R1: what a score measures depends on the protocol, and aggregate winners hide it.
 
 ## Discussion 【to be written after verdicts】
 
