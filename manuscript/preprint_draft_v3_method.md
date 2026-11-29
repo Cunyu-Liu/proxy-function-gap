@@ -2,6 +2,8 @@
 
 **Preprint draft v3 — method-paper structure (2026-11-29). Status: Introduction/Related Work drafted; Results slots marked 【PENDING】 await cluster acceptance gates. No unaccepted performance claim appears in this draft.**
 
+![Graphical abstract](../figures/Fig0_graphical_abstract_proxy_function_gap_20261129.png)
+
 ## Abstract 【SKELETON — method verdict slots pending】
 
 Frozen RNA language models are widely assumed to provide transferable representations for RNA-binding protein (RBP) specificity, with the largest gains expected on data-poor (tail) RBPs. We show that this assumption hides a mechanism: under strict, leakage-controlled evaluation, the binding discrimination of frozen representations is carried largely by a **composition proxy that does not transfer across RBPs or negative-reference protocols**. Linear probes recover nucleotide-composition statistics with R²≈0.995 from two independent encoders; removing the composition proxy (composition-matched negatives) collapses binding discrimination for 12/12 RBPs; and cross-RBP transfer is governed by k-mer spectrum similarity (Spearman ρ=0.440) rather than functional relatedness. We formalize this as a **proxy–function gap** and test whether principled long-tail interventions close it. 【PENDING: M-A selection verdict】【PENDING: LDAM verdict】【PENDING: capacity (LoRA/full) verdict】. Regardless of which interventions succeed, the mechanism predicts *where* frozen representations help (proxy-available closed sets) and *where* they fail (proxy-matched negatives, whole-RBP holdouts), and strict measurement contracts are required to see it at all. 【PENDING: final contribution sentence depending on verdicts】
