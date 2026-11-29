@@ -27,6 +27,9 @@ def main():
     ap.add_argument("--model", default="rnafm")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--tracks", default="neg1c")
+    ap.add_argument("--shuffle-rbp", action="store_true",
+                    help="S2 permutation control: shuffle RBP->coefficient assignment; functional gain must vanish")
+    ap.add_argument("--shuffle-seed", type=int, default=20261129)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     args.folds = str(args.fold)
@@ -36,6 +39,9 @@ def main():
     ck = torch.load(args.ckpt, map_location="cpu")
     rank = int(ck["rank"]); rbps = ck["rbps"]
     rbp_idx = {r: i for i, r in enumerate(rbps)}
+    if args.shuffle_rbp:
+        perm = np.random.default_rng(args.shuffle_seed).permutation(len(rbps))
+        rbp_idx = {r: int(perm[i]) for r, i in rbp_idx.items()}
     dim = 640 if args.model == "rnafm" else 1280
     model = Model(dim, 256, rank, len(rbps)).to(dev)
     model.load_state_dict(ck["state_dict"])
@@ -64,7 +70,8 @@ def main():
     summ = df.groupby(["track", "tier"])[["auroc", "auprc"]].mean().round(6)
     summ.to_csv(os.path.join(args.out, "test_summary.tsv"), sep="\t")
     json.dump({"ckpt": args.ckpt, "rank": rank, "shrink": ck.get("shrink"), "fold": args.fold,
-               "best_epoch": ck.get("best_epoch"), "n_tasks": len(df)},
+               "best_epoch": ck.get("best_epoch"), "n_tasks": len(df),
+               "shuffle_rbp": bool(args.shuffle_rbp), "shuffle_seed": args.shuffle_seed if args.shuffle_rbp else None},
               open(os.path.join(args.out, "eval_meta.json"), "w"), indent=2)
     print("M_A_EVAL_DONE\n" + summ.to_string(), flush=True)
 
