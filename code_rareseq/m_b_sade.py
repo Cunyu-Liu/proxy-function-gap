@@ -19,9 +19,12 @@ import pandas as pd
 
 
 def load_expert(path, fold, split):
+    path = path.format(split=split)
     op = gzip.open if path.endswith(".gz") else open
     df = pd.read_csv(op(path, "rt"), sep="\t")
     df = df[(df.fold == fold) & (df.split == split)]
+    if df.empty:
+        raise ValueError(f"expert file {path} has no rows for fold={fold} split={split}")
     return df
 
 
@@ -54,7 +57,8 @@ def metrics(y, s):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--experts", nargs="+", required=True, help="name=path.tsv.gz pairs")
+    ap.add_argument("--experts", nargs="+", required=True,
+                    help="name=path pairs; path may contain {split} placeholder for split-specific files")
     ap.add_argument("--fold", type=int, default=0)
     ap.add_argument("--tracks", default="neg1c,neg2")
     ap.add_argument("--positives-audit", default="/root/rareseq/data/e0/positives_audit.tsv")
@@ -84,9 +88,11 @@ def main():
                 raise ValueError(f"expert {n} window set differs from {names[0]}")
             mats.append(d.score.to_numpy())
         scores = np.stack(mats, axis=1)
-        # sigmoid if scores look like logits (range outside [0,1])
-        if scores.min() < 0 or scores.max() > 1:
-            scores = 1 / (1 + np.exp(-scores))
+        # per-expert sigmoid if that expert's scores look like logits (range outside [0,1])
+        for j in range(scores.shape[1]):
+            col = scores[:, j]
+            if col.min() < 0 or col.max() > 1:
+                scores[:, j] = 1 / (1 + np.exp(-col))
         aggs = aggregate(scores)
         y = base.label.to_numpy()
         exp_arr = base.experiment.to_numpy()
