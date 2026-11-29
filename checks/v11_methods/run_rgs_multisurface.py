@@ -246,14 +246,18 @@ def run_surface(name, frame, seed_split, seed_boot, replicates, device):
     p_dev = selected_regrets(dev_labels, proxy_all[dev_mask], dev_ids, dev_perms).mean()
     r_dev = selected_regrets(dev_labels, ridge_all[dev_mask], dev_ids, dev_perms).mean()
     gate_trusts = bool(p_recall > r_recall and p_dev < r_dev)
+    p_spear = float(stats.spearmanr(proxy_all[dev_mask], dev_labels).statistic)
+    r_spear = float(stats.spearmanr(ridge_all[dev_mask], dev_labels).statistic)
+    gate_s_trusts = bool(p_spear > r_spear and p_dev < r_dev)
 
     test_labels = labels_all[test_mask]
     test_ids = [ids_all[i] for i in np.flatnonzero(test_mask)]
     test_clusters = [clusters_all[i] for i in np.flatnonzero(test_mask)]
     test_perms = [order_for_seed(len(test_labels), s) for s in SEEDS]
     rgs_scores = proxy_all[test_mask] if gate_trusts else ridge_all[test_mask]
+    rgs_s_scores = proxy_all[test_mask] if gate_s_trusts else ridge_all[test_mask]
     arms = {"blind_proxy": proxy_all[test_mask], "random": None,
-            "ridge": ridge_all[test_mask], "rgs": rgs_scores}
+            "ridge": ridge_all[test_mask], "rgs": rgs_scores, "rgs_spearman": rgs_s_scores}
     arm_regrets = {n: selected_regrets(test_labels, sc, test_ids, test_perms) for n, sc in arms.items()}
     cluster_list = sorted(set(test_clusters))
     cluster_rows = [np.asarray([i for i, c in enumerate(test_clusters) if c == cl], dtype=int) for cl in cluster_list]
@@ -300,6 +304,13 @@ def run_surface(name, frame, seed_split, seed_boot, replicates, device):
         "gate_selected_better_arm": bool(
             (gate_trusts and arm_regrets["blind_proxy"].mean() <= arm_regrets["ridge"].mean())
             or (not gate_trusts and arm_regrets["ridge"].mean() <= arm_regrets["blind_proxy"].mean())),
+        "gate_spearman": {"trusts": gate_s_trusts,
+                          "selected_better_arm": bool(
+                              (gate_s_trusts and arm_regrets["blind_proxy"].mean() <= arm_regrets["ridge"].mean())
+                              or (not gate_s_trusts and arm_regrets["ridge"].mean() <= arm_regrets["blind_proxy"].mean())),
+                          "disagrees_with_tail": bool(gate_s_trusts != gate_trusts)},
+        "rgs_spearman_regret": float(arm_regrets["rgs_spearman"].mean()),
+        "tail_minus_spearman_gate_regret": float(arm_regrets["rgs"].mean() - arm_regrets["rgs_spearman"].mean()),
     }
 
 
@@ -346,8 +357,11 @@ def main():
                                  "rgs_rel": round(res["arms"]["rgs"]["relative_regret_reduction_pct"], 2),
                                  "rgs_minus_random_sig": res["contrasts"]["rgs_minus_random"]["significant"]}}, indent=1), flush=True)
     n_better = sum(r["gate_selected_better_arm"] for r in results.values())
+    n_better_s = sum(r["gate_spearman"]["selected_better_arm"] for r in results.values())
+    n_disagree = sum(r["gate_spearman"]["disagrees_with_tail"] for r in results.values())
     summary = {"analysis_id": protocol["analysis_id"], "surfaces": results,
                "gate_selected_better_arm_count": n_better, "n_surfaces": len(results),
+               "gate_spearman_better_arm_count": n_better_s, "gate_signal_disagreements": n_disagree,
                "statistical_compute": "CPU only; CUDA for frozen inference",
                "negative_results_retained": True}
     dump_json(summary, run_dir / "summary.json")
