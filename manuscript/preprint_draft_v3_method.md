@@ -4,7 +4,7 @@
 **Affiliations:** [¹ Zhejiang University; … to be finalized]
 **Correspondence:** [to be finalized]
 
-**Preprint draft v3 — method-paper structure (2026-11-29). Status: Introduction/Related Work drafted; Results slots marked 【PENDING】 await cluster acceptance gates. No unaccepted performance claim appears in this draft.**
+**Preprint draft v3 — method-paper structure (2026-11-29). Status: full draft (Intro/Related Work/Methods/Results R1·R4·R5/Discussion/Limitations) complete; method-verdict slots (R2/R3, abstract, conclusion) marked 【PENDING】 await cluster acceptance gates. No unaccepted performance claim appears in this draft.**
 
 ![Graphical abstract](../figures/Fig0_graphical_abstract_proxy_function_gap_20261129.png)
 
@@ -16,7 +16,7 @@ Frozen RNA language models are widely assumed to provide transferable representa
 
 ## Introduction
 
-A practitioner can reproduce the following paradox in an afternoon. Take a frozen RNA foundation model, train a small head per RNA-binding protein (RBP), and evaluate against carefully constructed negatives: the neural head beats a homology-deduplicated retrieval baseline on every frequency stratum, with the largest margins on the rarest RBPs. Now change only the negative reference — from composition-mismatched random windows to composition-matched binding sites of *other* RBPs — and the same representation loses much of its advantage. Hold out whole RBPs and the ordering reverses again; the score that best ranks out-of-distribution sequences is not the score that minimizes selective-prediction risk. None of these observations requires a new architecture to explain. They require asking what the representation actually encodes.
+A practitioner can reproduce the following paradox in an afternoon. Take a frozen RNA foundation model, train a small head per RNA-binding protein (RBP), and evaluate against carefully constructed negatives: the neural head beats a homology-deduplicated retrieval baseline on every frequency stratum, including the rarest RBPs. Now change only the negative reference — from composition-mismatched random windows to composition-matched binding sites of *other* RBPs — and the same representation loses much of its advantage. Hold out whole RBPs and the ordering reverses again; the score that best ranks out-of-distribution sequences is not the score that minimizes selective-prediction risk. None of these observations requires a new architecture to explain. They require asking what the representation actually encodes.
 
 Two classes of explanation are usually offered for such instability. The first is **measurement**: homology leakage, negative construction, and protocol effects can manufacture or destroy apparent advantages [@horlacher2023systematic; @vannostrand2020large]. We confirmed this class concretely: an independent loader audit found unassigned-fold positives entering every historical training fold, and repairing the contract (strict three-fold training, cluster-deduplicated splits, validation-only selection) preserved a bounded neural-over-retrieval advantage across 12 prespecified slices. The second explanation is **mechanistic**, and it is the subject of this paper: the representation may solve the benchmark by reading a signal that is real, learnable, and abundant — but is not the function of interest.
 
@@ -28,9 +28,9 @@ The gap reframes long-tailed learning for biological sequences. The computer-vis
 
 Our contributions are:
 
-- **A mechanism, not a metaphor.** A prespecified, cross-encoder probe suite that identifies a proxy–function gap in frozen RNA representations, with permutation and transfer controls that exclude trivial explanations (Section 【PENDING】).
-- **A directional test of the mechanism.** Method candidates derived from the gap are evaluated where the mechanism predicts they should help and fail; negative results are reported as boundary evidence, not packaged as wins (Section 【PENDING】).
-- **Strict measurement contracts as the substrate.** Leakage-controlled splits, two explicit negative tracks, validation-only selection, convergence-to-early-stop training, and multi-metric OOD reporting; the accepted benchmark matrix (eCLIP, RNAcompete, PAR-CLIP, GRIMM, CAFA3) is retained as secondary evaluation beds (Section 【PENDING】).
+- **A mechanism, not a metaphor.** A prespecified, cross-encoder probe suite that identifies a proxy–function gap in frozen RNA representations, with permutation and transfer controls that exclude trivial explanations (Results R1).
+- **A directional test of the mechanism.** Method candidates derived from the gap are evaluated where the mechanism predicts they should help and fail; negative results are reported as boundary evidence, not packaged as wins (Results R2–R3).
+- **Strict measurement contracts as the substrate.** Leakage-controlled splits, two explicit negative tracks, validation-only selection, convergence-to-early-stop training, and multi-metric OOD reporting; the accepted benchmark matrix (eCLIP, RNAcompete, PAR-CLIP, GRIMM, CAFA3) is retained as secondary evaluation beds (Methods; Results R4–R5).
 
 ## Related Work
 
@@ -198,6 +198,7 @@ python3 figures/make_ma_figure.py            # Fig. 2 M-A verdict
 | Protein five-split | `E6-grimm-frozen-baselines-20261124-*` (5 splits); `E6-ood-metric-recompute-v2-20261125-072246-ZDLg6Y`; `E6-five-split-summary-20261125-080318-ZDLg6Y`; `E6-five-split-independent-verification-20261125-080348-ZDLg6Y` |
 
 Method-candidate runs (M-A, M-LDAM, capacity) are logged to the append-only experiment log with config, code hash, data version, and CUDA device probe; they enter this ledger only after acceptance gates pass.
+
 ## Author Contributions 【to be finalized】
 
 [Placeholder — e.g., C.L. conceived the study, designed the contracts and probe suite, ran experiments, and wrote the manuscript; …]
