@@ -108,33 +108,33 @@ The prespecified probe suite confirmed three registered predictions on both enco
 | RNA-FM 640-D | 0.9945 | 0.431 / 0.144 | 0.867→0.781 | 0.700 / 0.923 |
 | RiNALMo 1280-D | 0.9979 | 0.448 / 0.139 | 0.893→0.801 | 0.718 / 0.945 |
 
-Two boundaries are essential. First, high composition R² is partly a trivial property of mean pooling; the mechanism claim is not "embeddings contain composition" but "binding discrimination *relies* on a composition proxy that does not transfer", which is carried by the neg2 collapse and the transfer structure, not by R² alone. Second, probes establish linear decodability and transfer structure, not interventional causality. The fourth registered prediction — that RBPs relying more on the proxy lose more under whole-RBP holdout — was tested on the twelve E5 holdout RBPs and **not confirmed**: the binding-drop linkage is directionally consistent but underpowered (Spearman ρ=0.38, p=0.23, n=12), and the transfer-drop operationalization shows no linkage (ρ=−0.15, p=0.65) (Fig. 4). Proxy reliance is also heterogeneous: 9/12 holdout RBPs show a neg1c→neg2 drop, versus 12/12 in the representative probe subset, so the universal-collapse statement is scoped to that subset. Within these boundaries, the gap explains the benchmark paradox directionally: evaluation protocols differ in how far they permit composition to substitute for function.
-
-![Figure 4](../figures/Fig12_P0_4_linkage_20261129.png)
-
-**Figure 4 | P0-4 linkage tested and not confirmed.** Per-RBP proxy reliance (transfer drop, left; binding neg1c→neg2 drop, right) against whole-RBP-OOD degradation (closed-set AUROC minus holdout AUROC-OOD) on the twelve E5 holdout RBPs. Neither correlation is significant at n=12; the binding-drop direction matches the prediction. Descriptive, no causal claim. Data: `p0_4_e5holdout_v1/p0_4_linkage.tsv`.
-
 ![Figure 1](../figures/Fig9_P0_proxy_function_mechanism_v2_20261129.png)
 
 **Figure 1 | The proxy–function gap.** (a) Composition probe R² and RBP-identity accuracy versus permutation, cross-encoder. (b) Per-RBP paired binding-probe drop from neg1c to neg2. (c) Cross-RBP transfer AUROC against k-mer spectrum similarity (ρ = 0.440). Data: `p0_report.json`, `p0_report_rinalmo.json`, `p0_kmer_transfer.json`.
+
+Two boundaries are essential. First, high composition R² is partly a trivial property of mean pooling; the mechanism claim is not "embeddings contain composition" but "binding discrimination *relies* on a composition proxy that does not transfer", which is carried by the neg2 collapse and the transfer structure, not by R² alone. Second, probes establish linear decodability and transfer structure, not interventional causality. The fourth registered prediction — that RBPs relying more on the proxy lose more under whole-RBP holdout — was tested on the twelve E5 holdout RBPs and **not confirmed**: the binding-drop linkage is directionally consistent but underpowered (Spearman ρ=0.38, p=0.23, n=12), and the transfer-drop operationalization shows no linkage (ρ=−0.15, p=0.65) (Fig. 2). Proxy reliance is also heterogeneous: 9/12 holdout RBPs show a neg1c→neg2 drop, versus 12/12 in the representative probe subset, so the universal-collapse statement is scoped to that subset. Within these boundaries, the gap explains the benchmark paradox directionally: evaluation protocols differ in how far they permit composition to substitute for function.
+
+![Figure 2](../figures/Fig12_P0_4_linkage_20261129.png)
+
+**Figure 2 | P0-4 linkage tested and not confirmed.** Per-RBP proxy reliance (transfer drop, left; binding neg1c→neg2 drop, right) against whole-RBP-OOD degradation (closed-set AUROC minus holdout AUROC-OOD) on the twelve E5 holdout RBPs. Neither correlation is significant at n=12; the binding-drop direction matches the prediction. Descriptive, no causal claim. Data: `p0_4_e5holdout_v1/p0_4_linkage.tsv`.
 
 ### R2. Method candidates derived from the gap: head-level fixes do not close it
 
 Two prespecified head-level interventions were tested under the strict contract. The frequency-aware margin candidate is an archived negative result; the shared-residual candidate's first configuration was mechanism-consistent but not a win, and its full rank/shrinkage selection verdict is reserved below.
 
-**M-A (shared proxy + low-rank residual).** The first unselected configuration (fold 0, seed 0, rank 8, shrinkage 1) is mechanism-consistent but not a win: neg1c tail ΔAUROC/ΔAUPRC +0.0124/+0.0115 with head cost −0.009; neg2 loses at every tier (tail −0.0373/−0.0532) (Fig. 2). The full rank/shrinkage selection is completing; the verdict is reserved until the selected configuration passes the three-seed paired-bootstrap gate.
+**M-A (shared proxy + low-rank residual).** The first unselected configuration (fold 0, seed 0, rank 8, shrinkage 1) is mechanism-consistent but not a win: neg1c tail ΔAUROC/ΔAUPRC +0.0124/+0.0115 with head cost −0.009; neg2 loses at every tier (tail −0.0373/−0.0532) (Fig. 3). The full rank/shrinkage selection is completing; the verdict is reserved until the selected configuration passes the three-seed paired-bootstrap gate.
 
-**M-LDAM (frequency-aware within-class margin).** All three margins (0.5/1.0/2.0) completed 292 tasks; validation tail AUPRC is essentially identical across margins (~0.7799), and every test-tier difference against the same-fold baseline is |Δ|≤0.004 (Fig. 3). The margin was verified to be applied (frequency-ordered Δ_r), so the near-baseline result is genuine, not an implementation artifact. **Archived as a negative result.**
+**M-LDAM (frequency-aware within-class margin).** All three margins (0.5/1.0/2.0) completed 292 tasks; validation tail AUPRC is essentially identical across margins (~0.7799), and every test-tier difference against the same-fold baseline is |Δ|≤0.004 (Fig. 4). The margin was verified to be applied (frequency-ordered Δ_r), so the near-baseline result is genuine, not an implementation artifact. **Archived as a negative result.**
 
 The shared root cause is the mechanism of R1: when the frozen representation is proxy-dominated and does not linearly expose the functional mapping, neither a shared residual nor a moved decision boundary at the head can recover it. This directional failure — fixes help only where the proxy is available — is itself evidence for the gap account. 【PENDING: M-A selected-config verdict; if all head-level candidates fail, the test-agnostic aggregation candidate (M-B) is triggered.】
 
-![Figure 2](../figures/Fig10_M_A_fold0_verdict_20261129.png)
+![Figure 3](../figures/Fig10_M_A_fold0_verdict_20261129.png)
 
-**Figure 2 | First M-A configuration: mechanism-consistent, not a clear win.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0, unselected rank/shrinkage). Green/red bands mark gain/loss.
+**Figure 3 | First M-A configuration: mechanism-consistent, not a clear win.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0, unselected rank/shrinkage). Green/red bands mark gain/loss.
 
-![Figure 3](../figures/Fig11_LDAM_near_baseline_20261129.png)
+![Figure 4](../figures/Fig11_LDAM_near_baseline_20261129.png)
 
-**Figure 3 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
+**Figure 4 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
 
 ### R3. Capacity control 【PENDING — LoRA/full five-fold matrix running】
 
@@ -189,16 +189,16 @@ Frozen RNA sequence models read composition more than function on rare RBP targe
 
 ## Reproducibility and Data Availability
 
-The repository is [Cunyu-Liu/proxy-function-gap](https://github.com/Cunyu-Liu/proxy-function-gap). It contains analysis code, accepted small aggregate artifacts, verification reports, and the figure set (mechanism Fig. 1 = `Fig9_P0_proxy_function_mechanism_v2_20261129`, method-verdict Fig. 2 = `Fig10_M_A_fold0_verdict_20261129`, plus the accepted benchmark figures). Large embeddings, checkpoints, and per-window arrays are not claimed to be included in the repository snapshot. Source datasets and annotations are available from the [RBP benchmark](https://github.com/mhorlacher/Benchmark-RBP), [GENCODE release 42](https://www.gencodegenes.org/human/release_42.html), [GRIMM](https://huggingface.co/datasets/HoarfrostLab/GRIMM), and the [RNAcompete Eukarya supplementary data](https://hugheslab.ccbr.utoronto.ca/supplementary-data/RNAcompete_eukarya/); original publications are cited above.
+The repository is [Cunyu-Liu/proxy-function-gap](https://github.com/Cunyu-Liu/proxy-function-gap). It contains analysis code, accepted small aggregate artifacts, verification reports, and the figure set (mechanism Fig. 1 = `Fig9_P0_proxy_function_mechanism_v2_20261129`, P0-4 linkage Fig. 2 = `Fig12_P0_4_linkage_20261129`, method-verdict Fig. 3 = `Fig10_M_A_fold0_verdict_20261129`, LDAM Fig. 4 = `Fig11_LDAM_near_baseline_20261129`, plus the accepted benchmark figures). Large embeddings, checkpoints, and per-window arrays are not claimed to be included in the repository snapshot. Source datasets and annotations are available from the [RBP benchmark](https://github.com/mhorlacher/Benchmark-RBP), [GENCODE release 42](https://www.gencodegenes.org/human/release_42.html), [GRIMM](https://huggingface.co/datasets/HoarfrostLab/GRIMM), and the [RNAcompete Eukarya supplementary data](https://hugheslab.ccbr.utoronto.ca/supplementary-data/RNAcompete_eukarya/); original publications are cited above.
 
 Figures regenerate from the repository root:
 
 ```bash
 python3 figures/make_figures_v2_20261128.py   # accepted benchmark figures
 python3 figures/make_p0_figure.py            # Fig. 1 mechanism (P0)
-python3 figures/make_ma_figure.py            # Fig. 2 M-A verdict
-python3 figures/make_ldam_figure.py          # Fig. 3 LDAM verdict (three margins)
-python3 code_rareseq/p0_4_linkage.py --report <p0_report.json> --holdout <holdout_per_rbp.tsv> --e1 <modern_results.tsv> --out <dir>   # Fig. 4 P0-4 linkage
+python3 code_rareseq/p0_4_linkage.py --report <p0_report.json> --holdout <holdout_per_rbp.tsv> --e1 <modern_results.tsv> --out <dir>   # Fig. 2 P0-4 linkage
+python3 figures/make_ma_figure.py            # Fig. 3 M-A verdict
+python3 figures/make_ldam_figure.py          # Fig. 4 LDAM verdict (three margins)
 ```
 
 **Accepted run ledger.** Aggregate runs identify the exact evidence packages; legacy runs are not reaccepted.
