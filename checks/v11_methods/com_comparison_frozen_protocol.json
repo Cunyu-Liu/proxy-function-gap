@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "paper1_com_fixed_pool_comparison_v1",
+  "frozen_utc": "2026-11-30",
+  "frozen_before_any_com_scoring_or_regret_computation": true,
+  "retrospective": true,
+  "scientific_question": "Close the disclosed COM/generative-MBO comparison gap on the fixed-pool equal-budget surface: does a COM-style conservative objective (trained on the same Sample train/dev/calibration data as our proxies) improve or worsen measured functional regret relative to the plain-MSE CNN ensemble, under the identical equal-budget protocol?",
+  "method_under_test": {
+    "name": "COM-style conservative objective adaptation (paper2_com_v1)",
+    "provenance": "src/proxy_function_gap/paper2_com.py; FreshSampleCNN architecture with adversarial-negative conservatism (particle_lr 2.0, 50 steps, soft_interpolation 0.6, alpha lr 0.01, overestimation_limit 2.0); NOT official COM UTR-ResNet weights (official_com_weights=false, honestly labeled)",
+    "checkpoints": "paper2_baselines_v1/com_training/seed_{11,23,37}/best.pt (best-dev plateau checkpoints; scaler reused)",
+    "training_data": "identical Sample gate0 train/dev/calibration manifest as the plain-MSE CNN proxies (fresh_proxy_cnn_v2 formal_run1)"
+  },
+  "comparator": "the frozen plain-MSE CNN ensemble scores from paper1_v3_strict_h1_retry1 cnn_scores (same contexts, same pools)",
+  "surfaces": ["defined_tcell_r1", "defined_tcell_r2", "n50_hek293t_r1", "defined_hepg2_r1"],
+  "evaluation": {
+    "pool": "each context's 16 fixed pools of 64 constructs (frozen evaluator labels + frozen cnn_scores)",
+    "cap": 16,
+    "algorithm_seeds": "20261129 through 20261328 inclusive (200 seeds)",
+    "proposal": "PCG64 permutation of pool rows; BoN selects max score among first 16; RandomN selects row 0",
+    "ties": "lexicographically smallest sequence_id then lowest row position",
+    "oracle": "max measured_rl in the pool with the same tie rule",
+    "regret": "oracle minus selected measured_rl",
+    "effect": "BoN-minus-Random regret per seed; negative favors BoN",
+    "bootstrap": {"unit": "pool (16 per context)", "replicates": 10000, "seed": 20261230, "interval": "percentile 2.5/97.5"},
+    "primary_contrast": "COM-BoN16 regret minus CNN-BoN16 regret (negative favors COM); reported per context and pooled-within-context (no cross-context raw pooling)",
+    "success_rule": "The gap is closed by evaluating COM under the identical protocol on all four surfaces; a positive method finding is declared if COM beats the CNN on at least one surface with the CI excluding zero, OR if the CNN beats COM on at least one surface with the CI excluding zero (either direction is a publishable comparison); null everywhere is reported as null"
+  },
+  "validation": {
+    "round1": "checkpoint hashes, real CUDA inference, frozen statistical execution",
+    "round2": "independent recomputation of the COM and CNN effects",
+    "round3": "delivery hash and report-number verification",
+    "negative_results": "retain null and unfavorable results"
+  },
+  "forbidden_claims": [
+    "official COM weights or architecture",
+    "prospective or blind validation",
+    "cross-context pooled raw effect sizes",
+    "COM superiority without the CI excluding zero"
+  ]
+}

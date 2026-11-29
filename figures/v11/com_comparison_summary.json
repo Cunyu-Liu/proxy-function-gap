@@ -1,0 +1,109 @@
+{
+ "analysis_id": "paper1_com_fixed_pool_comparison_v1",
+ "method_provenance": {
+  "name": "COM-style conservative objective adaptation (paper2_com_v1)",
+  "provenance": "src/proxy_function_gap/paper2_com.py; FreshSampleCNN architecture with adversarial-negative conservatism (particle_lr 2.0, 50 steps, soft_interpolation 0.6, alpha lr 0.01, overestimation_limit 2.0); NOT official COM UTR-ResNet weights (official_com_weights=false, honestly labeled)",
+  "checkpoints": "paper2_baselines_v1/com_training/seed_{11,23,37}/best.pt (best-dev plateau checkpoints; scaler reused)",
+  "training_data": "identical Sample gate0 train/dev/calibration manifest as the plain-MSE CNN proxies (fresh_proxy_cnn_v2 formal_run1)"
+ },
+ "contexts": {
+  "defined_tcell_r1": {
+   "pools": 16,
+   "com_mean_regret": 3.607582552294141,
+   "cnn_mean_regret": 3.527718664016634,
+   "random_mean_regret": 4.863957578520749,
+   "com_minus_random": -1.2563750262266071,
+   "cnn_minus_random": -1.3362389145041147,
+   "com_minus_cnn": 0.07986388827750722,
+   "com_minus_cnn_ci95": [
+    -0.04534035166966459,
+    0.20991138681277038
+   ],
+   "com_minus_cnn_p": 0.2293770622937706,
+   "significant": false,
+   "com_regret_ci95": [
+    3.260482250070945,
+    3.9425323962881165
+   ],
+   "cnn_regret_ci95": [
+    3.1419934102639537,
+    3.8987337681073555
+   ]
+  },
+  "defined_tcell_r2": {
+   "pools": 16,
+   "com_mean_regret": 4.98173828560997,
+   "cnn_mean_regret": 5.066659279528027,
+   "random_mean_regret": 6.336983784027297,
+   "com_minus_random": -1.3552454984173266,
+   "cnn_minus_random": -1.2703245044992704,
+   "com_minus_cnn": -0.08492099391805626,
+   "com_minus_cnn_ci95": [
+    -0.2986783689817906,
+    0.1150309596382074
+   ],
+   "com_minus_cnn_p": 0.43175682431756823,
+   "significant": false,
+   "com_regret_ci95": [
+    4.523626922680735,
+    5.4687275964076125
+   ],
+   "cnn_regret_ci95": [
+    4.607205980593298,
+    5.51859193166117
+   ]
+  },
+  "n50_hek293t_r1": {
+   "pools": 16,
+   "com_mean_regret": 6.491850724074725,
+   "cnn_mean_regret": 6.496540270813801,
+   "random_mean_regret": 6.603076171376526,
+   "com_minus_random": -0.11122544730180144,
+   "cnn_minus_random": -0.10653590056272573,
+   "com_minus_cnn": -0.004689546739075711,
+   "com_minus_cnn_ci95": [
+    -0.3243815906264673,
+    0.324019396625756
+   ],
+   "com_minus_cnn_p": 0.9751024897510249,
+   "significant": false,
+   "com_regret_ci95": [
+    5.838134616799301,
+    7.149373290742935
+   ],
+   "cnn_regret_ci95": [
+    5.711204612911638,
+    7.228572235886325
+   ]
+  },
+  "defined_hepg2_r1": {
+   "pools": 16,
+   "com_mean_regret": 3.761311261111698,
+   "cnn_mean_regret": 3.703630935904465,
+   "random_mean_regret": 4.486752573158609,
+   "com_minus_random": -0.7254413120469113,
+   "cnn_minus_random": -0.7831216372541442,
+   "com_minus_cnn": 0.05768032520723304,
+   "com_minus_cnn_ci95": [
+    -0.1990526571360165,
+    0.3214920288381988
+   ],
+   "com_minus_cnn_p": 0.6555344465553444,
+   "significant": false,
+   "com_regret_ci95": [
+    3.2725819229851094,
+    4.266850191344735
+   ],
+   "cnn_regret_ci95": [
+    3.2404487155948614,
+    4.2042086074466365
+   ]
+  }
+ },
+ "com_wins": [],
+ "cnn_wins": [],
+ "gap_closed": true,
+ "positive_finding": false,
+ "statistical_compute": "CPU only; CUDA used exclusively for COM inference",
+ "negative_results_retained": true
+}
