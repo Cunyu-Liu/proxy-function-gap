@@ -65,6 +65,7 @@ def main():
     ap.add_argument("--model", default="rnafm")
     ap.add_argument("--out", required=True)
     ap.add_argument("--n-per-tier", type=int, default=6)
+    ap.add_argument("--rbps", default="", help="comma-separated RBP names; overrides head/tail selection (e.g. E5 holdout set for P0-4)")
     ap.add_argument("--seed", type=int, default=20261129)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -82,9 +83,16 @@ def main():
     for e in exps:
         by_rbp.setdefault(rbp_of(e), []).append(e)
     rbps = sorted(by_rbp, key=lambda r: freq.get(r, 0))
-    tail = [r for r in rbps if tiers.get(r) == "tail"][: args.n_per_tier]
-    head = [r for r in rbps if tiers.get(r) == "head"][-args.n_per_tier:]
-    sel_rbps = tail + head
+    if args.rbps:
+        want = [r.strip() for r in args.rbps.split(",") if r.strip()]
+        missing = [r for r in want if r not in by_rbp]
+        if missing:
+            raise ValueError(f"RBPs not in exps file: {missing}")
+        sel_rbps = want
+    else:
+        tail = [r for r in rbps if tiers.get(r) == "tail"][: args.n_per_tier]
+        head = [r for r in rbps if tiers.get(r) == "head"][-args.n_per_tier:]
+        sel_rbps = tail + head
     sel_exps = []
     for r in sel_rbps:
         cands = by_rbp[r]
