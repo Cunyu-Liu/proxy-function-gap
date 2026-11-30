@@ -1,0 +1,63 @@
+{
+ "schema_version": "1.0",
+ "analysis_id": "paper1_tie_robust_audit_v1",
+ "frozen_utc": "2026-11-30",
+ "frozen_before_any_computation": true,
+ "retrospective_readonly_audit": true,
+ "motivation": "GBA1/RAD51D (paper1_gba1_external_v1 / paper1_rad51d_external_v1) showed that a degenerate near-constant one-hot ridge predictor plus exact float ties broken by lexicographic id can fabricate a significant BoN benefit (apparent 18.45% p=0.012 -> tie-robust 4.94% p=0.539, null). This audit re-checks every existing headline significant surface for the same artifact.",
+ "scope_surfaces": {
+  "defined_tcell_r1": {"source": "paper1_rgs_multisurface_v1", "headline": "RGS 22.76% p=0.0004", "selected_arm": "frozen CNN proxy (gate trusts)"},
+  "defined_tcell_r2": {"source": "paper1_rgs_multisurface_v1", "headline": "RGS 6.82% p=0.043", "selected_arm": "frozen CNN proxy (gate trusts)"},
+  "defined_hepg2_r1": {"source": "paper1_rgs_multisurface_v1", "headline": "RGS 20.53% p=0.008", "selected_arm": "frozen CNN proxy (gate trusts)"},
+  "ogden": {"source": "paper1_rgs_multisurface_v1", "headline": "RGS 47.43% p=0.0004", "selected_arm": "frozen CNN proxy re-inferred deterministically on GPU (gate trusts)"},
+  "gse304851": {"source": "paper1_gse304851_external_benefit_v1", "headline": "6.30% p=0.0116", "selected_arm": "one-hot ridge alpha=1000 (same architecture family as the GBA1 degenerate arm; highest-risk surface)"}
+ },
+ "inputs_readonly": [
+  "paper1_rgs_multisurface_v1/protocol/run_rgs_multisurface.py (frozen runner; imported read-only for loaders/primitives)",
+  "paper1_rgs_multisurface_v1/protocol/rgs_multisurface_frozen_protocol.json + rgs_protocol_sha256.txt",
+  "paper1_rgs_multisurface_v1/results/summary.json (v1.1 frozen headline numbers)",
+  "paper1_v3_strict_h1_retry1/<ctx>/cnn_scores/castillo_*.json + data/derived/castillo_fixed_pools_v3_strict_h1_retry1/<ctx>/evaluator/labels.tsv.gz",
+  "paper1_independent_ogden_v1/derived/ogden_aav2_liver_tropism_pool.tsv.gz + training/seed_{11,23,37}/best.pt",
+  "paper1_gse304851_external_benefit_v1/run_gse304851_external.py + derived/gse304851_derived.tsv.gz + results/summary.json"
+ ],
+ "no_v1_artifact_may_be_modified": "All input artifacts are hashed before and after the audit (results/input_manifest.json, results/input_manifest_after.json); any hash change aborts the audit. Outputs go ONLY to paper1_tie_robust_audit_v1/.",
+ "reproduction_requirement": {
+  "multisurface": "Rebuild each surface frame/split/ridge/gate exactly as the frozen runner (same seeds: split=20261250+i, boot=20261260+i, surface order defined_tcell_r1,defined_tcell_r2,n50_hek293t_r1,defined_hepg2_r1,cao_pc3,gse349290,ogden; algorithm seeds 20261129-20261328; 5000 cluster-bootstrap replicates). The recomputed baseline result dict must equal the frozen summary.json surface entry EXACTLY (float equality). Ogden proxy is re-inferred with the identical deterministic CUDA path (3-seed CNN ensemble, deterministic algorithms, no TF32); exact baseline reproduction certifies score identity.",
+  "gse304851": "Rebuild one-hot ridge (float64, alpha grid [1,10,100,1000] dev-MSE selected, split salt 20261280, boot seed 20261281, 5000 position-cluster replicates, effect() formulation). Baseline proxy_minus_random / random_regret_mean / rel% / ci95 / p must equal the frozen summary EXACTLY.",
+  "on_mismatch": "STOP and diagnose; do not report tie-robust numbers as valid until baseline reproduction is exact."
+ },
+ "degeneracy_metrics": "For each surface, on dev and test, for proxy / ridge / selected arm: n rows, n unique raw scores, n unique after round-to-1e-9 and 1e-6, largest exact-tie group size, fraction of rows in exact-tie groups of size>1, minimum nonzero gap between sorted unique scores, count of adjacent unique gaps < 1e-10. Also label-side exact-tie structure at the top-decile boundary (tail_recall true_top).",
+ "tie_robust_variants": {
+  "baseline": "original frozen convention: BoN choose key (-score, id_lex, row); bootstrap ids id#rank; tail_recall stable argsort (row order).",
+  "perturb_1e-10": "PRIMARY variant 1: scores + 1e-10 * u, u = sha256('tieaudit-perturb:'+original_construct_id) first 16 hex / 2^64 - 0.5 in [-0.5,0.5). Jitter is keyed on the ORIGINAL construct id and carried through bootstrap resampling (duplicate rows keep identical jittered scores and identical labels, so residual duplicate ties cannot create artifacts). Selection then uses the frozen choose key; exact ties between distinct constructs are broken by the deterministic jitter.",
+  "perturb_1e-12": "SENSITIVITY variant: same with eps=1e-12 (GBA1 diagnosis showed 1e-12 already attenuated the artifact).",
+  "idhash": "PRIMARY variant 2: ties broken by sha256('tieaudit-idhash:'+selection_id) hex ascending, then row index; selection_id is the id actually used by the frozen selector (test id, or id#rank inside bootstrap). Independent of lexicographic id order, which can correlate with position/amino-acid and hence with labels (the GBA1 mechanism).",
+  "shared_bootstrap": "All variants share identical cluster resamples (same rng seed sequence) and identical algorithm-seed permutations; the random arm and per-replicate oracle are computed once. Paired comparison against the same random bootstrap distribution."
+ },
+ "significance_recomputation": "For each variant: full 5000-replicate cluster bootstrap of the selected-arm mean regret (multisurface) or per-seed paired effect (gse304851); percentile CI95; two-sided sign p = min(1, 2*min((#>=0+1)/(B+1), (#<=0+1)/(B+1))); relative regret reduction vs the SAME random baseline. Report delta/CI/p/significant for baseline, perturb_1e-10, perturb_1e-12, idhash.",
+ "tail_recall_gate_audit": {
+  "conventions": ["stable (frozen)", "perturb_1e-10", "idhash", "tie_neutral_expected (analytic expectation over uniform tie resolution at the top-k boundary)"],
+  "procedure": "Recompute dev top-decile recall for BOTH arms under each proxy-side tie convention (true_top keeps the frozen stable convention; label boundary ties reported separately). Recompute dev BoN regret under each convention. Re-evaluate gate_trusts = (recall_proxy > recall_ridge) AND (dev_regret_proxy < dev_regret_ridge). Report boundary tie-group sizes for proxy/ridge/labels.",
+  "gate_flip_rule": "If any tie-robust convention flips gate_trusts, additionally bootstrap the flipped selected arm under that convention (variant gateflip_<conv>) and report the test-significance consequence."
+ },
+ "decision_rules_bidirectional": {
+  "CONFIRMED_ROBUST": "baseline reproduction exact AND both primary variants (perturb_1e-10, idhash) keep CI95 upper < 0 AND p < 0.05 AND delta sign unchanged.",
+  "FRAGILE": "exactly one primary variant loses significance or changes delta sign; headline must be qualified; detailed tie-structure diagnosis required.",
+  "ARTIFACT": "both primary variants lose significance, or delta sign flips; headline significance is a tie artifact (GBA1 pattern); major finding, full mechanism diagnosis required.",
+  "NULL_CONFIRMED": "surface was non-significant at baseline and remains so (not in headline scope but recorded if encountered).",
+  "gate_verdict": "GATE_ROBUST if gate_trusts unchanged under all tie-robust conventions; GATE_SENSITIVE otherwise, with quantified test consequence."
+ },
+ "four_question_audit": {
+  "q1_failure_point": "Where can tie artifacts enter? (a) near-constant test scores of a position-cluster-split one-hot ridge (unseen-position weights ~ 0); (b) exact float ties broken by lexicographic id whose order correlates with position/aa and thus labels; (c) stable-argsort tail_recall on degenerate dev scores misleading the gate. The audit measures each entry point per surface.",
+  "q2_independence": "The audit is decision-relevant regardless of outcome: if all surfaces are robust it supplies the tie-robustness certificate the methods paper needs after the GBA1 finding; if any surface flips, the headline set changes. It does not reuse the original significance code path for its verdicts (two independent tie conventions + independent round-2/3 verifiers).",
+  "q3_mechanism": "A constant predictor carries zero ranking information; any apparent BoN benefit then comes purely from the tie-breaking key. Lexicographic hgvs/sequence ids sort by position and residue, which correlates with functional labels, fabricating significance. Deterministic score jitter destroys the exact-tie structure; sha256(id) tie-breaking removes the id-label correlation. A genuine predictor has distinct scores with gaps >> 1e-10, so both operations leave its ranking (and p-value) essentially unchanged.",
+  "q4_predictability": "Pre-registered prediction: the four frozen-CNN surfaces (T-cell r1/r2, HepG2, Ogden) have non-degenerate ensemble scores (unique count ~ n, min gap >> 1e-10) and will be CONFIRMED_ROBUST; GSE304851 uses the same one-hot-ridge-under-position-split architecture that degenerated on GBA1/RAD51D and is the surface most likely to show FRAGILE/ARTIFACT. The audit records prediction-vs-outcome per surface."
+ },
+ "verification_three_rounds": {
+  "round1": "audit_tie_robustness.py: exact baseline reproduction vs frozen summaries, degeneracy metrics, all variant bootstraps, gate audit, input-hash invariance, decision rules.",
+  "round2": "independent remote verifier (verify_tie_robust_round2.py): own split/selection/bootstrap implementation (no import of frozen runner logic), own ridge refit and own deterministic Ogden CUDA re-inference; rebuild frames from raw inputs, compare scores/ids/labels to round-1 saved frames, recompute baseline+perturb+idhash delta/CI/p independently, compare to round-1 JSON exactly; re-check input manifest hashes.",
+  "round3": "independent LOCAL verifier (macOS, scipy/OpenBLAS, small arrays only): recompute CI/p/rel% and verdicts from the saved per-replicate bootstrap arrays and per-seed regrets; recompute degeneracy metrics from saved frames; check headline arithmetic and decision-rule application; verify artifact hashes. No large matmul locally."
+ },
+ "compute_environment": "remote /root/miniconda3/envs/lucaone_cu128/bin/python; CUBLAS_WORKSPACE_CONFIG=:4096:8; PYTHONPATH=checks; real CUDA required for Ogden re-inference (CPU silent fallback aborts); statistical compute CPU numpy/scipy.",
+ "forbidden": ["modifying any v1 artifact", "tuning after seeing test", "reporting a flipped surface as still significant", "pushing to GitHub", "committing passwords/raw data/weights"]
+}
