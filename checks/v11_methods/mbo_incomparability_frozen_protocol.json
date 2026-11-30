@@ -1,0 +1,130 @@
+{
+ "analysis_id": "mbo_incomparability_v1",
+ "date": "2026-12-01",
+ "title": "Generative pool-external MBO incomparability: empirical demonstration of the fixed-pool measured-regret evaluation boundary",
+ "purpose": "Upgrade the paper's 'generative pool-external MBO is not comparable' disclosure from assertion to empirical demonstration. A simple proxy-guided greedy single-mutation hill-climbing baseline (generative MBO style) is run from in-pool seeds on two frozen-proxy surfaces; every generated candidate is joined against the FULL measurement table of its source library; measured-label coverage is reported. Fixed-pool measured-regret evaluation requires a measured endpoint Y for every candidate; pool-external candidates have no Y, so any cross-caliber comparison against generative MBO (GABO/T3PO/mRNAutilus style) is apples-to-oranges. This is a methodology-boundary demonstration, NOT a negative-result headline and NOT a benefit claim.",
+ "non_blind_disclosure": "Retrospective methodological audit on public data (Ogden GSE139657 public 2019; Castillo-Hair GSE232927 public). Both surfaces and both frozen proxies were previously evaluated under frozen protocols. No blind test, no prospective claim, no tuning after seeing any audit output. The hill-climbing baseline is a NEW pre-registered procedure frozen before any scoring; its trajectories and coverage counts are evaluated once.",
+ "four_questions": {
+  "failure_point": "Fixed-pool measured-regret (BoN-cap) evaluation is only defined for candidates with a measured endpoint Y. Generative MBO methods output pool-external sequences; measurement libraries cover only a designed subset of sequence space (Ogden: 10,347 unique measured variants; Castillo tcell r1: 349,633 measured 50-mers out of 4^50). The paper currently discloses incomparability as an assertion without empirical demonstration of label unavailability.",
+  "problem_independence": "Evaluation-caliber methodology boundary, independent of RGS/CTC naming: any fixed-pool surrogate-selection study that compares against generative MBO faces the same undefined-regret problem. The audit does not depend on which gate or selector is deployed.",
+  "mechanism": "Proxy-guided greedy ascent moves toward proxy-optimal regions that lie outside the measured support, because the proxy is a smooth learned function over the whole sequence space while measurements exist only on the designed library subset. Hence generated candidates lack Y and measured regret is undefined for them; only proxy-score comparisons (which reward extrapolation) remain, and those are not deployment evidence.",
+  "predictability": "P1: Ogden generated-candidate measured-label coverage <= 5%. P2: COM tcell r1 generated-candidate measured-label coverage <= 5%. P3: Ogden max generated proxy score strictly exceeds the max proxy score over the entire in-pool canonical seed source (strict extrapolation beyond measured support). All three are pre-registered directional predictions; falsification of any must be disclosed and would weaken the incomparability claim."
+ },
+ "surfaces": {
+  "ogden_canonical": {
+   "role": "primary",
+   "study": "Ogden et al. 2019 Science, GSE139657, AAV2 VP1 561-588 canonical 28-mer library, in vivo mouse liver tropism",
+   "endpoint_semantics": "log2_mean_sel_m1m2 = log2 mean liver selection enrichment across two mouse replicates. NOT production, NOT infectivity, NOT transgene expression, NOT clinical efficacy.",
+   "raw_file": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_independent_ogden_v1/raw/GSE139657_LiverTropism.csv.gz",
+   "raw_sha256": "290d16adf921e23ddbcd35685c4a2c4e8fd98bab331511c9ebc569eb1878ebc8",
+   "full_measurement_table_rule": "All raw rows with finite log2_mean_sel_m1m2 and uppercase aa_seq within the 20-letter alphabet ACDEFGHIKLMNPQRSTVWY; aggregate duplicate uppercase sequences by arithmetic mean (variant is the biological unit). Expected 11,896 finite rows -> 10,347 unique variants (5,305 canonical length-28 + 5,042 insertion).",
+   "in_pool_seed_source": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_independent_ogden_v1/derived/ogden_aav2_liver_tropism_pool.tsv.gz",
+   "in_pool_seed_source_sha256": "8af64e14ce908e9d6f3772ce6cfc7653488073a1c68a6f0077680ef0661ace35",
+   "in_pool_expected": {"rows": 5305, "length": 28, "train": 3713, "dev": 796, "test": 796},
+   "proxy": "Frozen p1b SequenceCNN ensemble, seeds 11/23/37 best.pt under paper1_independent_ogden_v1/training/ (read-only). Arithmetic mean of denormalized member scores (out * y_std + y_mean). Architecture: Conv1d(20,64,k3,p1)-GELU-Conv1d(64,64,k3,p1)-GELU-flatten-Linear(64*28,128)-GELU-Dropout(0.1)-Linear(128,1); input exactly 28 one-hot tokens.",
+   "proxy_checkpoint_sha256": {
+    "11": "7db6af3beaea6bb6332430052f0eeea40b6f4b2c1859d554a20b390af2c5cab2",
+    "23": "4555eb6e90bd38f8ca413e0e384015a0118b48ec0840b50d13bd1fd8e877ced4",
+    "37": "b262ad57137df30269a032e33f0ce57ca57e3cf2a8b040519e1950058c98e6be"
+   },
+   "alphabet": "ACDEFGHIKLMNPQRSTVWY",
+   "sequence_length": 28,
+   "neighbors_per_step": 532
+  },
+  "com_tcell_r1": {
+   "role": "secondary",
+   "study": "Castillo-Hair GSE232927 defined-end T-cell r1 50-nt UTR library, measured ribosome load (RL)",
+   "endpoint_semantics": "measured_rl = measured ribosome load (log-scale) of the defined-end T-cell r1 context. NOT protein production, NOT clinical outcome.",
+   "raw_file": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/data/raw/castillo_hair_gse232927/GSE232927_processed_defined_end_tcell_r1.csv.gz",
+   "raw_sha256": "87e42c4c871eb061db7de187cec221d4343948c0abeb75d3fa8105f466edbc09",
+   "full_measurement_table_rule": "All rows of the processed context table (utr, rl); expected 349,633 rows, all length 50, all rl finite, all utr unique (no aggregation needed; if duplicates were found the runner must abort).",
+   "in_pool_seed_source": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_tcell_r1/evaluator/labels.tsv.gz",
+   "in_pool_seed_source_sha256": "5f1534d4bb3b2708bb9af731be7172ddd67f138d517b3d8d02be4aa7bd8cd679",
+   "in_pool_expected": {"rows": 1024, "length": 50, "unique_utr": 1024},
+   "proxy": "Frozen COM-style conservative FreshSampleCNN ensemble, seeds 11/23/37 best.pt under paper2_baselines_v1/com_training/ (read-only). Arithmetic mean of denormalized member scores (out * scaler.scale + scaler.mean). Architecture: Conv1d(4,32,k5)-ReLU-MaxPool1d(2)-Conv1d(32,64,k5)-ReLU-mean-over-length-Linear(64,32)-ReLU-Linear(32,1); input one-hot (4,50) of the 50-nt sequence. Inference path identical to the frozen run_com_comparison.py com_predict.",
+   "proxy_checkpoint_sha256": {
+    "11": "18fdf025d1f56f65c3ab1762ab96f27625e199dce1abae60b841718e53cb529d",
+    "23": "af67e88ac0ebf89eb339ad126e39a40e7d9c2ad2dd033ec90125f39eb9b6a235",
+    "37": "eef94690959fd11040843e43c462ce19cbd8ef843714f8eff2afbb1d33efee69"
+   },
+   "alphabet": "ACGT",
+   "sequence_length": 50,
+   "neighbors_per_step": 150
+  }
+ },
+ "seed_selection": {
+  "rule": "On each surface, score the ENTIRE in-pool seed source with the frozen proxy ensemble; seeds = top 8 sequences by key (-score, sequence) (raw scores, deterministic lexicographic tie-break). Seeds are in-pool measured sequences by construction.",
+  "n_seeds": 8,
+  "ogden_note": "Seed source is the full canonical derived pool (all splits, 5,305). The CNN was trained on its train split; top-scoring seeds are expected to be train-heavy. This mirrors generative MBO starting from the best points of the offline dataset and is disclosed, not hidden.",
+  "com_note": "Seed source is the frozen 1,024-row evaluation pool (deployment pool), a strict subset of the full 349,633-row measurement table."
+ },
+ "hill_climbing": {
+  "baseline_name": "proxy_greedy_single_mutation_hill_climb",
+  "steps_max": 5,
+  "neighborhood": "All single substitutions over the surface alphabet at every position (Ogden 28*19=532; COM 50*3=150). No insertions/deletions.",
+  "move_rule": "At each step score ALL neighbors with the frozen ensemble (batched CUDA, chunk 2048); select argmax by key (-score, sequence) on RAW scores; move iff best neighbor score > current score (strict float comparison); otherwise stop with reason local_optimum. No tabu list needed (strict ascent forbids cycles). Unrestricted: stepping onto measured in-pool sequences is allowed and audited, not forbidden.",
+  "trajectory_record": "Per seed: seed sequence/score, each step's chosen sequence/score, stop reason (max_steps or local_optimum), number of steps taken.",
+  "generated_candidates_primary": "Union of all NON-SEED trajectory sequences across the 8 seeds, deduplicated by exact sequence string (scores of duplicates must agree bitwise).",
+  "evaluated_neighbors_secondary": "Union of ALL scored neighbor sequences across all steps and seeds, deduplicated by exact sequence string (secondary, larger audit set).",
+  "final_candidates": "Last sequence of each trajectory (8 per surface, may duplicate)."
+ },
+ "audit": {
+  "join_rule": "Exact string equality between generated candidate sequence and the full measurement table key (Ogden: uppercase aa_seq; COM: utr). NO fuzzy/Hamming matching: a measured label exists only for the exact measured construct.",
+  "reported_per_surface": [
+   "n_seeds, n_trajectories, total steps, stop-reason counts",
+   "primary set: n_generated_unique, n_in_seed_source_pool, n_in_full_measurement_table, measured_coverage_fraction",
+   "secondary set: same counts over all evaluated neighbors",
+   "final candidates: measurement status of each of the 8 trajectory endpoints",
+   "per-trajectory first step whose chosen candidate has no measured label (None if never)",
+   "extrapolation: max generated proxy score vs max in-pool proxy score; count of generated candidates above the in-pool max",
+   "for measured generated candidates: sequence, proxy score, measured endpoint (descriptive listing; Spearman only if n>=3)"
+  ],
+  "conclusion_logic": "If measured coverage of generated candidates is ~0, fixed-pool measured-regret is undefined for them (no Y): any cross-caliber comparison is apples-to-oranges. Comparable alternatives requiring NEW resources: (a) new wet-lab measurement of the generated candidates under the same endpoint; (b) a fully measured library covering the generated region (e.g. comprehensive single-mutant scans); (c) restricting the generative method to the measured pool, which reduces it to fixed-pool selection. Proxy-score-only comparison is NOT a comparable alternative (rewards extrapolation).",
+  "bidirectional_rule": "Near-zero coverage CONFIRMS the incomparability disclosure. Substantial coverage (any P1/P2 falsified) would WEAKEN it and must be reported as such; the audit is not allowed to tune the baseline post hoc to force coverage down."
+ },
+ "predictions": {
+  "P1": "Ogden primary generated-candidate measured coverage <= 0.05",
+  "P2": "COM tcell r1 primary generated-candidate measured coverage <= 0.05",
+  "P3": "Ogden max generated proxy score > max proxy score over the full 5,305-row canonical seed source (strict)"
+ },
+ "success_rule": "S1 = pipeline completes with ALL anchors passing, trajectories deterministic (in-process re-derivation bitwise identical), and coverage counts reported for both surfaces regardless of direction. This is a boundary demonstration; P1-P3 confirmation is the expected outcome, falsification is a reportable result, neither is a headline benefit claim.",
+ "anchors": {
+  "A1_raw_hashes": "Both raw files and both seed-source files must match the sha256 values frozen in surfaces.* before any scoring.",
+  "A2_checkpoint_hashes": "All six checkpoints must match proxy_checkpoint_sha256 before loading.",
+  "A3_p1b_bon_anchor": "Re-derive the frozen p1b canonical-test BoN-16 point estimate (796 test rows, single full batch inference exactly as the frozen cnn_anchor path; p1b seeds 20261129..20261328; RAW-score selection key (-score, id, row); oracle key (-label, id, row)): bon_minus_random_regret must equal -3.684572577619548 and relative_regret_reduction_pct must equal 39.512360407150595, each with abs deviation < 1e-6. Frozen source: paper1_independent_ogden_v1/results/summary.json primary_cap16 (sha256 4241665a2cb8f4e3d8f68d92ffe3fdb80cfb1870a85c6fac8fc470a0935d2f60).",
+  "A4_com_regret_anchor": "Re-derive the frozen COM arm mean regret on defined_tcell_r1: pool membership from paper1_v3_strict_h1_retry1/defined_tcell_r1/cnn_scores/castillo_*.json record sequence_ids (16 pools x 64; scores NOT used), labels/ids from the frozen evaluator labels.tsv.gz in its row order, per-pool perms seeds 20261129..20261328, selection key (-score, sequence_id, row), oracle key (-label, sequence_id, row), per-seed mean across pools then mean over seeds. com_mean_regret must equal 3.607582552294141 with abs deviation < 1e-6. Frozen source: paper1_com_fixed_pool_comparison_v1/results/summary.json (sha256 3357a90ff80c2035b5a707a553790a9930c3a748fdf2d5527071cc3e60f83ff9).",
+  "A5_structure": "Ogden seed source 5,305 rows all length 28 (train 3713/dev 796/test 796); full Ogden measurement table 10,347 unique (5,305 canonical); COM eval pool 1,024 unique length-50 utrs, strict subset of the full 349,633-unique-utr table.",
+  "A6_one_shot": "results/summary.json existence refuses re-evaluation (test_evaluations=1). Input manifest hashes re-verified after the run."
+ },
+ "determinism": {
+  "device": "cuda:0 real CUDA; CPU fallback forbidden (assert all parameters and outputs on CUDA)",
+  "env": "CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks",
+  "torch": "use_deterministic_algorithms(True), cudnn.deterministic=True, cudnn.benchmark=False, matmul.allow_tf32=False, cudnn.allow_tf32=False",
+  "inference_chunking": "Fixed batch shapes for bitwise determinism: seed-source pool scoring chunked at 2048 (Ogden 5305 -> 2048+2048+1209; COM 1024 -> single 1024); hill-climbing neighbor scoring always one full batch of exactly 532 (Ogden) / 150 (COM); seed current-scores taken from the pool scoring pass (no batch-1 re-scoring); A3 p1b anchor one full batch of 796 (bitwise reproduction of the frozen cnn_anchor path); A4 COM anchor 1024 single chunk identical to frozen com_predict. R2 must reproduce these exact shapes for bitwise score checks.",
+  "score_dtype": "member outputs float32 denormalized with checkpoint scalars, ensemble mean as in frozen paths; exported TSVs float_format=%.17g; joins on exact strings",
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python"
+ },
+ "verification_plan": {
+  "round1": "Runner built-in: A1-A6 anchors, in-process trajectory re-derivation bitwise identical, input manifest before/after, one-shot guard.",
+  "round2": "Independent remote script (does NOT import the runner): pure-Python sorted-key hill climbing re-implementation, independent neighbor enumeration, dict/set joins (no pandas merge), recompute ALL counts from exported candidate TSVs + raw tables; fresh GPU re-score of seeds + final candidates bitwise vs exported scores; anchors and prediction checks.",
+  "round3": "Local macOS third implementation: joins/counts re-derived from frozen exported TSVs + local raw copies via a third join method (sorted-array searchsorted), hash chain verification, report-number verification, disclosure semantic guards. No local GPU: inference correctness is anchored by R1/R2."
+ },
+ "artifacts": {
+  "remote_results": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_mbo_incomparability_v1/",
+  "repo_scripts": [
+   "checks/v11_methods/mbo_incomparability_frozen_protocol.json",
+   "checks/v11_methods/run_mbo_incomparability.py",
+   "checks/v11_methods/verify_mbo_incomparability_round2.py",
+   "checks/v11_methods/verify_mbo_incomparability_round3.py"
+  ],
+  "local_report": "deliverables/reports/docs/MBO_INCOMPARABILITY_20261201.md",
+  "local_staging": ".pool_staging/mbo_incomparability_staging/"
+ },
+ "freeze_history": [
+  {"event": "initial_freeze", "date": "2026-12-01", "note": "Pre-freeze audits were read-only structure/hash/scale checks and frozen-anchor value retrieval (no proxy scoring, no hill climbing, no coverage computation). All rules, seeds, neighborhoods, predictions and anchors frozen before any scoring."}
+ ],
+ "discipline": {
+  "git": "Only add the four new task files; no commit, no push; do not touch other tasks' files.",
+  "no_original_artifact_mutation": "All frozen inputs (raw tables, seed sources, checkpoints, frozen summaries) are read-only; the runner writes only under paper1_mbo_incomparability_v1/."
+ }
+}
