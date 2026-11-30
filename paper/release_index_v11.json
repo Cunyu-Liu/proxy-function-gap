@@ -1,6 +1,6 @@
 {
  "release": "paper1_v11_plus_rgs_methods_v1",
- "built_utc": "2026-11-29T22:03:31Z",
+ "built_utc": "2026-11-30T07:44:47Z",
  "status": "DRAFT_NOT_SUBMITTED",
  "three_round_hash_consistency": "PASS",
  "artifacts": [
@@ -166,13 +166,13 @@
   },
   {
    "local_path": "paper/PAPER1_RGS_METHODS_V1_20261130.md",
-   "sha256": "dee1cde7979778754ea8a9d41f1bec674a2dfc429210131962078cd13aefd722",
-   "bytes": 19624
+   "sha256": "fd08a8cc1a96eda7c308098e339275eac68c1a817acd5f581666984dbda2927a",
+   "bytes": 24169
   },
   {
    "local_path": "paper/PAPER1_RGS_METHODS_V1_20261130.pdf",
-   "sha256": "df4ec2d4e0d923b0df836e2da55bf9112e41460a987edc44a9f03a1dbae91553",
-   "bytes": 81142
+   "sha256": "a33fcea00db837d043f6f60a28b07e24feab898d76decda9848e2093392009f0",
+   "bytes": 92240
   },
   {
    "local_path": "figures/v12/Figure1_rgs_multisurface.png",
@@ -223,6 +223,21 @@
    "local_path": "figures/v12/methods_round3_checks.json",
    "sha256": "bae02a23b7e558b2bc66168ec0a28928886ef22c51a590cc69e0033f18286111",
    "bytes": 866
+  },
+  {
+   "local_path": "figures/v11/ctc_summary.json",
+   "sha256": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+   "bytes": 2261
+  },
+  {
+   "local_path": "figures/v11/gate_baselines_summary.json",
+   "sha256": "ba935cccb3e73f586c92c8ce70d44ae094558cc6d0f1e534e65c00639a8c2558",
+   "bytes": 2875
+  },
+  {
+   "local_path": "figures/v11/gse304851_summary.json",
+   "sha256": "057fcbbddef12c6334fdcfff8852b0d3e5d2621cf8f78fc66170d1f7dc251740",
+   "bytes": 574
   }
  ],
  "remote_evidence_bundles": [
