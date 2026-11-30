@@ -146,7 +146,11 @@ The shared root cause is the mechanism of R1: when the frozen representation is 
 
 ### R4. Secondary bed: the accepted strict3train benchmark matrix (accepted)
 
-Under the repaired contract, all 12 prespecified BCE-minus-kNN effects were positive with 95% CIs excluding zero (10,000 within-experiment paired window resamples; finite-sample-corrected p = 0.00019998, the minimum attainable). Tail pooled ΔAUROC/ΔAUPRC: neg1c +0.031365/+0.043649; neg2 +0.024114/+0.034854 (Table 2). The descriptive low-homology slice (d_hom<0.60) agreed in direction (neg1c ΔAUROC +0.044580; neg2 +0.038785). A post-hoc supplementary three-seed paired window bootstrap (10,000 resamples, scores averaged across seeds before metric computation) confirms the AUROC effect with tight intervals: neg1c +0.0472 [0.0467, 0.0476], neg2 +0.0421 [0.0416, 0.0427], two-sided p=0.0002 (146 experiments); AUPRC is reported as observed only (+0.088/+0.073) because the slice changes the class prior. This supplement does not upgrade the prespecified descriptive label of the slice. Cross-encoder replication on RiNALMo confirmed 12/12 positive effects with smaller tail margins (neg1c +0.0207/+0.0322; neg2 +0.0196/+0.0297). These comparisons bound the claim to the two specified baselines; they do not rank fine-tuning or other model families, and — per R1 — a closed-set advantage is silent about whether the learned mapping is functional.
+Under the repaired contract, all 12 prespecified BCE-minus-kNN effects were positive with 95% CIs excluding zero (10,000 within-experiment paired window resamples; finite-sample-corrected p = 0.00019998, the minimum attainable). Tail pooled ΔAUROC/ΔAUPRC: neg1c +0.031365/+0.043649; neg2 +0.024114/+0.034854 (Table 2). The descriptive low-homology slice (d_hom<0.60) agreed in direction (neg1c ΔAUROC +0.044580; neg2 +0.038785). A post-hoc supplementary three-seed paired window bootstrap (10,000 resamples, scores averaged across seeds before metric computation) confirms the AUROC effect with tight intervals: neg1c +0.0472 [0.0467, 0.0476], neg2 +0.0421 [0.0416, 0.0427], two-sided p=0.0002 (146 experiments); AUPRC is reported as observed only (+0.088/+0.073) because the slice changes the class prior. This supplement does not upgrade the prespecified descriptive label of the slice. Cross-encoder replication on RiNALMo confirmed 12/12 positive effects with smaller tail margins (neg1c +0.0207/+0.0322; neg2 +0.0196/+0.0297; Fig. 6). These comparisons bound the claim to the two specified baselines; they do not rank fine-tuning or other model families, and — per R1 — a closed-set advantage is silent about whether the learned mapping is functional.
+
+![Figure 6](../figures/Fig15_cross_backbone_tail_20261130.png)
+
+**Figure 6 | Cross-backbone replication of the tail advantage.** Tail BCE-minus-kNN differences with percentile 95% CIs (10,000 within-experiment paired window resamples, three seeds) for RNA-FM and RiNALMo on both negative tracks. The advantage persists across encoders and is smaller for RiNALMo; per R1, a closed-set advantage is silent about whether the mapping is functional.
 
 **Table 2. Strict3train main-set paired bootstrap effects (BCE minus cluster-deduplicated cosine kNN).**
 
@@ -206,6 +210,7 @@ python3 code_rareseq/p0_4_linkage.py --report <p0_report.json> --holdout <holdou
 python3 figures/make_ma_selection_figure.py  # Fig. 3 M-A validation selection landscape
 python3 figures/make_ma_selected_figure.py   # Fig. 4 selected M-A verdict (main vs shuffled)
 python3 figures/make_ldam_figure.py          # Fig. 5 LDAM verdict (three margins)
+python3 figures/make_cross_backbone_figure.py # Fig. 6 cross-backbone tail effects
 ```
 
 **Accepted run ledger.** Aggregate runs identify the exact evidence packages; legacy runs are not reaccepted.
