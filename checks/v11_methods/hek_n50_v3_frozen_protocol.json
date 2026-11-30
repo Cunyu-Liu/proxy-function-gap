@@ -1,0 +1,120 @@
+{
+ "analysis_id": "paper1_hek_n50_v3",
+ "title": "HEK N50 surface repair by full-library expansion (GSE232927 N50 r1), pre-registered v3",
+ "date_frozen": "2026-11-30",
+ "surface": "n50_hek293t_r1_full",
+ "predecessor": "paper1_hek_n50_v2 (null_boundary; cnn_trainonly single-arm 10.54% p=0.044 primary only; gate mis-selection)",
+ "evidence_boundary": "expanded_data_repair_on_previously_inspected_surface_family; the 65536 test/dev constructs beyond the original 1024 have never been scored or evaluated in any prior experiment; library-level structure (row count, columns, file hash) was audited before freeze, but no v3 label statistics or scores were inspected before this protocol was frozen; not a fully naive library-level blind test",
+ "design_information_sources": [
+  "deliverables/reports/docs/HEK_N50_V2_20261130.md (published v2 summary and train/dev diagnostics)",
+  "paper1_hek_n50_v2/results/summary.json",
+  "structural audit of raw file (row count 2238030, columns, sha256) and pool_manifest.json of castillo_fixed_pools_v3_strict_h1_retry1",
+  "source code of build_castillo_context (selection policy) and FreshSampleCNN (proxy architecture)"
+ ],
+ "four_questions": {
+  "specific_failure_point": "v2 surface has only 1024 constructs and 4 test pools of 64; primary 4-cluster bootstrap CI width ~1.77 regret units (~28% of random regret) cannot reliably detect the ~10% effect seen in the cnn single arm; dev n=256 noise (CI ~3.4 units) exceeds between-arm gaps (~0.09-0.18 units), causing documented gate mis-selection",
+  "worth_studying_without_method": "yes: does a 64x data expansion turn a low-SNR MRL surface into one where train-only models and dev-calibrated gating yield detectable, deployable gains; sample-size dependence of RGS dev calibration is a general methodological question",
+  "mechanism": "statistical power: SE of a pool-mean regret estimate scales as 1/sqrt(pool_size); expanding pool_size 64->4096 shrinks between-pool variance of arm means ~64x and dev ranking noise ~64x in variance; if the weak learnable signal (rho~0.15-0.2) is real, fixed models trained on 32768 constructs should estimate it more stably and the same frozen gate should select and confirm it",
+  "novel_predictions": [
+   "P1: primary cluster-bootstrap CI95 width of rgs_v3 minus random <= 0.442 regret units (<= 1/4 of v2 width 1.767)",
+   "P2: cnn_trainonly dev Spearman >= 0.15 (v2 dev rho 0.164 retained or improved with 64x data)",
+   "P3: gate selects cnn_trainonly or ensemble_fallback (the two arms that were best on v2 test); descriptive prediction, not a success rule",
+   "P4: if the v2 cnn primary-bootstrap signal was real, rgs_v3 relative regret reduction > 0 with primary p < 0.05 (equivalent to the success rule below)"
+  ]
+ },
+ "data": {
+  "raw_file": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/data/raw/castillo_hair_gse232927/GSE232927_processed_random_end_hek293t_N50_r1.csv.gz",
+  "raw_file_sha256_expected": "3751fd12d8a6b8eca0df973a001761cb461f4bc4a63664ab56de07ebb177c332",
+  "raw_file_rows_expected": 2238030,
+  "label_column": "rl",
+  "label_policy": "identical to v1/v2 build_castillo_context: keep rows with len(UTR)==50, ACGT only, nonempty finite rl; aggregate duplicates by median (audit reports all rows unique); NO read-count filter (no new degrees of freedom)",
+  "sequence_id": "castillo_ + sha256(UTR)",
+  "sample_role_exclusion_files": [
+   "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/data/derived/gate0_fresh_proxy_v1/build_a/learner/train.tsv.gz",
+   "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/data/derived/gate0_fresh_proxy_v1/build_a/learner/dev.tsv.gz",
+   "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/data/derived/gate0_fresh_proxy_v1/build_a/learner/calibration.tsv.gz"
+  ],
+  "exclusion_policy": "strict_h1 identical to v1/v2: exclude exact matches and Hamming-1 neighbours of sample-role sequences (half-index method); greedy Hamming-1 exclusion within the selected set",
+  "selection_policy": "hash-order uniform sample identical to build_castillo_context: keep the candidate_limit sequences with smallest int(sha256('n50_hek293t_r1|'+seq)) among eligible sequences, sort by hexdigest, greedy h1 exclusion, take first pool_count*pool_size",
+  "candidate_limit_multiplier": 20,
+  "pool_count": 16,
+  "pool_size": 4096,
+  "total_constructs": 65536,
+  "pool_id_format": "castillo_n50_hek293t_r1_{index:03d}",
+  "pool_structure_rationale": "keep the original 16-pool structure and pool ids so the sha256 split assigns the same pools to train/dev/test as v1/v2; power gain comes from pool_size 64->4096 (64x), not from changing the cluster definition",
+  "prefix_superset_audit": "the ordered v2 selected list (1024 sequences in pool order) must equal the first 1024 rows of the v3 selected list (hash-order prefix stability); per-pool check: v2 pool i member set == v3 global rows [64*i, 64*i+64) member set; assert ordered list equality and measured_rl agreement <=1e-9"
+ },
+ "split": {
+  "seed": 20261252,
+  "method": "sort pool ids by sha256(f'{seed}:{pool_id}').hexdigest(); first 8 train, next 4 dev, last 4 test",
+  "train_pools_expected": ["castillo_n50_hek293t_r1_000", "castillo_n50_hek293t_r1_002", "castillo_n50_hek293t_r1_003", "castillo_n50_hek293t_r1_004", "castillo_n50_hek293t_r1_006", "castillo_n50_hek293t_r1_009", "castillo_n50_hek293t_r1_011", "castillo_n50_hek293t_r1_013"],
+  "dev_pools_expected": ["castillo_n50_hek293t_r1_007", "castillo_n50_hek293t_r1_008", "castillo_n50_hek293t_r1_010", "castillo_n50_hek293t_r1_012"],
+  "test_pools_expected": ["castillo_n50_hek293t_r1_001", "castillo_n50_hek293t_r1_005", "castillo_n50_hek293t_r1_014", "castillo_n50_hek293t_r1_015"],
+  "note": "expected pool lists copied from v1/v2 frozen split (same pool ids and seed); runtime asserts recomputation matches"
+ },
+ "frozen_proxy": {
+  "members": [
+   {"seed": 11, "checkpoint": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_11/best.pt", "sha256": "77b0539b72e5dfd5b893749107d9f24b03df04a6353badfd09ec0a313f2a9212"},
+   {"seed": 23, "checkpoint": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_23/best.pt", "sha256": "e92a9cf2815f8023fb9ec6617f1d680b223f47b767c564e71224997edec734b7"},
+   {"seed": 37, "checkpoint": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_37/best.pt", "sha256": "0a6647c4a6661e627555ffd0a055e59ab7b1d1eb7abb81bc2677774173cc55a6"}
+  ],
+  "architecture": "proxy_function_gap.trainer.model.FreshSampleCNN imported from repo src (Conv1d(4,32,k5)-ReLU-MaxPool1d(2)-Conv1d(32,64,k5)-ReLU-global mean pool-Linear(64,32)-ReLU-Linear(32,1)); one-hot ACGT->0..3 float32 (4,50); per-member inverse scaler values*scale+mean; proxy_mean = mean of 3 members",
+  "inference": {"batch_size": 1024, "dtype": "float32", "deterministic": true, "true_cuda_required": true, "no_retraining": true},
+  "identity_audit": "re-score the original 1024 v2 sequences and compare proxy_mean to stored paper1_v3_strict_h1_retry1/n50_hek293t_r1/cnn_scores/castillo_*.json; require max abs diff <= 1e-4 (float32 kernel tolerance), report actual max/mean diff; abort if exceeded"
+ },
+ "arms": {
+  "random": "uniform random proposal, BoN-1 baseline",
+  "blind_proxy": "frozen proxy_mean, no calibration",
+  "onehot_ridge": "200-dim positional one-hot ridge, alpha in {1,10,100,1000,10000} chosen by cluster-level LOO-CV on the 8 train pools (v2 corrected method), refit on all train",
+  "kmer_ridge": "259-dim k-mer features identical to diagnose2_hek_n50.py (4-mer counts normalized by 47, GC, has-ATG, longest poly-U/50), alpha by cluster-level LOO-CV; included as gate candidate because v2 excluded it only at n=512; if it still fails to generalize it remains a negative control arm",
+  "cnn_trainonly": "SmallCNN identical to v2: Conv1d(4,32,k5,pad2)-GELU-Conv1d(32,32,k3,pad1)-GELU-global mean pool-Linear(32,1); Adam lr=1e-3 wd=1e-4, batch 64, <=200 epochs, patience 20, min_delta 1e-5; seeds (11,23,37); labels standardized with train-fit mean/std; internal validation = last 2 of the 8 train pools sorted by sha256(f'{20261259}:{pool}'); mean of 3 members; NO architecture or hyperparameter changes vs v2 (data expansion is the only intervention)",
+  "ensemble_fallback": "0.5*z(onehot_ridge)+0.5*z(cnn_trainonly), z-stats from train only, weights fixed not tuned",
+  "rgs_v3": "deployed arm = gate-selected candidate",
+  "ceiling_cnn_trainplusdev": "non-deployable probe: same SmallCNN trained on train+dev (12 pools, 49152 constructs), internal validation = last 2 of those 12 pools by sha256(20261259:pool); answers whether even more same-distribution data helps; never participates in the gate"
+ },
+ "gate": {
+  "candidates": ["blind_proxy", "onehot_ridge", "kmer_ridge", "cnn_trainonly", "ensemble_fallback"],
+  "rule": "argmin of dev BoN-16 mean regret over 200 algorithm seeds; exact-tie preference order [ensemble_fallback, onehot_ridge, cnn_trainonly, kmer_ridge, blind_proxy] (tolerance 1e-12)",
+  "dev_budget": 16,
+  "algorithm_seeds": "range(20261129, 20261329) (200 seeds, identical to v1/v2)",
+  "freeze": "gate_audit.json written before any test scoring; v1 trust rule (tail recall AND regret vs onehot) recomputed for comparison only"
+ },
+ "evaluation": {
+  "test_budget_primary": 16,
+  "test_evaluation_count": 1,
+  "no_tuning_after_test": true,
+  "primary_inference": {"unit": "pool cluster bootstrap over the 4 test pools", "replicates": 5000, "seed": 20261262, "ci": "percentile 2.5/97.5", "p": "two-sided sign p with +1 correction"},
+  "secondary_inference": {"unit": "construct bootstrap", "replicates": 5000, "seed": 20261272, "precondition": "pool exchangeability re-checked at runtime via Kruskal-Wallis on train+dev labels"},
+  "significance": "CI95 excludes 0 AND p < 0.05",
+  "contrasts": ["each arm minus random", "rgs_v3 minus blind_proxy", "ensemble_fallback minus onehot_ridge", "cnn_trainonly minus onehot_ridge"],
+  "descriptive": ["tie-aware top-decile recall ceiling on test", "budget sweep B in {1,4,16,64}: rgs_v3 BoN-B vs oracle-B relative to random BoN-1", "per-arm dev/test Spearman and tail recall"]
+ },
+ "success_failure_rules": {
+  "success_repair": "rgs_v3 minus random primary contrast significant AND delta < 0",
+  "partial_assumption_dependent": "only secondary contrast significant AND delta < 0; reported as exchangeability-dependent, NOT headline",
+  "null_boundary": "neither significant; retain mechanism evidence (proxy drift, signal strength, power) as boundary result, NOT headline",
+  "bidirectional": "rules applied exactly as written in both directions; a significant single arm that is NOT the gate-selected arm does not count as repair success (v2 discipline)",
+  "prediction_scoring": "P1-P4 evaluated against realized numbers and recorded in summary regardless of verdict"
+ },
+ "verification_plan": {
+  "round1": "main run: protocol hash assertion, raw file hash assertion, prefix-superset audit, proxy identity audit, split assertion, gate frozen before test",
+  "round2": "independent implementation: rebuild surface selection via pandas sha256+nsmallest (no heap), split via (hexdigest,pool) tuple sort + groupby, ridge via augmented np.linalg.lstsq float64, BoN via np.lexsort, tail recall via independent argsort; bootstrap seeds 20261263 (cluster) / 20261273 (construct); require per-seed regret diffs == 0 and significance verdicts identical",
+  "round3": "independent path: CNN/ceiling re-inference from saved state_dict on GPU (require bitwise equal), one-hot/ensemble recomputed from saved weights, proxy re-score of original 1024 at batch 256 (tolerance 1e-4), tie ceiling via value_counts, oracle-B via vectorized max; bootstrap seed 20261264; significance verdicts identical"
+ },
+ "environment": {
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python",
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "PYTHONPATH": "checks",
+  "torch_deterministic": true,
+  "tf32": false,
+  "true_cuda_required": true,
+  "cpu_fallback_forbidden": true,
+  "statistics_on_cpu": true
+ },
+ "outputs": {
+  "script": "checks/v11_methods/run_hek_n50_v3.py",
+  "results_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v3",
+  "report_local": "deliverables/reports/docs/HEK_N50_V3_20261130.md",
+  "no_modification_of_v1_v2": true
+ }
+}
