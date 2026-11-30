@@ -1,0 +1,85 @@
+{
+ "analysis_id": "paper1_ctc_gate_v1",
+ "alpha": 0.1,
+ "rows": [
+  {
+   "surface": "defined_tcell_r1",
+   "t_primary": 195,
+   "t_fallback": 233,
+   "k_dev": 26,
+   "ctc_trusts": true,
+   "ctc_minus_random": -1.2306256737618495,
+   "blind_minus_random": -1.2306256737618495,
+   "ridge_minus_random": -0.5882671802471561,
+   "ctc_equals_rgs": true
+  },
+  {
+   "surface": "defined_tcell_r2",
+   "t_primary": 210,
+   "t_fallback": 250,
+   "k_dev": 26,
+   "ctc_trusts": true,
+   "ctc_minus_random": -0.44093082558556856,
+   "blind_minus_random": -0.44093082558556856,
+   "ridge_minus_random": 0.2010765400694866,
+   "ctc_equals_rgs": true
+  },
+  {
+   "surface": "n50_hek293t_r1",
+   "t_primary": 247,
+   "t_fallback": 243,
+   "k_dev": 26,
+   "ctc_trusts": false,
+   "ctc_minus_random": -1.2227854519370214,
+   "blind_minus_random": -0.15769487110868244,
+   "ridge_minus_random": -1.2227854519370214,
+   "ctc_equals_rgs": false
+  },
+  {
+   "surface": "defined_hepg2_r1",
+   "t_primary": 222,
+   "t_fallback": 241,
+   "k_dev": 26,
+   "ctc_trusts": true,
+   "ctc_minus_random": -0.9059038701943521,
+   "blind_minus_random": -0.9059038701943521,
+   "ridge_minus_random": 0.6348188382485997,
+   "ctc_equals_rgs": true
+  },
+  {
+   "surface": "cao_pc3",
+   "t_primary": 2784,
+   "t_fallback": 2740,
+   "k_dev": 356,
+   "ctc_trusts": false,
+   "ctc_minus_random": -0.3571015505033073,
+   "blind_minus_random": -0.19582468811175635,
+   "ridge_minus_random": -0.3571015505033073,
+   "ctc_equals_rgs": false
+  },
+  {
+   "surface": "gse349290",
+   "t_primary": 374,
+   "t_fallback": 358,
+   "k_dev": 41,
+   "ctc_trusts": false,
+   "ctc_minus_random": 0.014112873336082764,
+   "blind_minus_random": -0.10161018886261847,
+   "ridge_minus_random": 0.014112873336082764,
+   "ctc_equals_rgs": true
+  },
+  {
+   "surface": "ogden",
+   "t_primary": 210,
+   "t_fallback": 347,
+   "k_dev": 85,
+   "ctc_trusts": true,
+   "ctc_minus_random": -4.72369451311663,
+   "blind_minus_random": -4.72369451311663,
+   "ridge_minus_random": -3.44130078615478,
+   "ctc_equals_rgs": true
+  }
+ ],
+ "ctc_trusts_count": 4,
+ "theorem": "under exchangeability, conformal top-t coverage of the true elite holds with prob >= 1-alpha; opportunity loss of a certified selector bounded by alpha*(oracle-min)"
+}
