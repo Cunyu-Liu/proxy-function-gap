@@ -1,0 +1,147 @@
+{
+ "schema_version": "1.0",
+ "analysis_id": "paper1_ogden_insertion_v2",
+ "frozen_utc": "2026-12-01",
+ "frozen_before_any_arm_scoring_gate_or_test": true,
+ "freeze_history": [
+  {"utc": "2026-12-01", "event": "initial freeze", "sha256": "2a8170ff775e17c4bd7ee8218ab4f803844019924fbbdb36c09529b84cf38a40"},
+  {"utc": "2026-12-01", "event": "PRE-COMPUTATION audit correction (no arm scores, gate statistics, or test regret had been computed; prepare aborted at the split anchor assertion). The initial numeric anchors expected_insertion_test_rows=928/components=856 were derived from a pre-freeze local audit that accidentally used test-first tie-breaking, inconsistent with the protocol's own allocation text 'ties broken train<dev<test' (train-first). The runner correctly implements train-first; the anchors are corrected to 963 rows / 868 components (and canonical-test 589, length-29 test ~353) to match the protocol text. Allocation rule, salt, targets, tolerance, arms, gate, and success rules are UNCHANGED. Re-frozen before any scoring.", "superseded_sha256": "2a8170ff775e17c4bd7ee8218ab4f803844019924fbbdb36c09529b84cf38a40", "authoritative_current_hash": "protocol_sha256.txt"}
+ ],
+ "retrospective": true,
+ "non_blind_disclosure": "The Ogden GSE139657 library is public (2019) and its canonical subset was evaluated under the frozen p1b protocol and RGS v3.1. The insertion subset was previously characterized only descriptively (v1 sensitivity, underpowered test n=27 / 14 insertions). This v2 is a NEW pre-registered powered evaluation of the insertion subset with a length-agnostic proxy and a balanced cluster split; design choices are frozen a priori, test is evaluated once, no tuning after seeing test. NOT a blind test, NOT prospective.",
+ "endpoint_semantics": "log2_mean_sel_m1m2: in vivo mouse liver tropism selection (Ogden et al. 2019, AAV2 VP1 positions 561-588). NOT AAV production, NOT infectivity, NOT transgene expression, NOT clinical efficacy. Regret computed only within this endpoint.",
+ "four_questions": {
+  "failure_point": "The frozen fixed-window SequenceCNN (p1b) requires exactly 28 one-hot tokens; insertion variants have length 29-36 and are structurally unscoreable (input shape mismatch). The v1 sensitivity used a padded-to-36 position-additive one-hot ridge with a greedy row-fill component split; the giant canonical Hamming component (1921 rows) straddled the train/dev boundary in hash order and was dumped wholly into train, overshooting train to 8768 and starving test to 27 rows (14 insertions) -> underpowered, no inferential value. Both the length-dependent representation and the overshooting split are measured failure points.",
+  "problem_independence": "AAV capsid insertion design is a real engineering task (insertions in the VP1 561-588 loop modulate tropism / receptor engagement / immune escape; the Ogden library deliberately includes 1-8 residue insertions). Whether a cheap proxy can rank insertion designs under equal budget is a deployment question independent of the RGS method name.",
+  "mechanism": "A length-agnostic full-sequence k-mer composition ridge (k-mer counts normalized by (L-k+1), so any length maps to the same feature space) can score insertion variants uniformly and transfers composition->endpoint signal from canonical-length training rows. A naive padded position-additive one-hot ridge (v1 representation) misaligns backbone positions after the insertion site and is expected to rank insertions worse. The degeneracy-aware gate should prefer the length-agnostic arm.",
+  "predictability": "P1: equal-budget benefit should be larger at insertion sites with higher local conservation (conserved backbone positions impose a more uniform/predictable insertion effect, so the proxy ranks better there). Conservation is measured label-free from the canonical pool per-position amino-acid Shannon entropy. Secondary diagnostic, permutation p, power-limited disclosure."
+ },
+ "source": {
+  "study": "Ogden et al. 2019 Science, GSE139657",
+  "raw_file": "paper1_independent_ogden_v1/raw/GSE139657_LiverTropism.csv.gz",
+  "raw_sha256": "290d16adf921e23ddbcd35685c4a2c4e8fd98bab331511c9ebc569eb1878ebc8",
+  "read_only": true,
+  "inclusion": "Finite log2_mean_sel_m1m2; uppercased aa_seq over the 20-letter alphabet ACDEFGHIKLMNPQRSTVWY; aggregate duplicate uppercased sequences by arithmetic mean endpoint (variant is the biological unit). Insertion variants are exactly the rows whose source aa_seq carries (length-28) lowercase residues marking inserted amino acids (audited: all 5519 non-28 rows have exactly length-28 lowercase residues; all 6377 length-28 rows have none).",
+  "pool_audit": {
+   "raw_rows": 11897, "nonfinite_excluded": 1, "invalid_alphabet_excluded": 0,
+   "finite_valid_rows": 11896, "unique_variants": 10347,
+   "canonical_unique": 5305, "insertion_unique": 5042,
+   "length_distribution_unique": {"28": 5305, "29": 1850, "30": 1692, "31": 889, "32": 411, "33": 118, "34": 63, "35": 11, "36": 8},
+   "insertion_endpoint": {"mean": -4.6967, "std": 1.1274, "min": -6.9674, "max": 4.0976},
+   "canonical_endpoint": {"mean": -3.9386, "std": 2.3925}
+  }
+ },
+ "split": {
+  "unit": "Connected components under Hamming distance <= 1 (equal length only) on the FULL unique pool (canonical + insertion), identical isolation semantics to v1/p1b.",
+  "n_components": 7905,
+  "giant_component_size": 1921,
+  "giant_component_rule": "The giant component (all canonical 28-mers) is assigned to train a priori (same convention as p1b).",
+  "allocation": "Remaining components sorted by sha256('ogden-ins-v2-20261201:' + min(sequence in component)) hexdigest; each component assigned whole to the split with the largest remaining row deficit (target - current); ties broken train<dev<test. This is the pre-registered fix for the v1 greedy row-fill overshoot.",
+  "salt": "ogden-ins-v2-20261201",
+  "target_fractions": {"train": 0.70, "dev": 0.15, "test": 0.15},
+  "target_rows": {"train": 7243, "dev": 1552, "test": 1552},
+  "balance_tolerance_rows": 46,
+  "balance_assertion": "abs(split_rows - target_rows) <= 46 for every split (46 = largest non-giant component size).",
+  "expected_insertion_test_rows": 963,
+  "expected_insertion_test_components": 868,
+  "cross_isolation_assertion": "No dev or test variant shares a Hamming<=1 wildcard pattern with any train variant (asserted 0 violations at preparation).",
+  "label_free_pre_freeze_audit": "Only structural audit, endpoint marginal distributions, and the label-free hash split balance were inspected before freezing; no arm scores, no dev gate statistics, no test regret were computed.",
+  "test_labels_used_for_model_or_pool_tuning": false,
+  "result_driven_reconfiguration_allowed": false
+ },
+ "arms": {
+  "primary_kmer_ridge": {
+   "name": "kmer_ridge",
+   "representation": "Length-agnostic full-sequence k-mer composition: for each k, count all overlapping k-mers over the 20-letter alphabet and divide by (L-k+1) -> composition fraction (any length maps to the same simplex). No intercept.",
+   "k_grid": [2, 3],
+   "feature_dim": {"2": 400, "3": 8000},
+   "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+   "hyperparameter_selection": "Joint (k, alpha) selected by MSE on a train-INTERNAL sub-split (80/20 of train components, sorted by sha256('ogden-ins-v2-sub:' + min(sequence in component))); refit on full train. dev/test never touched.",
+   "sub_split_salt": "ogden-ins-v2-sub",
+   "training_rows": "train split (canonical + insertion, 7243 rows)",
+   "solver": "Closed-form ridge w = solve(X^T X + alpha I, X^T y); float64."
+  },
+  "fallback_padded_onehot": {
+   "name": "padded_onehot",
+   "representation": "Length-DEPENDENT position-additive one-hot padded to MAXLEN=36 (720 features): position p one-hot of residue p if p<L else zero. The v1 sensitivity representation; misaligns backbone positions after the insertion site.",
+   "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+   "hyperparameter_selection": "alpha selected on the SAME train-internal sub-split (MSE); refit on full train. (v1 selected alpha on dev -- a leakage deviation fixed here.)",
+   "training_rows": "train split (7243 rows)",
+   "solver": "Closed-form ridge, no intercept, float64."
+  },
+  "random_n": "First row of each frozen PCG64 permutation.",
+  "rgs": "Gate-selected arm (see gate)."
+ },
+ "cnn_scoreable_subset_control": {
+  "role": "Reference for the subset the fixed-window proxy CAN score (canonical 28-mers); demonstrates the failure point on insertions.",
+  "model": "Frozen p1b SequenceCNN ensemble (seeds 11/23/37 best.pt, read-only checkpoints under paper1_independent_ogden_v1/training/), arithmetic mean of denormalized scores.",
+  "evaluation_pool": "p1b FROZEN canonical test split (796 variants, 778 components) -- guaranteed unseen by the CNN. NOT re-evaluated on v2 splits (avoids CNN train/test overlap leakage).",
+  "anchor": "Re-derive GPU inference + BoN-16 point estimate (200 seeds) read-only; anchor against frozen p1b summary primary_cap16 (bon_minus_random_regret -3.684572577619548, relative_regret_reduction_pct 39.512360407150595). CI/p cited from the frozen p1b summary (not re-bootstrapped).",
+  "structural_blindness_assertion": "Assert every insertion variant length != 28; the CNN forward requires a (N,28) token tensor, so it produces NO valid score for any insertion variant. The insertion surface therefore has no CNN arm; the gate's primary proxy on insertions is the length-agnostic ridge.",
+  "cuda": "Real CUDA required for the anchor inference; CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic algorithms, tf32 off; CPU fallback forbidden; OOM -> wait and retry, no config change."
+ },
+ "gate": {
+  "rule": "RGS v3.1 degeneracy-aware gate, computed on insertion-DEV (942 insertion rows) BEFORE any test computation.",
+  "degeneracy": "Round scores to 1e-9; an arm is degenerate if its largest tie group covers >= 0.5 of insertion-dev rows.",
+  "decision": "Exactly one arm degenerate -> trust the non-degenerate arm; both degenerate -> decline; neither degenerate -> trust primary (kmer_ridge) iff dev top-decile tail recall(kmer) > recall(padded) AND dev mean BoN-16 regret(kmer) < regret(padded); else fall back to padded_onehot.",
+  "arms_compared": ["kmer_ridge", "padded_onehot"],
+  "audit_written_before_test": true,
+  "note": "The CNN is structurally unscoreable on insertions (not a numerical arm here); the meaningful numerical gate compares the length-agnostic ridge against the naive padded length-dependent ridge."
+ },
+ "evaluation": {
+  "primary_surface": "Insertion-TEST subset (963 variants, 868 Hamming components).",
+  "secondary_surfaces": ["canonical-test subset (589 variants, kmer_ridge descriptive)", "full test (1552, descriptive)"],
+  "primary_cap": 16,
+  "algorithm_seeds": "20261205 through 20261404 inclusive (200 PCG64 seeds)",
+  "seed_range": [20261205, 20261405],
+  "proposal": "Per seed, PCG64 permutation of insertion-test row indices; RandomN selects index 0; BoN-16 selects argmax proxy score among first 16 proposal rows.",
+  "tie_robust_main_caliber": "Scores rounded to 1e-9; selection key (-score9, id, row); id = uppercased sequence. Near-constant arms with half-split score span < 1e-7 stabilized to their mean.",
+  "oracle": "Global argmax of measured endpoint with the same tie key (seed-independent).",
+  "regret": "oracle endpoint - selected endpoint; paired effect = BoN regret - RandomN regret (negative favors BoN).",
+  "estimand": "Arithmetic mean paired effect over 200 seeds.",
+  "bootstrap": {
+   "unit": "Hamming<=1 component restricted to insertion-test rows (868 components)",
+   "replicates": 5000,
+   "seed": 20261206,
+   "paired": "All arms share the same component resampling and the same per-replicate permutations.",
+   "interval": "percentile [2.5, 97.5]",
+   "p": "two-sided sign p = min(1, 2*min((frac>=0 + 1)/(B+1), (frac<=0 + 1)/(B+1)))"
+  },
+  "significance": "Significant benefit iff 95% percentile CI upper bound < 0 AND p < 0.05.",
+  "material": "relative_regret_reduction_pct >= 10.0",
+  "relative_regret_reduction_pct": "100 * (mean RandomN regret - mean BoN regret) / mean RandomN regret",
+  "perturbation_guard": "Keyed uniform jitter sha256('ogden-ins-v2-perturb:'+id) derived u in [-0.5,0.5), amplitudes {1e-10, 1e-12}, carried through bootstrap; plus sha256(id) tie-breaking. Genuine signal must be perturbation-invariant; report selected-arm minimum nonzero raw score gap and a selection-invariance certificate when gap > 2e-10.",
+  "one_shot_guard": "test_evaluations=1; refuse re-evaluation if results/summary.json exists.",
+  "exchangeability_disclosure": "Cluster-hashed split of a fixed finite pool with unequal dev/test sizes; exchangeability is a modeling approximation (disclosed, same as paper). Component bootstrap is the primary inference."
+ },
+ "predictability_diagnostic": {
+  "id": "P1",
+  "conservation": "Label-free per-backbone-position conservation c_p = 1 - H_p/log(20), H_p = Shannon entropy of amino-acid frequencies at position p across the canonical unique pool (5305 variants).",
+  "insertion_site": "For single-insertion (length-29) variants, the lowercase index i in the 29-mer; flanking backbone positions clamp(i-1,0,27) and clamp(i,0,27); site conservation = mean of the two flanking c_p.",
+  "per_site_benefit": "Mean realized BoN-16 regret reduction (RandomN regret - kmer BoN regret) over 200 seeds, averaged over single-insertion test variants at each site i (0..28).",
+  "test": "Spearman rho between per-site benefit and site conservation; permutation p (10000 permutations, seed 20261207).",
+  "status": "Secondary, descriptive; per-site n is small (~353 length-29 test variants over 29 sites); power limitation disclosed; not a primary success criterion."
+ },
+ "success_rules": {
+  "S1_primary": "kmer_ridge on insertion-test: significant benefit (CI upper<0 AND p<0.05) AND material >=10%. If met, the insertion facet is upgraded from descriptive to a powered equal-budget evaluation.",
+  "S2_gate": "RGS v3.1 selects the mechanically better arm on insertion-test (lower mean BoN-16 regret between kmer_ridge and padded_onehot).",
+  "P1_predictability": "Per-site benefit vs conservation Spearman rho > 0 (secondary; report permutation p and power).",
+  "P2_mechanism": "kmer_ridge insertion-test Spearman(score, endpoint) > 0 (representation carries ranking signal); padded_onehot expected weaker (disclosed directional expectation, not a hard gate).",
+  "null_rule": "If S1 fails, diagnose representation vs intrinsic noise: report test R^2, Spearman, tail recall, endpoint variance, oracle-vs-random regret ceiling, and per-length breakdown; record an honest boundary. No post-hoc tuning re-described as blind."
+ },
+ "predictions_preregistered": ["P1 conservation-benefit positive correlation (secondary)", "P2 kmer test Spearman > 0", "S2 gate selects better arm", "CNN structurally unscoreable on all insertions (assertion)"],
+ "validation": {
+  "round1": "Runner built-in anchors: raw hash, pool/split balance + isolation assertions, CNN anchor vs frozen p1b point estimate, gate audit before test, one-shot guard, input manifest before/after.",
+  "round2": "Remote independent verifier (does not import runner): independent split rebuild, scipy Cholesky ridge refit, independent vectorized selection, full 5000 bootstrap recompute, anchor/gate/perturbation checks.",
+  "round3": "Local macOS third implementation: scipy OpenBLAS (blas.dgemm/dgemv + cho_factor, avoid Apple Accelerate), independent lexsort selection, independent quantile API, full bootstrap recompute, frozen hash chain, disclosure semantic guards.",
+  "negative_results_retained": true,
+  "v1_artifacts_read_only": "paper1_ogden_insertion_sensitivity_v1 and paper1_independent_ogden_v1 are read-only references; no v1 artifact is modified."
+ },
+ "forbidden_claims": [
+  "Ogden liver tropism as AAV production or clinical efficacy",
+  "Insertion evaluation as a prospective blind test",
+  "Length-agnostic proxy benefit on insertions as transfer of the frozen CNN (the CNN cannot score insertions)",
+  "Underpowered v1 72.14% (test n=27) as an inferential result",
+  "Post-hoc tuned result as pre-registered blind"
+ ]
+}

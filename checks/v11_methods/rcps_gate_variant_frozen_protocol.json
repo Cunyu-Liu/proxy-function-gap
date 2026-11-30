@@ -1,0 +1,632 @@
+{
+ "analysis_id": "paper1_rcps_gate_variant_v1",
+ "date_frozen": "2026-12-01",
+ "purpose": "RCPS-style risk-controlling gate variant ablation (theory strengthening for CTC appendix section 11). Read-only dev/test frozen scores on 18 surfaces (v1 seven + v2 five + six ESM certificate rows); NO new model computation, NO new test evaluation; test effects are read from frozen CTC anchors (v1 seven and six ESM rows additionally recomputed read-only as equivalence gates).",
+ "four_questions": {
+  "failure_point": "CTC certificates are MARGINAL COVERAGE guarantees (top-t elite coverage >= 1-alpha in expectation over dev/test draws). A deployer may instead want finite-sample RISK control: 'miscoverage risk <= alpha holds with high probability 1-delta'. CTC does not provide that statement; this variant tests what it costs.",
+  "problem_independence": "Conformal risk control (RCPS, Bates et al. 2021/2023; CRC, Angelopoulos et al. 2022) is an independent, mature framework for calibrating a monotone bounded loss; importing it as a gate certificate is a well-scoped, independently motivated ablation, not a rename of CTC.",
+  "mechanism": "Per arm, define the top-t miscoverage loss on dev elites L_i(t)=1{score-rank(i)>t} (bounded [0,1], monotone non-increasing in t). RCPS selects the SMALLEST trust threshold t whose Bentkus upper confidence bound on the mean loss is <= alpha, giving P(risk(t) > alpha) <= delta per arm. This is risk-first semantics, distinct from CTC's coverage-quantile certificate (q-th smallest elite rank at per-arm alpha/2).",
+  "predictability": "RCPS is predicted to be MORE CONSERVATIVE in feasibility (fewer trusted surfaces): zero-empirical-loss Bentkus certification at alpha=0.1, delta_arm=0.025 requires k>=45 dev elites vs CTC's m>=19; on strong-signal feasible surfaces both gates are predicted to agree (trust primary)."
+ },
+ "algorithm": {
+  "name": "RCPS-Gate (Bentkus UCB, elite miscoverage loss)",
+  "k_rule": "k = max(3, ceil(0.1 * n_dev)) (verbatim CTC convention)",
+  "elite": "top-k dev rows by true label under the surface family's frozen label tie convention (verbatim CTC)",
+  "rank": "score rank of each dev row among dev rows under the family's frozen score tie convention (verbatim CTC); v1_ctc_artifact and v2_multisurface: np.argsort(-scores, kind='stable') on RAW scores; esm_tie_robust: lexsort((row, id, -round9(scores))); gck_missense_stabilized: lexsort on frozen r9 columns",
+  "loss": "L_i(t) = 1{rank(i) > t} for each dev elite i; empirical risk Rhat(t) = #{elite ranks > t}/k; calibration sample size n_cal = k (the dev elites); monotone non-increasing in t, bounded [0,1]",
+  "bentkus_ucb": "u(j) = smallest alpha' in [j/k, 1] with e * P(Binomial(k, alpha') <= j) <= delta_arm, solved by Brent's method (scipy brentq, xtol=1e-14) on e*binom.cdf(j, k, alpha') - delta_arm; u(k) = 1",
+  "lambda_selection": "j_max = max{j in 0..k-1 : u(j) <= alpha}; t_min = (k - j_max)-th smallest elite rank (1-indexed order statistic er[k-1-j_max], 0-indexed array); if no j feasible (u(0) > alpha) -> t = +inf (JSON null), arm untrustable on this dev",
+  "cap": "t=null means NO trust threshold certifies risk <= alpha at delta_arm on this dev (feasibility cap); trivially valid but empty certificate, arm automatically untrusted",
+  "gate": "trust primary iff t_p <= t_f with +inf ordering: (inf,inf)->reject (conservative default); (inf,finite)->reject; (finite,inf)->trust; equal finite->trust (verbatim CTC gate_trusts)",
+  "selection_validity": "per-arm delta_arm = delta_total/2 = 0.025 (Bonferroni); union bound over the two dev-measurable certificates: ANY dev-measurable arm selection has P(selected-arm risk(t_selected) > alpha) <= delta_total = 0.05",
+  "certificate_semantics_note": "risk-first: bounds the EXPECTED elite miscoverage fraction of the top-t prefix on fresh exchangeable data with high probability over the dev draw; NOT a coverage quantile statement; alpha=0.1 risk target is NOT the same quantity as CTC's per-arm 0.05 coverage quantile level (disclosed asymmetry; matched-alpha diagnostic D2 below)"
+ },
+ "parameters": {
+  "alpha": 0.1,
+  "delta_total": 0.05,
+  "delta_per_arm": 0.025,
+  "alpha_per_arm_ctc_anchor": 0.05
+ },
+ "feasibility_thresholds_preregistered": {
+  "bentkus_k_min": 45,
+  "bentkus_rule": "smallest k with e*(1-alpha)^k <= delta_arm at alpha=0.1, delta_arm=0.025 (zero-loss feasibility)",
+  "hoeffding_k_min": 185,
+  "hoeffding_rule": "smallest k with sqrt(ln(1/delta_arm)/(2k)) <= alpha",
+  "matched_alpha_0.05_k_min": 92,
+  "matched_rule": "smallest k with e*(1-0.05)^k <= delta_arm",
+  "ctc_v2_m_min": 19,
+  "ctc_rule": "smallest m with ceil((m+1)*0.95) <= m"
+ },
+ "secondary_diagnostics": {
+  "D1_hoeffding": "same grid/loss/gate with Hoeffding UCB u_h(j) = j/k + sqrt(ln(1/delta_arm)/(2k)); reported per surface, prediction P5",
+  "D2_matched_alpha": "Bentkus variant at alpha=0.05 (matched to CTC per-arm coverage level), same delta_arm; reported per surface as semantic-matching sensitivity, NOT the headline",
+  "D3_mc_null_validity": {
+   "B": 2000,
+   "seed_base": 20261201,
+   "model": "per surface (n_dev, k): elite ranks = uniform WITHOUT-replacement k-subset of {1..n_dev} (constant-score / random-tie null, matching the frozen elite semantics); t_min computed by the primary Bentkus rule; population risk under this null = (n_dev - t_min)/n_dev exactly; violation if risk > alpha; cap runs (t=null) carry no risk claim and are counted separately",
+   "prediction": "P4: violation rate <= delta_arm = 0.025 on all 18 configs (Bentkus binomial bound is conservative vs the without-replacement hypergeometric elite draw)"
+  }
+ },
+ "surfaces": [
+  {
+   "surface": "defined_tcell_r1",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r1.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 256,
+   "n_test_expected": 256,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 239,
+     "t_fallback": 240,
+     "trusts": true,
+     "k_dev": 26
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -1.2306256737618495,
+     "fallback": -0.5882671802471561,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "defined_tcell_r2",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r2.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 256,
+   "n_test_expected": 256,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 211,
+     "t_fallback": 252,
+     "trusts": true,
+     "k_dev": 26
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -0.44093082558556856,
+     "fallback": 0.2010765400694866,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "n50_hek293t_r1",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/n50_hek293t_r1.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 256,
+   "n_test_expected": 256,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 255,
+     "t_fallback": 249,
+     "trusts": false,
+     "k_dev": 26
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -0.15769487110868244,
+     "fallback": -1.2227854519370214,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "defined_hepg2_r1",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/defined_hepg2_r1.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 256,
+   "n_test_expected": 256,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 238,
+     "t_fallback": 247,
+     "trusts": true,
+     "k_dev": 26
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -0.9059038701943521,
+     "fallback": 0.6348188382485997,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "cao_pc3",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/cao_pc3.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 3559,
+   "n_test_expected": 3632,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 2988,
+     "t_fallback": 3080,
+     "trusts": true,
+     "k_dev": 356
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -0.19582468811175635,
+     "fallback": -0.3571015505033073,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "gse349290",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/gse349290.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 409,
+   "n_test_expected": 407,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 390,
+     "t_fallback": 385,
+     "trusts": false,
+     "k_dev": 41
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -0.10161018886261847,
+     "fallback": 0.014112873336082764,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "ogden",
+   "family": "v1_ctc_artifact",
+   "role": "v1_seven",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/ogden.npz",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 850,
+   "n_test_expected": 840,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 464,
+     "t_fallback": 467,
+     "trusts": true,
+     "k_dev": 85
+    },
+    "test_anchor": {
+     "kind": "effect_minus_random",
+     "primary": -4.72369451311663,
+     "fallback": -3.44130078615478,
+     "random": 0.0
+    }
+   }
+  },
+  {
+   "surface": "gse304851_gck",
+   "family": "v2_multisurface",
+   "role": "v2_five",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/gse304851_gck.npz",
+   "caliber": null,
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 1145,
+   "n_test_expected": 1118,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 1050,
+     "t_fallback": 1085,
+     "trusts": true,
+     "k_dev": 115
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 2.582329579449339,
+     "fallback": 2.6401755614807185,
+     "random": 2.755874877035959
+    }
+   }
+  },
+  {
+   "surface": "scenario_gb1",
+   "family": "v2_multisurface",
+   "role": "v2_five",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_gb1.npz",
+   "caliber": null,
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 3705,
+   "n_test_expected": 14080,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 3307,
+     "t_fallback": 3447,
+     "trusts": true,
+     "k_dev": 371
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 2.251888546017388,
+     "fallback": 3.304600694221078,
+     "random": 3.4217204115500266
+    }
+   }
+  },
+  {
+   "surface": "scenario_gfp",
+   "family": "v2_multisurface",
+   "role": "v2_five",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz",
+   "caliber": null,
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 1410,
+   "n_test_expected": 16000,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 1154,
+     "t_fallback": 1331,
+     "trusts": true,
+     "k_dev": 141
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 0.843613146808498,
+     "fallback": 1.797417704693598,
+     "random": 2.051051209292548
+    }
+   }
+  },
+  {
+   "surface": "scenario_aav9",
+   "family": "v2_multisurface",
+   "role": "v2_five",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_aav9.npz",
+   "caliber": null,
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 11165,
+   "n_test_expected": 63941,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 2692,
+     "t_fallback": 4562,
+     "trusts": true,
+     "k_dev": 1117
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 459.59466238510004,
+     "fallback": 460.725959453362,
+     "random": 463.3327702179381
+    }
+   }
+  },
+  {
+   "surface": "cao_pc3_upgrade",
+   "family": "v2_multisurface",
+   "role": "v2_five",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/cao_pc3_upgrade.npz",
+   "caliber": null,
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "reference_arms": [],
+   "n_dev_expected": 2141,
+   "n_test_expected": 2138,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 1966,
+     "t_fallback": 1925,
+     "trusts": false,
+     "k_dev": 215
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 47.65485259404676,
+     "fallback": 47.53204326193081,
+     "random": 48.727157421569466
+    }
+   }
+  },
+  {
+   "surface": "gba1_esm",
+   "family": "esm_tie_robust",
+   "role": "esm_certificate",
+   "score_source": "paper1_gba1_esm_v1/results/test_scores.npz",
+   "caliber": null,
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "reference_arms": [],
+   "n_dev_expected": 1469,
+   "n_test_expected": 1509,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 1223,
+     "t_fallback": 1342,
+     "trusts": true,
+     "k_dev": 147
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 0.52977594926,
+     "fallback": 0.7666174122000001,
+     "random": 0.7544101190000001
+    }
+   }
+  },
+  {
+   "surface": "rad51d_esm",
+   "family": "esm_tie_robust",
+   "role": "esm_certificate",
+   "score_source": "paper1_rad51d_esm_v1/results/test_scores.npz",
+   "caliber": null,
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "reference_arms": [],
+   "n_dev_expected": 927,
+   "n_test_expected": 928,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 874,
+     "t_fallback": 900,
+     "trusts": true,
+     "k_dev": 93
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 0.47748192843157095,
+     "fallback": 0.6125052908071402,
+     "random": 0.633885537798714
+    }
+   }
+  },
+  {
+   "surface": "rbm20_splice",
+   "family": "esm_tie_robust",
+   "role": "esm_certificate",
+   "score_source": "paper1_rbm20_esm_v1/results/splice_test_scores.npz",
+   "caliber": null,
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "reference_arms": [],
+   "n_dev_expected": 231,
+   "n_test_expected": 294,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 219,
+     "t_fallback": 226,
+     "trusts": true,
+     "k_dev": 24
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 4.396140428894896,
+     "fallback": 4.176610166242389,
+     "random": 4.797133208181632
+    }
+   }
+  },
+  {
+   "surface": "rbm20_loc",
+   "family": "esm_tie_robust",
+   "role": "esm_certificate",
+   "score_source": "paper1_rbm20_esm_v1/results/loc_test_scores.npz",
+   "caliber": null,
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "reference_arms": [],
+   "n_dev_expected": 268,
+   "n_test_expected": 257,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 261,
+     "t_fallback": 265,
+     "trusts": true,
+     "k_dev": 27
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 5.461235421485436,
+     "fallback": 4.436248584609479,
+     "random": 5.305387676417737
+    }
+   }
+  },
+  {
+   "surface": "gck_missense_A",
+   "family": "gck_missense_stabilized",
+   "role": "esm_certificate",
+   "score_source": "paper1_gse304851_missense_v1/results/{dev,test}_frame_A_primary.tsv.gz",
+   "caliber": "A_primary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "reference_arms": [
+    "kmer"
+   ],
+   "n_dev_expected": 1088,
+   "n_test_expected": 1061,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 939,
+     "t_fallback": 985,
+     "trusts": true,
+     "k_dev": 109
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 2.5025499160610845,
+     "fallback": 2.635171821991961,
+     "random": 2.7740130881531173
+    }
+   }
+  },
+  {
+   "surface": "gck_missense_B",
+   "family": "gck_missense_stabilized",
+   "role": "esm_certificate",
+   "score_source": "paper1_gse304851_missense_v1/results/{dev,test}_frame_B_secondary.tsv.gz",
+   "caliber": "B_secondary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "reference_arms": [
+    "kmer"
+   ],
+   "n_dev_expected": 1088,
+   "n_test_expected": 1071,
+   "anchors": {
+    "ctc_v2": {
+     "t_primary": 839,
+     "t_fallback": 945,
+     "trusts": true,
+     "k_dev": 109
+    },
+    "test_anchor": {
+     "kind": "mean_regret",
+     "primary": 2.5546477646917527,
+     "fallback": 2.6880745940543953,
+     "random": 2.789693933648347
+    }
+   }
+  }
+ ],
+ "surfaces_order": [
+  "defined_tcell_r1",
+  "defined_tcell_r2",
+  "n50_hek293t_r1",
+  "defined_hepg2_r1",
+  "cao_pc3",
+  "gse349290",
+  "ogden",
+  "gse304851_gck",
+  "scenario_gb1",
+  "scenario_gfp",
+  "scenario_aav9",
+  "cao_pc3_upgrade",
+  "gba1_esm",
+  "rad51d_esm",
+  "rbm20_splice",
+  "rbm20_loc",
+  "gck_missense_A",
+  "gck_missense_B"
+ ],
+ "frozen_inputs_sha256": {
+  "paper1_ctc_gate_v2/results/artifacts/cao_pc3.npz": "feda432d0ffc20ce27ec777e4953fc970a5165bd91d6e7ce6cac545ac0184778",
+  "paper1_ctc_gate_v2/results/artifacts/defined_hepg2_r1.npz": "6d6488e4137dda07afc661e17433c44801c451e0ead054d6b582ce04a1f20dea",
+  "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r1.npz": "5d6a36b738a90c22a9a40e06b9e4cb7a3045ea41c5750a26d9a8d0d9737aa9f1",
+  "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r2.npz": "5f8b89c763ce0fae1fa8e9040a328346e9b38bfe24b43550d9729e4246b57452",
+  "paper1_ctc_gate_v2/results/artifacts/gse349290.npz": "5825fe42217ede55cb492590ba88744e3bb1d6ff699769eee44cfdaed31f3ba2",
+  "paper1_ctc_gate_v2/results/artifacts/n50_hek293t_r1.npz": "0b9bec087e339a05484986fef4d9e0b501dadc3905cd231846ee4a3a2792a9a7",
+  "paper1_ctc_gate_v2/results/artifacts/ogden.npz": "20103fdf02ebcc451a559f12cb09ba58d750ddccb897a854c5a9d89d378d71d2",
+  "paper1_ctc_gate_v2/results/summary.json": "b27e6e83de7a4c5680a78f8734e025c25e69d66af69beb1b87499ca08990c53d",
+  "paper1_ctc_v2_extended/results/summary.json": "5727bc8da16a7d4803678263431fd43c0feb1ddd21c0e04f08fe0288f36d1647",
+  "paper1_ctc_v2_extended/protocol/ctc_v2_extended_frozen_protocol.json": "ade283c72ceb5d55ef1c48510c5c620a99210b64839994c31fd17d84977b2655",
+  "checks/v11_methods/run_ctc_v2_extended.py": "a843d4432b762fa10f7a5d9a0e82632e4ec4c8483078b87501c69a1ffedb7feb",
+  "checks/v11_methods/run_ctc_gate_v2.py": "f360f260a16f35b088ca6b4c3cd1545e930bf6b52e25b296b81c42e4b9c52158",
+  "checks/v11_methods/ctc_v2_extended_frozen_protocol.json": "ade283c72ceb5d55ef1c48510c5c620a99210b64839994c31fd17d84977b2655",
+  "checks/v11_methods/esm_common.py": "3f30713f6a3ed4bb025bf6b488d7f763d1cd77266ad25098a84bad486f55e310",
+  "checks/v11_methods/run_gse304851_missense.py": "d50b95bf4d6254dbfee3e5b9afbda66180b5b7897a0c2bb99944fc68bd01a84c",
+  "checks/v11_methods/run_rbm20_esm.py": "3420d844547b9858e3d58cd710120dd71d2bc0fef057d3ac2ed8e83198b57b8c",
+  "checks/v11_methods/run_rgs_multisurface_v2.py": "623d51c33559cb9c1d8fd1bd72d124672c7adf853c026d3a8f101872628ea894",
+  "paper1_gba1_esm_v1/results/summary.json": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be",
+  "paper1_gba1_esm_v1/results/test_scores.npz": "c167e5ae4b3975e4fbbe00c36e9e32312ead9cd50bf9e19c73410e7318f67c0e",
+  "paper1_gse304851_missense_v1/results/dev_frame_A_primary.tsv.gz": "6dd176795cd7b21f08510e3b2cf8e49049f046c2b1988cbc8dc08fea9e1d6580",
+  "paper1_gse304851_missense_v1/results/dev_frame_B_secondary.tsv.gz": "8dcd2d552bd9461748fab53690c7c7d1d170f33ad5a3b8051cc8e5167dd319cc",
+  "paper1_gse304851_missense_v1/results/summary.json": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972",
+  "paper1_gse304851_missense_v1/results/test_frame_A_primary.tsv.gz": "7965154e8e4f1c72fd4dc6a2000d9acbba01fc51b35df980a1c1713bdb696f1d",
+  "paper1_gse304851_missense_v1/results/test_frame_B_secondary.tsv.gz": "bf57e19a6f4938eacbc2e1db6172e5e401c606f9f326cc19a0fda21bdc3829ae",
+  "paper1_rad51d_esm_v1/results/summary.json": "483a58fb3f80773e8e289b7c4aa8fdc0a35c61f055fbe75a288254b685c7c650",
+  "paper1_rad51d_esm_v1/results/test_scores.npz": "db39823a889edefd3751fd186a40ec37f5151959577119346238f5bd93663b1a",
+  "paper1_rbm20_esm_v1/results/loc_summary.json": "bab77ef2bf3920477979daf2e7eaaaebb71c1f703b23c8f0186624c5f11af597",
+  "paper1_rbm20_esm_v1/results/loc_test_scores.npz": "d1fea61c6d917f0b8240fed9cf442f65446761e6ea6a552f908bf2d40c1350ea",
+  "paper1_rbm20_esm_v1/results/splice_summary.json": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b",
+  "paper1_rbm20_esm_v1/results/splice_test_scores.npz": "512bf94392fa8689da2f8dc01a3fe4be2ac90d34472a411e02728c9c8b723e21",
+  "paper1_rgs_multisurface_v2/audit/gate_audit.json": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e",
+  "paper1_rgs_multisurface_v2/results/cache/cao_pc3_upgrade.npz": "87983fab14b41fc28bf4bb7cf144abd2906927f171f7a1ce670098ddee97a31f",
+  "paper1_rgs_multisurface_v2/results/cache/gse304851_gck.npz": "8bc7313366184c3c3f443f1d09f4bda1de5e0115e23ff17f31b6e0d8e7774c39",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_aav9.npz": "820594f7c5ab6999eabd225b9b44eef83e907ec06ed2049f9cd5b16d2ece2259",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_gb1.npz": "fbdfa8253a6eb7c0c76c46575a22b56a94efcc36b40c7d6d3b0e9fb2dc20ce56",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz": "e31b11cbeaad488105461162eca012e1f449c5b3187951ce35edebaddc160dfa",
+  "paper1_rgs_multisurface_v2/results/cao_pc3_upgrade.json": "3b9364ae71f17630608a6f8fc300b3344f75d41d8364884ce74bb69ad6edafbf",
+  "paper1_rgs_multisurface_v2/results/gse304851_gck.json": "d05abcd973333d1565a8132593f128d0bc8f8069aeaebad1f201ba984fa83348",
+  "paper1_rgs_multisurface_v2/results/scenario_aav9.json": "3aa6ea56e9df10bc098315ec37c137076c83bb99d8daa0c97785638d5c4046be",
+  "paper1_rgs_multisurface_v2/results/scenario_gb1.json": "ec17372158bb7bb118135611331e0fcebd39c0048e86057c813a94993290b666",
+  "paper1_rgs_multisurface_v2/results/scenario_gfp.json": "13c0c7aac700cd3e0233566c91fe331368611b826eb26d482e8049b08f750093",
+  "paper1_rgs_multisurface_v2/results/summary.json": "e20b92f7f57ee80872dfe872a257bb8f54b684aac2f7fe4e1e2cb13773dae9ff"
+ },
+ "equivalence_gates": {
+  "rule": "ALL gates must pass BEFORE any RCPS summary is written; on failure write results/equivalence_failures.json and abort (bidirectional enforcement)",
+  "ctc_v2_anchor": "recomputed CTC v2 t_primary/t_fallback (per-arm alpha/2=0.05, q=ceil((m+1)*0.95), q>m->null) and gate trusts must equal the embedded frozen anchors EXACTLY (integer/bool equality) on all 18 surfaces",
+  "n_match": "n_dev/n_test must equal expected exactly",
+  "v1_test_effects": "v1 seven surfaces: blind/ridge test effects recomputed read-only from frozen test scores (200 seeds range(20261129,20261329), verbatim run_ctc_gate_v2.effect) must match frozen summary within 1e-6",
+  "esm_test_regrets": "six ESM rows: test BoN-16 mean regrets recomputed read-only (family seeds, verbatim run_ctc_v2_extended.bon_regrets) must match frozen anchors within 1e-9",
+  "v2ms_test": "five v2_multisurface surfaces: test scores are not stored in artifacts; frozen test anchors used as-is (disclosed, no recomputation)"
+ },
+ "preregistered_predictions": {
+  "P1_small_k_double_cap": {
+   "surfaces": [
+    "defined_tcell_r1",
+    "defined_tcell_r2",
+    "n50_hek293t_r1",
+    "defined_hepg2_r1",
+    "gse349290",
+    "rbm20_splice",
+    "rbm20_loc"
+   ],
+   "predicted": "all 7 surfaces with k_dev < 45 have BOTH arms Bentkus-infeasible (t=null) -> RCPS rejects; CTC v2 trusts 4 of these 7 (tcell r1/r2, hepg2, rbm20 splice/loc -> actually 5 rows), so RCPS is strictly more conservative there"
+  },
+  "P2_strong_signal_agreement": {
+   "surfaces": [
+    "ogden",
+    "scenario_gfp",
+    "scenario_aav9",
+    "gba1_esm",
+    "rad51d_esm",
+    "gck_missense_A",
+    "gck_missense_B"
+   ],
+   "predicted": "RCPS trusts primary on all 7 strong-signal feasible surfaces (agrees with CTC v2)"
+  },
+  "P3_conservatism": "RCPS Bentkus trust count <= 11 (18 minus 7 double-cap) and strictly < CTC v2 trust count (15)",
+  "P4_mc_validity": "D3 violation rate <= 0.025 on all 18 (n,k) configs",
+  "P5_hoeffding_more_conservative": "Hoeffding-variant trust count <= Bentkus trust count"
+ },
+ "certificate_semantics": {
+  "per_arm": "P(R(t_min) > alpha=0.1) <= delta_arm=0.025 over the dev draw, under exchangeability of dev elite ranks (modeling assumption, same as CTC appendix 8.4)",
+  "selected_arm": "union bound: P(R_selected(t_selected) > 0.1) <= 0.05 for ANY dev-measurable selection between the two arms",
+  "quantifiers": "marginal over dev/test draws, not conditional on observed dev; top-t PREFIX miscoverage, not BoN-16 regret; t >> B=16 wherever finite on these surfaces",
+  "without_replacement_caveat": "dev elite ranks are exchangeable but drawn WITHOUT replacement (dependent); Bentkus assumes i.i.d. bounded losses; the binomial bound is conservative vs the hypergeometric elite draw (validated by preregistered MC D3); disclosed as a modeling approximation, not an exact finite-sample theorem for the without-replacement model",
+  "no_coverage_claim": "RCPS-Gate makes NO top-t coverage-quantile claim; CTC's coverage certificate and RCPS's risk certificate are different statements (appendix theory paragraph)"
+ },
+ "disclosures": [
+  "retrospective ablation on already-evaluated frozen surfaces; NOT a blind test; no new test evaluation is performed (test numbers are frozen anchors or read-only recomputations under equivalence gates)",
+  "alpha=0.1 risk target vs CTC per-arm 0.05 coverage level are different semantics; D2 matched-alpha diagnostic disclosed separately",
+  "RCPS itself does not address arm selection; the Bonferroni union bound over two per-arm certificates is what makes the dev-measurable gate selection valid (same discipline as CTC v2 Theorem 7.1)",
+  "small-k feasibility cap is a SAMPLE-COMPLEXITY statement (k>=45), not a signal statement; double-cap rejections on small-dev surfaces must not be read as evidence against the primary arm",
+  "Hoeffding and matched-alpha variants are secondary diagnostics, not headline decisions"
+ ]
+}
