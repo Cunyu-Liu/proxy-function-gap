@@ -1,0 +1,626 @@
+{
+ "algorithm": {
+  "alpha_per_arm": 0.05,
+  "alpha_total": 0.1,
+  "cap": "q > m -> t = +inf (JSON null); the arm is automatically untrusted (trivial but valid certificate)",
+  "elite": "top-k dev rows by true label under the surface family's frozen label tie convention",
+  "gate": "trust primary iff t_p <= t_f with +inf ordering: (inf,inf)->reject (conservative default); (inf,finite)->reject; (finite,inf)->trust; equal finite->trust",
+  "integer_crosscheck": "round-3 verifier cross-checks q via exact integer ceil (19*(m+1)+19)//20 and (9*(m+1)+9)//10; verified equal to float formula for all m in 1..2999 at freeze time",
+  "k_rule": "k = max(3, ceil(0.1 * n_dev))",
+  "m": "m = min(k, n_dev) (actual elite count; reported)",
+  "name": "CTC-Gate v2 extended",
+  "q_v1_anchor": "q = min(int(np.ceil((m+1) * (1 - 0.1))), m)  [verbatim upstream v1 formula, for equivalence anchors only]",
+  "q_v2": "q = int(np.ceil((m+1) * (1 - 0.05)))  [verbatim run_ctc_gate_v2 formula]",
+  "rank": "score rank of each dev row among dev rows under the surface family's frozen score tie convention",
+  "reference_implementation": "checks/v11_methods/run_ctc_gate_v2.py conformal_cover_quantile_v2 / gate_trusts (sha256 f360f260a16f35b088ca6b4c3cd1545e930bf6b52e25b296b81c42e4b9c52158)",
+  "t": "t = q-th smallest elite rank, ranks within the DEV pool only (1 = best score)"
+ },
+ "analysis_id": "paper1_ctc_v2_extended",
+ "certificate_semantics": {
+  "exchangeability": "(E) exchangeability is a modeling assumption for cluster-hash splits and unequal dev/test pool sizes (appendix 8.4); cluster-robust / weighted conformal variants are future work",
+  "infinite_t": "t=+inf (null) = cap regime: the arm is untrusted; the certificate is trivially valid but empty",
+  "inherited_from": "paper1_ctc_gate_v2 summary certificate_semantics + CTC_THEOREM_APPENDIX_20261130.md",
+  "quantifiers": "probabilities are MARGINAL over joint dev/test draws, not conditional on the observed dev; the certificate bounds the TOP-T PREFIX opportunity-loss component (t >> B=16 on all surfaces), NOT the deployed BoN-16 regret; prefix-best semantics add an elite-label widening term E[Delta_k]; 'covers the true elite' means top-t prefix intersects the elite set (marginal elite coverage), not oracle coverage",
+  "selected_arm": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9",
+  "single_preregistered_arm": ">= 1-alpha/2 = 0.95 coverage, E[L_opp] <= 0.05*Delta_max"
+ },
+ "date_frozen": "2026-12-01",
+ "decision_semantics": {
+  "artifact_contaminated": "either arm's TEST round9 unique count <= 1 -> the mechanical regret comparison involves a degenerate arm's id-order artifact (upstream perturbation tables already exposed RBM20 splice 12.94% and loc 16.38% as artifacts)",
+  "decision_quality_class": {
+   "mechanical": "both arms non-degenerate (round9>1) -> mechanical comparison is the honest judgment (layered arms count as non-degenerate here but layering is disclosed)",
+   "structurally_sound": "selected arm non-degenerate (round9>1) AND other arm degenerate -> gate avoided the constant predictor regardless of mechanical regret comparison",
+   "structurally_unsound": "selected arm degenerate AND other arm non-degenerate",
+   "uninformative": "both arms degenerate"
+  },
+  "headline_policy": "report BOTH mechanical and artifact-aware counts; no benefit claims are made by this task; upstream benefit numbers are quoted only with their frozen disclosures",
+  "mechanical_better_arm": "arm with lower FROZEN test BoN-16 mean regret (values taken from the frozen upstream summaries via anchors; primary vs fallback only)",
+  "selected_better_arm_mechanical": "gate-selected arm == mechanical_better_arm"
+ },
+ "degeneracy_diagnostics": {
+  "classification": {
+   "degenerate": "n_unique_round9 <= 1 (constant predictor; ALL tail recall / dev regret / conformal ranks are tie-break-key artifacts)",
+   "layered": "2 <= n_unique_round9 <= 10 AND largest tie-group fraction >= 0.5 (few discrete layers; within-layer ranks are tie-break artifacts, layer separation may carry signal)",
+   "non_degenerate": "otherwise"
+  },
+  "layered_extra": "for layered arms report per-layer size and mean dev label (descriptive, to separate real layer signal from within-layer artifact)",
+  "per_arm_per_half": [
+   "n_unique_raw (INFO, solver-dependent for near-constant arms)",
+   "n_unique_round9",
+   "largest_tie_group_fraction_under_frozen_convention",
+   "largest_tie_group_fraction_round9",
+   "score_span_max_minus_min"
+  ]
+ },
+ "deliverables": {
+  "git_policy": "add only this task's new files; no push (main session pushes)",
+  "local_report": "deliverables/reports/docs/CTC_V2_EXTENDED_20261130.md",
+  "remote_results": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_v2_extended/{protocol,results,verification,logs}/",
+  "repo_files": [
+   "checks/v11_methods/ctc_v2_extended_frozen_protocol.json",
+   "checks/v11_methods/run_ctc_v2_extended.py",
+   "checks/v11_methods/verify_ctc_v2_extended_round2.py",
+   "checks/v11_methods/verify_ctc_v2_extended_round3.py"
+  ]
+ },
+ "disclosures": [
+  "All 11 surfaces are retrospective reuses of frozen upstream runs; upstream dev-contact disclosures are inherited (v2 multisurface primaries had scalar dev hyperparameter/early-stopping selection; GBA1/RAD51D/GCK-missense test splits were seen by earlier additive-arm runs - NOT blind; RBM20 is first-evaluation quasi-prospective per its frozen protocol).",
+  "Tie conventions are heterogeneous across families BY DESIGN (each family's frozen upstream convention is reused verbatim so that equivalence anchors are meaningful); the tie-break sensitivity table quantifies the dependence.",
+  "gse304851_gck primary certificate partly reflects real reference/synonymous layer separation (upstream tie audit: v1 headline 6.30% is reference detection, within-missense discrimination null); within-layer ranks are row-order artifacts. The missense-only calibers A/B are the biologically meaningful ESM evaluation.",
+  "RBM20 splice/loc mechanical better-arm (one-hot) is an id-order artifact exposed by the upstream preregistered perturbation tables; the artifact-aware decision_quality_class is the honest reading there.",
+  "scenario_gfp fallback is layered on dev (round9=4); scenario_gb1 primary dev recall is weak (0.046) but its scores are non-degenerate - CTC and RGS disagree there in v1 (CTC trust correct, RGS reject wrong); this task reports the v2 recalibration.",
+  "No GPU computation is performed: all scores are read-only frozen artifacts (GPU discipline applies to new model computation, of which there is none). CUBLAS_WORKSPACE_CONFIG=:4096:8 and PYTHONPATH=checks are still enforced by the runner.",
+  "Fallback alpha hyperparameters are train-internal on all 11 surfaces (v1.1 estimator / ESM protocols); the v1 CTC dev-alpha-selection deviation does NOT apply here. gse304851_gck PRIMARY alpha=1000 was dev-selected in upstream v1 (scalar, inherited disclosure)."
+ ],
+ "environment": {
+  "env_vars": {
+   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+   "PYTHONPATH": "checks"
+  },
+  "gpu": "not used (read-only frozen scores); real-CUDA discipline inherited for any future recomputation",
+  "pandas_readback": "float_precision='round_trip' for all TSV frame reads",
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python"
+ },
+ "equivalence_gates": {
+  "anchors_recomputed": "dev tail recall + dev BoN-16 mean regret (both arms, plus kmer for gck missense) and test BoN-16 mean regret (primary/fallback/random, plus kmer) recomputed from the frozen score artifacts under the family conventions and compared to the embedded frozen values",
+  "ctc_v1_t_match": "v2_multisurface only: recomputed alpha=0.1 t_primary/t_fallback/k must equal frozen gate_audit.json EXACTLY (integer equality); trusts flag must match",
+  "dev_anchor_tolerance": 1e-09,
+  "n_dev_n_test_match": "exact",
+  "rule": "ALL anchors must pass BEFORE any v2 extended summary is written; on any failure write results/equivalence_failures.json and abort (bidirectional enforcement)",
+  "test_anchor_tolerance": 1e-09
+ },
+ "four_question_audit": {
+  "q1_failure_point": "Specific and empirically demonstrated upstream: RGS v1's recall condition is unsafe for degenerate fallback arms (RAD51D false rejection via id-artifact recall 0.172 > 0.151), and the regret-only repair (rgs_da) ALSO fails on RBM20 (id-artifact dev regret 3.309 < 3.494). Whether CTC's conformal quantile is structurally immune on these surfaces is untested.",
+  "q2_problem_independence": "Post-selection validity of distribution-free certificates under degenerate predictors is a general conformal-prediction problem, independent of the RGS naming or this project's surfaces.",
+  "q3_mechanism": "Constant scores => every elite rank is determined solely by the tie-break key => elite ranks are (approximately) a uniform sample without replacement from {1..n_dev} => the q=ceil(0.95(m+1)) order statistic concentrates near n_dev => t_f large => t_p <= t_f fails => automatic distrust. A non-degenerate arm with real tail signal has concentrated elite ranks => small t_p. The quantile functional is robust to the mild id-label correlations that fool recall/regret comparisons.",
+  "q4_new_predictions": "P1-P5 above, all falsifiable and checked bidirectionally; plus the tie-break sensitivity table (decisions stable under alternative tie keys) and the MC probability contrast CTC vs RGS-recall."
+ },
+ "freeze_history": [
+  {
+   "date": "2026-12-01",
+   "note": "Initial freeze before any CTC computation on the extended surfaces. All design choices (conventions, anchors, diagnostics, MC, decision semantics, success rules) fixed here. Upstream frozen test results were already public in their own reports; this task performs NO new test evaluation and NO tuning - test statistics are read-only reused and recomputed only for equivalence verification.",
+   "version": "v1.0"
+  }
+ ],
+ "frozen_inputs_sha256": {
+  "checks/v11_methods/esm_common.py": "3f30713f6a3ed4bb025bf6b488d7f763d1cd77266ad25098a84bad486f55e310",
+  "checks/v11_methods/run_ctc_gate_v2.py": "f360f260a16f35b088ca6b4c3cd1545e930bf6b52e25b296b81c42e4b9c52158",
+  "checks/v11_methods/run_gse304851_missense.py": "d50b95bf4d6254dbfee3e5b9afbda66180b5b7897a0c2bb99944fc68bd01a84c",
+  "checks/v11_methods/run_rbm20_esm.py": "3420d844547b9858e3d58cd710120dd71d2bc0fef057d3ac2ed8e83198b57b8c",
+  "checks/v11_methods/run_rgs_multisurface_v2.py": "623d51c33559cb9c1d8fd1bd72d124672c7adf853c026d3a8f101872628ea894",
+  "paper1_gba1_esm_v1/results/summary.json": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be",
+  "paper1_gba1_esm_v1/results/test_scores.npz": "c167e5ae4b3975e4fbbe00c36e9e32312ead9cd50bf9e19c73410e7318f67c0e",
+  "paper1_gse304851_missense_v1/results/dev_frame_A_primary.tsv.gz": "6dd176795cd7b21f08510e3b2cf8e49049f046c2b1988cbc8dc08fea9e1d6580",
+  "paper1_gse304851_missense_v1/results/dev_frame_B_secondary.tsv.gz": "8dcd2d552bd9461748fab53690c7c7d1d170f33ad5a3b8051cc8e5167dd319cc",
+  "paper1_gse304851_missense_v1/results/summary.json": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972",
+  "paper1_gse304851_missense_v1/results/test_frame_A_primary.tsv.gz": "7965154e8e4f1c72fd4dc6a2000d9acbba01fc51b35df980a1c1713bdb696f1d",
+  "paper1_gse304851_missense_v1/results/test_frame_B_secondary.tsv.gz": "bf57e19a6f4938eacbc2e1db6172e5e401c606f9f326cc19a0fda21bdc3829ae",
+  "paper1_rad51d_esm_v1/results/summary.json": "483a58fb3f80773e8e289b7c4aa8fdc0a35c61f055fbe75a288254b685c7c650",
+  "paper1_rad51d_esm_v1/results/test_scores.npz": "db39823a889edefd3751fd186a40ec37f5151959577119346238f5bd93663b1a",
+  "paper1_rbm20_esm_v1/results/loc_summary.json": "bab77ef2bf3920477979daf2e7eaaaebb71c1f703b23c8f0186624c5f11af597",
+  "paper1_rbm20_esm_v1/results/loc_test_scores.npz": "d1fea61c6d917f0b8240fed9cf442f65446761e6ea6a552f908bf2d40c1350ea",
+  "paper1_rbm20_esm_v1/results/splice_summary.json": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b",
+  "paper1_rbm20_esm_v1/results/splice_test_scores.npz": "512bf94392fa8689da2f8dc01a3fe4be2ac90d34472a411e02728c9c8b723e21",
+  "paper1_rgs_multisurface_v2/audit/gate_audit.json": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e",
+  "paper1_rgs_multisurface_v2/results/cache/cao_pc3_upgrade.npz": "87983fab14b41fc28bf4bb7cf144abd2906927f171f7a1ce670098ddee97a31f",
+  "paper1_rgs_multisurface_v2/results/cache/gse304851_gck.npz": "8bc7313366184c3c3f443f1d09f4bda1de5e0115e23ff17f31b6e0d8e7774c39",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_aav9.npz": "820594f7c5ab6999eabd225b9b44eef83e907ec06ed2049f9cd5b16d2ece2259",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_gb1.npz": "fbdfa8253a6eb7c0c76c46575a22b56a94efcc36b40c7d6d3b0e9fb2dc20ce56",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz": "e31b11cbeaad488105461162eca012e1f449c5b3187951ce35edebaddc160dfa",
+  "paper1_rgs_multisurface_v2/results/cao_pc3_upgrade.json": "3b9364ae71f17630608a6f8fc300b3344f75d41d8364884ce74bb69ad6edafbf",
+  "paper1_rgs_multisurface_v2/results/gse304851_gck.json": "d05abcd973333d1565a8132593f128d0bc8f8069aeaebad1f201ba984fa83348",
+  "paper1_rgs_multisurface_v2/results/scenario_aav9.json": "3aa6ea56e9df10bc098315ec37c137076c83bb99d8daa0c97785638d5c4046be",
+  "paper1_rgs_multisurface_v2/results/scenario_gb1.json": "ec17372158bb7bb118135611331e0fcebd39c0048e86057c813a94993290b666",
+  "paper1_rgs_multisurface_v2/results/scenario_gfp.json": "13c0c7aac700cd3e0233566c91fe331368611b826eb26d482e8049b08f750093",
+  "paper1_rgs_multisurface_v2/results/summary.json": "e20b92f7f57ee80872dfe872a257bb8f54b684aac2f7fe4e1e2cb13773dae9ff"
+ },
+ "mc_degeneracy_immunity": {
+  "applies_to": "every arm classified degenerate on dev (expected: onehot fallback of gba1_esm, rad51d_esm, gck_missense_A, gck_missense_B, rbm20_splice, rbm20_loc)",
+  "design": "fix the ACTUAL dev labels and the frozen elite set; scores = constant; B=2000 uniformly random tie-break permutations from np.random.default_rng(20261141) (one rng, sequential); per permutation compute t_perm (q-th smallest elite rank) and recall_perm (top-k overlap / k)",
+  "outputs": [
+   "mean/p5/p95 of t_perm/n_dev",
+   "P(t_perm <= t_primary_frozen)  [CTC false-trust probability for the constant arm]",
+   "P(recall_perm >= recall_primary_frozen) and P(recall_perm > recall_primary_frozen)  [RGS recall-condition failure probability]",
+   "percentile of the actual frozen-convention t_f within the MC distribution",
+   "percentile of the actual frozen-convention recall_f within the MC recall distribution"
+  ],
+  "preregistered_prediction": "P(t_perm <= t_p_frozen) <= 0.01 on ALL degenerate-fallback surfaces (structural immunity); on RAD51D and RBM20 splice/loc, P(recall_perm >= recall_p_frozen) > 0.01 (RGS recall condition demonstrably unsafe). Violations reported honestly as falsification/boundary.",
+  "purpose": "numerically verify the mechanism: constant scores -> elite ranks are a uniform-random tie-break permutation -> the q~95% order statistic sits near n_dev -> t large -> automatic distrust; contrast with RGS recall, whose id-artifact can exceed the real arm's recall with non-negligible probability"
+ },
+ "preregistered_predictions": {
+  "P1": "CTC v2 trusts ESM on gba1_esm AND rad51d_esm (t_p < t_f because the degenerate one-hot t_f sits near n_dev). This is the structural advantage over RGS v1, which rejected RAD51D on the id-artifact recall condition.",
+  "P2": "CTC v2 trusts ESM on gck_missense_A and gck_missense_B (one-hot stabilized constant -> t_f near n_dev; ESM dev recall/regret both superior).",
+  "P3": "CTC v2 trusts ESM on rbm20_splice and rbm20_loc (degenerate one-hot -> t_f large). NO benefit is claimed: upstream ESM single-arm splice 8.36% p=0.171 (underpowered null), loc -2.94% p=0.543 (null). Trusting ESM there replaces an artifact-driven decision with an honest null, not a benefit.",
+  "P4": "On the five v2_multisurface surfaces the alpha/2 recalibration may change decisions vs frozen CTC v1 (no directional prediction); the cap is NOT expected to fire (all m >= 24, q <= m). Any cap firing or decision change is reported as-is.",
+  "P5": "MC: P(t_perm <= t_p_frozen) <= 0.01 for every degenerate fallback (see mc_degeneracy_immunity)."
+ },
+ "purpose": "Extend CTC-Gate v2 (per-arm alpha/2=0.05 Bonferroni calibration + q>m -> t=+inf cap fix) from the v1 seven surfaces to 11 new frozen surfaces: the five paper1_rgs_multisurface_v2 surfaces and six ESM/upgrade surfaces (GBA1, RAD51D, GCK missense calibers A/B, RBM20 splice/loc). Output the complete certificate table (t_primary/t_fallback, decision, better-arm correctness, per-arm degeneracy, certificate semantics) and numerically test whether CTC is structurally immune to degenerate constant-score fallback arms (the failure mode that misleads RGS v1 recall/regret conditions on RAD51D and RBM20).",
+ "success_failure_rules": {
+  "S1_completion": "11/11 surfaces produce certificates AND all equivalence anchors pass; otherwise abort without summary (failure retained in equivalence_failures.json)",
+  "S2_structural_advantage": "CONFIRMED iff P1 holds on both GBA1 and RAD51D AND P5 holds on both; otherwise report falsification/boundary honestly, no headline claim",
+  "S3_no_new_test": "no new test evaluation, no bootstrap significance recomputation for claims, no hyperparameter/protocol change after freeze; test statistics are read-only reused (recomputation only for equivalence)",
+  "S4_bidirectional": "every surface where CTC v2 selects the mechanically worse arm, every decision flip, every prediction miss is reported as-is and retained as boundary/negative control; zero results are boundaries, never headlines"
+ },
+ "surface_families": {
+  "esm_tie_robust": {
+   "bon_convention": "choose by (-score_round9, hgvs, row); oracle by (-label, hgvs, row); BoN-16 vs RandomN; 200 seeds range(20261130, 20261330)",
+   "degeneracy_metric": "round9 unique counts (implementation-independent); raw counts recorded as INFO (solver-dependent for near-constant arms)",
+   "evaluation_scores": "NPZ stores RAW scores; runner applies np.round(.,9) exactly as the frozen runners did at evaluation time",
+   "label_tie_convention": "sort by (-label, hgvs_id, row_index)",
+   "score_tie_convention": "scores rounded to 1e-9 (np.round(s, 9)), then sort by (-score_round9, hgvs_id, row_index) - identical to frozen esm_common.tail_recall/oracle_index/choose and run_rbm20_esm equivalents"
+  },
+  "gck_missense_stabilized": {
+   "bon_convention": "baseline_tie_robust caliber: choose by (-score_r9, id, row); oracle by (-label, id, row); BoN-16 vs RandomN; 200 seeds range(20261130, 20261330)",
+   "degeneracy_metric": "round9 unique counts of the r9 columns",
+   "evaluation_scores": "s_*_r9 columns used verbatim (already stabilized+rounded by the frozen runner)",
+   "label_tie_convention": "sort by (-label, id, row_index)",
+   "score_tie_convention": "stabilized round9 columns s_*_r9 from the frozen frames (degenerate-arm stabilization: half-range < 1e-7 snapped to mean BEFORE rounding, per frozen missense protocol), then sort by (-score, id, row_index)"
+  },
+  "v2_multisurface": {
+   "bon_convention": "choose by (-raw_score, id, row); oracle = lexsort((row, id, -label))[0]; BoN-16 vs RandomN; 200 seeds range(20261129, 20261329)",
+   "degeneracy_metric": "round9 unique counts reported as diagnostics only (evaluation convention stays raw)",
+   "evaluation_scores": "raw (no rounding) - the frozen v2 multisurface estimator does not round",
+   "label_tie_convention": "numpy argsort(-labels, kind='stable') -> row-order tie-break",
+   "note": "gse304851_gck primary is LAYERED on dev (round9=2: reference/synonymous vs missense layer, per TIE_ROBUST_AUDIT); scenario_gfp fallback is layered (round9=4). Within-layer ranks are arbitrary-key artifacts (sub-round9 solver noise under the raw convention, row order under exact ties); layer separation may carry real signal (GCK reference detection). Disclosed per arm.",
+   "score_tie_convention": "RAW scores, numpy argsort(-scores, kind='stable') -> row-order tie-break; identical to frozen run_rgs_multisurface_v2.conformal_cover_quantile (the convention under which the frozen gate_audit CTC v1 t values were produced)"
+  }
+ },
+ "surfaces": [
+  {
+   "anchors": {
+    "ctc_v1": {
+     "k_dev": 115,
+     "t_fallback": 1018,
+     "t_primary": 1031,
+     "trusts": false
+    },
+    "dev": {
+     "proxy_dev_regret": 1.448916765517656,
+     "proxy_recall": 0.1391304347826087,
+     "ridge_dev_regret": 1.5967547659629193,
+     "ridge_recall": 0.11304347826086956
+    },
+    "test_mean_regret": {
+     "blind_proxy": 2.582329579449339,
+     "random": 2.755874877035959,
+     "ridge": 2.6401755614807185
+    }
+   },
+   "arm_description": {
+    "fallback": "position-independent directed substitution-type ridge (intercept+380), alpha=10 train-internal",
+    "primary": "one-hot position ridge alpha=1000 (v1 frozen refit on train positions)"
+   },
+   "fallback_arm": "ridge",
+   "family": "v2_multisurface",
+   "n_dev_expected": 1145,
+   "n_test_expected": 1118,
+   "primary_arm": "proxy",
+   "reference_arms": [],
+   "role": "primary_extension",
+   "score_keys": {
+    "fallback": "ridge",
+    "primary": "proxy"
+   },
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/gse304851_gck.npz",
+   "surface": "gse304851_gck"
+  },
+  {
+   "anchors": {
+    "ctc_v1": {
+     "k_dev": 371,
+     "t_fallback": 3224,
+     "t_primary": 3082,
+     "trusts": true
+    },
+    "dev": {
+     "proxy_dev_regret": 3.2048883829693926,
+     "proxy_recall": 0.04582210242587601,
+     "ridge_dev_regret": 2.595371482914662,
+     "ridge_recall": 0.20754716981132076
+    },
+    "test_mean_regret": {
+     "blind_proxy": 2.251888546017388,
+     "random": 3.4217204115500266,
+     "ridge": 3.304600694221078
+    }
+   },
+   "arm_description": {
+    "fallback": "target-AA one-hot ridge (intercept+20), alpha=0.1 train-internal",
+    "primary": "directed substitution-type ridge lambda=10, 5 frozen seeds mean"
+   },
+   "fallback_arm": "ridge",
+   "family": "v2_multisurface",
+   "n_dev_expected": 3705,
+   "n_test_expected": 14080,
+   "primary_arm": "proxy",
+   "reference_arms": [],
+   "role": "primary_extension",
+   "score_keys": {
+    "fallback": "ridge",
+    "primary": "proxy"
+   },
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_gb1.npz",
+   "surface": "scenario_gb1"
+  },
+  {
+   "anchors": {
+    "ctc_v1": {
+     "k_dev": 141,
+     "t_fallback": 1169,
+     "t_primary": 1056,
+     "trusts": true
+    },
+    "dev": {
+     "proxy_dev_regret": 0.35388466864334034,
+     "proxy_recall": 0.09929078014184398,
+     "ridge_dev_regret": 0.9643219754906501,
+     "ridge_recall": 0.09219858156028368
+    },
+    "test_mean_regret": {
+     "blind_proxy": 0.843613146808498,
+     "random": 2.051051209292548,
+     "ridge": 1.797417704693598
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (238x20), alpha=0.1 train-internal",
+    "primary": "CNN c32_k9 5 frozen seeds ensemble mean"
+   },
+   "fallback_arm": "ridge",
+   "family": "v2_multisurface",
+   "n_dev_expected": 1410,
+   "n_test_expected": 16000,
+   "primary_arm": "proxy",
+   "reference_arms": [],
+   "role": "primary_extension",
+   "score_keys": {
+    "fallback": "ridge",
+    "primary": "proxy"
+   },
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz",
+   "surface": "scenario_gfp"
+  },
+  {
+   "anchors": {
+    "ctc_v1": {
+     "k_dev": 1117,
+     "t_fallback": 3687,
+     "t_primary": 2273,
+     "trusts": true
+    },
+    "dev": {
+     "proxy_dev_regret": 137.8316386049728,
+     "proxy_recall": 0.6320501342882722,
+     "ridge_dev_regret": 140.39454774328115,
+     "ridge_recall": 0.4673231871083259
+    },
+    "test_mean_regret": {
+     "blind_proxy": 459.59466238510004,
+     "random": 463.3327702179381,
+     "ridge": 460.725959453362
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot 7-mer ridge (140 dims), alpha=100 train-internal",
+    "primary": "CNN 3 frozen seeds ensemble mean (64ch/128hidden)"
+   },
+   "fallback_arm": "ridge",
+   "family": "v2_multisurface",
+   "n_dev_expected": 11165,
+   "n_test_expected": 63941,
+   "primary_arm": "proxy",
+   "reference_arms": [],
+   "role": "primary_extension",
+   "score_keys": {
+    "fallback": "ridge",
+    "primary": "proxy"
+   },
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_aav9.npz",
+   "surface": "scenario_aav9"
+  },
+  {
+   "anchors": {
+    "ctc_v1": {
+     "k_dev": 215,
+     "t_fallback": 1728,
+     "t_primary": 1811,
+     "trusts": false
+    },
+    "dev": {
+     "proxy_dev_regret": 15.35210865880221,
+     "proxy_recall": 0.16744186046511628,
+     "ridge_dev_regret": 15.409994185084999,
+     "ridge_recall": 0.13953488372093023
+    },
+    "test_mean_regret": {
+     "blind_proxy": 47.65485259404676,
+     "random": 48.727157421569466,
+     "ridge": 47.53204326193081
+    }
+   },
+   "arm_description": {
+    "fallback": "4-mer ridge (259 dims), alpha=1 train-internal",
+    "primary": "transformer-EDL 3 frozen seeds ensemble (NIG gamma head)"
+   },
+   "fallback_arm": "ridge",
+   "family": "v2_multisurface",
+   "n_dev_expected": 2141,
+   "n_test_expected": 2138,
+   "primary_arm": "proxy",
+   "reference_arms": [],
+   "role": "primary_extension",
+   "score_keys": {
+    "fallback": "ridge",
+    "primary": "proxy"
+   },
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/cao_pc3_upgrade.npz",
+   "surface": "cao_pc3_upgrade"
+  },
+  {
+   "anchors": {
+    "ctc_v1": null,
+    "dev": {
+     "proxy_dev_regret": 0.36719371824999997,
+     "proxy_recall": 0.3197278911564626,
+     "ridge_dev_regret": 0.589449766,
+     "ridge_recall": 0.061224489795918366
+    },
+    "test_mean_regret": {
+     "blind_proxy": 0.52977594926,
+     "random": 0.7544101190000001,
+     "ridge": 0.7666174122000001
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (frozen alpha; degenerate constant predictor on held-out position clusters)",
+    "primary": "ESM2 t6_8M frozen embedding concat[h_mut, h_mut-h_wt] + ridge (frozen alpha)"
+   },
+   "fallback_arm": "onehot",
+   "family": "esm_tie_robust",
+   "n_dev_expected": 1469,
+   "n_test_expected": 1509,
+   "primary_arm": "esm",
+   "reference_arms": [],
+   "role": "primary",
+   "score_keys": {
+    "fallback": "s_onehot",
+    "primary": "s_esm"
+   },
+   "score_source": "paper1_gba1_esm_v1/results/test_scores.npz",
+   "surface": "gba1_esm"
+  },
+  {
+   "anchors": {
+    "ctc_v1": null,
+    "dev": {
+     "proxy_dev_regret": 0.6583457654281584,
+     "proxy_recall": 0.15053763440860216,
+     "ridge_dev_regret": 0.8189058121968472,
+     "ridge_recall": 0.17204301075268819
+    },
+    "test_mean_regret": {
+     "blind_proxy": 0.47748192843157095,
+     "random": 0.633885537798714,
+     "ridge": 0.6125052908071402
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (frozen alpha; degenerate constant predictor on held-out position clusters)",
+    "primary": "ESM2 t6_8M frozen embedding concat[h_mut, h_mut-h_wt] + ridge (frozen alpha)"
+   },
+   "fallback_arm": "onehot",
+   "family": "esm_tie_robust",
+   "n_dev_expected": 927,
+   "n_test_expected": 928,
+   "primary_arm": "esm",
+   "reference_arms": [],
+   "role": "primary",
+   "score_keys": {
+    "fallback": "s_onehot",
+    "primary": "s_esm"
+   },
+   "score_source": "paper1_rad51d_esm_v1/results/test_scores.npz",
+   "surface": "rad51d_esm"
+  },
+  {
+   "anchors": {
+    "ctc_v1": null,
+    "dev": {
+     "proxy_dev_regret": 3.4943388897765995,
+     "proxy_recall": 0.08333333333333333,
+     "ridge_dev_regret": 3.3087196799077274,
+     "ridge_recall": 0.20833333333333334
+    },
+    "test_mean_regret": {
+     "blind_proxy": 4.396140428894896,
+     "random": 4.797133208181632,
+     "ridge": 4.176610166242389
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (frozen alpha; degenerate constant predictor on held-out position clusters)",
+    "primary": "ESM2 t6_8M frozen embedding concat[h_mut, h_mut-h_wt] + ridge (frozen alpha)"
+   },
+   "fallback_arm": "onehot",
+   "family": "esm_tie_robust",
+   "n_dev_expected": 231,
+   "n_test_expected": 294,
+   "primary_arm": "esm",
+   "reference_arms": [],
+   "role": "primary",
+   "score_keys": {
+    "fallback": "s_onehot",
+    "primary": "s_esm"
+   },
+   "score_source": "paper1_rbm20_esm_v1/results/splice_test_scores.npz",
+   "surface": "rbm20_splice"
+  },
+  {
+   "anchors": {
+    "ctc_v1": null,
+    "dev": {
+     "proxy_dev_regret": 6.039548637430894,
+     "proxy_recall": 0.14814814814814814,
+     "ridge_dev_regret": 5.799526628212235,
+     "ridge_recall": 0.1111111111111111
+    },
+    "test_mean_regret": {
+     "blind_proxy": 5.461235421485436,
+     "random": 5.305387676417737,
+     "ridge": 4.436248584609479
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (frozen alpha; degenerate constant predictor on held-out position clusters)",
+    "primary": "ESM2 t6_8M frozen embedding concat[h_mut, h_mut-h_wt] + ridge (frozen alpha)"
+   },
+   "fallback_arm": "onehot",
+   "family": "esm_tie_robust",
+   "n_dev_expected": 268,
+   "n_test_expected": 257,
+   "primary_arm": "esm",
+   "reference_arms": [],
+   "role": "secondary",
+   "score_keys": {
+    "fallback": "s_onehot",
+    "primary": "s_esm"
+   },
+   "score_source": "paper1_rbm20_esm_v1/results/loc_test_scores.npz",
+   "surface": "rbm20_loc"
+  },
+  {
+   "anchors": {
+    "ctc_v1": null,
+    "dev": {
+     "kmer_dev_regret": 1.6231972384446567,
+     "kmer_recall": 0.09174311926605505,
+     "proxy_dev_regret": 1.4048029355321647,
+     "proxy_recall": 0.22935779816513763,
+     "ridge_dev_regret": 1.6156022882869974,
+     "ridge_recall": 0.11009174311926606
+    },
+    "test_mean_regret": {
+     "blind_proxy": 2.5025499160610845,
+     "kmer": 2.812866631502199,
+     "random": 2.7740130881531173,
+     "ridge": 2.635171821991961
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (frozen alpha; stabilized constant on dev/test)",
+    "primary": "ESM2 t6_8M embedding ridge (frozen alpha), missense-only training",
+    "reference": "k-mer 2-mer composition ridge (non-degenerate, weak; t reported, not gated)"
+   },
+   "caliber": "A_primary",
+   "fallback_arm": "onehot",
+   "family": "gck_missense_stabilized",
+   "n_dev_expected": 1088,
+   "n_test_expected": 1061,
+   "primary_arm": "esm",
+   "reference_arms": [
+    "kmer"
+   ],
+   "role": "primary",
+   "score_keys": {
+    "fallback": "s_onehot_r9",
+    "kmer": "s_kmer_r9",
+    "primary": "s_esm_r9"
+   },
+   "score_source": "paper1_gse304851_missense_v1/results/{dev,test}_frame_A_primary.tsv.gz",
+   "surface": "gck_missense_A"
+  },
+  {
+   "anchors": {
+    "ctc_v1": null,
+    "dev": {
+     "kmer_dev_regret": 1.2516784104895742,
+     "kmer_recall": 0.11926605504587157,
+     "proxy_dev_regret": 1.12478265006292,
+     "proxy_recall": 0.2018348623853211,
+     "ridge_dev_regret": 1.4187488823654366,
+     "ridge_recall": 0.06422018348623854
+    },
+    "test_mean_regret": {
+     "blind_proxy": 2.5546477646917527,
+     "kmer": 2.678529073232748,
+     "random": 2.789693933648347,
+     "ridge": 2.6880745940543953
+    }
+   },
+   "arm_description": {
+    "fallback": "one-hot position ridge (frozen alpha; stabilized constant on dev/test)",
+    "primary": "ESM2 t6_8M embedding ridge (frozen alpha), missense-only training",
+    "reference": "k-mer 2-mer composition ridge (non-degenerate, weak; t reported, not gated)"
+   },
+   "caliber": "B_secondary",
+   "fallback_arm": "onehot",
+   "family": "gck_missense_stabilized",
+   "n_dev_expected": 1088,
+   "n_test_expected": 1071,
+   "primary_arm": "esm",
+   "reference_arms": [
+    "kmer"
+   ],
+   "role": "secondary",
+   "score_keys": {
+    "fallback": "s_onehot_r9",
+    "kmer": "s_kmer_r9",
+    "primary": "s_esm_r9"
+   },
+   "score_source": "paper1_gse304851_missense_v1/results/{dev,test}_frame_B_secondary.tsv.gz",
+   "surface": "gck_missense_B"
+  }
+ ],
+ "surfaces_order": [
+  "gse304851_gck",
+  "scenario_gb1",
+  "scenario_gfp",
+  "scenario_aav9",
+  "cao_pc3_upgrade",
+  "gba1_esm",
+  "rad51d_esm",
+  "rbm20_splice",
+  "rbm20_loc",
+  "gck_missense_A",
+  "gck_missense_B"
+ ],
+ "tie_break_sensitivity": {
+  "jitter_target": "v2_multisurface: raw scores; esm_tie_robust: round9 scores; gck_missense_stabilized: r9 columns (jitter applied AFTER the frozen rounding/stabilization, so it directly perturbs the tie structure)",
+  "outputs": "t_primary/t_fallback/decision per variant; decision_flip_vs_frozen flag",
+  "preregistered_expectation": "decisions on surfaces whose arms are non-degenerate are stable; degenerate-arm t_f values vary across tie keys but stay >> t_p, so decisions stay stable (verified, not assumed)",
+  "purpose": "quantify how much each certificate/decision depends on the tie-break key, especially for degenerate arms",
+  "variants": {
+   "frozen": "family convention (main result)",
+   "idhash": "ties broken by sha256('20261142ctctie:' + id) hex order",
+   "jitter_1e-10": "same with 1e-10",
+   "jitter_1e-12": "evaluation scores + u*1e-12, u = int(sha256('20261143ctcjitter:'+id)[:16],16)/2**64 (deterministic keyed uniform)",
+   "row_reverse": "ties broken by DESCENDING row index"
+  }
+ },
+ "verification_plan": {
+  "agreement_rule": "all three rounds must agree on t/q/m/decision/classification for 11/11 surfaces and on anchor pass/fail; any disagreement aborts delivery and is retained as a negative control",
+  "round1": "main run checks/v11_methods/run_ctc_v2_extended.py (numpy; family conventions; equivalence gates before summary)",
+  "round2": "checks/v11_methods/verify_ctc_v2_extended_round2.py (remote, independent implementation: pure-Python counting ranks rank=1+#{s_j>s_i}+#{ties with smaller key}, counting elite selection, fractions.Fraction exact quantile ceil, sequential-sum regrets; NO import of the runner; recomputes ALL anchors, t, decisions, degeneracy, sensitivity, MC from the same frozen artifacts)",
+  "round3": "checks/v11_methods/verify_ctc_v2_extended_round3.py (local macOS, third implementation: np.lexsort tie keys + scipy.stats.rankdata(method='ordinal') on unique composite keys + exact integer ceil + empirical-CDF search for t; from downloaded dev-subset NPZs and ESM/GCK artifacts; boundary tests: cap m=5 alpha=0.01 -> t=inf, gate semantics (inf,inf)/(inf,finite)/(finite,inf)/equal, m=min(k,n) reporting; integer-vs-float ceil crosscheck; independent MC re-run; cross-checks round1/round2 JSONs)"
+ }
+}

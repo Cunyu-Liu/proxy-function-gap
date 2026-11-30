@@ -1,0 +1,96 @@
+{
+ "analysis_id": "paper1_rgs_v3",
+ "title": "RGS v3: degeneracy-aware gate (tie-neutral recall for degenerate arms)",
+ "date_frozen": "2026-11-30",
+ "status": "post-hoc diagnosis -> new frozen protocol; v1/v2/ESM runs retained unchanged as controls",
+ "blind_test_disclosure": "NOT a blind test. All 14 test halves were previously evaluated under the frozen v1/v2/ESM protocols. v3 is a pre-registered repair of a documented gate failure mode (RAD51D false rejection); all design choices below are fixed before any v3 computation. No parameter may be changed after seeing v3 test results and still be called blind.",
+ "four_question_audit": {
+  "q1_failure_point": "Documented: on RAD51D the train-only one-hot fallback is a constant predictor on dev (round9 unique=1). Its deterministic-id tie-break recall 0.1720 is an id-order artifact with zero ranking information, yet it exceeds ESM's genuine dev recall 0.1505, so the v1/v2 dual-condition gate falsely rejects the generalizing ESM arm (ESM single-arm test benefit 24.67%, p=0.0088). GBA1's one-hot fallback is likewise dev-degenerate (gate happened to pass there). GB1's dev has only 5 positions (calibration failure of a different kind, not addressed by this mechanism).",
+  "q2_problem_independence": "Whether a deployment gate is robust to a degenerate candidate arm is a real model-selection problem independent of the RGS naming: any dev-calibrated selector that compares top-k recall can be misled by a constant predictor whose apparent recall is produced by the tie-break key. The fix (detect degeneracy, replace the degenerate arm's recall by its tie-neutral analytic expectation) is a general calibration-discipline contribution.",
+  "q3_mechanism": "A degenerate score vector carries no ranking information within its tie groups; any realized recall is determined by the tie-break key, not by the model. Under uniform random tie-breaking the expected top-k recall is computable analytically (group-fill expectation). Substituting this expectation for the artifact recall removes the id-label accidental correlation from the gate comparison. Non-degenerate arms keep their frozen recall convention, so their decisions are unchanged by construction.",
+  "q4_predictability": "Pre-registered directional predictions: (P1) RAD51D flips reject->trust ESM and rgs_v3-random becomes significantly negative; (P2) GBA1 stays trust (no flip); (P3) every surface whose two dev arms are both non-degenerate keeps its frozen v1/v2 decision (implementation invariant); (P4) gse304851_gck (degenerate PRIMARY, two score layers whose separation carries genuine synonymous/reference label signal per TIE_ROBUST_AUDIT) stays trust; (P5) no flip on any non-degenerate surface. Any violated prediction is investigated and reported, never tuned away."
+ },
+ "surfaces": {
+  "v1_seven": ["defined_tcell_r1", "defined_tcell_r2", "n50_hek293t_r1", "defined_hepg2_r1", "cao_pc3", "gse349290", "ogden"],
+  "v2_five": ["gse304851_gck", "scenario_gb1", "scenario_gfp", "scenario_aav9", "cao_pc3_upgrade"],
+  "esm_two": ["gba1_esm", "rad51d_esm"],
+  "n_total": 14
+ },
+ "inputs_read_only": {
+  "v1_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+  "v1_runner": "checks/v11_methods/run_rgs_multisurface.py (imported read-only for loaders/estimator; gse349290 frozen kmer-MLP proxy re-inferred on real CUDA with the frozen deterministic path)",
+  "tie_audit_frames": "paper1_tie_robust_audit_v1/results/{defined_tcell_r1,defined_tcell_r2,defined_hepg2_r1,ogden}_{dev,test}_frame.tsv.gz (frozen bit-exact frames; pandas read with float_precision=round_trip)",
+  "v2_cache": "paper1_rgs_multisurface_v2/results/cache/{surface}.npz + {surface}_gate.json (frozen gates-stage cache)",
+  "v2_results": "paper1_rgs_multisurface_v2/results/{surface}.json",
+  "esm_scores": "paper1_{gba1,rad51d}_esm_v1/results/test_scores.npz (raw dev+test scores, ids, labels, pos) and results/summary.json",
+  "rule": "no input artifact is modified; input SHA-256 manifest recorded before and after the run and must be identical"
+ },
+ "degeneracy_detection": {
+  "scope": "dev scores only, per arm, before any test evaluation",
+  "rounding": "np.round(scores, 9)",
+  "metrics": ["n_unique9", "unique_ratio9 = n_unique9 / n_dev", "max_tie_group9", "max_tie_frac9 = max_tie_group9 / n_dev"],
+  "primary_rule": "an arm is DEGENERATE iff max_tie_frac9 >= 0.5 (a single tie group covers at least half of dev rows, so the majority of any top-k selection is decided by the tie-break key rather than by scores)",
+  "threshold": 0.5,
+  "diagnostic_only": "unique_ratio9 is recorded but does not trigger the rule; post-hoc sensitivity at thresholds 0.25 and 0.75 is reported as diagnostic, never used to change the primary decision",
+  "rationale": "targets the documented failure mode (near-constant predictors: RAD51D/GBA1 one-hot max_tie_frac9=1.0; gse304851 primary 953/1145=0.832) while leaving continuous-score arms (CNN, kmer/EDL, substitution-type ridges with small duplicate groups) untouched"
+ },
+ "tie_neutral_recall": {
+  "definition": "expected top-k recall under uniform random tie-breaking within round9 score ties, computed analytically (no RNG): sort dev rows by round9 score descending; walk tie groups in order; a group fully inside the top-k contributes its count of true-top rows; the single boundary group contributes remaining_slots * (true_top_in_group / group_size); recall_expectation = total / k",
+  "k": "max(3, ceil(0.1 * n_dev))",
+  "true_top_convention": "frozen label-side convention of the surface origin: v1/v2 = np.argsort(-labels, kind='stable')[:k]; ESM = sorted(range(n), key=(-label, id, row))[:k]. Label-side ties are NOT re-randomized (kept frozen for comparability).",
+  "special_case": "a single tie group (constant predictor) gives expectation k/n_dev ~= 0.1, i.e. chance level",
+  "applied_to": "only arms flagged DEGENERATE by the primary rule"
+ },
+ "gate_v3": {
+  "recall_non_degenerate_arm": "unchanged frozen convention of the origin (v1/v2: stable argsort on raw dev scores; ESM: round9 + (id, row) deterministic tie-break)",
+  "recall_degenerate_arm": "tie_neutral_recall expectation above",
+  "regret_condition": "unchanged: dev BoN-16 mean regret over the origin's frozen 200 algorithm seeds, origin tie-break convention; dev regret(primary) < dev regret(fallback) required",
+  "rule": "trust primary iff recall_v3(primary) > recall_v3(fallback) AND dev_regret(primary) < dev_regret(fallback); if BOTH arms are degenerate -> reject (fallback), regardless of regrets",
+  "both_degenerate_rationale": "with no ranking information on either side the gate cannot calibrate trust; the conservative fallback is the pre-registered default",
+  "audit_order": "degeneracy detection + gate_v3 decisions for all 14 surfaces are written to audit/gate_audit.json BEFORE any test-half evaluation"
+ },
+ "test_evaluation": {
+  "caliber": "tie-robust primary: all arm scores np.round(raw, 9); BoN-16 selection and oracle tie-break by (-score9, id, row); random arm = first element of each frozen permutation",
+  "arms_computed": ["blind_proxy", "random", "fallback (ridge/onehot)"],
+  "arms_derived": "rgs_v3 = arm selected by gate_v3; rgs_frozen = arm selected by the frozen v1/v2/ESM gate (both derived from the same bootstrap arrays; no extra computation)",
+  "algorithm_seeds": "v1/v2 surfaces: range(20261129, 20261329); ESM surfaces: range(20261130, 20261330); permutation = np.random.default_rng(seed).permutation(n) exactly as frozen",
+  "bootstrap": "5000 cluster replicates; resample clusters with replacement (rng.integers), concatenate member rows in frozen cluster order; bootstrap ids = f'{id}#{rank}' exactly as frozen; paired across arms; percentile CI95; two-sided sign p = min(1, 2*min((sum(d>=0)+1)/(B+1), (sum(d<=0)+1)/(B+1)))",
+  "bootstrap_seeds": {"defined_tcell_r1": 20261260, "defined_tcell_r2": 20261261, "n50_hek293t_r1": 20261262, "defined_hepg2_r1": 20261263, "cao_pc3": 20261264, "gse349290": 20261265, "ogden": 20261266, "gse304851_gck": 20261281, "scenario_gb1": 20261412, "scenario_gfp": 20261422, "scenario_aav9": 20261432, "cao_pc3_upgrade": 20261215, "gba1_esm": 20261131, "rad51d_esm": 20261132},
+  "clusters": "frozen test clusters of each origin (pool_id / gene_symbol / tile / component_id / position-pair pool / Hamming component / test position)",
+  "significant_benefit": "rgs_v3 - random: CI95 upper < 0 AND p < 0.05 (delta negative); significant harm (CI95 lower > 0) reported with the same rule",
+  "relative_reduction_pct": "100 * (random_mean_regret - arm_mean_regret) / random_mean_regret",
+  "material_threshold": ">= 10% AND significant benefit; Cao surfaces forbidden from material claims regardless",
+  "selected_better_arm": "gate_v3 selected arm has test mean regret <= the other arm (tie-robust caliber)"
+ },
+ "frozen anchors": {
+  "dev_gate_reproduction": "for every surface, recompute the origin-caliber dev gate statistics (recall both arms, dev BoN regrets, alpha where applicable) from the reused/reconstructed frames and require bitwise equality with the frozen v1 summary / v2 gate_audit / ESM summary gate fields; any mismatch aborts before test evaluation",
+  "test_point_reproduction": "recompute origin-caliber test arm mean regrets (200 seeds, origin tie-break) and require max abs diff < 1e-9 vs frozen summaries (expected bitwise for identical code paths)",
+  "frame sources": "tie-audit frames for the four CNN surfaces; v2 gates-stage cache for the five v2 surfaces; ESM test_scores.npz for the two ESM surfaces; read-only reconstruction via the frozen v1 runner for n50_hek293t_r1 / cao_pc3 / gse349290 (split seeds 20261252 / 20261254 / 20261255, train-only fallback, alpha grid [0.1,1,10,100,1000])"
+ },
+ "perturbation_sensitivity": {
+  "jitter": "raw test scores + 1e-10 * u, u = sha256('rgsv3-perturb:' + original_id) first 16 hex / 2^64 - 0.5; keyed by original id and carried through bootstrap resampling (duplicate rows share jitter); no rounding after jitter",
+  "rule": "for each surface, if the selected arm's minimum nonzero raw score gap > 2e-10, jitter cannot change any BoN selection -> record a selection-invariance certificate instead of recomputing; otherwise recompute the full paired 5000-replicate bootstrap for rgs_v3(perturbed) - random and report delta/CI/p",
+  "purpose": "confirm v3 significance is not a residual tie artifact"
+ },
+ "success_rules_bidirectional": {
+  "S1": "RAD51D: gate_v3 trusts ESM AND rgs_v3 - random is a significant benefit (tie-robust)",
+  "S2": ">= 6 surfaces whose two dev arms are both non-degenerate have gate_v3 decision identical to the frozen v1/v2 decision (expected: all such surfaces, by construction)",
+  "S3_target": ">= 7 surfaces with gate_v3 significant benefit AND selected the better arm",
+  "failure_handling": "if S1 fails, report the failure honestly, retain v1/v2/ESM runs as negative controls, and do NOT tune thresholds after seeing test; if a non-degenerate surface flips (P3/P5 violated), treat as implementation bug, locate root cause, fix implementation (not protocol), and re-run; if gse304851_gck flips (P4 violated), record the flip and diagnose post-hoc without changing the primary rule"
+ },
+ "verification": {
+  "round1": "run_rgs_v3.py with frozen anchors (dev bitwise, test point < 1e-9), lexsort-vs-sorted-key selection self-test on 200 random tied cases, input manifest before/after",
+  "round2": "verify_rgs_v3_round2.py: independent implementation (dict/value_counts degeneracy; independent analytic group-fill + 200000-draw Monte Carlo cross-check of tie-neutral expectation; Python sorted-key selection on round9 scores; independent bootstrap loop with the same frozen RNG protocol); compare decisions, deltas, CIs (tol 1e-9), p (exact)",
+  "round3": "verify_rgs_v3_round3.py (local macOS, small arrays only): recompute CI/p from saved per-replicate bootstrap arrays via an independent quantile path; reapply gate rule and success rules from saved frames; cross-check summary.tsv/json vs per-surface JSON vs frozen v1/v2/ESM summaries; protocol hash and input-manifest invariance"
+ },
+ "compute_environment": {
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python",
+  "env": "CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks, real CUDA for gse349290 frozen kmer-MLP inference (CPU silent downgrade forbidden); all statistics CPU numpy float64",
+  "gpu_sharing": "OOM -> retry/wait; statistical compute never on GPU"
+ },
+ "outputs": {
+  "remote": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/{protocol,audit,results,verification,logs}",
+  "script": "checks/v11_methods/run_rgs_v3.py",
+  "report_local": "deliverables/reports/docs/RGS_V3_DEGENERACY_AWARE_20261130.md"
+ }
+}
