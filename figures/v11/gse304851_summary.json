@@ -1,0 +1,18 @@
+{
+ "analysis_id": "paper1_gse304851_external_benefit_v1",
+ "source": "GSE304851 (2026-08-31), GCK Y2H DMS",
+ "variants": 7642,
+ "test_variants": 1118,
+ "test_positions": 66,
+ "alpha": 1000.0,
+ "proxy_minus_random": -0.1735452975866206,
+ "random_regret_mean": 2.755874877035959,
+ "relative_regret_reduction_pct": 6.297285084774049,
+ "ci95": [
+  -0.28580433510011877,
+  -0.0373008813905507
+ ],
+ "p_two_sided_sign": 0.011597680463907219,
+ "significant_benefit": true,
+ "note": "external 2026-public surface; protein proxy trained on train positions; held-out test positions"
+}
