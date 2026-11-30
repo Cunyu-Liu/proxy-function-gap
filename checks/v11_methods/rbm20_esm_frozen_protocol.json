@@ -1,0 +1,137 @@
+{
+ "analysis_id": "paper1_rbm20_esm_v1",
+ "title": "RBM20 E-rich domain ESM2 pretrained-proxy external benefit surfaces: splicing (primary) + localization (secondary), HeLa Kyoto",
+ "frozen_date": "2026-11-30",
+ "prior_test_exposure_disclosure": "NONE. RBM20 has never been evaluated in this project (no ridge v1, no prior run). Data public 2026-11-26 (GEO GSE348647 + MaveDB, 4 days before this run); protocol frozen (SHA-256) before ANY model compute or test evaluation. This is a genuinely first test evaluation with quasi-prospective character (newly public data, a-priori frozen design); it is not a registered prospective trial. No hyperparameter or protocol change is permitted after seeing test.",
+ "surfaces": {
+  "splice": {
+   "role": "PRIMARY (headline surface; task prioritizes splicing endpoint, largest splicing score set)",
+   "mavedb_urn": "urn:mavedb:00001332-a-2",
+   "endpoint": "minigene splicing reporter activity, HeLa Kyoto; score = limma logFC normalized to the mean of the AlphaMissense top-10 benign variants (higher = more WT-like splicing activity; negative = splicing deficiency). Molecular endpoint, NOT clinical fitness.",
+   "n": 1867, "positions": 103,
+   "derived_file": "rbm20_splice_derived.tsv.gz",
+   "derived_sha256": "99c9120635f4c84a80818dafbd371f7436e132198d59ad9f44267a57962e0db5",
+   "expected_split": {"train_positions": 72, "dev_positions": 15, "test_positions": 16,
+                      "train_variants": 1342, "dev_variants": 231, "test_variants": 294},
+   "bootstrap_seed": 20261135
+  },
+  "loc": {
+   "role": "SECONDARY (same domain library / same cell line, different molecular endpoint; NOT independent of splice library - disclosed; endpoint-decoupling comparison)",
+   "mavedb_urn": "urn:mavedb:00001332-a-1",
+   "endpoint": "subcellular localization, HeLa Kyoto, image-enabled cell sorting; score = limma logFC normalized to benign-10 mean (higher = more WT-like nuclear localization; negative = mislocalization). Molecular endpoint, NOT clinical fitness.",
+   "n": 1865, "positions": 105,
+   "derived_file": "rbm20_loc_derived.tsv.gz",
+   "derived_sha256": "9b4924486d983b915c168fa072716a715109286c090c1533d06b032ee595c6d5",
+   "expected_split": {"train_positions": 74, "dev_positions": 16, "test_positions": 15,
+                      "train_variants": 1340, "dev_variants": 268, "test_variants": 257},
+   "bootstrap_seed": 20261136
+  }
+ },
+ "source": {
+  "geo": "GSE348647",
+  "mavedb_dataset": "00001332 (RBM20 E-rich domain)",
+  "license": "CC BY 4.0 (both score sets, MaveDB API verified)",
+  "published": "2026-11-26 (GEO and MaveDB); bioRxiv 10.64898/2026.06.10.730167 (Fenzl, 2026-06-12)",
+  "download_route": "MaveDB REST API v1 processed score tables (GET /api/v1/score-sets/{urn}/scores, CSV); 84M GEO processed_data.xlsx NOT downloaded (task discipline)",
+  "raw_sha256": {
+   "Q5T481.fasta": "929d426d8109d73f161631c9654300df61ed6ee90fb1aee95506545420eb7431",
+   "NP_001127835.fasta": "854f62078896c02a0de1d65b663968156bec58510eacee3dd37608ec4188fdce",
+   "scores_splicing.csv": "b1451385f1eb3ff138c5401b859cd02e9c0a04e3f8f5347d61dba8e0544458ba",
+   "scores_localization.csv": "d90b3c604418abd644452c1c13cd68b41d498b17241b7a27f8cf983ae95310d7",
+   "detail_splicing.json": "195f432cf9c8cf280478edf3e45ff462dbf5f51dffa77a1a496e3c6b1f478e87",
+   "detail_localization.json": "1c5bd5e65799e758be589a5411358c3a1393834ee4f4b0415fa828096ba2b9cc"
+  },
+  "reference": {
+   "uniprot": "Q5T481", "refseq": "NP_001127835.2", "length": 1227,
+   "isoform_check": "Q5T481 and NP_001127835.2 protein sequences verified IDENTICAL (1227 aa)",
+   "sequence_sha256": "a805e76fbddb9ac7ddc9f0a5f81b0f398d8fc5e4569fb60201416eea78d5d6e9",
+   "domain": "E-rich domain, 107 aa, full-length positions 839-945 (0-based offset 838)",
+   "domain_sequence": "DDRKENTMAENEAGKEEQEGMEESPQSVGRQEKEAEFSDPENTRTKKEQDWESESEAEGESWYPTNMEELVTVDEVGEEEDFIVEPDIPELEEIVPIDQKDKICPET",
+   "coordinate_crosscheck": "THREE independent paths agree on offset 838: (A) exact domain-string match in Q5T481 (all 1867/1865 rows ref-asserted against domain AND full-length); (B) methodText benign-10 full-length names (Glu892Gly etc.) map to domain-local positions with matching ref alleles; (C) MaveDB variant-details referenceHgvs NP_001127835.2:p.X(pos+838)Y consistent on 660/660 complete parsed lines (7.1MB download truncated by slow mirror; 660 lines audited, zero inconsistencies; paths A/B already cover every row)",
+   "reconstruction": "WT = UniProt Q5T481 full length (fasta hash asserted); every derived row asserts ref == WT[pos-1] and sequence == WT[:pos-1]+alt+WT[pos:]; pos = domain-local + 838"
+  },
+  "eligibility_filter": "missense only (depositor tables contain 1867/1865 missense, zero Ter/synonymous/ambiguous); ref allele asserted; duplicates rejected; NaN rejected; NO filtering by adj_p (all missense retained; adj_p<0.05 counts reported as audit: splice 186/1867=10.0%, loc 19/1865=1.0%)",
+  "score_semantics_check": "benign-10 normalization-reference mean: loc 0.0136 (~0, confirms direction); splice 0.2000 (small offset, normalization reference approximate/detected-subset difference - recorded, direction confirmed by both; higher = more WT-like in both assays)",
+  "union_sequences": {"file": "rbm20_union_sequences.tsv.gz", "sha256": "b982e615085f719d9d4accf64ff6ac9ec991f297cdca09e46fe1070b3a4d51eb",
+   "n": 1882, "note": "1850 shared + 17 splice-only + 15 loc-only; ESM2 embeddings extracted ONCE for the union (sequence-only, endpoint-independent), reused per surface"}
+ },
+ "data_audit_prefreeze": {
+  "cross_endpoint_spearman_shared_n1850": 0.03436169791627602,
+  "cross_endpoint_spearman_splice_adjp_lt_0.05_subset_n184": 0.13890890177419044,
+  "interpretation": "splicing and localization scores are nearly orthogonal at variant level (even among splicing-significant variants) - the two molecular endpoints are largely decoupled in the E-rich domain; audited BEFORE freeze as data characterization (no model involved). Motivates treating the two surfaces as distinct prediction problems despite shared library.",
+  "domain_positions_absent": {"splice": [869, 870, 874, 878], "loc": [869, 874]}
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "Position-additive proxies (one-hot) cannot generalize across held-out position clusters (empirically established on GBA1/RAD51D ridge v1: constant predictor on test). On RBM20 specifically: the E-rich domain is low-complexity (E/D/K/R-rich), position memorization carries no transferable signal; additionally the near-zero cross-endpoint correlation (0.034) means a proxy calibrated to one molecular endpoint need not transfer to the other (localization-splicing decoupling).",
+  "q2_worth_studying_without_method": "Yes: RBM20 is a cardiac splicing factor; DCM variant interpretation requires stratifying loss-of-function (splicing deficiency) vs gain-of-function (mislocalization into cytosolic granules) mechanisms. A variant-effect resource for the E-rich domain is valuable independent of the RGS method.",
+  "q3_mechanism": "ESM2 is pretrained on evolutionary sequence variation; residue embeddings in FULL-LENGTH protein context encode structural/evolutionary constraints (including cross-domain context from RRM/RS regions) that transfer across positions, so a linear head on frozen embeddings should produce non-degenerate scores at unseen positions and support tail discrimination / equal-budget benefit.",
+  "q4_new_prediction": "(a) Benefit should be LARGER at positions with better evolutionary coverage: per-test-position mean regret reduction (random - RGS_v1, 200 seeds) vs ESM2 WT masked-marginal log-probability at that position (full-length context); preregistered direction = positive Spearman, two-sided permutation p<0.05 (10000 permutations, seed 20261138). Secondary diagnostic, not headline. (b) Endpoint decoupling: because splicing and localization scores are nearly orthogonal (audited rho=0.034), proxy benefit and gate decisions may differ across the two endpoints; preregistered DESCRIPTIVE comparison (cross-endpoint Spearman, gate agreement, per-surface significance), no significance headline."
+ },
+ "split": {
+  "cluster": "protein position (full-length pos; equivalently domain-local pos_local)",
+  "order": "sort positions by sha256(f'{salt}:{pos}') hexdigest",
+  "salt": "20261130rbm20",
+  "fractions": {"train": 0.7, "dev": 0.15, "test": 0.15},
+  "rounding": "n_train=round(0.7*n_pos), n_dev=round(0.15*n_pos), test=remainder",
+  "note": "each surface splits its OWN observed position set (splice 103, loc 105); same salt, different position sets -> different splits; expected counts frozen per surface above and asserted at runtime"
+ },
+ "model": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "download_route": "hf-mirror.com (already cached on remote from GBA1/RAD51D runs); HF_HUB_OFFLINE=1 at runtime",
+  "num_layers": 6,
+  "embedding_dim": 320,
+  "weight_sha256": {
+   "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+   "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+   "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "sequence_context": "FULL-LENGTH RBM20 (1227 aa, Q5T481) with the mutation at its full-length position. A-priori modeling choice: (i) task specifies UniProt reference reconstruction; (ii) ESM2 evolutionary context is the full protein family (cross-domain RRM/RS context informs E-rich residues); (iii) consistent with GBA1/RAD51D full-length precedent. CAVEAT disclosed: the assay measures an isolated domain construct, so full-length embedding context is a proxy design choice, not the assay construct; domain-only context is an alternative NOT tested here (no post-test switching).",
+  "length_note": "1227 aa + BOS/EOS = 1229 tokens exceeds the typical 1024-aa training crop; ESM2 rotary embeddings support longer inputs (a-priori choice, disclosed).",
+  "inference": "EsmModel fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval mode, no_grad, torch.manual_seed(0), batch_size 8 (shared GPU + long sequences; a-priori), padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id; embeddings extracted ONCE for the 1882-variant union, reused per surface",
+  "batch_size": 8,
+  "features": "X_esm = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (640 dims); h_mut = last-layer hidden state at the mutated position of the full-length mutant sequence; h_wt = same position from a single full-length WT forward pass; float32 storage, float64 for ridge",
+  "evolutionary_coverage_proxy": "for each WT position p (1..1227): mask residue p, forward (EsmForMaskedLM, same backbone + LM head), log_softmax logits at token p+1, log-prob of the WT residue; stored per position"
+ },
+ "arms": {
+  "primary_esm_ridge": {
+   "features": "X_esm 640 dims as above",
+   "model": "ridge, w=solve(X^T X + alpha I, X^T y), no intercept, float64"
+  },
+  "fallback_onehot_ridge": {
+   "features": "full DOMAIN-sequence one-hot 107*20=2140 dims: encode each variant's 107-aa domain sequence (WT with one substitution), index j*20 + AA.index(s[j]); AA='ACDEFGHIKLMNPQRSTVWY' (exact analog of GBA1 full-sequence one-hot restricted to the domain)",
+   "equivalence_rationale": "Every non-mutated position (inside or outside the domain) is WT-constant across all variants; constant one-hot columns contribute a uniform score shift only. All evaluation quantities (BoN choice, tail recall, regret) are rank-based and invariant to a uniform shift. Domain-sequence one-hot is therefore rank-equivalent to full-length one-hot for this library, matches the assay construct, and avoids a 4.8 GB gram matrix. A-priori design choice, frozen.",
+   "model": "ridge, same solver (identical estimator family to ridge v1 / GBA1 fallback)"
+  },
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit: order train positions by sha256(f'{salt}_sub:{pos}'), 80% subtrain / 20% subval; pick alpha minimizing subval MSE; refit on full train; dev/test never used for fitting"
+ },
+ "evaluation": {
+  "primary_caliber": "TIE-ROBUST: all arm scores rounded to 9 decimals before evaluation; tail_recall and BoN tie-breaks deterministic by (-score, hgvs, row index); removes the degenerate-predictor floating-tie artifact documented in ridge v1",
+  "budget_cap": 16,
+  "seeds": "list(range(20261130, 20261330)) (200 PCG64 seeds)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max rounded score within first 16 of each permutation, ties by (hgvs, row index); RandomN = row 0",
+  "rgs_gate_primary": "RGS v1 dual condition on dev (tie-robust): trust ESM iff tail_recall(esm)>tail_recall(onehot) AND mean dev BoN-16 regret(esm)<mean dev BoN-16 regret(onehot); tail_recall top-decile k=max(3,ceil(0.1*n)). HEADLINE arm = rgs (v1 gate).",
+  "rgs_gate_secondary_degeneracy_aware": "PREREGISTERED SECONDARY (tests the RAD51D boundary fix candidate on a fresh surface, fixed BEFORE any compute): if one-hot DEV round9 distinct-score count <= 1 (degenerate fallback), its recall is an id-order artifact and non-comparable -> trust ESM iff dev regret(esm)<dev regret(onehot) (regret-only condition); otherwise identical to v1 dual condition. Reported as rgs_da arm + contrast; NEVER replaces the v1 headline.",
+  "test_arms": ["esm", "onehot", "random", "rgs", "rgs_da"],
+  "test_evaluations": 1,
+  "bootstrap": {"cluster": "test position", "replicates": 5000, "seed": "per surface (splice 20261135, loc 20261136)", "method": "resample position clusters with replacement, recompute per-arm mean regret over the 200 seeds with fresh permutations (tie-robust scores); percentile CI95 + two-sided sign p on paired contrasts"},
+  "contrasts": ["rgs_minus_random", "esm_minus_random", "onehot_minus_random", "rgs_minus_onehot", "rgs_minus_esm", "rgs_da_minus_random"]
+ },
+ "diagnostics": {
+  "degeneracy": "distinct DEV and TEST score counts (raw / round9) for esm and onehot arms; test R2 and Spearman of raw scores vs labels; degenerate = round9 count <= 1",
+  "perturbation_table": "raw-caliber RGS(v1) reduction with additive uniform jitter {0, 1e-12, 1e-10} (seed 20261137) on raw scores, id tie-break, no rounding; process record only, headline stays tie-robust",
+  "null_diagnosis_rule": "if null: distinguish (a) representation failure (esm test R2 ~ 0 or degenerate scores), (b) endpoint-intrinsic noise (non-degenerate scores, positive R2, but tail discrimination insufficient for equal-budget benefit), (c) gate misrejection of a beneficial ESM arm (esm-alone significant but v1 gate rejects; check degeneracy-aware secondary); record boundary, no post-test tuning"
+ },
+ "success_failure_rules": {
+  "success": "PRIMARY (splice) tie-robust RGS(v1) arm test regret significantly below random: bootstrap CI95 upper < 0 AND two-sided sign p < 0.05 => significant equal-budget benefit = THIRD external-benefit surface (after GCK 6.30% and GBA1 29.78%), with quasi-prospective / first-evaluation disclosure. Also record gate correctness and esm-alone significance.",
+  "secondary_rule": "loc surface evaluated under the same rules but labeled SECONDARY (same library, non-independent). If primary null and secondary significant: report as endpoint-specific secondary evidence within the same library, NOT automatic headline expansion. If primary significant: headline stands regardless of secondary.",
+  "failure_null": "otherwise record as boundary/negative control with the representation-vs-endpoint-vs-gate diagnosis above; NO hyperparameter or protocol change after seeing test",
+  "bidirectional": "rules apply symmetrically; a significantly WORSE-than-random arm is also reported as significant harm, not hidden"
+ },
+ "compute": "ESM2 embedding extraction on real CUDA fp32 (CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks, HF_HUB_OFFLINE=1); ridge closed form CPU numpy float64; long run via nohup background + absolute paths + log polling; GPU shared with other tasks - OOM => retry/wait, never CPU silent downgrade",
+ "verification": "3 rounds: (1) this run; (2) independent remote verifier verify_rbm20_round2.py: fresh GPU embedding re-extraction with batch 4 (different code path; max abs diff < 1e-4), scipy Cholesky ridge + independent split/features/tie-robust evaluation/bootstrap, summary numbers must match; (3) independent local macOS recompute verify_rbm20_round3.py from downloaded derived tsv + embeddings npz using scipy OpenBLAS (NOT Apple Accelerate numpy), independent bootstrap; tie-robust summary must match. Degenerate-arm raw distinct counts are solver-dependent (GBA1 precedent): assert round9 counts only for degenerate arms; non-degenerate ESM arm asserts raw+round9."
+}
