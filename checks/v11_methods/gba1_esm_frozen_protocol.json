@@ -1,0 +1,91 @@
+{
+ "analysis_id": "paper1_gba1_esm_v1",
+ "title": "GBA1 ESM2 pretrained-proxy external benefit surface (new model family on the ridge-v1 position-cluster split)",
+ "frozen_date": "2026-11-30",
+ "prior_test_exposure_disclosure": "The identical test split was already evaluated once by ridge v1 (paper1_gba1_external_v1, honest null; apparent 18.45% benefit shown to be a degenerate one-hot tie artifact). This run is a NEW MODEL FAMILY / NEW ESTIMATOR (ESM2 frozen embeddings + ridge head), NOT a blind test. All design choices below are fixed a priori from standard practice (pretrained PLM residue embeddings + linear probe); no hyperparameter or protocol change is permitted after seeing test.",
+ "source": {
+  "derived_artifact": "paper1_gba1_external_v1/derived/gba1_derived.tsv.gz (READ-ONLY reuse; ridge v1 artifacts must not be modified)",
+  "derived_sha256": "e9fc9e8e757fb5cf09775323e76197e7072e4e4f7035e21b19a9d12b10adbb4b",
+  "mavedb_urn": "urn:mavedb:00001327-a-1",
+  "geo": "GSE346421",
+  "license": "CC0",
+  "endpoint": "lysosomal GCase activity, score = log2 activity relative to WT (higher = more active)",
+  "reference": {"uniprot": "P04062", "length": 536, "sequence_sha256": "38e97d50880fc5ed6f0b961be3eff31062d9e7c8ddaa271c5384bb59ca0ce846",
+   "reconstruction": "WT rebuilt from per-position ref alleles in derived tsv; must match sequence_sha256; every row sequence must equal WT[:pos-1]+alt+WT[pos:]"}
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "EMPIRICALLY ESTABLISHED by ridge v1: additive one-hot/k-mer proxies cannot generalize across held-out position clusters (one-hot = constant predictor on test, k-mer test R2 ~ 0). The failure point is cross-position transfer of the proxy, not the endpoint itself.",
+  "q2_worth_studying_without_method": "Yes: DMS variant-effect prediction (GBA1 VUS clinical interpretation for Gaucher/Parkinson) is an important problem independent of the RGS method.",
+  "q3_mechanism": "ESM2 is pretrained on evolutionary sequence variation; its residue embeddings encode structural/evolutionary constraints that transfer across positions, so a linear head on frozen embeddings should produce non-degenerate scores at unseen positions (unlike position-memorizing one-hot).",
+  "q4_new_prediction": "If the mechanism holds, benefit should be LARGER at positions with better evolutionary coverage and SMALLER at orphan positions. Operationalized a priori: per-test-position mean regret reduction (random - RGS, 200 seeds) vs ESM2 WT masked-marginal log-probability at that position (evolutionary coverage proxy); preregistered direction = positive Spearman, two-sided permutation p<0.05 (10000 permutations, seed 20261133). Secondary diagnostic only, not the headline."
+ },
+ "eligibility": {
+  "reuse": "derived tsv already filtered by ridge v1 (missense only, Ter/ambiguous/synonymous skipped, reference asserted)",
+  "expected_n": 9886,
+  "expected_positions": 536
+ },
+ "split": {
+  "cluster": "protein position (pos)",
+  "order": "sort positions by sha256(f'{salt}:{pos}') hexdigest",
+  "salt": "20261130gba1",
+  "fractions": {"train": 0.7, "dev": 0.15, "test": 0.15},
+  "rounding": "n_train=round(0.7*n_pos), n_dev=round(0.15*n_pos), test=remainder",
+  "expected_split": {"train_positions": 375, "dev_positions": 80, "test_positions": 81,
+                     "train_variants": 6908, "dev_variants": 1469, "test_variants": 1509},
+  "assertion": "recomputed split must match ridge v1 counts exactly"
+ },
+ "model": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "download_route": "hf-mirror.com (huggingface.co direct unreachable from remote); weights cached in ~/.cache/huggingface/hub",
+  "num_layers": 6,
+  "embedding_dim": 320,
+  "weight_sha256": {
+   "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+   "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+   "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "inference": "EsmModel fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval mode, no_grad, torch.manual_seed(0), batch_size 16, padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id",
+  "batch_size": 16,
+  "features": "X_esm = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (640 dims), where h_mut = last-layer hidden state at the mutated position of the full-length mutant sequence and h_wt = same position from a single WT forward pass; float32 storage, float64 for ridge",
+  "evolutionary_coverage_proxy": "for each WT position p: mask residue p, forward, log_softmax logits at token p+1, log-prob of the WT residue; stored per position (L values)"
+ },
+ "arms": {
+  "primary_esm_ridge": {
+   "features": "X_esm 640 dims as above",
+   "model": "ridge, w=solve(X^T X + alpha I, X^T y), no intercept, float64"
+  },
+  "fallback_onehot_ridge": {
+   "features": "full-length one-hot L*20, index j*20+AA.index(s[j]); AA='ACDEFGHIKLMNPQRSTVWY'",
+   "model": "ridge, same solver (identical estimator family to ridge v1 fallback, recomputed independently)"
+  },
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit: order train positions by sha256(f'{salt}_sub:{pos}'), 80% subtrain / 20% subval; pick alpha minimizing subval MSE; refit on full train; dev/test never used for fitting"
+ },
+ "evaluation": {
+  "primary_caliber": "TIE-ROBUST: all arm scores rounded to 9 decimals before evaluation; tail_recall and BoN tie-breaks deterministic by (-score, hgvs, row index); this removes the degenerate-predictor floating-tie artifact documented in ridge v1",
+  "budget_cap": 16,
+  "seeds": "list(range(20261130, 20261330)) (200 PCG64 seeds)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max rounded score within first 16 of each permutation, ties by (hgvs, row index); RandomN = row 0",
+  "rgs_gate": "on dev (tie-robust): trust ESM iff tail_recall(esm)>tail_recall(onehot) AND mean dev BoN-16 regret(esm)<mean dev BoN-16 regret(onehot); tail_recall top-decile k=max(3,ceil(0.1*n))",
+  "test_arms": ["esm", "onehot", "random", "rgs"],
+  "test_evaluations": 1,
+  "bootstrap": {"cluster": "test position", "replicates": 5000, "seed": 20261131, "method": "resample position clusters with replacement, recompute per-arm mean regret over the 200 seeds with fresh permutations (tie-robust scores); percentile CI95 + two-sided sign p on paired contrasts"},
+  "contrasts": ["rgs_minus_random", "esm_minus_random", "onehot_minus_random", "rgs_minus_onehot", "rgs_minus_esm"]
+ },
+ "diagnostics": {
+  "degeneracy": "distinct test score counts (raw / round9) for esm and onehot arms; test R2 and Spearman of raw scores vs labels",
+  "perturbation_table": "raw-caliber RGS reduction with additive uniform jitter {0, 1e-12, 1e-10} (seed 20261134) on raw scores, id tie-break, no rounding; process record only, headline stays tie-robust",
+  "null_diagnosis_rule": "if null: distinguish representation failure (esm test R2 ~ 0 or degenerate scores) from endpoint-intrinsic noise (non-degenerate scores, positive R2, but tail discrimination insufficient for equal-budget benefit); record boundary, no post-test tuning"
+ },
+ "success_failure_rules": {
+  "success": "tie-robust RGS arm test regret significantly below random: bootstrap CI95 upper < 0 AND two-sided sign p < 0.05 (significant equal-budget benefit = genuine external-benefit expansion); also record whether gate selected the better arm and whether esm-alone is significant",
+  "failure_null": "otherwise record as boundary/negative control with the representation-vs-endpoint diagnosis above; NO hyperparameter or protocol change after seeing test",
+  "bidirectional": "rules apply symmetrically; a significantly WORSE-than-random arm is also reported as significant harm, not hidden"
+ },
+ "compute": "ESM2 embedding extraction on real CUDA fp32 (CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks exported); ridge closed form CPU numpy float64; long run via nohup background + log polling",
+ "verification": "3 rounds: (1) this run; (2) independent remote verifier: fresh GPU embedding re-extraction with different batch size (max abs diff < 1e-4), then scipy Cholesky ridge + independent split/features/tie-robust evaluation/bootstrap from cached embeddings, summary numbers must match; (3) independent local macOS recompute from downloaded derived tsv + embeddings npz using scipy OpenBLAS (NOT Apple Accelerate numpy), independent bootstrap; tie-robust summary must match"
+}
