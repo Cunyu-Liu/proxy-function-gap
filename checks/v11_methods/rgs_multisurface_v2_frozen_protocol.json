@@ -1,0 +1,121 @@
+{
+ "schema_version": "2.0",
+ "analysis_id": "paper1_rgs_multisurface_v2",
+ "frozen_utc": "2026-11-30",
+ "frozen_before_any_gate_or_test_computation": true,
+ "retrospective": true,
+ "extends": "paper1_rgs_multisurface_v1 (schema 1.1, train-only fallback amendment); v1 scripts/results are NOT modified",
+ "scientific_question": "Does the RGS gate's dev-side calibration select the better selector on five ADDITIONAL frozen surfaces (external GCK DMS, GB1 binding, GFP fluorescence under order shift, AAV9 production under Hamming isolation, Cao PC3 with the upgraded transformer-EDL primary arm), expanding the count of surfaces with significant equal-budget benefit?",
+ "four_question_review": {
+  "concrete_failure_point": "v1 has only 4/7 surfaces with significant RGS benefit; the gate's transfer to blocked-position protein DMS, order-shifted fluorescence, Hamming-isolated capsid production, an external 2026 DMS, and an upgraded low-signal architecture is untested",
+  "worth_studying_without_method_branding": "yes: whether dev-calibrated trust/fallback decisions transfer across isolated frozen surfaces is an evaluation-policy question independent of the RGS name",
+  "mechanism": "the gate compares top-decile tail recall and equal-budget BoN-16 regret between the frozen primary and a train-only additive fallback on dev clusters unseen by gradient training; under cluster isolation the better dev arm tends to remain better on test; where no arm carries tail signal (Cao) the gate's choice costs nothing significant",
+  "new_predictions": [
+   "scenario_gb1: gate trusts the frozen directed-substitution ridge (known ~30% relative cap16 benefit)",
+   "scenario_aav9: gate trusts the frozen CNN ensemble (known large production benefit)",
+   "scenario_gfp: gate rejects the CNN in favor of the additive fallback (known additive > CNN under low->high order shift)",
+   "gse304851_gck: gate trusts the position-specific one-hot ridge over the position-independent substitution-type fallback (known 6.30% external benefit)",
+   "cao_pc3_upgrade: no directional prediction; whichever arm the gate picks, test benefit is expected to stay below the 10% material threshold (EDL known 2.20%, p=0.023)"
+  ]
+ },
+ "method": "RGS v1.1 unchanged: trust the frozen primary proxy for BoN-16 iff dev top-decile tail recall(primary) > dev tail recall(fallback) AND dev BoN-16 regret(primary) < dev regret(fallback); else fall back. Fallback = additive ridge trained on the surface TRAIN split only, alpha selected on a train-internal 80/20 sub-split (deterministic sha256 ordering). CTC-Gate unchanged: trust iff conformal top-t cover quantile t_primary <= t_fallback (alpha=0.1). Gate-signal ablation: Spearman gate. All splits are the surfaces' OWN frozen splits (no re-splitting).",
+ "surfaces": {
+  "gse304851_gck": {
+   "subtask": "A",
+   "source": "paper1_gse304851_external_benefit_v1/derived/gse304851_derived.tsv.gz (GSE304851, 2026-08-31, GCK Y2H DMS, 7642 variants, 445 positions)",
+   "split": "frozen v1 position split: positions sorted by sha256('20261280:{pos}'), train/dev/test = 70/15/15",
+   "primary": "one-hot position ridge (465x20 features, X residues skipped), alpha=1000.0 FROZEN from v1, refit on train positions only (deterministic float64 dense solve)",
+   "fallback": "position-independent directed-substitution-type ridge (intercept + 380 ref->alt counts; synonymous variants = intercept only), train-only, alpha grid [0.1,1,10,100,1000] selected on train-internal 80/20 position sub-split sha256('20261281:{pos}')",
+   "uncertainty_gate": "std across 5 train-position-bootstrap one-hot ridges (alpha=1000, seeds 20261400-20261404, default_rng.integers resample of train positions); trust iff dev mean std <= dev median std",
+   "id": "hgvs", "cluster": "pos", "label": "score",
+   "dev_contact_disclosure": "primary alpha was dev-selected among 4 candidates in the v1 external-benefit experiment (scalar hyperparameter only; no dev gradient training)",
+   "round1_anchor": "primary test effect must reproduce v1 summary proxy_minus_random=-0.1735452975866206 and random_regret_mean=2.755874877035959 within 1e-9"
+  },
+  "scenario_gb1": {
+   "subtask": "B",
+   "source": "scenario_gb1_v1 (ProteinGym SPG1_STRSG_Olson_2014, lnW binding enrichment; NOT Kd)",
+   "split": "frozen scenario split: train 39 positions / dev 5 / test 11, boundary doubles excluded; test universe = the 55 frozen position-pair pools (14,080 variants) from data/evaluator/test_pools.json; dev universe = data/roles/dev.csv (3,705)",
+   "primary": "frozen directed-substitution-type one-hot ridge (intercept + 380 wild->alt features, position-shared), lambda=10, 5 seeds (11/23/37/53/71), frozen weights additive_ridge_seed_*.npy; test scores read from frozen predictions/test_predictions.npz and cross-checked by CUDA float64 recompute; dev scores computed from the same frozen weights",
+   "fallback": "target-amino-acid one-hot ridge (intercept + 20 alt-AA counts, ignores wild-type identity and position), train-only (268,145 rows), alpha grid [0.1,1,10,100,1000] on train-internal 80/20 position-pair sub-split sha256('20261411:{cluster}'); seed_split=20261410",
+   "uncertainty_gate": "std across the 5 frozen seed weight vectors on dev; trust iff dev mean std <= dev median std",
+   "id": "mutant", "cluster": "pool_id (position pair)", "label": "DMS_score (lnW)",
+   "dev_contact_disclosure": "lambda was dev-selected among 7 candidates in the scenario (scalar hyperparameter only; no dev gradient training)",
+   "round1_anchor": "recomputed test scores from frozen weights must equal frozen test_predictions.npz exactly (max abs diff 0)"
+  },
+  "scenario_gfp": {
+   "subtask": "B",
+   "source": "scenario_gfp_v1 (GFP log brightness; low-order train/dev -> high-order test)",
+   "split": "frozen scenario split: train = role==train (7,046 low-order 1-2), dev = role==dev (1,410 low-order), test = 16,000 high-order (5-15) variants in 16 frozen pools",
+   "primary": "frozen CNN ensemble cnn_c32_k9 (SmallCNN 20->32->32 conv k9 GELU, mean+max pool, 5 seeds 11/23/37/51/73); dev scores = mean of the 5 frozen dev_predictions.npy; test scores = frozen predictions/cnn_ensemble.npz",
+   "fallback": "one-hot position ridge (238x20), train-only, alpha grid [0.1,1,10,100,1000] on train-internal 80/20 mutated-position-set sub-split sha256('20261421:{cluster}'); seed_split=20261420",
+   "uncertainty_gate": "std across the 5 frozen CNN seed dev predictions; trust iff dev mean std <= dev median std",
+   "id": "variant_id", "cluster": "pool_id", "label": "DMS_score (log brightness)",
+   "dev_contact_disclosure": "dev used for CNN architecture selection and early stopping in the scenario (scalar selection only; CNN gradient training used role==train exclusively, verified in code)",
+   "round1_anchor": "frozen dev_predictions.npy and cnn_ensemble.npz hashes recorded; test labels joined one_to_one on variant_id"
+  },
+  "scenario_aav9": {
+   "subtask": "B",
+   "source": "scenario_aav_v1 (Fit4Function AAV9 production enrichment; NOT tropism/infectivity)",
+   "split": "frozen scenario split: modeling Hamming<=1 connected components -> train 63,270 / dev 11,165; test = 63,941 assessment variants with zero exact/Hamming-1 overlap, 63,707 test components",
+   "primary": "frozen 3-seed CNN ensemble (SequenceCNN 20->64->64 conv k3 GELU, flatten 7x64->128->1, seeds 11/23/37); test scores read from frozen evaluation/test_predictions.npz; dev scores recomputed from frozen checkpoints (CUDA, deterministic, batch 2048) and test recompute cross-checked against frozen per_seed_scores",
+   "fallback": "one-hot 7-mer ridge (7x20=140 features), train-only, alpha grid [0.1,1,10,100,1000] on train-internal 80/20 component sub-split sha256('20261431:{component}'); seed_split=20261430",
+   "uncertainty_gate": "std across the 3 CNN seed dev predictions; trust iff dev mean std <= dev median std",
+   "id": "variant_id", "cluster": "component_id", "label": "Production enrichment (zeros retained)",
+   "dev_contact_disclosure": "dev used for early stopping in the scenario (scalar stopping only; no dev gradient training)",
+   "round1_anchor": "recomputed test per-seed scores must equal frozen per_seed_scores (max abs diff 0 at batch 2048)"
+  },
+  "cao_pc3_upgrade": {
+   "subtask": "C",
+   "source": "paper1_architecture_upgrade_v1 + paper1_independent_cao_v1 (Cao endogenous TE, PC3; cross-endpoint boundary surface)",
+   "split": "frozen upgrade split: genes sorted by sha256('20261210:{gene}'), greedy 70/15/15 row-count fill (train/dev/test); test = 2,138 constructs / 707 genes",
+   "primary": "frozen transformer-EDL ensemble (2-layer pre-LN transformer d128 h4 ff256, NIG head, 3 seeds 11/23/37, checkpoints results/cao_pc3/edl/seed_*/best.pt); scores = mean gamma denormalized by per-seed train y_mean/y_std; recomputed on CUDA (deterministic, batch 1024, tokens truncated at 256 as frozen)",
+   "fallback": "4-mer ridge (259 features, v1 kmer_features on full sequence), train-only, alpha grid [0.1,1,10,100,1000] on train-internal 80/20 gene sub-split sha256('20261211:{gene}')",
+   "uncertainty_gate": "EDL epistemic uncertainty beta/(nu*(alpha-1)) averaged over 3 seeds on dev; trust iff dev mean epistemic <= dev median epistemic",
+   "reference_arm": "frozen_incumbent (paper1_independent_cao_v1 predictions.tsv) reported for context, not part of the gate",
+   "id": "transcript_id", "cluster": "gene_symbol", "label": "endpoint_te",
+   "dev_contact_disclosure": "dev used for EDL early stopping in the upgrade experiment (scalar stopping only; no dev gradient training)",
+   "material_threshold_disclosure": "the EDL arm is known to deliver 2.20% relative regret reduction (p=0.023), BELOW the 10% material-benefit threshold; this surface tests gate arm-selection, not material benefit; any claim of material benefit on Cao is forbidden",
+   "round1_anchor": "recomputed EDL test arm mean regret must reproduce upgrade summary 47.65485259404676 within 1e-6"
+  }
+ },
+ "evaluation": {
+  "cap": 16,
+  "algorithm_seeds": "20261129-20261328 (200)",
+  "tie_break": "(-score, id, row index)",
+  "bootstrap": {
+   "unit": "surface cluster (pos / pool_id / component_id / gene_symbol)",
+   "replicates": 5000,
+   "per_surface_seed": {"gse304851_gck": 20261281, "scenario_gb1": 20261412, "scenario_gfp": 20261422, "scenario_aav9": 20261432, "cao_pc3_upgrade": 20261215}
+  },
+  "arms": ["blind_proxy", "random", "ridge", "rgs", "rgs_spearman", "ctc"],
+  "contrasts": ["blind_proxy_minus_random", "rgs_minus_random", "rgs_minus_blind_proxy", "ridge_minus_random", "ctc_minus_random"],
+  "gate_policy_baselines": ["always_proxy", "always_fallback", "oracle_gate (post-hoc min, upper bound)", "uncertainty_threshold_gate (definitions per surface above)"],
+  "significance_rule": "cluster-bootstrap 95% percentile CI of the paired contrast excludes zero AND two-sided sign p < 0.05 (same as v1)",
+  "primary_claim": "the gate selects the arm with lower realized test regret on a majority of the 5 new surfaces; per-surface significance counts are reported honestly in both directions",
+  "success_rule": "gate_selected_better_arm on >= 3 of 5 new surfaces AND at least one new surface with rgs_minus_random significant and negative; failures and null surfaces reported per surface and retained",
+  "material_threshold": "10% relative regret reduction required for any 'material benefit' wording; significance alone is not material benefit",
+  "no_post_hoc_tuning": "no parameter, split, arm, or rule change after any test computation; amendments require a new frozen protocol version and are labeled as such"
+ },
+ "validation": {
+  "round1": "frozen input hashes + recomputed-vs-frozen score anchors (per surface above) + gate audit before test evaluation",
+  "round2": "independent implementation recomputation (effect-based formulation, sklearn ridge cross-check, independently written bootstrap with identical RNG protocol) of gate decisions, arm means and contrasts; must agree to 1e-6",
+  "round3": "delivery numbers in the report cross-checked against summary JSON by script",
+  "negative_results": "retain"
+ },
+ "forbidden_claims": [
+  "prospective blind test",
+  "universal proxy validity",
+  "cross-surface pooled raw effects",
+  "material benefit on Cao PC3 (below 10% threshold)",
+  "GB1 lnW written as Kd; AAV production written as tropism/clinical; GFP brightness written as pure expression",
+  "dev fully unseen by primary on scenario surfaces (scalar hyperparameter/early-stopping contact disclosed)"
+ ],
+ "compute": "statistical estimation CPU float64; CUDA (CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic algorithms, TF32 off) exclusively for frozen-model inference; CPU silent fallback aborts",
+ "amendment": {
+  "version": "2.1",
+  "utc": "2026-11-30",
+  "change": "AAV9 frozen-score reproduction environment only: the scenario's frozen evaluation/test_predictions.npz was generated under PyTorch defaults (cudnn.allow_tf32=True, cuda.matmul.allow_tf32=False, cudnn.deterministic=False, no deterministic-algorithms enforcement). The bit-exact round-1 anchor (max abs diff 0) requires reproducing those defaults for AAV CNN inference (dev and test); all other surfaces keep deterministic algorithms + TF32 off. Estimators, splits, arms, seeds, bootstrap and success rules are unchanged.",
+  "reason": "Deterministic/TF32-off inference shifts float32 CNN scores by ~4.5e-3 versus the frozen artifact (diagnosed 2026-11-30 via batch/flag sweep; the scenario's own round-2 independent verifier achieved 0.0 under defaults). Compute-environment fidelity fix, not a scientific configuration change.",
+  "prior_results_retained": "GSE304851/GB1/GFP gate computations under v2.0 do not involve AAV scores and are unaffected; all failed attempts retained in logs/run_all*.log"
+ }
+}
