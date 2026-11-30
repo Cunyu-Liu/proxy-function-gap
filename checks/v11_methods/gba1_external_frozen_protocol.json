@@ -1,0 +1,75 @@
+{
+ "analysis_id": "paper1_gba1_external_v1",
+ "title": "GBA1 external equal-budget benefit surface (2026-public, enzyme activity)",
+ "frozen_date": "2026-11-30",
+ "source": {
+  "mavedb_urn": "urn:mavedb:00001327-a-1",
+  "geo": "GSE346421",
+  "published": "2026-11-11 (MaveDB); GEO 2026-11-12",
+  "license": "CC0",
+  "endpoint": "lysosomal GCase activity, score = log2 activity relative to WT (higher = more active)",
+  "raw_artifacts": {
+   "gba1_mavedb_scores.csv": "88a666d7887ce33bd120150aeaf26ae5e553d30677a1646dc091ed5f84fe80e0",
+   "P04062.fasta": "4444c38afde48bf20ecae65008b0e793f2491a2f492b79c8e266fe123f402219"
+  },
+  "reference": {"uniprot": "P04062", "length": 536, "offset": 0, "sequence_sha256": "38e97d50880fc5ed6f0b961be3eff31062d9e7c8ddaa271c5384bb59ca0ce846"}
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "Near-WT tail compression of the FACS 4-bin ordinal readout (paper acknowledges subtle deficits need independent measurement) vs clear deleterious hotspots; proxy may fail to rank the near-WT top tail.",
+  "q2_worth_studying_without_method": "Yes: GBA1 VUS functional atlas is a clinical interpretation resource for Gaucher/Parkinson independent of any proxy method.",
+  "q3_mechanism": "Sequence -> GCase folding/stability/active-site -> lysosomal enzyme activity; position-specific constraints (catalytic residues, folding core) are learnable additive signal; local sequence context adds dipeptide-level signal.",
+  "q4_new_prediction": "Where tail discrimination is sufficient, the richer k-mer arm beats the additive one-hot arm and RGS trusts it with significant equal-budget benefit; where the near-WT tail is compressed, RGS rejects to the fallback."
+ },
+ "eligibility": {
+  "parse": "hgvs_pro regex ^p\\.([A-Z][a-z]{2})(\\d+)([A-Z][a-z]{2}|Ter|=)$",
+  "keep": "missense only: alt in 20 standard aa, alt != ref",
+  "skip": ["Ter (nonsense)", "ambiguous/non-standard residues", "reference-allele (synonymous) rows"],
+  "reference_assertion": "ref must equal P04062[pos-1]; any mismatch aborts",
+  "confidence_filter": "none (all barcode counts kept; barcode_count and pvalue recorded for audit)",
+  "expected_n": 9886,
+  "expected_positions": 536
+ },
+ "audit_expectations": {
+  "score_min": -1.46511, "score_max": 0.509661,
+  "ter_skipped": 524, "ref_mismatches": 0,
+  "barcode_count_ge3": 8607, "pvalue_lt_0.05": 4427,
+  "replicate_structure": "single score per variant (barcode/replicate averaged by authors); no replicate-level leakage",
+  "leakage_risk": "multiple variants share a position; position-cluster split removes shared-position leakage; dev unseen by both arms (alpha chosen on train-internal subsplit)"
+ },
+ "split": {
+  "cluster": "protein position (pos)",
+  "order": "sort positions by sha256(f'{salt}:{pos}') hexdigest",
+  "salt": "20261130gba1",
+  "fractions": {"train": 0.7, "dev": 0.15, "test": 0.15},
+  "rounding": "n_train=round(0.7*n_pos), n_dev=round(0.15*n_pos), test=remainder"
+ },
+ "arms": {
+  "primary_kmer_ridge": {
+   "features": "dipeptide (2-mer) composition: 400 dims, index AA.index(a)*20+AA.index(b) over overlapping windows s[i:i+2], divided by (L-1); AA='ACDEFGHIKLMNPQRSTVWY'",
+   "model": "ridge, w=solve(X^T X + alpha I, X^T y), no intercept, float64"
+  },
+  "fallback_onehot_ridge": {
+   "features": "full-length one-hot L*20, index j*20+AA.index(s[j])",
+   "model": "ridge, same solver"
+  },
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit: order train positions by sha256(f'{salt}_sub:{pos}'), 80% subtrain / 20% subval; pick alpha minimizing subval MSE; refit on full train; dev/test never used for fitting"
+ },
+ "evaluation": {
+  "budget_cap": 16,
+  "seeds": "list(range(20261130, 20261330)) (200 PCG64 seeds)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max score within first 16 of each permutation, ties by (hgvs, row index); RandomN = row 0",
+  "rgs_gate": "on dev: trust primary iff tail_recall(primary)>tail_recall(fallback) AND mean dev BoN-16 regret(primary)<mean dev BoN-16 regret(fallback); tail_recall top-decile k=max(3,ceil(0.1*n))",
+  "test_arms": ["blind_kmer", "onehot", "random", "rgs"],
+  "test_evaluations": 1,
+  "bootstrap": {"cluster": "test position", "replicates": 5000, "seed": 20261131, "method": "resample position clusters with replacement, recompute per-arm mean regret over the 200 seeds with fresh permutations; percentile CI95 + two-sided sign p on paired contrasts"},
+  "contrasts": ["rgs_minus_random", "blind_kmer_minus_random", "onehot_minus_random", "rgs_minus_onehot", "rgs_minus_blind_kmer"]
+ },
+ "success_failure_rules": {
+  "success": "RGS arm test regret significantly below random: bootstrap CI95 upper < 0 AND two-sided sign p < 0.05 (significant equal-budget benefit); also record whether gate selected the better arm",
+  "failure_null": "otherwise record as boundary/negative control; diagnose via dev/test tail recall, score distribution, near-WT compression; NO hyperparameter or protocol change after seeing test",
+  "bidirectional": "rules apply symmetrically; a significantly WORSE-than-random arm is also reported as significant harm, not hidden"
+ },
+ "compute": "CPU numpy/pandas only (ridge closed form); no GPU code path; CUBLAS_WORKSPACE_CONFIG=:4096:8 and PYTHONPATH=checks exported per lab discipline",
+ "verification": "3 rounds: (1) this run; (2) independent remote verifier with scipy Cholesky solver + released rgs.py harness; (3) independent local macOS recompute with sklearn Ridge + separate bootstrap implementation; tolerance 1e-8 relative on scores/regrets"
+}

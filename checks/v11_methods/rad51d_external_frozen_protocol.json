@@ -1,0 +1,76 @@
+{
+ "analysis_id": "paper1_rad51d_external_v1",
+ "title": "RAD51D external equal-budget benefit surface (2026-public, olaparib fitness)",
+ "frozen_date": "2026-11-30",
+ "source": {
+  "geo": "GSE312720",
+  "paper": "Nat Commun 17, 11324 (2026), 10.1038/s41467-026-77941-y, published 2026-10-03",
+  "license": "CC BY-NC-ND 4.0 (article); GEO supplementary NCBI policy; non-commercial research use",
+  "endpoint": "aascore from Supplementary Data 3 (Rosace-combined fitness across 3 reps; per-tile normalized so synonymous median=0, nonsense median=-1; higher = more HR function / olaparib resistance)",
+  "raw_artifacts": {
+   "rad51d_suppl_data.xlsx": "4418313f30ec5bb7209f72c6d12e5322b3775a70a7d5a2b613cd65aaffd38a31",
+   "rad51d_paper_scores.tsv": "be29f4fb95aac0ff46a2a4f0a9372e1c9d21718da0f9a558791e481330b3ca9d",
+   "GSE312720_aa_counts.tsv.gz": "2b23ffd8da4e0b845826db9a3b0845823eeaa53de683f31e768ec7f4776aeac8",
+   "O75771.fasta": "2645720bd30f10f4871d702a5f5de2a4214c753f1bc4dfb754338b5d94cdd80e"
+  },
+  "tsv_extraction": "Sup. Data 3 MAVE Scores - All sheet: header at 0-based row 13, data rows 14+; numeric coercion of aa_num/aascore/lfsr.neg/sd",
+  "reference": {"uniprot": "O75771", "length": 328, "sequence_sha256": "f2939789a24de9a38805f84db91e7d8e992ea7f3bc620c68d361ac25eaa3c537"}
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "Drug-selection fitness is a nonlinear readout of HR biochemistry; near-WT compression and tile-specific normalization could break proxy ranking at the top tail.",
+  "q2_worth_studying_without_method": "Yes: RAD51D clinical VUS interpretation (breast/ovarian cancer) is valuable independent of any proxy method.",
+  "q3_mechanism": "Sequence -> RAD51D DNA-binding/ATPase core/RAD51C interface -> HR -> olaparib resistance fitness; deleterious hotspots give clear tail structure (same endpoint class as the GCK anchor with proven benefit).",
+  "q4_new_prediction": "Same fitness class as GCK: tail discrimination sufficient -> RGS significant equal-budget net benefit; replicates the GCK benefit on an independent protein/lab."
+ },
+ "eligibility": {
+  "keep": "varclass=='MIS' AND aascore non-null AND pass_cpm_filter==True",
+  "skip": ["NON (nonsense)", "SYN (synonymous)", "low-abundance (paper filter, <=100 cpm at P0)", "Ter/ambiguous residues"],
+  "reference_assertion": "aa_ref must equal O75771[aa_num-1]; any mismatch aborts",
+  "expected_n": 6205,
+  "expected_positions": 328
+ },
+ "audit_expectations": {
+  "paper_rows": 6888, "counts_unique": 6877,
+  "reconciliation": "6888 paper rows = 6877 observed variants + 11 WT-reference placeholder SYN rows (M1M/W268W etc., aascore NaN); 154 low-abundance excluded by paper (independently reproduced from aa_counts mean cpm<=100); scored set 6723 = 97.6% of 6888",
+  "mis_with_score": 6205, "ref_mismatches": 0,
+  "score_min": -2.28639210404219, "score_max": 0.602271142300351,
+  "replicate_structure": "aascore already Rosace-combined across 3 reps; one row per variant; no replicate-level leakage",
+  "leakage_risk": "position-cluster split removes shared-position leakage; tiles are contiguous position blocks so tile effects are distributed across splits; dev unseen by both arms"
+ },
+ "split": {
+  "cluster": "protein position (aa_num)",
+  "order": "sort positions by sha256(f'{salt}:{pos}') hexdigest",
+  "salt": "20261130rad51d",
+  "fractions": {"train": 0.7, "dev": 0.15, "test": 0.15},
+  "rounding": "n_train=round(0.7*n_pos), n_dev=round(0.15*n_pos), test=remainder"
+ },
+ "arms": {
+  "primary_kmer_ridge": {
+   "features": "dipeptide (2-mer) composition: 400 dims, index AA.index(a)*20+AA.index(b) over overlapping windows s[i:i+2], divided by (L-1); AA='ACDEFGHIKLMNPQRSTVWY'",
+   "model": "ridge, w=solve(X^T X + alpha I, X^T y), no intercept, float64"
+  },
+  "fallback_onehot_ridge": {
+   "features": "full-length one-hot L*20, index j*20+AA.index(s[j])",
+   "model": "ridge, same solver"
+  },
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit: order train positions by sha256(f'{salt}_sub:{pos}'), 80% subtrain / 20% subval; pick alpha minimizing subval MSE; refit on full train; dev/test never used for fitting"
+ },
+ "evaluation": {
+  "budget_cap": 16,
+  "seeds": "list(range(20261130, 20261330)) (200 PCG64 seeds)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max score within first 16 of each permutation, ties by (hgvs, row index); RandomN = row 0",
+  "rgs_gate": "on dev: trust primary iff tail_recall(primary)>tail_recall(fallback) AND mean dev BoN-16 regret(primary)<mean dev BoN-16 regret(fallback); tail_recall top-decile k=max(3,ceil(0.1*n))",
+  "test_arms": ["blind_kmer", "onehot", "random", "rgs"],
+  "test_evaluations": 1,
+  "bootstrap": {"cluster": "test position", "replicates": 5000, "seed": 20261132, "method": "resample position clusters with replacement, recompute per-arm mean regret over the 200 seeds with fresh permutations; percentile CI95 + two-sided sign p on paired contrasts"},
+  "contrasts": ["rgs_minus_random", "blind_kmer_minus_random", "onehot_minus_random", "rgs_minus_onehot", "rgs_minus_blind_kmer"]
+ },
+ "success_failure_rules": {
+  "success": "RGS arm test regret significantly below random: bootstrap CI95 upper < 0 AND two-sided sign p < 0.05 (significant equal-budget benefit); also record whether gate selected the better arm",
+  "failure_null": "otherwise record as boundary/negative control; diagnose via dev/test tail recall, score distribution, near-WT compression; NO hyperparameter or protocol change after seeing test",
+  "bidirectional": "rules apply symmetrically; a significantly WORSE-than-random arm is also reported as significant harm, not hidden"
+ },
+ "compute": "CPU numpy/pandas only (ridge closed form); no GPU code path; CUBLAS_WORKSPACE_CONFIG=:4096:8 and PYTHONPATH=checks exported per lab discipline",
+ "verification": "3 rounds: (1) this run; (2) independent remote verifier with scipy Cholesky solver + released rgs.py harness; (3) independent local macOS recompute with sklearn Ridge + separate bootstrap implementation; tolerance 1e-8 relative on scores/regrets"
+}
