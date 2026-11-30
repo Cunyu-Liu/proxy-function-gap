@@ -1,0 +1,47 @@
+{
+ "analysis_id": "paper1_ctc_gate_v2",
+ "date": "2026-11-30",
+ "purpose": "CTC-Gate v2: per-arm alpha/2 recalibration (Bonferroni union bound, valid for any dev-measurable arm selection) + cap fix (q>m returns t=+inf instead of the invalid min(q,m) truncation). Rerun on the same 7 frozen surfaces, reproducing v1 splits/scores deterministically; v1 code and results are read-only.",
+ "basis": "CTC_THEOREM_APPENDIX_20261130.md defects Q3 (gate selection bias, exact counterexample 0.899207<0.9 at m=26, alpha=0.1) and Q4 (cap returns finite t with coverage m/(m+1)<1-alpha when alpha<1/(m+1)); fixes Theorem 7.1 and Section 4 cap regime.",
+ "alpha_total": 0.1,
+ "alpha_per_arm": 0.05,
+ "quantile_index": "m = min(max(3, ceil(0.1*n_dev)), n_dev); q = ceil((m+1)*(1-alpha_per_arm)); if q<=m: t = q-th smallest dev elite rank; else t = +inf",
+ "cap_rule": "q>m => t=+inf; an arm with t=+inf is automatically untrusted (vacuous certificate, coverage 1)",
+ "gate_rule": "trust primary iff t_primary <= t_fallback under the order finite<+inf; t_primary=+inf and t_fallback finite => reject; t_fallback=+inf and t_primary finite => trust; both +inf => reject (conservative fallback default, preregistered; inactive on the frozen surfaces since alpha/2=0.05 >= 1/(m+1) for all m>=26)",
+ "elite_and_ranks": "identical to v1: k=max(3,ceil(0.1*n)); true elite = stable argsort(-labels)[:k]; score ranks = positions in stable argsort(-scores), 1=best; elite ranks sorted ascending",
+ "surfaces_order": ["defined_tcell_r1", "defined_tcell_r2", "n50_hek293t_r1", "defined_hepg2_r1", "cao_pc3", "gse349290", "ogden"],
+ "split_seed_base": 20261250,
+ "split_rule": "identical to v1: clusters sorted by sha256(f'{20261250+i}:{cluster}').hexdigest(); n_train=round(0.5*n_clusters), n_dev=round(0.25*n_clusters); train/dev/test masks by cluster membership",
+ "fallback": "identical to v1: kmer features (cao_pc3, gse349290) or positional one-hot (BASES for defined/n50, 20-AA alphabet for ogden); ridge alpha grid [0.1,1,10,100,1000] selected by dev MSE, weights fit on train only (v1 behavior preserved verbatim). Disclosed caveat: alpha selection on dev is a mild deviation from the frozen-selector assumption (A1) for the fallback arm; not fixed here to keep surfaces identical to v1; flagged as follow-up.",
+ "proxy_scores": "frozen artifacts identical to v1: mRNA/Cao scores read from frozen files; gse349290 kmer-MLP ensemble (seeds 101,202,303) and ogden CNN ensemble (seeds 11,23,37) re-scored on real CUDA with torch.use_deterministic_algorithms(True), cudnn.deterministic=True, CUBLAS_WORKSPACE_CONFIG=:4096:8; CPU silent fallback aborts",
+ "permutation_seeds": "range(20261129, 20261329), 200 seeds, identical to v1",
+ "effect_rule": "identical to v1 effect(): BoN-16 vs RandomN on test; tie-break min (id, index); mean over 200 permutation seeds",
+ "equivalence_gates": {
+  "v1_t_values_exact": "recomputed alpha=0.1 t_primary/t_fallback must equal frozen v1 summary integers EXACTLY on all 7 surfaces (anchors split+score reproduction)",
+  "v1_trust_flags_exact": "recomputed alpha=0.1 trust flags must equal v1 ctc_trusts on all 7 surfaces",
+  "v1_effects_tolerance": 1e-06,
+  "v1_effects_note": "recomputed blind/ridge/ctc(v1 decision) minus_random must match frozen v1 summary within 1e-6 absolute; max deviation recorded",
+  "on_failure": "abort before writing v2 summary; keep logs as negative control; do not publish v2 numbers"
+ },
+ "certificate_semantics": {
+  "preregistered_single_arm": "a single arm fixed before seeing dev, calibrated at alpha/2=0.05: marginal coverage >= 1-alpha/2 = 0.95; E[L_opp] <= 0.05*Delta_max; P(L_opp=0) >= 0.95 (Lemma 4.1 / Theorem 6.1 at level alpha/2)",
+  "data_driven_selection": "arm selected by any dev-measurable rule (here t_primary<=t_fallback), each arm calibrated at alpha/2: selected-arm marginal coverage >= 1-alpha = 0.9; E[L_opp] <= 0.1*Delta_max; P(L_opp=0) >= 0.9 (Theorem 7.1, union bound, no independence assumption between arms)",
+  "v1_honest_claim": "v1 (per-arm alpha=0.1 + t-minimizing selection) only certifies 1-2alpha = 0.8 coverage and E[L_opp] <= 0.2*Delta_max (Corollary 7.3)",
+  "scope": "all probabilities marginal over the joint dev/test draw under exchangeability (E), NOT conditional on the observed dev split; certificate concerns the top-t prefix opportunity component (t >> B=16), NOT the realized BoN-16 regret; prefix-best semantics adds the elite-spread term E[Delta_k]; (E) is a modeling assumption for cluster-hashed unequal-size splits (appendix Section 8.4)"
+ },
+ "success_rule": "all equivalence gates pass AND all 7 surfaces produce certificates under the frozen q/cap/gate rules; selected-better-arm count reported honestly even if it drops versus v1 (no headline engineering)",
+ "failure_rule": "any equivalence gate fails, CUDA unavailable or CPU fallback, protocol/input hash mismatch => abort and retain logs as negative control",
+ "frozen_inputs_sha256": {
+  "paper1_ctc_gate_v1/run_ctc_gate.py": "c6b9ec798a0a35cb0920944e96cc19a11f86d43271c7e88ac75e6c1c0289d174",
+  "paper1_ctc_gate_v1/results/summary.json": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+  "paper1_rgs_multisurface_v1/protocol/run_rgs_multisurface.py": "8e250204cfff7c7e672580b70973af137f612eeadc829b0b90d047cc15546a12"
+ },
+ "verification": "3 independent passes recomputing t and decisions: (1) main run, numpy stable-argsort implementation; (2) full pipeline rerun with independently reimplemented features, scipy Cholesky ridge solver, pure-python counting ranks, fractions.Fraction quantile, GPU re-scoring bit-comparison, pure-python effects; (3) from saved NPZ score artifacts: scipy.stats.rankdata ordinal + np.lexsort elite + integer-arithmetic ceil + empirical-CDF quantile search, plus synthetic cap/gate edge tests against the actual v2 functions and an iid Bonferroni MC cross-check (exact E[min(Beta(26,1)^2)]=0.944794)",
+ "outputs": {
+  "results": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_gate_v2/results/summary.json",
+  "artifacts": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_gate_v2/results/artifacts/<surface>.npz (dev/test labels, proxy, ridge scores, test ids)",
+  "verification": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_gate_v2/verification/",
+  "report_local": "deliverables/reports/docs/CTC_GATE_V2_20261130.md"
+ },
+ "no_modification": "checks/v11_methods/run_ctc_gate.py and /teams/.../paper1_ctc_gate_v1/ are read-only; no other task's files touched; git add only this task's new files; no push"
+}
