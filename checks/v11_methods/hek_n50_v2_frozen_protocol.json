@@ -1,0 +1,79 @@
+{
+ "schema_version": "1.0",
+ "analysis_id": "paper1_hek_n50_v2",
+ "frozen_utc": "2026-11-30",
+ "frozen_before_any_v2_test_computation": true,
+ "retrospective": true,
+ "surface": "n50_hek293t_r1",
+ "scientific_question": "Can a stronger train-only fallback (one-hot ridge with cluster-level CV, a small train-only CNN, or their score ensemble), selected by dev calibration, make the gated policy significantly beat RandomN on the HEK293T N50 surface? If not, is the null explained by (a) feature-label relationship shift of the frozen proxy, (b) evaluation power (4 artificial test pools), or (c) an intrinsic learnable tail limit at n=1024?",
+ "four_questions": {
+  "failure_point_specific": "v1.1 gate=reject; fallback one-hot ridge test relative regret reduction 2.60%, p=0.43 (4 test clusters). Frozen proxy dev tail recall 0.192, dev Spearman 0.201, train Spearman 0.099.",
+  "worth_without_method": "Yes: the diagnosis separates proxy transfer failure (uAUG penalty does not transfer to N50 HEK labels) from evaluation-design limits (arbitrary index-chunk pools used as bootstrap clusters; censored/binned labels). Both are reusable benchmark-design findings.",
+  "mechanism": "Train-side evidence: proxy score correlates rho=-0.754 with n_ATG and +0.734 with first-ATG position, but HEK N50 labels correlate only rho=-0.035 with n_ATG and -0.100 with GC. The eGFP-trained proxy's dominant uAUG penalty is nearly label-irrelevant on this surface. 4-mer ridge features fit pool-specific noise (train rho 0.552 -> dev 0.032; cluster-LOO CV still dev -12.8%). Pools are exchangeable index chunks (train+dev Kruskal-Wallis p=0.946).",
+  "new_predictions": "(1) A train-only fallback that does not rely on uAUG (position-additive ridge / small CNN / ensemble) beats the frozen proxy on dev BoN-16 regret (confirmed in diagnosis: ensemble 16.33% vs proxy 13.85% dev reduction). (2) If the test null persists even for a train+dev ceiling CNN, the surface has an intrinsic learnable tail limit at this sample size. (3) Construct-level bootstrap (valid under pool exchangeability) is materially tighter than 4-cluster bootstrap; a real ~15% effect may be detectable only under the exchangeability assumption."
+ },
+ "data": {
+  "labels": "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/n50_hek293t_r1/evaluator/labels.tsv.gz (Sample 2019 N50 random 50-mer library, HEK293T, measured_rl; 1024 constructs, 16 pools x 64)",
+  "frozen_proxy": "paper1_v3_strict_h1_retry1/n50_hek293t_r1/cnn_scores/castillo_*.json proxy_mean (frozen 3-member CNN ensemble, trained elsewhere; not retrained here)",
+  "label_granularity_note": "285 unique labels / 1024; 50 at ceiling 12.5, 56 at floor 0; tie-aware top-decile recall ceiling computed on test labels only (formula below)"
+ },
+ "split": {
+  "scheme": "identical to v1.1: within-surface cluster split 50/25/25 by sha256(f'{seed_split}:{pool}') ordering",
+  "seed_split": 20261252,
+  "train_pools": ["castillo_n50_hek293t_r1_000", "castillo_n50_hek293t_r1_002", "castillo_n50_hek293t_r1_003", "castillo_n50_hek293t_r1_004", "castillo_n50_hek293t_r1_006", "castillo_n50_hek293t_r1_009", "castillo_n50_hek293t_r1_011", "castillo_n50_hek293t_r1_013"],
+  "dev_pools": ["castillo_n50_hek293t_r1_007", "castillo_n50_hek293t_r1_008", "castillo_n50_hek293t_r1_010", "castillo_n50_hek293t_r1_012"],
+  "test_pools": ["castillo_n50_hek293t_r1_001", "castillo_n50_hek293t_r1_005", "castillo_n50_hek293t_r1_014", "castillo_n50_hek293t_r1_015"],
+  "dev_unseen_by": "frozen proxy (trained elsewhere) and all train-only fallbacks"
+ },
+ "fallbacks": {
+  "onehot_ridge": "position one-hot (50x4=200 features); alpha in [1,10,100,1000,10000] chosen by leave-one-cluster-out CV within the 8 TRAIN pools only; refit on all TRAIN",
+  "cnn_trainonly": "SmallCNN: Conv1d(4,32,k5,p2)-GELU-Conv1d(32,32,k3,p1)-GELU-global-mean-pool-Linear(32,1); Adam lr=1e-3 wd=1e-4, batch 64, max 200 epochs, patience 20 on internal validation MSE; internal split = last 2 of the 8 TRAIN pools by sha256(f'{seed_split+7}:{pool}'); labels standardized by internal-fit mean/std; 3-seed ensemble (11,23,37), mean of de-standardized scores; true CUDA required",
+  "ensemble_fallback": "0.5*z(onehot_ridge)+0.5*z(cnn_trainonly), z-scored by TRAIN mean/std of each score; no dev/test information used",
+  "kmer_ridge_excluded": "diagnosed as pool-specific overfitting (train rho 0.552 -> dev 0.032; cluster-LOO alpha=1 still dev -12.8%); retained in diagnosis as negative control, NOT a v2 arm"
+ },
+ "gate": {
+  "rule": "RGS-v2: among {blind_proxy, onehot_ridge, cnn_trainonly, ensemble_fallback} select argmin dev BoN-16 mean regret (200 algorithm seeds); exact ties (<=1e-12) broken by preference order [ensemble_fallback, onehot_ridge, cnn_trainonly, blind_proxy]",
+  "dev_signals_recorded": "top-decile tail recall, Spearman, BoN-16 regret, score std/range for every arm",
+  "v1_rule_comparability": "also record v1 gate (trust proxy iff dev recall(proxy)>dev recall(onehot) AND dev regret(proxy)<dev regret(onehot))",
+  "gate_frozen_before_test": true
+ },
+ "ceiling_probe": {
+  "arm": "ceiling_cnn_trainplusdev",
+  "definition": "same SmallCNN recipe trained on TRAIN+DEV (12 pools, 768 constructs), internal early-stop split = last 2 of the 12 pools by sha256(f'{seed_split+7}:{pool}'); 3 seeds (11,23,37)",
+  "status": "NON-DEPLOYABLE diagnostic upper bound on learnable tail signal; never eligible for the gate; trained only after the gate decision is frozen"
+ },
+ "evaluation": {
+  "cap": 16,
+  "algorithm_seeds": "20261129-20261328 (200)",
+  "oracle": "max test label, tie-break (label desc, id asc, index asc) as in v1",
+  "random_arm": "single uniform draw (BoN-1), identical to v1",
+  "arms": ["random", "blind_proxy", "onehot_ridge", "cnn_trainonly", "ensemble_fallback", "rgs_v2", "ceiling_cnn_trainplusdev"],
+  "contrasts": ["each arm minus random", "rgs_v2 minus blind_proxy", "ensemble_fallback minus onehot_ridge"],
+  "bootstrap_primary": {"unit": "test pool (4 clusters)", "replicates": 5000, "seed": 20261262, "note": "conservative, identical scheme to v1; acknowledged low power with 4 units"},
+  "bootstrap_secondary": {"unit": "test construct (256)", "replicates": 5000, "seed": 20261272, "justification": "pools are arbitrary index chunks; train+dev label distributions across 12 pools indistinguishable (Kruskal-Wallis p=0.946, recomputed inside the run); valid only under pool exchangeability"},
+  "p_value": "two-sided sign bootstrap p as in v1",
+  "tie_aware_recall_ceiling_test": "k=ceil(0.1*n); cutoff=k-th largest label; ceiling=(n_above + need^2/n_tied)/k with need=k-n_above; labels only",
+  "budget_sweep_descriptive": {"B": [1, 4, 16, 64], "arms": ["rgs_v2 selector BoN-B", "oracle-B (max label among B uniform draws)"], "baseline": "random BoN-1", "status": "descriptive only, no significance claims"},
+  "exchangeability_check": "Kruskal-Wallis on labels across the 12 TRAIN+DEV pools, recomputed in-run"
+ },
+ "success_failure_rules": {
+  "success_repair": "rgs_v2_minus_random PRIMARY (cluster) CI95 excludes 0, p<0.05, delta<0 -> headline: gated policy significantly beats RandomN on HEK N50",
+  "partial_assumption_dependent": "only SECONDARY (construct) significant -> report as benefit under pool-exchangeability assumption; NOT a headline repair; conservative cluster CI reported alongside",
+  "null_boundary": "neither significant -> report mechanism + ceiling probe + tie ceiling + budget sweep as boundary evidence; if ceiling_cnn_trainplusdev is also null under both bootstraps, declare intrinsic learnable tail limit at n=1024 with the ceiling numbers as evidence",
+  "bidirectional": "failure rules executed with the same rigor as success rules; no re-tuning after the single test evaluation; this run is the only v2 test evaluation"
+ },
+ "validation": {
+  "round1": "protocol SHA-256 frozen before any v2 test computation; split membership and gate audited before test arms are scored",
+  "round2": "independent verifier: split via pandas groupby path, ridge via np.linalg.lstsq (different solver), regrets via argsort-based reimplementation, tail recall via scipy.rankdata; all point estimates must match <=1e-9; bootstrap re-run with seeds 20261263 (cluster) / 20261273 (construct) for CI/p stability",
+  "round3": "CNN re-inference from saved state dicts on GPU (bitwise match), ensemble z-stats recomputed from saved ridge weights, third bootstrap seed 20261264; relative reductions recomputed from raw regret arrays",
+  "negative_results": "retain"
+ },
+ "design_provenance": {
+  "diagnosis_scripts": "paper1_hek_n50_v2/diagnosis/diagnose_hek_n50.py, diagnose2_hek_n50.py (TRAIN/DEV only)",
+  "diagnosis_results": "diagnosis_train_dev.json, diagnosis2_train_dev.json",
+  "test_information_used_for_design": "only the published v1.1 summary (gate=reject, 2.60%, p=0.43); no v2 test labels/scores were inspected before freezing",
+  "ensemble_motivation": "one-hot ridge and CNN have comparable dev regret (15.09% vs 15.04% reduction) with different inductive biases; equal-weight z-ensemble is a variance-reduction standard, dev reduction 16.33%; weights fixed at 0.5/0.5, not tuned"
+ },
+ "forbidden_claims": ["prospective blind test", "universal proxy validity", "cross-surface pooled raw effects", "headline significance from the secondary bootstrap alone"],
+ "environment": {"python": "/root/miniconda3/envs/lucaone_cu128/bin/python", "CUBLAS_WORKSPACE_CONFIG": ":4096:8", "PYTHONPATH": "checks", "cuda": "true CUDA required for CNN training/inference; CPU silent fallback aborts"}
+}
