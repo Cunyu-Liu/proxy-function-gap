@@ -1,0 +1,125 @@
+{
+ "analysis_id": "paper1_etis_quasiprospective_v1",
+ "version": "v1.0",
+ "title": "eTIS GSE324577 RiboScan HEK library1: first-evaluation quasi-prospective transfer of the frozen MRL proxy to translation-initiation efficiency (TIE)",
+ "date_frozen": "2026-12-01",
+ "freeze_history": [
+  {"version": "v1.0", "date": "2026-12-01",
+   "note": "Initial freeze BEFORE any arm-score derivation, gate statistic, or test-half evaluation on this surface. Pre-freeze work was limited to: (a) download of GEO processed tables (no RAW), (b) label-free structural audit (sequence lengths, designed-start position, suffix-family structure, missingness), (c) marginal endpoint distribution audit (ceiling pileup, replicate noise, eta-squared of suffix clusters, per-half endpoint balance of the label-free hash split). NO arm scores, NO dev gate statistics, NO test regrets were computed before this freeze. The split rule (salt, ratios, cluster key) was fixed before inspecting any endpoint; the per-half balance check did not condition any design choice."}
+ ],
+ "surface": {
+  "name": "etis_hek_library1",
+  "dataset": "GSE324577 (Verhagen & Tanenbaum, bioRxiv 10.64898/2026.05.12.723742; GEO public 2026-05-13)",
+  "file": "GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+  "file_sha256": "bdf1808cabe722e7945560ee88359d321f9c8217ee43288df9031e1814e05a3b",
+  "endpoint_semantics": "translation initiation efficiency (TIE) measured as mean GFP intensity of the RiboScan FACS-seq reporter (average of two biological replicates GFP1/GFP2). THIS IS NOT MRL, NOT polysome load, NOT protein yield. All reports must name the endpoint TIE/GFP-output; frozen-proxy scores remain MRL-unit predictions used ONLY for ranking transfer.",
+  "family_disclosure": "eTIS belongs to the SAME translation-initiation endpoint family as the Optimus 5'UTR MRL training data of the frozen proxy. 'External' here means a new library, new assay (FACS-seq start-codon recognition vs polysome profiling), new lab, 2026 public release - NOT a new endpoint family. This surface is a cross-study proxy-transfer test within the translation family and must be labeled as such.",
+  "quasi_prospective_note": "First evaluation of this surface (no prior arm has ever been scored on it). Quasi-prospective, NOT a blind test: the data were public before freeze and were audited structurally; the frozen proxy was trained without any eTIS data; protocol frozen before any test statistic; test evaluated exactly once; no tuning after test.",
+  "eligibility": {
+   "rule": "keep rows with (i) designed start codon ATG at position len-20 (verified 9,664/9,685; the 21 CTG near-cognate rows are excluded), (ii) upstream length >= 50 nt (required by the frozen CNN 50-nt input; excludes the entire 51-55 nt short class, 1,809 rows), (iii) non-NaN mean endpoint (excludes 541 rows with missing GFP2).",
+   "n_raw": 9685, "n_eligible_expected": 7319,
+   "exclusions_disclosed": ["541 NaN-mean rows (GFP2 missing)", "21 CTG near-cognate designed-start rows", "1,806 short-class rows with upstream < 50 nt (after NaN removal)"],
+   "id": "Sequence (all 9,685 unique; eligible ids unique)",
+   "cluster_key": "last 50 nt of the full sequence (suffix50 = 30 nt proximal upstream + ATG + 17 nt downstream). Rationale: the library is built from shared 3'-terminal cores with variable distal spacers; endpoint eta-squared of suffix50 groups = 0.978 (audit), so suffix50 keeps near-identical functional contexts in one cluster. Families sharing >= 50 nt of suffix cannot span train/test."
+  },
+  "split": {
+   "rule": "sort the 3,774 suffix50 cluster keys by sha256('etis20261201:' + key) hex; first 60% of clusters -> train, next 20% -> dev, last 20% -> test (by cluster count, label-free).",
+   "salt": "etis20261201:",
+   "ratios": [0.6, 0.2, 0.2],
+   "expected": {"clusters_total": 3774, "train_clusters": 2264, "dev_clusters": 754, "test_clusters": 756,
+                "train_rows": 4372, "dev_rows": 1555, "test_rows": 1392}
+  }
+ },
+ "arms": {
+  "primary": {
+   "name": "blind_frozen_cnn",
+   "description": "fresh_proxy_cnn_v2 FreshSampleCNN zero-shot ensemble mean (seeds 11/23/37 best.pt), READ-ONLY weights, trained on Optimus 5'UTR MRL only.",
+   "weights_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1",
+   "checkpoint_sha256": {"seed_11": "77b0539b72e5dfd5b893749107d9f24b03df04a6353badfd09ec0a313f2a9212",
+                          "seed_23": "e92a9cf2815f8023fb9ec6617f1d680b223f47b767c564e71224997edec734b7",
+                          "seed_37": "0a6647c4a6661e627555ffd0a055e59ab7b1d1eb7abb81bc2677774173cc55a6"},
+   "training_code_commit": "fd5e673785612a34a0f6e334761e190d681449dc",
+   "trainer_model_py_sha256": "b3c6bc6813a324aa902d92113602537ae9c609806adb9c104a214613b5f9196a",
+   "input_mapping": "win50 = the 50 nt immediately upstream of the designed ATG (positions len-70..len-20), one-hot (4,50) A/C/G/T, exactly the trainer encode_50nt layout (NO start codon appended; the fresh CNN v2 was trained on 50 columns, unlike the 54-column official runtime model).",
+   "unnormalization": "score = model(x) * scaler.scale + scaler.mean per checkpoint (seed_11 scaler mean=6.422484014867469 scale=1.6689551812138181; each seed uses its own checkpoint scaler); ensemble = arithmetic mean of the three unnormalized seed scores.",
+   "gpu": "real CUDA only, torch.use_deterministic_algorithms(True), cudnn.deterministic=True, tf32 off, CUBLAS_WORKSPACE_CONFIG=:4096:8; CPU fallback forbidden; shared-GPU OOM -> wait and retry, never change scientific config."
+  },
+  "fallback": {
+   "name": "kmer_ridge",
+   "description": "train-only 4-mer ridge on the FULL eligible sequence (259 features: 256 4-mer frequencies normalized by len-3, GC fraction, ATG-present flag, longest G/C-free run / 50; identical feature map to the GSE349290 precedent).",
+   "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+   "alpha_selection": "train-internal: sort TRAIN cluster keys by sha256('etis-alpha:' + key), first 80% of train clusters fit, last 20% validate MSE; pick lowest-MSE alpha; refit on ALL train rows. No dev or test label contact.",
+   "fit": "ridge gram solve (X'X + alpha I) w = X'y, float64, intercept via centered features is NOT used (raw gram, same as GSE349290 precedent)."
+  },
+  "random": "random_n = first element of each frozen permutation (no scores).",
+  "rgs": "rgs_v3_1 = gate-selected arm scores on test (derived, not a new model)."
+ },
+ "gate_v3_1": {
+  "degeneracy_detection": "dev scores only, per arm, BEFORE any test derivation: np.round(scores,9); DEGENERATE iff max_tie_frac9 >= 0.5; report n_unique_raw, n_unique9, max_tie_group9, max_tie_frac9, score span.",
+  "rule": ["both non-degenerate -> trust primary iff dev tail_recall(primary) > dev tail_recall(fallback) AND dev BoN-16 mean regret(primary) < dev regret(fallback)",
+           "exactly one degenerate -> trust the NON-degenerate arm",
+           "both degenerate -> reject (fallback)"],
+  "tail_recall": "k = max(3, ceil(0.1 * n_dev)); top-k by (-score9, id, row) vs true top-k by (-label, id, row); overlap / k.",
+  "dev_regret": "BoN-16 mean regret over 200 seeds range(20261201, 20261401), tie-robust caliber, oracle by (-label, id, row).",
+  "audit_order": "degeneracy + gate decision written to results/gate_audit.json BEFORE any test-half score derivation or evaluation."
+ },
+ "ctc_v2_certificate": {
+  "algorithm": "verbatim CTC-Gate v2 (reference checks/v11_methods/run_ctc_gate_v2.py sha256 f360f260a16f35b088ca6b4c3cd1545e930bf6b52e25b296b81c42e4b9c52158): per-arm alpha/2 = 0.05; k = max(3, ceil(0.1 * n_dev)); m = min(k, n_dev); elite = top-m dev rows by (-label, id, row); q = int(ceil((m+1) * 0.95)); q > m -> t = +inf (JSON null); t = q-th smallest elite score-rank (ranks within dev pool, 1 = best, under (-score9, id, row)); gate trusts primary iff t_p <= t_f with +inf ordering ((inf,inf)->reject, (inf,finite)->reject, (finite,inf)->trust, equal finite->trust).",
+  "semantics": "selected-arm MARGINAL top-t elite coverage >= 1 - alpha = 0.9 (per-arm alpha/2 + union bound); bounds the top-t prefix opportunity-loss component (t >> B=16), NOT the deployed BoN-16 regret; exchangeability is a modeling assumption for the cluster-hash split; report t_p, t_f, decision, t_selected / n_test.",
+  "relation_to_rgs": "CTC decision is reported alongside the RGS v3.1 decision; the deployed arm is the RGS v3.1 selection; agreement/disagreement disclosed."
+ },
+ "test_evaluation": {
+  "caliber": "tie-robust: arm scores np.round(raw, 9); BoN-16 choose by (-score9, id, row); oracle by (-label, id, row); random = first element of each frozen permutation; id = Sequence.",
+  "seeds": "200 seeds range(20261201, 20261401)",
+  "bootstrap": "5000 paired suffix50-cluster replicates (resample test clusters with replacement, rng seed 20261261); bootstrap ids suffixed '#rank' for unique deterministic keys; percentile CI95; two-sided sign p; significant benefit = CI upper < 0 AND p < 0.05; relative reduction 100 * (random - arm) / random; material >= 10%.",
+  "estimator": "vectorized lexsort estimator (select_batch/perms_matrix/oracle_value/cluster_index/resample_indices/boot_id_ranks, identical to frozen run_rgs_v3.py V30 helpers) with a 200-case random tied self-test against the pure sorted-key implementation BEFORE any test computation; per-seed regrets and per-replicate boot arrays saved to results/boot/etis.npz.",
+  "contrasts": ["blind_frozen_minus_random", "rgs_minus_random", "ridge_minus_random", "rgs_minus_blind_frozen", "blind_frozen_minus_ridge"],
+  "one_shot": "test evaluated exactly once under this frozen protocol; no re-run, no tuning after test; any implementation bug fix must preserve the frozen estimator caliber and be logged in freeze_history."
+ },
+ "perturbation_sensitivity": {
+  "guard": "for the RGS-selected arm: min nonzero raw TEST score gap > 2e-10 -> selection-invariance certificate; else full paired 5000-replicate bootstrap with sha256('etis-perturb:' + id)-keyed 1e-10 jitter carried through resampling (no rounding after jitter).",
+  "diagnostic_table": "both arms: raw/round9 unique counts, max tie fraction (dev and test), and point-estimate rel% under keyed jitter 1e-10 and 1e-12 (u = int(sha256('etis-jitter:' + id)[:16],16)/2**64; scores + u*eps, no rounding after jitter). Point-estimate sensitivity only, disclosed as such; true signal must be stable, id-artifacts collapse."
+ },
+ "secondary_descriptive_caliber": {
+  "name": "sub6_cross_cell_line",
+  "files": {"HEK": "GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+            "CHO": "GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+            "COS7": "GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz"},
+  "file_sha256": {"HEK": "11b5b5df934a5e41c5076c57568d68320dc864eccb3d714c4b16d4cd817538b9",
+                  "CHO": "8e4303c4b6fcc348251d3aa72f51555fb0ca31335c915314cd7d56f79d83eec0",
+                  "COS7": "1d8433295725d9cc45d70ec4df6e82905af7e6f6a02349006fcba8b0d2bc9c05"},
+  "rule": "same frozen CNN zero-shot (win50 mapping; rows with upstream < 50 nt or non-ATG designed start are skipped and counted); endpoint column 'mean GFP intensity'; report per-cell-line n, Spearman(score, endpoint), tail recall decile, ceiling fraction on the 448 sequences shared by all three cell lines. DESCRIPTIVE ONLY: no training, no gate, no BoN significance claim (n ~ 450-530 per cell line, underpowered); disclosed as post-freeze descriptive exposure, not a benefit surface.",
+  "purpose": "tests four-question q4 (shared library design across cell lines -> shared sequence signal should transfer with the same sign)."
+ },
+ "four_question_audit": {
+  "q1_failure_point": "Cross-study proxy transfer within the translation family is untested: does a frozen 5'UTR MRL proxy rank translation-INITIATION efficiency in an independent FACS-seq library? Specific candidate failure mechanisms audited pre-freeze: (a) top-FACS-gate censoring (62.3% of eligible rows pile up at ~1037.5, within-pileup spread ~0.03 vs replicate noise median 0.024 -> within-ceiling ranking is noise-limited), (b) the frozen CNN sees only the 50 nt upstream window while endpoint eta-squared concentrates in the 3'-terminal 30-50 nt INCLUDING the 17 nt downstream (eta2 suffix30 = 0.972), so the proxy may be blind to part of the signal.",
+  "q2_problem_independence": "High-throughput translation-initiation efficiency is an independently important endpoint (therapeutic mRNA / start-codon selection); whether a cheap frozen proxy transfers to a new assay is a deployment question independent of the RGS naming.",
+  "q3_mechanism": "Sequence-encoded initiation signals (uAUG burden, Kozak context, secondary structure, downstream entry-channel residues) are shared across libraries; a frozen MRL proxy may zero-shot transfer the upstream-component of this signal. The train-only k-mer ridge fallback can additionally capture downstream 17-mer motifs the CNN cannot see.",
+  "q4_predictability": "Pre-registered predictions: P1 most of the achievable BoN-16 benefit is ceiling-vs-non-ceiling separation; within-ceiling ranking is noise-limited (replicate-noise audit). P2 no directional guarantee on the gate; decision reported as-is. P3 (cell-line design overlap) sub6 zero-shot Spearman has the SAME sign in HEK/CHO/COS7 (shared library design). P4 (mechanistic) the full-sequence k-mer ridge may match or beat the win50-only CNN because part of the endpoint signal lies downstream of the CNN window; reported as-is either way. Any violated prediction is investigated and reported, never tuned away."
+ },
+ "success_failure_rules": {
+  "S1_transfer_positive": "blind_frozen_minus_random significant (CI upper < 0 AND p < 0.05) AND rel >= 10% -> candidate FOURTH external benefit surface, always carrying the same-translation-family disclosure and the ceiling-censoring limitation.",
+  "S2_null_boundary": "if not S1: report whether the gate correctly rejected (selected arm vs mechanical better arm), the dev recall/regret evidence, and the boundary diagnosis (ceiling censoring, downstream blindness, within-ceiling noise). A correct rejection is a valid boundary result, never a headline benefit.",
+  "S3_bidirectional": "every arm's significant/negative result retained; no protocol/threshold change after test; implementation-bug fixes logged in freeze_history and must not alter the frozen estimator caliber.",
+  "S4_certificate": "CTC v2 certificate reported for the selected arm regardless of significance; cap-to-inf and degenerate-arm semantics enforced."
+ },
+ "verification": {
+  "round1": "run_etis_quasiprospective.py: input manifest before/after, eligibility/split count anchors, checkpoint hash + scaler + model-state hash checks, selection self-test (200 tied cases), dev gate audit before test, one-shot test, boot arrays saved.",
+  "round2": "verify_etis_round2.py (remote, independent): rebuild eligibility/split from raw; independent GPU re-inference (different batch size) maxdiff=0; ridge refit via scipy cho_factor (independent solve path); pure-Python sorted-key dev gate + test point estimates (200 seeds); CTC t via fractions.Fraction exact ceil; independent manual quantile CI/p from saved boot arrays; degeneracy re-count; compare to round1 (delta/CI tol 1e-9, p exact).",
+  "round3": "verify_etis_round3.py (local macOS): third implementation (np.lexsort + scipy.stats.rankdata ordinal on composite keys; scipy OpenBLAS ridge; exact integer ceil); CI/p from downloaded boot arrays via independent empirical-CDF path; freeze hash chain; manifest invariance; disclosure semantic guards (endpoint named TIE, no MRL/protein-yield claim, quasi-prospective not blind); cross-check round1/round2 JSONs."
+ },
+ "outputs": {
+  "remote": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/{protocol,data,derived,results,verification,logs}",
+  "script": "checks/v11_methods/run_etis_quasiprospective.py",
+  "verifiers": ["checks/v11_methods/verify_etis_round2.py", "checks/v11_methods/verify_etis_round3.py"],
+  "report_local": "deliverables/reports/docs/ETIS_QUASIPROSPECTIVE_20261201.md",
+  "git_policy": "add only this task's new files; no push."
+ },
+ "compute_environment": {
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python",
+  "env_vars": {"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "PYTHONPATH": "checks"},
+  "gpu": "real CUDA for frozen CNN inference only; statistics CPU float64; shared RTX 5090 32GB, OOM -> wait >= 12GB free and retry",
+  "pandas_readback": "float_precision='round_trip' for all TSV frame reads",
+  "local_macos": "heavy linear algebra via scipy OpenBLAS (numpy links Apple Accelerate, unreliable for large matmul)"
+ }
+}

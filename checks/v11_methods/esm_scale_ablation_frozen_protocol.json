@@ -1,0 +1,159 @@
+{
+ "analysis_id": "paper1_esm_scale_ablation_v1",
+ "title": "ESM2 model-scale ablation (t12_35M vs t6_8M) on the three external-benefit surfaces: does a larger pretrained proxy strengthen cross-position transfer?",
+ "frozen_date": "2026-12-01",
+ "prior_test_exposure_disclosure": "All three position-cluster splits were already evaluated by ridge v1 (GBA1/RAD51D honest null; GCK full-pool synonymous mechanism), by the ESM2 t6_8M frozen-embedding runs (paper1_gba1_esm_v1, paper1_rad51d_esm_v1, paper1_gse304851_missense_v1 caliber A_primary), and by RGS v3.1. This ablation is a NEW MODEL SCALE (esm2_t12_35M) on the SAME read-only splits: NOT a blind test. Every design choice below is fixed a priori from the frozen 8M protocols (identical features/head/alpha-selection/evaluation caliber); no hyperparameter, split, seed, or decision-rule change is permitted after seeing test results.",
+ "four_question_audit": {
+  "q1_specific_failure_point": "Hypothesized failure point of the deployed 8M proxy: the small (8M-parameter, 6-layer, 320-dim) pretrained representation may underfit complex fitness landscapes, limiting cross-position generalization of the linear head. The 8M runs already established non-degenerate transfer (test R2 0.239/0.256/0.117); the question is whether representation capacity is a binding constraint on the realized equal-budget benefit.",
+  "q2_worth_studying_without_method": "Yes: choosing the scale of a pretrained protein-LM proxy is a real deployment decision (compute budget vs variant-effect accuracy) independent of the RGS gating method; DMS variant-effect prediction for GBA1/RAD51D/GCK is independently important.",
+  "q3_mechanism": "esm2_t12_35M (12 layers, 480-dim) is pretrained on the same UR50D evolutionary corpus with ~4.4x parameters; deeper layers encode richer structural/evolutionary constraints, so residue embeddings should transfer MORE information across held-out positions, raising test R2/Spearman, dev tail recall, and equal-budget BoN-16 benefit of the identical concat[h_mut, h_mut-h_wt]+ridge head.",
+  "q4_new_prediction": "Preregistered directional predictions (all fixed before any 35M test evaluation): P1 test R2(35M) >= R2(8M) on >=2 of 3 surfaces; P2 dev tie-robust tail recall(35M) >= recall(8M) on >=2 of 3 surfaces; P3 paired per-seed regret delta esm35-minus-esm8 <= 0 on >=2 of 3 surfaces (two-sided significance of the paired improvement reported, not required); P4 35M test scores non-degenerate on all 3 surfaces (distinct round9 count = n_test). Secondary diagnostic: per-test-position regret reduction vs 35M WT masked-marginal coverage, positive Spearman direction (permutation p two-sided, 10000 perms). If 35M is WORSE, record honestly and diagnose overfitting/regularization via selected alpha, train-vs-test R2 gap, and subval MSE; NO post-test tuning."
+ },
+ "surfaces": {
+  "gba1": {
+   "derived_rel": "paper1_gba1_external_v1/derived/gba1_derived.tsv.gz",
+   "derived_sha256": "e9fc9e8e757fb5cf09775323e76197e7072e4e4f7035e21b19a9d12b10adbb4b",
+   "ref_sha256": "38e97d50880fc5ed6f0b961be3eff31062d9e7c8ddaa271c5384bb59ca0ce846",
+   "salt": "20261130gba1",
+   "expected_n": 9886, "expected_positions": 536,
+   "expected_split": {"train_positions": 375, "dev_positions": 80, "test_positions": 81,
+                      "train_variants": 6908, "dev_variants": 1469, "test_variants": 1509},
+   "bootstrap_seed": 20261131, "coverage_perm_seed": 20261133,
+   "esm8_embeddings_rel": "paper1_gba1_esm_v1/results/embeddings.npz",
+   "esm8_embeddings_sha256": "2100190426c2714e964314fcd83edd63507b49ce9f15226b78fe0851b35a27f9",
+   "esm8_summary_rel": "paper1_gba1_esm_v1/results/summary.json",
+   "esm8_summary_sha256": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be",
+   "onehot_convention": "esm_common.onehot + esm_common.select_alpha + esm_common.ridge_fit; NO degenerate-arm stabilization (frozen 8M convention); round9 directly",
+   "anchor_8m": {"alpha_esm": 1000.0, "subval_mse_esm": 0.05232873727025433,
+                 "test_r2_esm": 0.23891643715824906, "test_spearman_esm": 0.5032013340932151,
+                 "dev_tail_recall_esm": 0.3197278911564626,
+                 "random_regret_mean": 0.7544101190000001, "esm_mean_regret": 0.52977594926,
+                 "esm_rel_pct": 29.776134238199425, "esm_delta": -0.22463416974000006,
+                 "esm_ci95": [-0.2458411299653749, -0.12104883730837493], "esm_p": 0.0003999200159968006,
+                 "v31_gate_trusts_esm8": true, "v31_rule_esm8": "fallback_degenerate_trust_primary"}
+  },
+  "rad51d": {
+   "derived_rel": "paper1_rad51d_external_v1/derived/rad51d_derived.tsv.gz",
+   "derived_sha256": "b6baeb8e0d6587df5b1e2e9d3f747d83ea9fe80cff055653b61e893905e49c3a",
+   "ref_sha256": "f2939789a24de9a38805f84db91e7d8e992ea7f3bc620c68d361ac25eaa3c537",
+   "salt": "20261130rad51d",
+   "expected_n": 6205, "expected_positions": 328,
+   "expected_split": {"train_positions": 230, "dev_positions": 49, "test_positions": 49,
+                      "train_variants": 4350, "dev_variants": 927, "test_variants": 928},
+   "bootstrap_seed": 20261132, "coverage_perm_seed": 20261133,
+   "esm8_embeddings_rel": "paper1_rad51d_esm_v1/results/embeddings.npz",
+   "esm8_embeddings_sha256": "c633ded19f8c87e10cd8a520fd780482fbb6937763eea25e6a7a42bca48a1082",
+   "esm8_summary_rel": "paper1_rad51d_esm_v1/results/summary.json",
+   "esm8_summary_sha256": "483a58fb3f80773e8e289b7c4aa8fdc0a35c61f055fbe75a288254b685c7c650",
+   "onehot_convention": "esm_common.onehot + esm_common.select_alpha + esm_common.ridge_fit; NO degenerate-arm stabilization (frozen 8M convention); round9 directly",
+   "anchor_8m": {"alpha_esm": 100.0, "subval_mse_esm": 0.10721093019245977,
+                 "test_r2_esm": 0.2556568421656552, "test_spearman_esm": 0.3940780368800624,
+                 "dev_tail_recall_esm": 0.15053763440860216,
+                 "random_regret_mean": 0.633885537798714, "esm_mean_regret": 0.47748192843157095,
+                 "esm_rel_pct": 24.67379361742245, "esm_delta": -0.1564036093671431,
+                 "esm_ci95": [-0.2485905466870216, -0.038091501636588955], "esm_p": 0.008798240351929614,
+                 "v31_gate_trusts_esm8": true, "v31_rule_esm8": "fallback_degenerate_trust_primary"}
+  },
+  "gck_missense": {
+   "derived_rel": "paper1_gse304851_external_benefit_v1/derived/gse304851_derived.tsv.gz",
+   "derived_sha256": "f492065a84a905b90516ad1ee55dab76ba1b1a05a4633ab0befdf109eeeb1add",
+   "ref_sha256": "996c6c9cb4e2531bc17209f35879cb9b7cd30490a3714397605e7871d3ee2410",
+   "caliber": "A_primary only (the frozen headline caliber; B_secondary NOT rerun, disclosed)",
+   "salt": "20261280",
+   "expected_total_rows": 7642, "expected_synonymous_rows": 391,
+   "expected_n": 7251, "expected_positions": 445,
+   "x_positions": [12, 13, 15, 31, 39, 56, 90, 102, 104, 136, 140, 142, 161, 169, 291, 346, 414, 458, 459],
+   "expected_split": {"train_positions": 312, "dev_positions": 67, "test_positions": 66,
+                      "train_variants": 5102, "dev_variants": 1088, "test_variants": 1061},
+   "bootstrap_seed": 20261283, "coverage_perm_seed": 20261285,
+   "esm8_embeddings_rel": "paper1_gse304851_missense_v1/results/embeddings.npz",
+   "esm8_embeddings_sha256": "3617f81d9f71e07e4f4a32bf912e6c62e41c453f948134efb5fb1e72eda8c795",
+   "esm8_summary_rel": "paper1_gse304851_missense_v1/results/summary.json",
+   "esm8_summary_sha256": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972",
+   "onehot_convention": "missense runner convention: onehot_xsafe (X residues skipped) + select_alpha_gram (bitwise-identical solver inputs) + degenerate_arm_stabilization per half (span<1e-7 -> snap to mean) before round9; mechanism assertion alt weights exactly 0 / ref spread <1e-8 / test span <1e-7",
+   "anchor_8m": {"alpha_esm": 1000.0,
+                 "test_r2_esm": 0.11720254032586364, "test_spearman_esm": 0.42635394842745195,
+                 "dev_tail_recall_esm": 0.22935779816513763,
+                 "random_regret_mean": 2.7740130881531173, "esm_mean_regret": 2.5025499160610845,
+                 "esm_rel_pct": 9.78593696083704, "esm_delta": -0.27146317209203286,
+                 "esm_ci95": [-0.33077695150524766, -0.12781116840358359], "esm_p": 0.0003999200159968006,
+                 "v31_gate_trusts_esm8": true, "v31_rule_esm8": "fallback_degenerate_trust_primary"}
+  }
+ },
+ "model_35m": {
+  "hf_id": "facebook/esm2_t12_35M_UR50D",
+  "hf_org_rename_note": "huggingface.co/facebook org renamed to biohub; hf-mirror API redirects facebook/esm2_t12_35M_UR50D -> biohub/esm2_t12_35M_UR50D; downloaded under the facebook repo_id at the pinned revision, cache models--facebook--esm2_t12_35M_UR50D",
+  "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "download_route": "hf-mirror.com (HF_ENDPOINT=https://hf-mirror.com), snapshot_download allow_patterns config/safetensors/bin/tokenizer files; runtime HF_HUB_OFFLINE=1",
+  "num_layers": 12,
+  "embedding_dim": 480,
+  "weight_sha256": {
+   "config.json": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+   "model.safetensors": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+   "pytorch_model.bin": "4e62e632f8e625ec86d5f82925afdab71fdf9f1378666a953ad3ab22f5f51b3e",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "inference": "EsmModel + EsmForMaskedLM fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval, no_grad, torch.manual_seed(0), batch_size 8, padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id; reuse esm_common.extract_embeddings unchanged",
+  "batch_size": 8,
+  "features": "X_esm35 = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (960 dims), identical construction to the frozen 8M protocol; float32 storage, float64 for ridge",
+  "evolutionary_coverage_proxy": "35M WT masked-marginal log-probability per position (L values), identical procedure to 8M"
+ },
+ "model_8m_reference": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "reuse": "READ-ONLY reuse of the frozen 8M embeddings.npz per surface (hashes above); NO re-extraction and NO modification of any 8M artifact; ridge head refit independently in this run from the cached embeddings and anchored to the frozen 8M summaries",
+  "embedding_dim": 320, "num_layers": 6, "features_dim": 640
+ },
+ "arms": {
+  "primary_esm35_ridge": {"features": "X_esm35 960 dims", "model": "ridge w=solve(X^T X + alpha I, X^T y), no intercept, float64"},
+  "reference_esm8_ridge": {"features": "X_esm8 640 dims from cached frozen embeddings", "model": "identical ridge solver"},
+  "fallback_onehot_ridge": {"features": "full-length one-hot L*20, per-surface convention above", "model": "identical ridge solver"},
+  "random": "RandomN = first row of each seed permutation",
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit, identical to esm_common.select_alpha: order train rows by sha256(f'{salt}_sub:{pos}') stable argsort, cut=int(0.8*n_train_rows), pick alpha minimizing subval MSE, refit on full train; dev/test NEVER used for fitting or selection; same salt as the frozen split"
+ },
+ "gate": {
+  "version": "RGS v3.1 degeneracy-aware, primary=esm35, fallback=onehot",
+  "degeneracy_audit": "on dev round9 scores: max tie-group fraction >= 0.5 -> degenerate (threshold fixed a priori, identical to rgs_v3_1)",
+  "rule": "both degenerate -> reject (trust fallback); primary degenerate -> trust fallback; fallback degenerate -> trust primary; neither -> frozen dual condition (dev tie-robust tail recall primary > fallback AND mean dev BoN-16 regret primary < fallback)",
+  "stage_order": "gate audit written to audit/gate_audit.json BEFORE any test evaluation; 8M reference gate recomputed and anchored to frozen v3.1 decisions (all three surfaces: fallback_degenerate_trust_primary)",
+  "tail_recall": "top-decile k=max(3,ceil(0.1*n)), tie-break (-score, hgvs, row index)"
+ },
+ "evaluation": {
+  "primary_caliber": "TIE-ROBUST: arm scores rounded to 9 decimals (GCK: per-half stabilization first, frozen missense convention); tail recall and BoN tie-breaks deterministic by (-score, hgvs, row index)",
+  "budget_cap": 16,
+  "seeds": "list(range(20261130, 20261330)) (200 PCG64 seeds, identical to frozen 8M runs)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max rounded score within first 16 of each permutation; RandomN = row 0",
+  "test_arms": ["esm35", "esm8", "onehot", "random", "rgs35"],
+  "test_evaluations": "1 per surface (one-shot; all arms evaluated in the same frozen pass)",
+  "bootstrap": {"cluster": "test position", "replicates": 5000,
+                "seeds": {"gba1": 20261131, "rad51d": 20261132, "gck_missense": 20261283},
+                "method": "resample position clusters with replacement (rng.integers over sorted unique test positions, concatenate position rows), recompute per-arm mean regret over the 200 seeds with fresh permutations; SHARED resampling and permutations across all arms (paired); bootstrap ids hgvs#rank; percentile CI95 + two-sided sign p on paired contrasts; identical code path to esm_common.run_surface / missense runner so the esm8 arm reproduces the frozen anchors"},
+  "contrasts": ["esm35_minus_random", "esm8_minus_random", "rgs35_minus_random", "onehot_minus_random", "esm35_minus_esm8", "rgs35_minus_esm8"],
+  "anchor_tolerance": "esm8 arm vs frozen 8M summary: |delta diff|, |CI diff|, |rel% diff|, |mean regret diff|, |random mean diff|, |R2 diff|, |Spearman diff|, |dev recall diff| < 1e-9; p exact equality; alpha exact; v3.1 gate decision and rule exact; any mismatch aborts BEFORE reporting",
+  "perturbation_guard": "process record only (headline stays tie-robust): raw test scores + keyed jitter u=sha256('esmscale-perturb:'+hgvs) first16hex/2^64-0.5 scaled by {1e-10, 1e-12}, id tie-break, no rounding; rel% reported for esm35/esm8/rgs35 at each level; a benefit that collapses under 1e-12 is flagged tie-fragile and excluded from benefit claims"
+ },
+ "diagnostics": {
+  "per_surface_table": "test R2 / Spearman (raw scores), selected alpha, subval MSE, train R2 (overfitting gap), dev tail recall, distinct test score counts raw/round9, max round9 tie fraction, rel% / CI / p / gate decision / degeneracy for 8M and 35M",
+  "decline_diagnosis_rule": "if 35M rel% < 8M rel% on a surface: report selected alpha shift, train-R2 minus test-R2 gap change, subval MSE change, and dev recall change; classify as regularization/overfitting evidence vs representation noise; NO post-test tuning",
+  "coverage_predictability": "per-test-position mean regret reduction (random - esm35, 200 seeds, tie-robust) vs 35M WT masked-marginal log-prob; Spearman + two-sided permutation p (10000 perms, per-surface frozen seed); secondary diagnostic, not headline"
+ },
+ "success_failure_rules": {
+  "S1_main_success": ">=2 of 3 surfaces have rel%(35M rgs arm) >= rel%(8M frozen anchor) AND the 35M rgs arm keeps significant benefit (bootstrap CI95 upper < 0 AND two-sided sign p < 0.05) AND the perturbation guard does not collapse the 35M benefit at 1e-12",
+  "significance_preservation": "on every surface where the 8M anchor is significant (all three), record whether 35M significance is preserved; loss of significance on >=2 surfaces falsifies the scale hypothesis even if point estimates rise",
+  "failure_null": "if S1 fails, record as boundary/negative result with the decline diagnosis; zero results are boundaries, never headlines",
+  "bidirectional": "rules apply symmetrically: a significantly WORSE-than-random 35M arm, or a significant paired 35M-minus-8M degradation, is reported as significant harm, not hidden",
+  "no_post_test_tuning": "no hyperparameter, feature, split, seed, or decision-rule change after seeing test; any pre-test protocol revision must be appended to freeze_history with the prior sha256 and a reason, before any test evaluation"
+ },
+ "read_only_inputs": {
+  "esm_common_sha256": "3f30713f6a3ed4bb025bf6b488d7f763d1cd77266ad25098a84bad486f55e310",
+  "derived_and_8m_hashes": "per-surface derived_sha256 / esm8_embeddings_sha256 / esm8_summary_sha256 above; input_manifest.json written before compute and re-verified after (input_manifest_after.json); any change aborts; 8M original artifacts are NEVER written"
+ },
+ "compute": "35M embedding extraction on real CUDA fp32 batch 8 (CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks, HF_HUB_OFFLINE=1); ridge closed form CPU numpy float64; long run via nohup background + absolute paths + log polling; GPU shared (OOM -> wait for free memory and retry, never change scientific config)",
+ "verification": "3 rounds: (1) this frozen run with 8M anchors; (2) independent remote verifier: fresh GPU 35M embedding re-extraction at batch 4 (max abs diff < 1e-4 vs batch-8 cache), scipy Cholesky ridge (independent solver), independently coded split/features/tie-robust evaluation/bootstrap from cached embeddings with the same frozen seeds; esm8 anchors and all 35M statistics must match; (3) independent local macOS recompute from downloaded derived tsv + embeddings npz + per-replicate bootstrap arrays (pandas float_precision='round_trip'), scipy OpenBLAS (NOT Apple Accelerate numpy), np.quantile(method='linear') independent API path; tie-robust summary, gate decisions, success rules must match",
+ "freeze_history": [
+  {"date": "2026-12-01", "note": "Initial freeze BEFORE any 35M extraction or evaluation. 35M weights downloaded and hashed (no compute on task data yet). All design choices inherited a priori from the frozen 8M protocols (gba1_esm_frozen_protocol.json, rad51d_esm_frozen_protocol.json, gse304851_missense_frozen_protocol.json) and rgs_v3_1_frozen_protocol.json; only the model scale, batch size (8, GPU-memory motivated, fixed before extraction), and the paired 35M-vs-8M contrast are new."}
+ ]
+}
