@@ -1,0 +1,71 @@
+{
+ "analysis_id": "paper1_rgs_v3",
+ "version": "v3.1",
+ "title": "RGS v3.1: degeneracy-aware gate — degenerate arm untrusted in BOTH conditions",
+ "date_frozen": "2026-11-30",
+ "freeze_history": [
+  {"version": "v3.0", "sha256": "3e4b4ca9e83ed707148aad4d24da7e77ee6fd96f7b92583c8f2404b172006f51",
+   "protocol_file": "rgs_v3_frozen_protocol.json",
+   "status": "retained unchanged as control run (paper1_rgs_v3/results, audit, verification)",
+   "rule": "degenerate arm recall replaced by tie-neutral analytic expectation; regret condition unchanged"},
+  {"version": "v3.1", "revision_reason": "New empirical failure mechanism from RBM20 splice surface (RBM20_ESM_20261130.md §5.2, frozen protocol 52dac222…): the degenerate one-hot fallback's dev BoN-16 REGRET is also an id-order artifact (3.30872 < ESM genuine 3.49434), so the regret-only repair candidate fails there. On RAD51D the regret condition happened to point correctly (probabilistic). Therefore BOTH gate conditions are unsafe for a degenerate arm; v3.0's tie-neutral-recall-only repair is insufficient. Revision: a dev-degenerate arm is untrusted in both conditions; exactly one degenerate arm -> trust the non-degenerate arm; both degenerate -> reject.",
+   "disclosure": "v3.0 test results were already computed and seen (control run). v3.1 is a post-hoc-diagnosis -> new-frozen-protocol revision motivated by INDEPENDENT new-surface evidence (RBM20), not by tuning on v3.0 test numbers. NOT a blind test: all test halves were previously evaluated under frozen protocols. Consequences of the new rule for already-run surfaces (GFP trust restored; GSE304851 full-pool primary rejected) are pre-registered as predictions P6/P7 below BEFORE any v3.1 test derivation. No threshold or rule may change after v3.1 test results."}
+ ],
+ "four_question_audit": {
+  "q1_failure_point": "Documented on three surfaces: RAD51D (dev recall artifact 0.1720 > ESM 0.1505 -> false reject), RBM20 splice (dev recall artifact 0.20833 > ESM 0.08333 AND dev regret artifact 3.30872 < ESM 3.49434 -> false reject under both v1 and regret-only repair), GBA1 (recall artifact 0.0612 happened to lose -> lucky pass). A constant predictor's dev recall AND dev BoN regret are both determined by the tie-break key's accidental correlation with labels.",
+  "q2_problem_independence": "Robustness of a deployment gate to degenerate candidate arms is a real model-selection problem independent of RGS: any dev-calibrated selector comparing top-k recall or equal-budget regret can be misled by a constant predictor. The fix (degeneracy detection -> distrust the degenerate arm in all conditions) is a general calibration-discipline contribution.",
+  "q3_mechanism": "A degenerate score vector carries no ranking information; every rank-based dev statistic (recall, BoN regret) is a tie-break artifact. Comparing a genuine arm's statistics against an artifact is meaningless in either direction. The only sound decision when exactly one arm is degenerate is to trust the non-degenerate arm (its scores carry ranking information; the degenerate arm cannot be calibrated). When both are degenerate no arm is calibratable -> conservative reject.",
+  "q4_predictability": "Pre-registered predictions: P1 RAD51D flips reject->trust ESM, significant 24.67%; P2 GBA1 trust ESM 29.78% significant; P3 GCK missense-only trust ESM 9.79% significant; P4 RBM20 splice flips reject->trust ESM but ESM single-arm 8.36% NOT significant (16 test position clusters, underpowered; honest null, gate repair replaces artifact-significance with honest null, creates no benefit); P5 all dual-non-degenerate surfaces keep frozen v1/v2 decisions (CNN surfaces unchanged); P6 scenario_gfp trust restored (CNN primary; v3.0 regression repaired); P7 gse304851_gck full-pool primary is degenerate -> v3.1 trusts the non-degenerate substitution-type fallback (conservative regression vs v3.0/v2: fallback 4.20% vs primary 6.21%, both significant; disclosed as cost, mechanistically implied by the rule). Any violated prediction investigated and reported, never tuned away."
+ },
+ "surfaces": {
+  "v1_seven": ["defined_tcell_r1", "defined_tcell_r2", "n50_hek293t_r1", "defined_hepg2_r1", "cao_pc3", "gse349290", "ogden"],
+  "v2_five": ["gse304851_gck", "scenario_gb1", "scenario_gfp", "scenario_aav9", "cao_pc3_upgrade"],
+  "esm_two": ["gba1_esm", "rad51d_esm"],
+  "new_two": ["gck_missense_esm", "rbm20_splice_esm"],
+  "n_total": 16
+ },
+ "gate_v3_1": {
+  "degeneracy_detection": "dev scores only, per arm, before any test derivation; np.round(scores,9); metrics n_unique9/unique_ratio9/max_tie_group9/max_tie_frac9; DEGENERATE iff max_tie_frac9 >= 0.5 (same threshold as v3.0; sensitivity 0.25/0.75 diagnostic only). For gck_missense_esm the frozen stabilized round9 dev scores (s_onehot_r9/s_esm_r9) are used; for all other surfaces round9 of raw dev scores.",
+  "rule": [
+   "both arms non-degenerate -> frozen origin dual-condition gate (recall(primary)>recall(fallback) AND dev regret(primary)<dev regret(fallback), origin calibers) — decisions identical to v1/v2 by construction",
+   "exactly one arm degenerate -> trust the NON-degenerate arm (primary non-degenerate -> trust; fallback non-degenerate -> reject/fallback); the degenerate arm's recall AND regret are both treated as untrustworthy artifacts and enter no comparison",
+   "both arms degenerate -> reject (fallback)"
+  ],
+  "audit_order": "degeneracy + gate_v3_1 decisions for all 16 surfaces written to v3_1/audit/gate_audit.json BEFORE any test-half derivation"
+ },
+ "test_evaluation": {
+  "caliber": "tie-robust: arm scores np.round(raw,9) (gck_missense_esm: frozen stabilized r9 columns); BoN-16 and oracle tie-break (-score9, id, row); random = first element of each frozen permutation",
+  "reuse_policy": "for the 14 v3.0 surfaces the estimator caliber, algorithm seeds, bootstrap seeds and cluster definitions are IDENTICAL to v3.0; v3.1 reuses the frozen v3.0 per-replicate bootstrap arrays and per-seed regrets (results/boot/{name}.npz, SHA-256 recorded in v3_1 input manifest) and re-derives contrasts for the v3.1-selected arm. Anchor: re-deriving the v3.0-selected arm contrast from the same arrays must reproduce the v3.0 result JSON (delta/CI tol 1e-9, p exact). No new test exposure is created by reuse.",
+  "new_surfaces_compute": "gck_missense_esm (A_primary caliber only; B_secondary is a frozen sensitivity caliber of the source experiment, not a separate gate surface): frames from results/{dev,test}_frame_A_primary.tsv.gz (round_trip), scores s_*_r9, clusters pos, 200 seeds range(20261130,20261330), 5000 position-cluster bootstrap seed 20261283. rbm20_splice_esm: frames from results/splice_test_scores.npz (raw scores rounded to 9), clusters test_pos, same 200 seeds, 5000 position-cluster bootstrap seed 20261135. Fresh bootstrap computed with the v3.0 vectorized estimator (self-tested).",
+  "arms": ["blind_proxy (primary)", "fallback", "random", "rgs_v3_1 (derived)", "rgs_frozen (derived, origin gate decision)"],
+  "bootstrap": "5000 paired cluster replicates; percentile CI95; two-sided sign p; significant benefit = CI upper < 0 AND p < 0.05; relative reduction 100*(random-arm)/random; material >= 10% (Cao surfaces forbidden)",
+  "bootstrap_seeds_new": {"gck_missense_esm": 20261283, "rbm20_splice_esm": 20261135},
+  "rbm20_better_arm_disclosure": "mechanical selected_better_arm compares test mean regrets; on rbm20_splice_esm the one-hot fallback's lower test mean (4.17661 vs ESM 4.39614) is itself an id artifact (frozen perturbation table collapses it to -2.41% at jitter 1e-12; one-hot test Spearman -0.131). Both the mechanical flag and the artifact diagnosis are reported; the surface is an underpowered null either way (ESM p=0.171) and enters no benefit count."
+ },
+ "frozen_anchors": {
+  "old_14": "v3.0 frame dev-gate bitwise anchors already passed (audit/frame_anchors.json); v3.1 additionally requires the reused boot arrays to reproduce v3.0 per-surface contrasts",
+  "gck_missense_esm": "dev recall/regret (ESM 0.22935779816513763 / 1.4048029355321647; one-hot 0.11009174311926606 / 1.6156022882869974) reproduced bitwise from dev frame r9 scores with (id,row) tie-break; test point: ESM mean regret 2.5025499160610845, delta -0.27146317209203286, rel 9.78593696083704, p 0.0003999200159968006; one-hot baseline delta -0.1388413 (tol 1e-6); random regret 2.774013088 (tol 1e-6)",
+  "rbm20_splice_esm": "dev gate_v1 fields reproduced bitwise (ESM recall 0.08333333333333333 / regret 3.4943388897765995; one-hot 0.20833333333333334 / 3.3087196799077274); test points: ESM mean 4.39614 / delta -0.40099277928673516 / p 0.17076584683063387; one-hot mean 4.17661 / delta -0.62052 (tol 1e-4 on rounded summary values, exact on npz-recomputed); random 4.797133"
+ },
+ "perturbation_sensitivity": {
+  "rule": "for each surface's v3.1-selected arm: min nonzero raw score gap > 2e-10 -> selection-invariance certificate; else full paired 5000-replicate bootstrap with sha256('rgsv3-perturb:'+id)-keyed 1e-10 jitter carried through resampling (no rounding after jitter)",
+  "frozen_context": "gck_missense_esm ESM arm has zero ties (frozen three-caliber identity); rbm20_splice_esm one-hot artifact collapse (-2.41%) is quoted from the frozen source summary as artifact evidence, not recomputed as a v3.1 arm"
+ },
+ "success_rules_bidirectional": {
+  "S1": "RAD51D: gate_v3_1 trusts ESM AND rgs_v3_1-random significant benefit",
+  "S2": ">= 6 dual-non-degenerate surfaces keep frozen v1/v2 decisions",
+  "S3_target": ">= 7 surfaces significant benefit AND selected the better arm (mechanical flag; rbm20 excluded by non-significance)",
+  "failure_handling": "failures reported honestly; v3.0 and v1/v2/ESM runs retained as controls; no tuning after seeing v3.1 test results; non-degenerate flip = implementation bug (fix implementation, not protocol); P6/P7 violations investigated post-hoc"
+ },
+ "verification": {
+  "round1": "run_rgs_v3_1.py: anchors (new surfaces dev bitwise + test points; old surfaces reused-array reproduction), selection self-test, input manifest before/after",
+  "round2": "verify_rgs_v3_1_round2.py (remote, independent): pandas degeneracy + rule re-application; old surfaces contrasts re-derived from boot arrays via independent manual quantile; new surfaces full independent sorted-key bootstrap; perturbation certificates/boot independent; compare decisions/deltas/CIs (1e-9)/p (exact)",
+  "round3": "verify_rgs_v3_1_round3.py (local macOS, small arrays): CI/p from saved arrays via independent quantile path; gate rule re-applied from frames (third degeneracy implementation); delivery table cross-check; success rules; freeze_history hash chain; manifest invariance"
+ },
+ "outputs": {
+  "remote": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/{protocol,audit,results,verification,logs}",
+  "script": "checks/v11_methods/run_rgs_v3_1.py",
+  "report_local": "deliverables/reports/docs/RGS_V3_DEGENERACY_AWARE_20261130.md (v3.1 headline + v3.0 control section)"
+ },
+ "compute_environment": "same as v3.0 (lucaone_cu128, CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks; v3.1 needs NO GPU: all scores reused/frozen; statistics CPU numpy float64)"
+}
