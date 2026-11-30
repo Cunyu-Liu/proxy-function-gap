@@ -122,21 +122,25 @@ Two boundaries are essential. First, high composition R² is partly a trivial pr
 
 Three prespecified interventions were tested under the strict contract — two head-level (M-A, M-LDAM) and one test-time aggregation (M-B) — and all are archived negative results, consistent with the mechanism.
 
-**M-A (shared proxy + low-rank residual).** Validation-only selection over rank ∈ {4,8,16} × shrinkage ∈ {0.1,1,10} (fold 0, seed 0, neg1c) chose rank 16 / shrinkage 0.1 (val tail AUPRC 0.86028 versus 0.85317 for frozen BCE; higher rank monotonically improved validation). The selected configuration's isolated test verdict is mechanism-consistent but **fails the prespecified dual-track gate**: neg1c tail ΔAUROC/ΔAUPRC +0.0153/+0.0110 (AUROC bootstrap CI [0.0046, 0.0231] excludes zero; head cost −0.004 within bounds), yet neg2 loses at every tier (tail −0.0879/−0.0968, CI excludes zero; head −0.086/−0.096) (Fig. 3). Relative to the first rank-8 configuration, doubling the rank amplified both the proxy-available gain (neg1c tail +0.0153 vs +0.0124) and the proxy-removed loss (neg2 tail −0.088 vs −0.037): the residual learns more proxy dependence, not a functional mapping. The identity-shuffle control confirms this: shuffling the RBP-to-coefficient assignment erases the neg1c tail gain (+0.015 → −0.047). **Archived as a negative result.**
+**M-A (shared proxy + low-rank residual).** Validation-only selection over rank ∈ {4,8,16} × shrinkage ∈ {0.1,1,10} (fold 0, seed 0, neg1c) chose rank 16 / shrinkage 0.1 (val tail AUPRC 0.86028 versus 0.85317 for frozen BCE; higher rank monotonically improved validation, Fig. 3). The selected configuration's isolated test verdict is mechanism-consistent but **fails the prespecified dual-track gate**: neg1c tail ΔAUROC/ΔAUPRC +0.0153/+0.0110 (AUROC bootstrap CI [0.0046, 0.0231] excludes zero; head cost −0.004 within bounds), yet neg2 loses at every tier (tail −0.0879/−0.0968, CI excludes zero; head −0.086/−0.096) (Fig. 4). Relative to the first rank-8 configuration, doubling the rank amplified both the proxy-available gain (neg1c tail +0.0153 vs +0.0124) and the proxy-removed loss (neg2 tail −0.088 vs −0.037): the residual learns more proxy dependence, not a functional mapping. The identity-shuffle control confirms this: shuffling the RBP-to-coefficient assignment erases the neg1c tail gain (+0.015 → −0.047). **Archived as a negative result.**
 
-**M-LDAM (frequency-aware within-class margin).** All three margins (0.5/1.0/2.0) completed 292 tasks; validation tail AUPRC is essentially identical across margins (~0.7799), and every test-tier difference against the same-fold baseline is |Δ|≤0.004 (Fig. 4). The margin was verified to be applied (frequency-ordered Δ_r), so the near-baseline result is genuine, not an implementation artifact. **Archived as a negative result.**
+![Figure 3](../figures/Fig13_M_A_selection_landscape_20261129.png)
+
+**Figure 3 | M-A validation selection landscape.** Validation tail AUPRC (neg1c, fold 0, seed 0) over rank × shrinkage; each cell shows the value and its difference from the frozen BCE reference (0.85317). Higher rank monotonically improves validation; the red outline marks the selected configuration (rank 16, shrinkage 0.1). Validation-only selection; test verdict in Fig. 4.
+
+**M-LDAM (frequency-aware within-class margin).** All three margins (0.5/1.0/2.0) completed 292 tasks; validation tail AUPRC is essentially identical across margins (~0.7799), and every test-tier difference against the same-fold baseline is |Δ|≤0.004 (Fig. 5). The margin was verified to be applied (frequency-ordered Δ_r), so the near-baseline result is genuine, not an implementation artifact. **Archived as a negative result.**
 
 **M-B (test-time expert aggregation).** Triggered by the two head-level failures, SADE-style aggregation of BCE (three seeds), kNN, and LDAM experts selected confidence weighting (A1) on validation in all three seeds. Against the strongest single expert (per-task max of BCE, kNN, LDAM), the three-seed paired bootstrap gives neg1c tail ΔAUROC/ΔAUPRC −0.0011/−0.0015 (CIs [−0.0026, 0.0003] / [−0.0042, 0.0008]) and neg2 tail +0.0009/+0.0018 (CIs [−0.0014, 0.0030] / [−0.0005, 0.0041]): no significant improvement on either track. The tiny positive neg2 direction is mechanism-consistent (aggregation slightly compensates where the proxy is removed) but far below noise. **Archived as a negative result.**
 
 The shared root cause is the mechanism of R1: when the frozen representation is proxy-dominated and does not linearly expose the functional mapping, neither a shared residual, nor a moved decision boundary, nor test-time aggregation of expert outputs can recover it. This directional failure — fixes help only where the proxy is available — is itself evidence for the gap account.
 
-![Figure 3](../figures/Fig14_M_A_selected_verdict_20261129.png)
+![Figure 4](../figures/Fig14_M_A_selected_verdict_20261129.png)
 
-**Figure 3 | Selected M-A configuration (rank 16, shrinkage 0.1): mechanism-consistent, gate-failing.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0). Solid bars: main evaluation; hatched bars: RBP-identity-shuffled control. The neg1c tail gain vanishes under shuffling (+0.015 → −0.047), while neg2 loses at every tier in both evaluations.
+**Figure 4 | Selected M-A configuration (rank 16, shrinkage 0.1): mechanism-consistent, gate-failing.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0). Solid bars: main evaluation; hatched bars: RBP-identity-shuffled control. The neg1c tail gain vanishes under shuffling (+0.015 → −0.047), while neg2 loses at every tier in both evaluations.
 
-![Figure 4](../figures/Fig11_LDAM_near_baseline_20261129.png)
+![Figure 5](../figures/Fig11_LDAM_near_baseline_20261129.png)
 
-**Figure 4 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
+**Figure 5 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
 
 ### R3. Capacity control 【PENDING — LoRA/full five-fold matrix running】
 
@@ -191,7 +195,7 @@ Frozen RNA sequence models read composition more than function on rare RBP targe
 
 ## Reproducibility and Data Availability
 
-The repository is [Cunyu-Liu/proxy-function-gap](https://github.com/Cunyu-Liu/proxy-function-gap). It contains analysis code, accepted small aggregate artifacts, verification reports, and the figure set (mechanism Fig. 1 = `Fig9_P0_proxy_function_mechanism_v2_20261129`, P0-4 linkage Fig. 2 = `Fig12_P0_4_linkage_20261129`, method-verdict Fig. 3 = `Fig14_M_A_selected_verdict_20261129`, LDAM Fig. 4 = `Fig11_LDAM_near_baseline_20261129`, plus the accepted benchmark figures). Large embeddings, checkpoints, and per-window arrays are not claimed to be included in the repository snapshot. Source datasets and annotations are available from the [RBP benchmark](https://github.com/mhorlacher/Benchmark-RBP), [GENCODE release 42](https://www.gencodegenes.org/human/release_42.html), [GRIMM](https://huggingface.co/datasets/HoarfrostLab/GRIMM), and the [RNAcompete Eukarya supplementary data](https://hugheslab.ccbr.utoronto.ca/supplementary-data/RNAcompete_eukarya/); original publications are cited above.
+The repository is [Cunyu-Liu/proxy-function-gap](https://github.com/Cunyu-Liu/proxy-function-gap). It contains analysis code, accepted small aggregate artifacts, verification reports, and the figure set (mechanism Fig. 1 = `Fig9_P0_proxy_function_mechanism_v2_20261129`, P0-4 linkage Fig. 2 = `Fig12_P0_4_linkage_20261129`, selection landscape Fig. 3 = `Fig13_M_A_selection_landscape_20261129`, method-verdict Fig. 4 = `Fig14_M_A_selected_verdict_20261129`, LDAM Fig. 5 = `Fig11_LDAM_near_baseline_20261129`, plus the accepted benchmark figures). Large embeddings, checkpoints, and per-window arrays are not claimed to be included in the repository snapshot. Source datasets and annotations are available from the [RBP benchmark](https://github.com/mhorlacher/Benchmark-RBP), [GENCODE release 42](https://www.gencodegenes.org/human/release_42.html), [GRIMM](https://huggingface.co/datasets/HoarfrostLab/GRIMM), and the [RNAcompete Eukarya supplementary data](https://hugheslab.ccbr.utoronto.ca/supplementary-data/RNAcompete_eukarya/); original publications are cited above.
 
 Figures regenerate from the repository root:
 
@@ -199,8 +203,9 @@ Figures regenerate from the repository root:
 python3 figures/make_figures_v2_20261128.py   # accepted benchmark figures
 python3 figures/make_p0_figure.py            # Fig. 1 mechanism (P0)
 python3 code_rareseq/p0_4_linkage.py --report <p0_report.json> --holdout <holdout_per_rbp.tsv> --e1 <modern_results.tsv> --out <dir>   # Fig. 2 P0-4 linkage
-python3 figures/make_ma_selected_figure.py   # Fig. 3 selected M-A verdict (main vs shuffled)
-python3 figures/make_ldam_figure.py          # Fig. 4 LDAM verdict (three margins)
+python3 figures/make_ma_selection_figure.py  # Fig. 3 M-A validation selection landscape
+python3 figures/make_ma_selected_figure.py   # Fig. 4 selected M-A verdict (main vs shuffled)
+python3 figures/make_ldam_figure.py          # Fig. 5 LDAM verdict (three margins)
 ```
 
 **Accepted run ledger.** Aggregate runs identify the exact evidence packages; legacy runs are not reaccepted.
