@@ -268,7 +268,7 @@ def main():
                 an = g1[f"tie_neutral_recall_{side}"]
                 se = np.sqrt(max(an * (1 - an), 1e-6) / 200000)
                 ok = abs(mc - an) < 5 * se + 1e-4
-                mc_report[f"{name}:{side}"] = {"analytic": an, "monte_carlo": mc, "within_5se": ok}
+                mc_report[f"{name}:{side}"] = {"analytic": an, "monte_carlo": mc, "within_5se": bool(ok)}
                 check(f"{name}:tn_mc:{side}", ok, f"analytic={an} mc={mc}")
         r1 = json.loads((ROOT / f"results/{name}.json").read_text())
         verify_test(name, fr, r1)
