@@ -1,0 +1,136 @@
+{
+ "analysis_id": "paper1_gse304851_missense_v1",
+ "title": "GSE304851 (GCK Y2H DMS) missense-only formal frozen evaluation surface: can any proxy discriminate WITHIN missense variants at held-out positions?",
+ "frozen_date": "2026-11-30",
+ "prior_test_exposure_disclosure": "The GSE304851 test positions were already evaluated by (a) ridge v1 on the FULL pool incl. synonymous rows (paper1_gse304851_external_benefit_v1: headline 6.30% p=0.0116), (b) the tie-robust audit (effect limited to 4.0-5.5%, mechanism = reference/synonymous detection), and (c) a post-hoc missense-only diagnostic of the v1-trained one-hot predictor (all three tie calibers null: 0.28-4.26%, p=0.29-0.92). This surface is therefore NOT a blind test for the additive arms. New elements fixed a priori here: (1) missense-only TRAINING (v1 trained on synonymous rows too), (2) a k-mer ridge arm never run on GCK, (3) an ESM2 pretrained-embedding arm never run on GCK (new model family), (4) a second pre-registered re-split caliber B. No hyperparameter, feature, split, seed, or decision-rule change is permitted after seeing test results.",
+ "source": {
+  "derived_artifact": "paper1_gse304851_external_benefit_v1/derived/gse304851_derived.tsv.gz (READ-ONLY reuse; v1 artifacts must not be modified)",
+  "derived_sha256": "f492065a84a905b90516ad1ee55dab76ba1b1a05a4633ab0befdf109eeeb1add",
+  "geo": "GSE304851 (2026-08-31)",
+  "endpoint": "GCK (glucokinase) Y2H deep mutational scanning fitness score; higher = more WT-like function; Y2H binding effects are missense-driven, which is the mechanistic reason a within-missense evaluation is the biologically meaningful surface",
+  "reference": {
+   "protein": "GCK", "length": 465,
+   "sequence_sha256": "996c6c9cb4e2531bc17209f35879cb9b7cd30490a3714397605e7871d3ee2410",
+   "reconstruction": "WT = the unique sequence among the 391 synonymous rows (all identical, asserted). 19 residues are X-masked in the source reference at positions [12,13,15,31,39,56,90,102,104,136,140,142,161,169,291,346,414,458,459]; these positions plus position 1 carry NO variant rows (445 assayed positions). Assertions: per-position ref allele consistent and equal to WT[pos-1]; every row sequence == WT if alt=='=' else WT[:pos-1]+alt+WT[pos:]; hgvs ids unique; missense alt in the 20 standard AAs and alt != ref."
+  }
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "EMPIRICALLY ESTABLISHED by the tie-robust audit: the v1 GSE304851 headline benefit is a reference/synonymous-detection effect (all 57 high-score test rows are p.Xnn= synonymous rows); WITHIN missense variants the v1 one-hot proxy is constant up to ULP at held-out positions and has zero discrimination. The failure point under test is cross-position transfer of within-missense effect prediction, not synonymous detection.",
+  "q2_worth_studying_without_method": "Yes: missense variant-effect prediction for GCK (MODY2 / congenital hyperinsulinism VUS interpretation) is important independent of the RGS method; a DMS surface where the assay signal is missense-driven is the honest test of proxy utility.",
+  "q3_mechanism": "Additive one-hot memorizes (position, residue) effects: at held-out positions all alt-column weights are exactly 0 and all ref-column weights are identical (the ref column is all-ones over train), so test missense scores are provably constant -> no within-missense ranking is possible by construction. K-mer composition features carry only local neighbor-identity signal and are expected to be near-degenerate (GBA1 k-mer test R2 ~ 0). ESM2 is pretrained on evolutionary sequence variation; residue embeddings encode structural/evolutionary constraints that transfer across positions, so a linear head on frozen embeddings can in principle produce non-degenerate, informative scores at unseen positions. This is the mechanistic hypothesis under test.",
+  "q4_new_prediction": "Preregistered qualitative predictions: (a) one-hot test missense scores degenerate: alt-column weights exactly 0, ref-column weights equal up to solver noise, test score range < 1e-7 (pure solver noise, no ranking information; snapped to a constant for evaluation, see degenerate_arm_stabilization); (b) k-mer near-degenerate with test R2 ~ 0; (c) ESM2 non-degenerate scores (distinct round9 count ~ n_test). Quantitative directional prediction (secondary diagnostic, not headline): per-test-position mean regret reduction (random - ESM arm, 200 seeds, baseline tie-robust caliber, split A) correlates POSITIVELY with ESM2 WT masked-marginal log-probability at that position (evolutionary coverage proxy); two-sided permutation p<0.05, 10000 permutations, seed 20261285. Whether the ESM arm achieves significant equal-budget benefit is UNKNOWN a priori and is the genuine test."
+ },
+ "eligibility": {
+  "missense_definition": "hgvs does NOT end with '=' (equivalently alt != '=' and alt != ref); alt must be one of the 20 standard AAs 'ACDEFGHIKLMNPQRSTVWY'",
+  "expected_total_rows": 7642, "expected_synonymous_rows": 391, "expected_missense_rows": 7251,
+  "expected_positions": 445,
+  "training_pool": "missense-only in BOTH calibers (synonymous rows excluded from train/dev/test; disclosed difference vs v1 which trained on the full pool)"
+ },
+ "split_calibers": {
+  "A_primary": {
+   "definition": "missense subset of the frozen v1 position-cluster split (kept for comparability with v1 and the tie-robust audit)",
+   "cluster": "protein position (pos)",
+   "order": "sort ALL 445 derived-frame positions by sha256(f'20261280:{pos}') hexdigest (identical to v1), then restrict rows to missense",
+   "salt": "20261280",
+   "fractions": {"train": 0.7, "dev": 0.15, "test": 0.15},
+   "rounding": "n_train=round(0.7*445)=312, n_dev=round(0.15*445)=67, test=remainder 66 (Python banker's rounding, identical to v1)",
+   "expected_split": {"train_positions": 312, "dev_positions": 67, "test_positions": 66,
+                      "train_variants": 5102, "dev_variants": 1088, "test_variants": 1061},
+   "bootstrap_seed": 20261283
+  },
+  "B_secondary": {
+   "definition": "missense-first re-split: filter to missense rows, then re-construct position clusters with a new salt (sensitivity to split luck; same 445 positions since every assayed position has missense rows)",
+   "salt": "20261130gckmissense",
+   "fractions": {"train": 0.7, "dev": 0.15, "test": 0.15},
+   "rounding": "same rule",
+   "expected_split": {"train_positions": 312, "dev_positions": 67, "test_positions": 66,
+                      "train_variants": 5092, "dev_variants": 1088, "test_variants": 1071},
+   "bootstrap_seed": 20261284
+  },
+  "assertion": "recomputed counts must match expected_split exactly in each caliber, else abort"
+ },
+ "arms": {
+  "onehot_ridge": {
+   "features": "full-length one-hot 465*20=9300 dims, index j*20+AA.index(s[j]); X residues contribute nothing (identical convention to v1)",
+   "model": "ridge w=solve(X^T X + alpha I, X^T y), no intercept, float64; Gram may be precomputed once per fit set and reused across alphas (bitwise-identical inputs to the solver)"
+  },
+  "kmer_ridge": {
+   "features": "position-independent 2-mer composition, 400 dims; count adjacent pairs (s[j],s[j+1]) ONLY when both residues are in the 20-AA alphabet (pairs containing X are skipped); normalize by the number of counted pairs. This is the preregistered X-safe generalization of the GBA1 kmer2 arm (which normalized by len(s)-1 on X-free sequences).",
+   "model": "ridge, same solver"
+  },
+  "esm_ridge": {
+   "features": "X_esm = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (640 dims); h_mut = last-layer hidden state at the mutated position of the full-length mutant sequence; h_wt = same position from a single WT forward pass (X tokens kept as-is; ESM vocab contains X); float32 storage, float64 for ridge",
+   "model": "ridge, same solver",
+   "embedding_reuse": "embeddings extracted ONCE for the full 7251-row missense frame and shared by both split calibers (same rows, same order); cached npz keyed by pos+hgvs equality"
+  },
+  "random": "RandomN = first row of each seed permutation",
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit, identical convention to esm_common.select_alpha: per-row keys sha256(f'{salt}_sub:{pos}'), stable argsort, cut=int(0.8*n_train_rows) (row-level cut, position rows contiguous), pick alpha minimizing subval MSE, refit on full train; salt = caliber salt; dev/test NEVER used for fitting or selection"
+ },
+ "model": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "download_route": "hf-mirror.com; weights cached in ~/.cache/huggingface/hub (already present, hashes asserted)",
+  "num_layers": 6,
+  "embedding_dim": 320,
+  "weight_sha256": {
+   "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+   "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+   "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "inference": "EsmModel + EsmForMaskedLM fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval, no_grad, torch.manual_seed(0), batch_size 16, padding with attention mask; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id; reuse esm_common.extract_embeddings",
+  "batch_size": 16,
+  "evolutionary_coverage_proxy": "for each WT position p: mask residue p, forward, log_softmax logits at token p+1, log-prob of the WT residue (465 values; X positions included but only assayed test positions used in q4)"
+ },
+ "evaluation": {
+  "budget_cap": 16,
+  "seeds": "list(range(20261130, 20261330)) (200 PCG64 seeds, same convention as the ESM surfaces)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); RandomN = permutation row 0; paired per-seed effect = arm regret - random regret",
+  "degenerate_arm_stabilization": "before rounding, if an arm's score range (max-min) within a split half (test or dev) is < 1e-7, ALL scores in that half are replaced by their mean. Rationale: such scores carry only solver noise (BLAS dgemm produces ULP-asymmetric Gram rows even for identical columns; small alpha amplifies this to ~1e-11, which can cross round9 boundaries and make tie structure solver-dependent). Snapping removes the noise without removing any information (there is none below 1e-7) and makes the tie structure implementation-independent: with all rows exactly tied, every selection depends only on the tie-break keys, never on the constant's value. Applied per half before bootstrap; resampled rows carry the snapped value.",
+  "tie_calibers": {
+   "baseline_tie_robust": "stabilized scores rounded to 9 decimals (round9); BoN picks max rounded score within first 16, ties by (hgvs, row index); project-standard caliber, recorded for continuity",
+   "perturb_1e-10": "round9 scores + 1e-10 * u, u = sha256('gckmissense-perturb:'+original_hgvs) first 16 hex / 2^64 - 0.5 in [-0.5,0.5); jitter computed ONCE per test row keyed by original hgvs and carried through bootstrap resampling via row index (duplicate rows share jitter AND label, so residual duplicate ties cannot create artifacts); residual exact ties by (selection id, row). Rationale: operating on round9 removes solver ULP noise, making the caliber implementation-independent (the tie audit showed 1e-10 and 1e-12 raw perturbations give identical results because within-level ULP differences are erased; this definition makes that exact).",
+   "idhash": "round9 scores; ties broken by sha256('gckmissense-idhash:'+selection_id) hexdigest ascending, then row index; selection id = hgvs on the point estimate, hgvs#rank inside bootstrap (independent of id-lex order which can correlate with position/residue -> label)"
+  },
+  "robust_calibers": ["perturb_1e-10", "idhash"],
+  "no_gate": "this surface has NO RGS gate; the question is per-arm within-missense discrimination. Dev is used ONLY for descriptive diagnostics (tie-robust tail recall, dev BoN-16 regret), never for selection.",
+  "test_evaluations": "1 per split caliber (one-shot; all arms and tie calibers evaluated in the same frozen pass)",
+  "bootstrap": {
+   "cluster": "test position", "replicates": 5000,
+   "seeds": {"A_primary": 20261283, "B_secondary": 20261284},
+   "method": "resample position clusters with replacement; recompute per-arm mean regret over the 200 seeds with fresh permutations; shared resampling and permutations across arms and tie calibers within a split caliber (paired); percentile CI95 + two-sided sign p on paired contrasts; per-replicate arrays saved for independent round-3 recompute"
+  },
+  "contrasts": ["onehot_minus_random", "kmer_minus_random", "esm_minus_random", "esm_minus_onehot", "esm_minus_kmer"],
+  "relative_reduction": "100 * (random_regret_mean - arm_regret_mean) / random_regret_mean"
+ },
+ "diagnostics": {
+  "degeneracy": "per arm on test: distinct score counts raw/round9, largest round9 tie group, fraction of rows in tie groups, minimum nonzero round9 gap, test R2 and Spearman of raw scores vs labels",
+  "onehot_mechanism_assertion": "for every test position p and every alt != ref: w[p,alt] == 0 exactly; w[p,ref] equal across test positions up to solver noise (spread < 1e-8; BLAS Gram ULP asymmetry amplified by conditioning); test missense score range < 1e-7 -> snapped to constant for evaluation; recorded in mechanism.json",
+  "dev_diagnostics": "tie-robust tail_recall (top-decile k=max(3,ceil(0.1*n))) and mean dev BoN-16 regret per arm; descriptive only",
+  "null_diagnosis_rule": "if an arm is null: distinguish representation failure (degenerate scores / test R2 ~ 0) from endpoint-intrinsic noise (non-degenerate scores, positive R2, but tail discrimination insufficient for equal-budget benefit); record boundary, no post-test tuning"
+ },
+ "success_failure_rules": {
+  "confirmed_benefit": "an arm is CONFIRMED_BENEFIT only if BOTH robust calibers (perturb_1e-10 AND idhash) have paired delta < 0, bootstrap CI95 upper < 0, and two-sided sign p < 0.05 in that split caliber; baseline recorded for continuity",
+  "tie_fragile": "if baseline is significant but either robust caliber fails -> TIE_FRAGILE: report as tie-artifact boundary, NOT as benefit (GBA1 mechanism guard)",
+  "null_boundary": "otherwise NULL_BOUNDARY with the representation-vs-endpoint diagnosis; zero results are boundaries, never headlines",
+  "significant_harm": "symmetric: delta > 0, CI95 lower > 0, p < 0.05 in both robust calibers -> CONFIRMED_HARM, reported not hidden",
+  "bidirectional": "rules apply symmetrically to benefit and harm; no hyperparameter or protocol change after seeing test",
+  "headline_rule": "the surface headline may claim within-missense discrimination benefit ONLY for CONFIRMED_BENEFIT arms; if all arms are null/fragile the honest conclusion is that the GSE304851 v1 benefit is reference/synonymous detection and within-missense discrimination at held-out positions is an established boundary for the tested representations"
+ },
+ "freeze_history": [
+  {"sha256": "502988eceae82885a9282658d4c3d43aa3728ed07d20cb02e0ac9fd1997ceca1",
+   "note": "Initial freeze 2026-11-30. The first launch aborted BEFORE any test evaluation at an overly strict mechanism assertion (bitwise-identical ref weights): BLAS dgemm yields ULP-asymmetric Gram rows for identical all-ones columns, and alpha=0.1 conditioning amplifies this to ~8e-11 weight spread (diagnosed on train-only weights; no test labels/effects/scores were evaluated). Pre-test revision: mechanism tolerance corrected, and degenerate_arm_stabilization added so that solver noise cannot leak into round9 tie structure. No test result was seen under the initial freeze; the aborted log is kept as process record (logs/run_preflight_fail.log, logs/run_mechanism_assert_fail.log)."}
+ ],
+ "read_only_inputs": {
+  "v1_derived_sha256": "f492065a84a905b90516ad1ee55dab76ba1b1a05a4633ab0befdf109eeeb1add",
+  "v1_summary_sha256": "057fcbbddef12c6334fdcfff8852b0d3e5d2621cf8f78fc66170d1f7dc251740",
+  "v1_runner_sha256": "27ced2f25edc7624382eadd8c760215e868959442dded2a69a5609311fd232b3",
+  "esm_common_sha256": "3f30713f6a3ed4bb025bf6b488d7f763d1cd77266ad25098a84bad486f55e310",
+  "manifest": "input_manifest.json written before compute, re-verified after (input_manifest_after.json); any change aborts"
+ },
+ "compute": "ESM2 embedding extraction on real CUDA fp32 (CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks); ridge closed form CPU numpy float64; long run via nohup background + absolute paths + log polling; GPU shared with other tasks (OOM -> retry)",
+ "verification": "3 rounds: (1) this frozen run; (2) independent remote verifier (no import of the runner or esm_common): fresh GPU embedding re-extraction at batch 32 (max abs diff < 1e-4), scipy Cholesky ridge, independently coded one-hot/k-mer/split/lexsort tie-robust evaluation/bootstrap with the same frozen seeds; raw scores < 1e-5 for non-degenerate arms; degenerate (snapped) arms checked for constant evaluation scores and range < 1e-7 instead of bitwise score equality (the constant's value is solver-dependent but cannot affect any selection); all evaluation statistics (per-seed regrets, bootstrap arrays, delta/CI/p/rel%, verdicts) must match exactly; (3) independent local macOS recompute from downloaded per-replicate bootstrap arrays, per-seed regrets and frames (float_precision='round_trip'), scipy OpenBLAS, np.quantile(method='linear') independent API path; CI/p/delta/rel%, degeneracy, jitter column, decision rules, protocol and input hashes must match"
+}
