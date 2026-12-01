@@ -1,0 +1,165 @@
+{
+ "analysis_id": "paper1_rgs_v3_2_abstain",
+ "compute_environment": "CPU only (numpy/pandas/scipy float64); NO GPU, NO training, NO new scoring; all dev/test scores frozen read-only; pandas float_precision='round_trip'",
+ "date_frozen": "2026-12-01",
+ "four_question_audit": {
+  "q1_failure_point": "The v3.1 rule gate deploys a null arm on intrinsically null surfaces: GSE349290 (both arms dev recall 0.0732 BELOW chance 0.1002, dev R^2 -12.24/-0.041) and RBM20 splice v1 (ESM dev recall 0.0833 BELOW chance 0.1039, dev R^2 -0.281; one-hot fallback degenerate). A relative comparison (recall primary > recall fallback AND dev regret primary < dev regret fallback) or a degeneracy branch (trust the non-degenerate arm) never asks whether ANY arm carries signal at all, so a null arm is deployed and a null benefit is claimed.",
+  "q2_problem_independence": "Real deployment decisions include a 'do not deploy' option. Abstention on a surface with no dev-detectable signal is a CORRECT deployment decision (a positive result), not a negative headline. This connects to the RCPS variant's small-k infeasibility rejections (sample-complexity semantics) and to the learned-gate ablation's disclosed missing abstain option; it is independent of any single surface's outcome.",
+  "q3_mechanism": "Per-arm dev-only signal strength: (a) exact one-sided hypergeometric test of top-k dev tail recall against chance k/n_dev (frozen family k=max(3,ceil(0.1*n_dev))); (b) variance-explained floor: raw dev R^2 >= 0.05 OR rank R^2 (Spearman rho^2) >= 0.05. Degenerate arms (v3.1 round9 audit) carry no ranking information and are assigned no signal BEFORE any test. Sample complexity: exact feasibility cap (even perfect recall must be able to reach significance) plus a descriptive power diagnostic. If NO arm has signal -> ABSTAIN (no deployment, no benefit claim). Otherwise the frozen v3.1 degeneracy-aware selection (or HEK v4 frozen regret-argmin) is applied UNCHANGED.",
+  "q4_predictability": "Pre-registered predictions P1-P7 below. Abstention should occur on dev-weak surfaces (GSE349290: v1 recall below chance / v2 inner-val R^2~0.024; RBM20: split-dependent signal, v1 dev R^2 negative) and NOT on strong-signal surfaces (T-cell r1/r2, Ogden, GFP). Violations are reported honestly as costs (significant surface abstained) or failures (deployed surface null); thresholds are never adjusted to force an outcome."
+ },
+ "freeze_history": [
+  {
+   "rule": "degeneracy-aware dual-condition gate (trust/reject), no abstain option",
+   "sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+   "status": "retained unchanged; v3.2 reuses its frozen degeneracy audit, gate decisions and test contrasts read-only",
+   "version": "v3.1"
+  },
+  {
+   "disclosure": "RETROSPECTIVE GATE-DESIGN ABLATION, NOT A BLIND TEST. All 17 surfaces' test halves were previously evaluated under frozen protocols (v1/v2/v3.1, HEK v3/v4, GSE349290 v1/v2, RBM20 v1/v2, eTIS quasi-prospective); those test numbers are published in the project reports and were known before this freeze. No new test evaluation is performed: test numbers are read-only from frozen artifacts. Dev-side statistics were inspected during protocol design (dev-only design audit, permitted); thresholds below are justified from project conventions, chance-level arguments and a pre-registered diagnostic band, NOT from test outcomes. No threshold or rule may change after v3.2 decisions are computed.",
+   "revision_reason": "v3.1's relative arm comparison can deploy a null arm on intrinsically null surfaces (GSE349290, RBM20 splice): comparing two signal-free arms still selects one. A deployment decision must include a 'do not deploy' (abstain) option. v3.2 adds a surface-level dev-only signal gate BEFORE the frozen v3.1 arm selection; arm selection itself is unchanged.",
+   "version": "v3.2-abstain"
+  }
+ ],
+ "inputs_sha256": {
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/gate_audit.json": "830a77b0ad07ba6b50382bcdd4bf6a995944d082fe1d93ec4ada6690e07bc81a",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/scores_all.npz": "8b201012cd00f993c5414dfe7dc43c30067ab231de15a975d2d0711870a46b6f",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/summary.json": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_gse349290_v2/results/cnn_audit.json": "760e2e92997e6ef8b4edf8ae555cd27e642e4a29ea162e27765f0cd550adb494",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_gse349290_v2/results/gate_audit.json": "f8372cd03da3fc8a0deae4081e6c7ca7a06f238683b1a75d444ee1cba47d80b6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_gse349290_v2/results/ridge_audit.json": "57420b69e3d5e7466867ba3da2489f3c0d9373bef8a5a3107b4a2f124ee1589f",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_gse349290_v2/results/summary.json": "c0462658934a95115e730aeb056a2d32aaab0955b4f14348e6de63ffd8eea7e3",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v3/results/all_scores.tsv.gz": "5a3eddb76ea8ada7a350021308b17a7ac782dde386c16ba7a3f3c1a968e5f496",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v3/surface/labels.tsv.gz": "2e0b66d4620f6ea7fcf7022f6ecc7fd091c7f40638dab974fd0729f2ef20f65d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/gate_audit.json": "06aced5912fcd9fbd0779359f749bd9cc5a687271431031a2960ba124af6a50c",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/summary.json": "083fc7ea3e7107e711fb780c9e572883a3b590758cd8d606e31fbab8f044526d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rbm20_splice_v2/results/splice_summary.json": "910cd6de0e8f62910a84fae9c1abd21f4dcc853536fa5f42a7f3988486a5361b",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rbm20_splice_v2/results/splice_test_scores.npz": "25a616a9b10ee2309be75f0b3a643369f2e2c10a69a5ff702d28ea74f1b46189",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/cao_pc3.npz": "27a578b65630d68d70f1d9f09ae7cc273ea549864b6af751ff46f8066bcd2c9f",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/cao_pc3_upgrade.npz": "39a8ec6b7f0d1a0d9b80c1a5a4d61cb057908c15e0df9e5f0e453534f936107d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_hepg2_r1.npz": "308a7d4536e68fd0e5ab4b970f10d285f6b0f9307d8b974c6b2efba0b06e6cbe",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_tcell_r1.npz": "1a3dc5d250077c1d1d972d2a3c06ec193e7a972cef3ceb19f6b9e5000196a5a1",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_tcell_r2.npz": "b18d5ae7b71247e6825f00c95919fde13741ff0ace23c05ff1956ffe4c47e88d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gba1_esm.npz": "412f6f0c75924304973ae3366cc1fcd8f53985381ffcaa257409b2d3c3783050",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gse304851_gck.npz": "6e589083f86769d28cc60813532cd185840b2d43285cd6dbc8b30330553680e6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gse349290.npz": "467dd5aee518051a9452002ea091e79e3098a74fbcdcfcbd422b6064c578d980",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/ogden.npz": "9a8405ae8e70f6601e623b4b30e9caec329e2ce125679827bbad0fc7abd86fb9",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/rad51d_esm.npz": "8e8867faa92c48fb5a55da62f4d42e0cecd71e65dc53925b8624fe2865649200",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_aav9.npz": "4e7bb0689c50d42d7a39f3640798be7faa51143964140ca2eca1c922c778cab6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_gb1.npz": "ebfba23cdb2c832a786f69d6245d7fd1a8e27e07ae2fccfaf6a3928e61cd8176",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_gfp.npz": "fd9c34fcea47a1f9a635b6927fea978fe03c183e566f154e285b889f3b0a5e99",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/audit/gate_audit.json": "1085d5f210a70b80ef3f37fbaeaa5e8b6f781d95b771f2f4bf8e7e797c40fcb0",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/cao_pc3.json": "7c61ac94be7430d77730dd5e23d9db53f64d944ce72877e877ae056b3681bacb",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/cao_pc3_upgrade.json": "9ab7749be431a7323a4ec3cf48ce80da66ca2b0007c6a2f0573405b5ed04e7bb",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_hepg2_r1.json": "42582f031a75b5d044e30724b2f3df08207909e067cfea4750cffc453b333a48",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_tcell_r1.json": "bbb45b9deadaa106dcfa33f143dd63537cf5177fa5c930bd537e5351c8e089b6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_tcell_r2.json": "381fdc7fc30bf376ef1faea581567752153f78d130383cc8f43724c23323f118",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/frames/gck_missense_esm.npz": "770347b6aa8f6406ba598278b470f9755d007f6200db9a7a1b0a619193400266",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/frames/rbm20_splice_esm.npz": "e052b6f3f4d5c00c5e38c0d32111a43c1cb7339234fc8cde70953346dacc569a",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gba1_esm.json": "9268676b57461afc8f77b307a7d5f5ae4d6081bc6979c447749212a9d18c0582",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gck_missense_esm.json": "110a06a4b2c490944279ac2d5d714b99e9b6e43150e46d836fdfd780eeaa1db7",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gse304851_gck.json": "851bb36d7165a6d7b410c5a4d7635a27f62f003b745c1aed14880177817ce585",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gse349290.json": "0c91a4d5e68a7000fc07a873fa22752d6ef310065b6df8179f0637850f5d10b2",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/ogden.json": "c066c09205fb1c062c2623f79a21929799add1c67e2f928b39e8916dee1c6524",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/rad51d_esm.json": "cd54da4753ee939ef5a432edbd97a89b0075e78c11d26fc6b2b6fc6ba91a27a1",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/rbm20_splice_esm.json": "9795acc7ee83382789228b2f689efc5752aedfc54919732e781b2a05bab6b9dd",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_aav9.json": "bc434fae8e22d8dbd5e8dd5a678ab734ae402a294ae8f8759b8ac868f48833f5",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_gb1.json": "9e285751f7411abaf7840b1a4ddff4175103d27a766bac17ac6393ecf1e41771",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_gfp.json": "c5f17f5e1921f48aed7f07c934d00358a6047264214c1d9f670c3d52f8554e67",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/summary.json": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391"
+ },
+ "iron_rules": [
+  "protocol frozen (SHA-256) before any computation; runtime hash assertion",
+  "abstain thresholds dev-only and a-priori justified; NO adjustment after decisions/test",
+  "gate decisions written before any test number is read",
+  "success/failure bidirectional; zero results retained; costs disclosed",
+  "tie-robust: dual-convention recall conjunction + degenerate-arm exclusion",
+  "one-shot guard: summary exists -> refuse re-evaluation",
+  "git: add only this task's new files; no push"
+ ],
+ "outputs": {
+  "remote": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3_2_abstain/{protocol,results}",
+  "report_local": "deliverables/reports/docs/RGS_V3_2_ABSTAIN_20261201.md",
+  "script": "checks/v11_methods/run_rgs_v3_2_abstain.py"
+ },
+ "predictions": {
+  "P1": "GSE349290 (v1 caliber) and RBM20 splice (v1 caliber) ABSTAIN: both arms recall below chance, raw R^2 negative, rho^2 < 0.01 (RBM20 fallback degenerate).",
+  "P2": "Strong-signal surfaces deploy: T-cell r1/r2, HepG2, Ogden, GFP, AAV9, GBA1, GCK missense, eTIS, GB1 (fallback recall p~4e-11), cao_pc3_upgrade (EDL recall p~9e-4).",
+  "P3": "RAD51D deploys via the rank channel (rho^2~0.102 >= 0.05) despite raw R^2=0.0492 < 0.05 and recall p=0.0697 ns; GFP deploys via raw R^2=0.179 despite recall p=0.558 ns; eTIS deploys via ridge R^2=0.142 despite recall p=0.090 ns.",
+  "P4": "GCK full-pool ABSTAINS (cost): primary degenerate (max_tie_frac 0.950), fallback recall p=0.366 ns, R^2=-0.038, rho^2=0.0215. Forgone significant benefit 4.20% (p=0.0032). Mechanism: the full-pool benefit is reference/synonymous detection, not missense tail discrimination; the GCK benefit claim is carried by the deployed missense-only ESM surface (9.79%).",
+  "P5": "HEK v4 ABSTAINS (cost) under the conservative tie-conjunction: kmer recall p_canonical=0.0047 < 0.01 but p_tie_guard=0.0117 > 0.01 (discretized labels create elite-boundary ties); no arm passes the fit floor (best rho^2=0.0256). Forgone significant benefit 8.65% (p=0.0004). Sensitivity S4: at per-arm alpha=0.025 (2-arm family convention, 5-arm FWER<=0.125 disclosed) kmer passes both conventions and HEK v4 deploys.",
+  "P6": "All DEPLOYED candidate surfaces show frozen significant test benefit (primary goal: 'every deployed surface significant').",
+  "P7": "Sensitivities: S1 legacy cao_pc3 counted as candidate -> passes dev signal (recall p=7.7e-6) but test null (0.32% p=0.122) -> deployed-null FAILURE under that caliber; S2 GSE349290 v2 -> ABSTAIN (inner-val R^2 0.0236/-0.0047 < 0.05); S3 RBM20 v2 -> dev R^2=0.149 >= 0.05 -> DEPLOY -> test null (-2.77% p=0.972) -> deployed-null FAILURE under composition shift (dev-only gate cannot anticipate dev->test position-composition shift).",
+  "failure_handling": "Any deployed-null candidate or any abstained significant surface is recorded with mechanism diagnosis. No post-hoc threshold/rule/surface-set change. Bidirectional: a surface with dev signal but null test is a transfer failure of the dev signal, not evidence that the gate rule should be loosened.",
+  "success_rule": "GOAL_MET iff every deployed candidate surface has frozen significant benefit AND GSE349290/RBM20 (primary caliber) abstain. Costs (significant surfaces abstained) and sensitivity failures are reported honestly and do NOT trigger threshold changes."
+ },
+ "sensitivities": {
+  "S1_legacy_cao_pc3_as_candidate": "apply the identical rule to the legacy full-pool row and count it as a 17th candidate; report deployed-null outcome honestly",
+  "S2_gse349290_v2": "dev-trained arms -> frozen inner-val R^2 (cnn_audit selected config val_r2, ridge_audit val_r2); frozen proxy arm is a v2 reference, not a gate candidate; test numbers read from v2 summary for reporting",
+  "S3_rbm20_splice_v2": "dev statistics from frozen splice_test_scores.npz dev arrays (ESM train-only ridge -> dev out-of-sample); one-hot degenerate per frozen v2 audit; test numbers read from v2 splice_summary",
+  "S4_hek_alpha_025": "HEK v4 per-arm alpha=0.025 (disclosed FWER<=0.125 over 5 arms) — decision sensitivity to the multiplicity convention only"
+ },
+ "signal_rule": {
+  "arm_signal": "signal_recall OR signal_fit (degenerate arm: False)",
+  "dev_trained_arms": "Arms fitted on the dev half itself (GSE349290 v2 CNN/ridge only) have in-sample dev audits; their signal must come from the frozen inner-validation split: inner-val R^2 >= 0.05 (same floor). Inner-val predictions were not frozen, so the recall channel is unavailable for them; conservative rule: no frozen inner-val evidence of signal -> signal=False. Disclosed per surface.",
+  "fit_floor": {
+   "justification": "0.05 is the pre-registered 'strong transferable signal' band boundary (D2) of the GSE349290 v2 frozen protocol (0f3f8152..., frozen 2026-12-01 before this task): R^2 >= 0.05 = strong, [0.02,0.05) = mixed, < 0.02 = noise-dominated. Below 5% variance explained (raw or rank) global fit is too weak to support deployment. The rank channel acknowledges BoN deployment's rank semantics: raw R^2 penalizes affine miscalibration that is irrelevant to ranking (e.g. T-cell r1 raw R^2=-0.084 with recall 0.308; Cao incumbent raw R^2=-9.75). Both channels use the SAME 0.05 floor; no per-surface thresholds.",
+   "rank_r2": "Spearman rho^2 with average ranks (tie-robust by construction)",
+   "raw_r2": "1 - sum((y-s)^2)/sum((y-mean(y))^2) on frozen dev scores/labels (out-of-sample for frozen zero-shot and train-only arms)",
+   "signal_fit": "raw_r2 >= 0.05 OR rank_r2 >= 0.05",
+   "threshold": 0.05
+  },
+  "order": "degeneracy audit FIRST (frozen v3.1 round9 max_tie_frac9 >= 0.5); degenerate arm -> signal=False, its recall/regret are id-order artifacts and enter no test. Then per-non-degenerate-arm signal tests. Surface decision and arm selection are written to gate_audit.json BEFORE any test number is read.",
+  "selection_semantics_disclosure": "Abstention is surface-level ('does this surface carry deployable dev signal'), arm selection is the frozen selector's job. A deployed surface's selected arm may itself lack individual signal while another arm carries it (HEK v4: kmer recall signal, cnn selected by frozen regret-argmin). Per-arm statistics are reported in full.",
+  "surface_decision": "any arm signal -> DEPLOY (arm selection = frozen v3.1 rule / HEK v4 frozen regret-argmin, UNCHANGED); no arm signal -> ABSTAIN (no deployment, no benefit claim; abstention is recorded as a decision, not a test result)",
+  "tail_recall": {
+   "alpha_arm": "0.05 / n_non_degenerate_arms_tested (Bonferroni, family delta=0.05 per surface; project convention CTC alpha/2, RCPS delta/2). Two-arm surfaces: 0.025. HEK v4 five-arm family: 0.01. Surfaces with one degenerate arm test one arm at 0.05.",
+   "canonical_convention": "frozen origin gate caliber: top-k by np.argsort(-scores, kind='stable') (row-order tie-break), elite = top-k by np.argsort(-labels, kind='stable'); anchors bitwise to frozen gate_audit recalls for every non-degenerate arm",
+   "feasibility_cap": "arm testable only if C(n_dev, k) >= 1/alpha_arm (even perfect recall hits=k reaches significance; exact integer comparison). k < cap -> signal=False (sample-complexity infeasibility, RCPS-style semantics). Descriptive power diagnostic: P(hits >= crit | true recall = 2k/n_dev).",
+   "k": "max(3, ceil(0.1 * n_dev)) — frozen family convention (v1/v2/CTC/RCPS)",
+   "null_distribution": "under no score-label association the score-top-k is a uniform k-subset of dev: hits ~ Hypergeometric(N=n_dev, K=k, n=k); exact one-sided sf. Variant-level exchangeability is a modeling approximation under cluster dependence (same disclosure as CTC/RCPS); cluster-respecting splits are frozen upstream.",
+   "signal_recall": "p_canonical < alpha_arm AND p_tie_guard < alpha_arm (BOTH conventions; pre-registered conservative tie-robustness requirement per project iron rule). A recall signal that flips under tie convention is not tie-robust and does not count.",
+   "tie_guard_convention": "round9 scores + (-score9, id, row) tie-break for BOTH score-top-k and label-elite (project tie-robust main caliber)"
+  }
+ },
+ "surface_set": {
+  "candidates": [
+   "defined_tcell_r1",
+   "defined_tcell_r2",
+   "defined_hepg2_r1",
+   "ogden",
+   "hek_n50_v4",
+   "gse349290",
+   "gse304851_gck",
+   "scenario_gb1",
+   "scenario_gfp",
+   "scenario_aav9",
+   "cao_pc3_upgrade",
+   "gba1_esm",
+   "rad51d_esm",
+   "gck_missense_esm",
+   "rbm20_splice_esm",
+   "etis_tie"
+  ],
+  "legacy_reference_row": "cao_pc3",
+  "n_deployment_candidates": 16,
+  "surface_caliber_disclosure": [
+   "HEK row: the v1 1024-construct surface (n50_hek293t_r1, reject 2.60% ns) is REPLACED by the frozen v4 expanded surface (65,536 constructs, 16,384 test, K=1000 seeds, cnn_trainonly 8.65% p=0.0004), per task instruction. v4 is an evaluation-precision amendment, NOT a blind test (v3 already evaluated the same test); all v4 limitations carry over (8.65% < 10% material threshold; gate resolution limited).",
+   "Cao row: per task instruction 'Cao uses the EDL upgrade arm', the Cao DEPLOYMENT surface is cao_pc3_upgrade (gene-isolation split, primary = transformer-EDL, frozen 2.20% p=0.0208). The full-pool frozen-incumbent surface cao_pc3 (different estimator, n_test=14,269 pool) is retained as a LEGACY REFERENCE row, not a deployment candidate: its candidate arm is the pre-upgrade incumbent proxy that the frozen architecture-upgrade experiment (paper1_architecture_upgrade_v1, frozen before this task) superseded with EDL. The two Cao rows are distinct frozen estimators and are never merged or double-counted. Sensitivity S1 below reports what happens if the legacy row IS counted as a deployment candidate.",
+   "GSE349290 and RBM20 splice rows: PRIMARY caliber = the 17-surface main-table v1-origin frozen surfaces (gse349290 n_dev=409; rbm20_splice_esm n_dev=231). Their later re-evaluations (GSE349290 v2 surface-specific CNN; RBM20 splice v2 60/20/20 split) are reported as sensitivities S2/S3 with full disclosure; they do not replace the main-table caliber in the primary counts.",
+   "eTIS row: frozen quasi-prospective evaluation (non-blind, ceiling-censored, short-class excluded, same-family limitations carry over); deployed arm = train-only ridge fallback (73.75% p=0.0004)."
+  ]
+ },
+ "test_readonly": {
+  "selected_arm_anchor": "deployed arm must equal the frozen v3.1 selected arm (trusts -> blind_proxy/primary, else fallback); HEK v4 -> cnn_trainonly (=rgs_v3); eTIS -> ridge (=rgs). Asserted at runtime.",
+  "significance": "frozen definition: CI95 upper < 0 AND two-sided sign p < 0.05 (HEK v4 primary cluster bootstrap; eTIS tile-cluster bootstrap)",
+  "sources": "v3.1 per-surface JSON contrasts rgs_v31_minus_random (16 surfaces incl. legacy cao_pc3); HEK v4 summary primary_cluster_bootstrap contrasts rgs_v3_minus_random; eTIS summary contrasts rgs_minus_random. NO new test computation, NO new bootstrap, NO re-scoring."
+ },
+ "title": "RGS v3.2: pre-registered dev-only abstain gate — deploy only surfaces with dev-detectable signal; abstention is a positive deployment decision",
+ "verification": {
+  "round1": "run_rgs_v3_2_abstain.py: protocol hash + 45 input hashes asserted before/after; recall anchors bitwise vs frozen gate audits (non-degenerate arms); degeneracy flags re-derived from dev frames; gate_audit written BEFORE test read; one-shot guard; selected-arm anchors",
+  "round2": "verify_rgs_v3_2_abstain_round2.py (remote, independent): exact hypergeometric sf via math.comb integer sums (no scipy), independent average-rank Spearman, independent R^2, Python sorted-key recall (both conventions), decisions re-derived, test numbers re-read from frozen JSONs, sensitivity re-computation",
+  "round3": "verify_rgs_v3_2_abstain_round3.py (local macOS, third path): fractions/Fraction-based exact tail sums, rankdata-free Spearman via dict average ranks, deterministic rebuild of summary.json byte-identical, cross-artifact counts and disclosure guards"
+ },
+ "version": "v3.2-abstain"
+}
