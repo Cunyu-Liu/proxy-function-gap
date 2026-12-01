@@ -142,7 +142,9 @@ The shared root cause is the mechanism of R1: when the frozen representation is 
 
 **Figure 5 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
 
-### R3. Capacity control [PENDING — LoRA/full five-fold matrix running]
+### R3. Capacity control [PENDING — results not yet accepted]
+
+The mechanism locates the gap in the representation, so the decisive control asks whether adapting the encoder itself — rather than the head, the loss, or the aggregation — alters the picture. We prespecified two arms. (i) *LoRA adaptation*: a validation-only rank search (r $\in$ {4, 8, 16}) on fold0, then the selected rank trained to convergence (patience 20) with three fold0 seeds and five-fold coverage of the main set; the fold0 three-seed bootstrap anchors seed variance. (ii) *Full fine-tuning capacity probe*: full encoder adaptation on a matched, tier-stratified subset of 12 experiments (3 head / 3 mid / 6 tail, chosen lexicographically within tier independently of any fine-tuning outcome), fold0, three seeds, two negative tracks, compared against LoRA on the identical subset. The probe is a targeted capacity control, not a full-matrix claim; full five-fold adaptation is infeasible under the compute and storage contract (Section Methods). The mechanism yields a falsifiable pair of predictions: **(A)** if full adaptation learns transferable functional features beyond composition, the neg2 collapse and whole-RBP-holdout degradation should attenuate relative to frozen/LoRA features; **(B)** if adaptation merely amplifies the proxy (as the low-rank residual did in R2), the gap persists or widens. Either outcome bounds the mechanism; we report it only after the independent audit, paired bootstrap, and retention gates pass. [PENDING: LoRA rank selection / five-fold and full-probe runs in progress; no performance claim is made here until acceptance.]
 
 ### R4. Secondary bed: the accepted strict3train benchmark matrix (accepted)
 
