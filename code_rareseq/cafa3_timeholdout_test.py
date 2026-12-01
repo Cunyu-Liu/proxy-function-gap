@@ -5,7 +5,7 @@ import tarfile
 import tempfile
 import unittest
 
-from cafa3_timeholdout import ancestor_distances, canonical_term, fold_for_group, frequency_bucket, parse_obo, read_mapping, read_tsv
+from cafa3_timeholdout import ancestor_distances, canonical_term, fold_for_group, frequency_bucket, normalize_blast_id, parse_obo, read_mapping, read_tsv
 
 
 class Cafa3TimeHoldoutContractTest(unittest.TestCase):
@@ -76,6 +76,16 @@ is_obsolete: true
     def test_frequency_bucket_boundaries(self):
         expected = {0: "0", 1: "1-4", 4: "1-4", 5: "5-19", 19: "5-19", 20: "20-99", 99: "20-99", 100: "100-499", 499: "100-499", 500: ">=500"}
         self.assertEqual({count: frequency_bucket(count) for count in expected}, expected)
+
+    def test_blast_id_normalization_matches_bare_training_accessions(self):
+        self.assertEqual(normalize_blast_id("sp|P55194|"), "P55194")
+        self.assertEqual(normalize_blast_id("tr|A0A060X6Z0|"), "A0A060X6Z0")
+        self.assertEqual(normalize_blast_id("A0A060X6Z0"), "A0A060X6Z0")
+        self.assertEqual(normalize_blast_id("gnl|BL_ORD_ID|0"), "gnl|BL_ORD_ID|0")
+        self.assertEqual(normalize_blast_id("sp|"), "sp|")
+        training_ids = {"P55194", "A0A060X6Z0"}
+        blast_targets = ["sp|P55194|", "tr|A0A060X6Z0|"]
+        self.assertTrue({normalize_blast_id(target) for target in blast_targets} <= training_ids)
 
     def test_group_hash_determinism_and_three_fold_support(self):
         groups = [f"exact:{hashlib.md5(str(index).encode()).hexdigest()}" for index in range(100)]

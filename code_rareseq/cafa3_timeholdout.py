@@ -52,6 +52,14 @@ def read_tsv(path):
         yield from csv.reader(handle, delimiter="\t")
 
 
+def normalize_blast_id(value):
+    if value.startswith(("sp|", "tr|")):
+        parts = value.split("|")
+        if len(parts) >= 2 and parts[1]:
+            return parts[1]
+    return value
+
+
 def parse_fasta_text(lines):
     identifier = None
     description = ""
@@ -428,17 +436,22 @@ def build(args):
         work.mkdir(exist_ok=True)
         subprocess.run([args.makeblastdb, "-in", str(t0_fasta), "-dbtype", "prot", "-out", str(work / "t0_blast"), "-parse_seqids"], check=True)
         subprocess.run([args.blastp, "-query", str(t1_fasta), "-db", str(work / "t0_blast"), "-out", str(search_path), "-evalue", "10", "-max_target_seqs", "1000", "-num_threads", str(args.threads), "-outfmt", "6 qseqid sseqid pident length qlen slen evalue bitscore"], check=True)
+        homology_stats.update({"status": "completed", "blastp_version": blast_version, "blastp_binary_sha256": sha256_file(args.blastp), "makeblastdb_binary_sha256": sha256_file(args.makeblastdb), "fold_cluster_definition": "exact_sequence_MD5_only_no_claim_of_t0_all_vs_all_homology_clustering", "search_definition": "t1_vs_all_t0_BLASTP_evalue_10_max_target_seqs_1000"})
+    elif args.blastp_results:
+        search_path = Path(args.blastp_results)
+        homology_stats.update({"status": "completed", "search_mode": "reused_existing_results", "blastp_results_path": str(search_path), "blastp_results_sha256": sha256_file(search_path), "fold_cluster_definition": "exact_sequence_MD5_only_no_claim_of_t0_all_vs_all_homology_clustering", "search_definition": "reused_t1_vs_all_t0_BLASTP_evalue_10_max_target_seqs_1000"})
+    else:
+        if args.require_homology:
+            raise ValueError("--require-homology needs --blastp and --makeblastdb or --blastp-results")
+    if homology_stats["status"] == "completed":
         with open(search_path, "rt", encoding="utf-8") as handle:
             for row in read_tsv(handle):
                 if len(row) != 8:
                     raise ValueError(f"unexpected BLASTP row: {row}")
                 query, target, identity, alnlen, qlen, tlen, evalue, bits = row
+                target = normalize_blast_id(target)
                 coverage = min(int(alnlen) / int(qlen), int(alnlen) / int(tlen))
                 homology_hits[query].append((target, float(identity), coverage, float(evalue), float(bits)))
-        homology_stats.update({"status": "completed", "blastp_version": blast_version, "blastp_binary_sha256": sha256_file(args.blastp), "makeblastdb_binary_sha256": sha256_file(args.makeblastdb), "fold_cluster_definition": "exact_sequence_MD5_only_no_claim_of_t0_all_vs_all_homology_clustering", "search_definition": "t1_vs_all_t0_BLASTP_evalue_10_max_target_seqs_1000"})
-    else:
-        if args.require_homology:
-            raise ValueError("--require-homology needs --blastp and --makeblastdb")
     for identifier in training:
         clusters.setdefault(identifier, f"exact:{training_md5[identifier]}")
     folds = {identifier: fold_for_group(clusters[identifier]) for identifier in training}
@@ -703,6 +716,7 @@ def main():
     parser.add_argument("--output-root", default="/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/external_benchmarks/cafa/cafa3_timeholdout_v1")
     parser.add_argument("--blastp")
     parser.add_argument("--makeblastdb")
+    parser.add_argument("--blastp-results", help="reuse an existing BLASTP outfmt-6 TSV instead of rerunning the search")
     parser.add_argument("--require-homology", action="store_true")
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--freeze-date", default="2026-11-26")
