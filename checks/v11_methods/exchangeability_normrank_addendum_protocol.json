@@ -1,0 +1,31 @@
+{
+ "analysis_id": "paper1_exchangeability_note_v1_normrank_addendum",
+ "version": "v1",
+ "date_frozen": "2026-12-01",
+ "parent_protocol_sha256": "ff3ad5a0d3bd47d344372c9f09e5adf3d506d620fd14b282c9dbc01367e7f51e",
+ "motivation": "Main-run R1 (row-i.i.d. sanity) falsified Q1 on scenario_gb1 (0.2405), scenario_gfp (0.092), scenario_aav9: root cause inspected in frozen run_ctc_v2_extended.py ctc_quantile — the frozen certificate uses RAW dev-pool ranks (1..n_dev) while coverage compares against test-pool ranks (1..n_test); appendix (A2/E) is stated for equal-size pools. Frozen selected_t_over_n_test = 0.2349 (GB1), 0.0721 (GFP), 0.0421 (AAV9) confirms the scale mismatch. This addendum pre-registers the fractional-rank remedy V_i = rank_i / n_pool BEFORE computing it; it does not modify the main protocol, the main results, or the frozen CTC runs.",
+ "condition_C0_scale": "The raw-rank certificate requires n_dev = n_test (or an explicit rescaling t_test = t_dev * n_test / n_dev). With fractional ranks V_i = rank_i / n_pool, elite-rank fractions are approximately exchangeable across i.i.d. pools of ANY sizes (elite fraction k/n = 0.1 fixed), restoring the Lemma 4.1 argument; the gate decision (t_p <= t_f) is unchanged because normalization is monotone within the dev pool.",
+ "regimes": {
+  "N1_frac_iid": "sigma_b=0, observed dev/test sizes, fractional-rank certificate. Remedy sanity: coverage ~= nominal on ALL 17 surfaces.",
+  "N2_frac_cluster_observed": "sigma_b=1, observed sizes, fractional ranks. Residual deviation = pure cluster-effect / size-composition component (C2), scale removed.",
+  "N3_frac_cluster_equal": "sigma_b=1, test sizes := dev sizes, fractional ranks. Matched-composition sanity."
+ },
+ "certificate": "same alpha_arm=0.05, m=ceil(0.1*N_dev), q=ceil((m+1)*0.95), cap q>m => t=+inf; V_i = dev score rank / N_dev; coverage = test elite fractional rank <= t_frac; nominal q/(m+1)",
+ "null_model": "identical to parent protocol (mu_c ~ N(0,sigma_b^2), Y=mu+eps, s=0.5*mu+eta, eps,eta~N(0,1))",
+ "trials": 2000,
+ "seeds": "numpy SeedSequence(20261202 + surface_index).spawn(3), independent of parent streams",
+ "predictions_two_sided": {
+  "NP1": "N1 coverage within 3 MC-error (~0.0146) of nominal on all 17 surfaces; if violated, report as-is",
+  "NP2": "on the three scale-mismatch surfaces (gb1/gfp/aav9), |N2 deviation| < |R3_row deviation| from the parent run; report as-is",
+  "NP3": "N2 mean absolute deviation across 17 surfaces <= parent R3_row mean absolute deviation (0.13282); report as-is"
+ },
+ "execution_rules": {
+  "freeze": "sha256 written to paper1_exchangeability_note_v1/protocol/normrank_addendum_sha256.txt BEFORE compute",
+  "one_shot": "results/normrank_addendum.json existence refuses recompute",
+  "no_modification": "parent summary.json/mc_results.json and frozen CTC artifacts untouched; appendix byte guard"
+ },
+ "outputs": {
+  "script": "checks/v11_methods/run_exchangeability_normrank.py",
+  "result": "paper1_exchangeability_note_v1/results/normrank_addendum.json"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "analysis_id": "paper1_exchangeability_note_v1",
+ "version": "v1",
+ "date_frozen": "2026-12-01",
+ "purpose": "Theory note: precise conditions under which the CTC conformal certificate (appendix Lemma 4.1 / Theorem 7.1) survives the project's cluster-split protocol; per-surface violation audit from frozen artifacts (read-only); cluster-level null-model MC verification. Delivered as standalone deliverables/paper/EXCHANGEABILITY_NOTE_20261201.md (candidate appendix section 12b); original appendix sections 1-13 (incl. 11b) are NOT modified.",
+ "four_questions": {
+  "failure_point": "Appendix assumption (A2/E) is row-level exchangeability of elite-rank nonconformity; the project splits by cluster (position/pool/sequence), so rows within a cluster are dependent and dev/test cluster-size compositions differ. The certificate is stated under (E) and explicitly not claimed unconditionally for cluster splits; the size of the gap was unquantified.",
+  "problem_independence": "Exchangeability is the load-bearing assumption of every conformal certificate in the paper (CTC v1/v2, RCPS variant MC disclosure); auditing it is independent of any gate decision or surface outcome.",
+  "mechanism": "Three admissible regimes: (C1) deployment unit = cluster with exchangeable cluster units => conformal on cluster-level nonconformity; (C2) row-level certificate valid only under row exchangeability (null cluster effects or matched size composition, within-pool dependence O(k/n) as already disclosed); (C3) unequal cluster sizes => covariate shift in cluster size, corrected by weighted conformal (Tibshirani et al. 2019) with size density-ratio weights and a point mass at +infinity.",
+  "predictability": "Surfaces with large dev/test size-distribution shift (TV distance) and few dev clusters should show the largest row-level coverage deviation under cluster-effect nulls; cluster-level and weighted certificates should stay near nominal. Two-sided predictions Q1-Q4 below."
+ },
+ "conditions_to_state": {
+  "C1_cluster_unit": "If the deployment unit is the cluster and the cluster units (including their sizes and within-cluster laws) are exchangeable between calibration and deployment, Lemma 4.1 applies verbatim to cluster-level nonconformity scores with m = number of dev elite clusters; coverage >= q/(m+1) >= 1-alpha. Unequal cluster sizes across dev/test break cluster-unit exchangeability unless the cluster-level score law is size-invariant.",
+  "C2_row_exchangeability_text": "The row-level certificate requires (V_1..V_m, V_{m+1}) exchangeable. Under cluster splits this holds exactly only when cluster effects are absent (rows i.i.d.) or dev/test size compositions match and within-cluster dependence is negligible; otherwise it is a modeling approximation (already disclosed in appendix A2 and RCPS MC).",
+  "C3_weighted": "Under covariate shift with known likelihood ratio w(x)=dP_test/dP_calib(x) and support inclusion, the weighted split-conformal quantile (weights w_i on calibration scores plus a point mass at +infinity with the test-point weight) restores marginal coverage >= 1-alpha (Tibshirani et al. 2019, weighted exchangeability). For cluster-size imbalance the covariate is cluster size s and w(s)=p_test(s)/p_dev(s) at row level; within-cluster dependence remains a modeling approximation, quantified by MC here."
+ },
+ "audit": {
+  "source": "cluster_structure_v1.py read-only extraction (same procedure as learned_gate_frozen_protocol.json cluster_structure_procedure; shared module, single implementation)",
+  "metrics_per_surface": ["C_dev", "C_test", "N_dev", "N_test", "size_min/median/max/mean (dev, test)", "max_row_share_largest_cluster (dev, test)", "size_CV (dev, test)", "TV_distance_row_level_size_distributions", "test_sizes_absent_in_dev (support violation count)", "dev_clusters_lt_10 flag"],
+  "frozen_context": ["eTIS selected-arm t/n_test=0.968 near-trivial (frozen summary)", "GB1 dev=5 position clusters (frozen disclosure)", "RBM20 splice 16 test clusters (frozen)"],
+  "read_only": "no frozen artifact modified; no labels or scores used in the audit (sizes only)"
+ },
+ "mc": {
+  "null_model": "cluster random effects: mu_c ~ N(0, sigma_b^2) i.i.d. across clusters and pools; row label Y = mu_c + eps, row score s = rho*mu_c + eta, eps,eta ~ N(0,1) independent; rho=0.5; sigma_b=1 (R1: sigma_b=0). Continuous => a.s. distinct ranks, stable argsort.",
+  "certificate": "single arm at alpha_arm=0.05 (CTC v2 per-arm level): m=k_dev=ceil(0.1*N_dev) dev elite members (top-m labels), V_i = score rank within dev pool (1=best), q=ceil((m+1)*0.95), t=V_(q) if q<=m else +infinity (cap => coverage 1, cap frequency reported). Coverage event: score rank within test pool of a uniformly drawn test elite member <= t. Nominal = q/(m+1).",
+  "regimes": {
+   "R1_row_iid": "sigma_b=0, observed sizes (irrelevant), row certificate. Sanity: coverage ~= nominal.",
+   "R2_row_equal": "sigma_b=1, test size multiset := dev size multiset (matched composition), row certificate.",
+   "R2_cluster_equal": "same draws as R2_row_equal; cluster-level certificate: cluster mean label/score, k_cl=ceil(0.1*C_dev) elite clusters, m_cl=k_cl, q_cl=ceil((m_cl+1)*0.95), coverage = rank of a uniform test elite cluster's mean score among test cluster means <= t_cl.",
+   "R3_row_observed": "sigma_b=1, observed dev/test sizes, row certificate. Target of the violation audit.",
+   "R3_weighted": "same draws as R3_row_observed; weighted row certificate: covariate=cluster size, w(s)=p_test(s)/p_dev(s) (row shares); dev elite weights w_i; point mass at +infinity with weight w_inf=max over test sizes of w(s); if any test size absent in dev => t=+infinity (support violation, frequency reported); t = smallest dev elite rank whose cumulative weight >= 0.95*(W_dev+w_inf), else +infinity.",
+   "R3_cluster_observed": "same draws as R3_row_observed; cluster-level certificate on cluster means with observed sizes. Honesty: cluster-unit exchangeability is broken by size-dependent aggregate noise; deviation reported, not claimed valid."
+  },
+  "trials": 2000,
+  "seeds": "numpy SeedSequence(20261201 + surface_index).spawn(3) => independent streams for R1, R2, R3; R2/R3 sub-regimes share their pool draws",
+  "mc_error": "sqrt(0.95*0.05/2000) ~= 0.0049; deviations judged against nominal with this scale",
+  "no_new_test_evaluation": "MC uses only cluster SIZE profiles from frozen artifacts; no frozen label or score is read by the MC"
+ },
+ "predictions_two_sided": {
+  "Q1": "R1 and R2_row coverage within ~3 MC-error of nominal on all 17 surfaces",
+  "Q2": "R3_row coverage deviates below nominal on at least one high-TV surface; conservative deviations also reported as-is",
+  "Q3": "R3_weighted mean |coverage-nominal| <= R3_row mean |coverage-nominal| across surfaces; if violated, report as-is (within-cluster dependence caveat)",
+  "Q4": "R2_cluster_equal coverage >= nominal - 3 MC-error on all surfaces; R3_cluster_observed deviation magnitude associated with TV distance (Spearman reported, two-sided)"
+ },
+ "verification": "three rounds: R1 main run; R2 independent MC implementation (different RNG construction, independent weighted-quantile and cluster aggregation code) + independent audit recomputation from raw frozen frames; R3 deterministic re-run byte-compare + cross-artifact checks. All rounds write separate JSONs.",
+ "execution_rules": {
+  "protocol_freeze": "sha256 written to paper1_exchangeability_note_v1/protocol/protocol_sha256.txt BEFORE compute",
+  "input_manifest": "hashes before/after; drift aborts",
+  "one_shot": "summary.json existence refuses re-evaluation",
+  "no_appendix_edit": "deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md must remain byte-identical (hash guard)"
+ },
+ "outputs": {
+  "remote": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_exchangeability_note_v1/",
+  "scripts": ["checks/v11_methods/cluster_structure_v1.py", "checks/v11_methods/run_exchangeability_audit.py"],
+  "note": "deliverables/paper/EXCHANGEABILITY_NOTE_20261201.md",
+  "report": "deliverables/reports/docs/EXCHANGEABILITY_NOTE_REPORT_20261201.md"
+ }
+}

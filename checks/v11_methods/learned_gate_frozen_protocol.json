@@ -1,0 +1,80 @@
+{
+ "analysis_id": "paper1_learned_gate_v1",
+ "version": "v1",
+ "date_frozen": "2026-12-01",
+ "freeze_history": [
+  {"amendment": "pre-compute fix (no result had been produced): frozen TIE4 dev frame tsv lacks a cluster column; tie4 procedure changed to read-only split reconstruction from source frames with frozen tie-audit seeds + bitwise id/cluster anchors against the frozen frames. Protocol re-frozen before any compute.", "reason": "KeyError 'cluster' on first extraction attempt; root cause inspected in audit_tie_robustness.py"}
+ ],
+ "purpose": "Novelty ablation: is the hand-crafted degeneracy-aware rule gate (RGS v3.1) / CTC-Gate v2 optimal, or can a learned gate (logistic regression on dev-only features, cross-surface leave-one-surface-out meta-learning) capture non-linear structure the rules miss?",
+ "four_questions": {
+  "failure_point": "It is unknown whether the rule gate is optimal. The rules were designed from mechanism diagnosis (degeneracy artifacts, dual recall/regret conditions); a learned gate may capture non-linear combinations of dev signals that the rules miss, or may overfit the 17-surface meta-sample.",
+  "problem_independence": "Gate design is the method core of Paper 1 (RGS/CTC are the contribution); ablating rule-vs-learned directly tests whether the hand-crafted structure is necessary, independent of any particular surface outcome.",
+  "mechanism": "Learned gate = L2 logistic regression on dev-computable features (tail-recall difference, BoN-16 regret difference, two degeneracy flags, log10 dev cluster count), trained leave-one-surface-out on the other 16 surfaces' dev features + frozen test better-arm labels. Non-linear capture is limited to the linear-in-features logit; the ablation asks whether even this minimal learner beats the rules.",
+  "predictability": "With only 16 training surfaces and 5 features, the learned gate is expected to be unstable on small-dev surfaces (few dev clusters => noisy features); the rule gate should be more stable there. Pre-registered as two-sided predictions P1/P2 below; a negative result (learned not better) is a valid conclusion (rule simplicity is itself a finding)."
+ },
+ "honest_disclosure": [
+  "This is CROSS-SURFACE META-LEARNING on frozen test better-arm labels of the other 16 surfaces. It is NOT a prospective blind test: all test halves were previously evaluated under frozen protocols, and RGS v3.1 itself was a post-hoc-diagnosis revision. LOO removes direct label leakage for the held-out surface but does not make the comparison prospective.",
+  "No new test evaluation is performed. All labels, significances and baseline decisions are read-only from frozen artifacts.",
+  "The comparison is a descriptive ablation of gate design, not a benchmark claim; counts are reported with denominator 17 and per-surface decisions are delivered.",
+  "RBM20 splice mechanical better-arm label is id-artifact contaminated (frozen disclosure); it is kept with an artifact flag and a sensitivity analysis excluding it is pre-registered."
+ ],
+ "surfaces": ["defined_tcell_r1", "defined_tcell_r2", "defined_hepg2_r1", "ogden", "n50_hek293t_r1", "cao_pc3", "gse349290", "gse304851_gck", "scenario_gb1", "scenario_gfp", "scenario_aav9", "cao_pc3_upgrade", "gba1_esm", "rad51d_esm", "gck_missense_esm", "rbm20_splice_esm", "etis_tie"],
+ "features": {
+  "recall_diff": "frozen_recall_primary - frozen_recall_fallback (16 surfaces: rgs_v31 audit/gate_audit.json; etis_tie: etis round3/gate_audit.json dev_tail_recall.cnn - dev_tail_recall.ridge)",
+  "regret_diff": "dev_regret_fallback - dev_regret_primary (positive = primary better; same sources; etis: dev_bon16_regret.ridge - dev_bon16_regret.cnn)",
+  "deg_primary": "degeneracy_primary.degenerate as 0/1 (etis: degeneracy.cnn.degenerate)",
+  "deg_fallback": "degeneracy_fallback.degenerate as 0/1 (etis: degeneracy.ridge.degenerate)",
+  "log10_dev_clusters": "log10(number of dev clusters), dev cluster assignments reconstructed READ-ONLY by cluster_structure_v1.py from frozen data + frozen split seeds (procedure below); dev-only quantity",
+  "dev_only_assertion": "All five features are computable from the dev split and frozen train-side artifacts alone; no test label, test score or test cluster enters any feature."
+ },
+ "cluster_structure_procedure": {
+  "module": "checks/v11_methods/cluster_structure_v1.py (new, read-only)",
+  "tie4": "defined_tcell_r1/r2, defined_hepg2_r1, ogden: frozen dev frame tsv has NO cluster column; reconstruct the frozen tie-audit split read-only from source frames (V1.load_mrna / V1.load_ogden) with sha256 hash seeds 20261250/20261251/20261253/20261256 (audit_tie_robustness MS_ORDER convention, 50/25/25); bitwise anchors: reconstructed dev ids == frozen dev frame ids, reconstructed test ids+clusters == frozen test frame (paper1_tie_robust_audit_v1/results/{name}_{dev,test}_frame.tsv.gz, pandas float_precision=round_trip)",
+  "v1_rebuild": "n50_hek293t_r1 (V1.load_mrna), cao_pc3 (V1.load_cao), gse349290 (V1.load_gse): reproduce ONLY the frozen hash split of run_rgs_v3.v1_split_and_fallback (sha256(f'{seed}:{cluster}') sort, 50/25/25 train/dev/test, seeds 20261252/20261254/20261255); no ridge fit, no scoring",
+  "v2": "gse304851_gck, scenario_gb1, scenario_gfp, scenario_aav9, cao_pc3_upgrade: cluster+split arrays of frozen paper1_rgs_multisurface_v2/results/cache/{name}.npz",
+  "esm": "gba1_esm, rad51d_esm: dev cluster = position parsed from dev_ids of frozen paper1_{gba1,rad51d}_esm_v1/results/test_scores.npz (regex p\\.[A-Za-z]+(\\d+)[A-Za-z]+); test cluster = test_pos; assert dev/test position counts equal frozen expected_split (80/81, 49/49)",
+  "gck_rbm20": "gck_missense_esm, rbm20_splice_esm: dev cluster = position parsed from dev_id of frozen v3_1 frames npz; test cluster = test_cluster; assert test cluster counts equal frozen summary (66, 16)",
+  "etis": "etis_tie: cluster+split arrays of frozen paper1_etis_quasiprospective_v1 scores_all.npz (dev 754 clusters / test 756 clusters expected from local frozen copy)",
+  "read_only": "No frozen artifact is modified; extraction writes only to paper1_learned_gate_v1/cluster_structure.json and paper1_exchangeability_note_v1/."
+ },
+ "labels": {
+  "better_arm": "primary iff frozen arms.blind_proxy.mean_regret < arms.fallback.mean_regret (etis: arms.blind_frozen_bon.mean_regret < arms.ridge_bon.mean_regret); strict inequality; assert no exact ties (a tie would exclude the surface and be disclosed)",
+  "arm_significance": "frozen contrasts.blind_proxy_minus_random.significant and contrasts.fallback_minus_random.significant (etis: blind_frozen_minus_random.significant and rgs_minus_random.significant, ridge arm = rgs arm)",
+  "source": "rgs_v31 results/{surface}.json (16) + etis round3/summary.json; all read-only"
+ },
+ "baselines": {
+  "rule_v31": "rgs_v31 results/summary.json rows[].v31_trusts (16); etis round3/gate_audit.json gate_trusts_primary",
+  "ctc_v2": "ctc_gate_v2/results/summary.json rows[].ctc_trusts (7 surfaces); ctc_v2_extended/results/summary.json rows[].ctc_v2_trusts (gck_missense_A caliber for gck_missense_esm; rbm20_loc and gck_missense_B excluded from the 17-surface set); etis round3/summary.json ctc.trusts_primary",
+  "anchors": "rule v3.1 must reproduce the frozen headline 11/17 selected-better-arm and 10/17 significant-and-selected-better; any mismatch aborts before learned-gate fitting"
+ },
+ "model": {
+  "estimator": "sklearn LogisticRegression(penalty='l2', solver='lbfgs', fit_intercept=True, max_iter=10000, tol=1e-10), deterministic",
+  "C_grid": [0.01, 0.1, 1.0, 10.0],
+  "standardization": "continuous features (recall_diff, regret_diff, log10_dev_clusters) z-scored with mean/std of the 16 TRAINING surfaces of the fold only (std=0 => feature set to 0); binary degeneracy flags kept raw",
+  "inner_selection": "for each outer fold, inner leave-one-out over the 16 training surfaces for each C; pick C maximizing inner correct-decision count; tie => smallest C; inner standardization recomputed per inner fold",
+  "decision": "trust primary iff predicted P(better=primary) >= 0.5",
+  "outer": "leave-one-surface-out over all 17 surfaces; held-out surface features standardized with training-fold statistics"
+ },
+ "metrics": {
+  "primary": ["correct_count (decision matches frozen better arm, /17)", "significant_and_correct_count (correct AND frozen selected-arm-vs-random significance, /17)"],
+  "secondary": ["per-fold P(trust), margin, inner-C chosen", "Spearman(margin, log10_dev_clusters) over 17", "small-dev subset = surfaces with dev cluster count below the 17-surface median: rule vs learned correct counts", "sensitivity excluding rbm20_splice_esm (/16)"],
+  "reporting": "if learned does not beat rules, record as-is; rule simplicity is a valid conclusion; no post-hoc model changes"
+ },
+ "predictions_two_sided": {
+  "P1": "learned LOO correct_count <= 11 (rule v3.1 anchor); if > 11, report as-is with meta-overfitting caveat and per-fold inspection",
+  "P2": "on the small-dev subset, learned correct count <= rule correct count; if violated, report as-is",
+  "P3": "learned significant_and_correct_count <= 10; if > 10, report as-is"
+ },
+ "execution_rules": {
+  "protocol_freeze": "sha256 of this file written to paper1_learned_gate_v1/protocol/protocol_sha256.txt BEFORE any compute; script asserts match",
+  "input_manifest": "sha256 of every frozen input recorded before and re-verified after compute; any drift aborts",
+  "one_shot": "if results/summary.json exists, refuse to re-evaluate (verification rounds write separate files)",
+  "success": "clean run + anchors reproduced + honest two-sided reporting; a negative ablation result is a successful delivery",
+  "failure": "anchor mismatch, input drift, tie in better-arm label, or any test-side feature leakage => abort, keep logs as negative control"
+ },
+ "outputs": {
+  "remote": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_learned_gate_v1/",
+  "script": "checks/v11_methods/run_learned_gate.py",
+  "report": "deliverables/reports/docs/LEARNED_GATE_ABLATION_20261201.md"
+ }
+}
