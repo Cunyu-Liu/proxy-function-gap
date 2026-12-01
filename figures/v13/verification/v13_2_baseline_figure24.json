@@ -1,0 +1,29 @@
+{
+ "files": {
+  "Figure2_ablations_degeneracy.pdf": {
+   "bytes": 51691,
+   "sha256": "f53521fb460d04da63eaeaed114292da522da346df99ae366b88b5109c4b2f25"
+  },
+  "Figure2_ablations_degeneracy.png": {
+   "bytes": 230180,
+   "sha256": "0129f4441bd618fa8d6fbc6cc860abf07268e4b636683d34ef711770001262a4"
+  },
+  "Figure2_ablations_degeneracy.svg": {
+   "bytes": 78708,
+   "sha256": "eb9daf7a8384ed63efb81f9d7cd5f84f9a1125294aa20c8dd1ecccb531e6552e"
+  },
+  "Figure4_ctc_certificates.pdf": {
+   "bytes": 63085,
+   "sha256": "9ec4216a5725a0b133b61f74501b35fa3bbb1993125dc28febf3033cb6479882"
+  },
+  "Figure4_ctc_certificates.png": {
+   "bytes": 359887,
+   "sha256": "4ee0a67929f30448c6457756eca8e6da27a354834724149ba850726db2056694"
+  },
+  "Figure4_ctc_certificates.svg": {
+   "bytes": 73791,
+   "sha256": "81bcf206e5af2b4c2b063c8d404f32f23b4f0f8c006aef658ec911c59c0dad81"
+  }
+ },
+ "note": "pre-v13.2-build snapshot: Figure2/Figure4 are v13.1 deliverables and must remain byte-identical"
+}

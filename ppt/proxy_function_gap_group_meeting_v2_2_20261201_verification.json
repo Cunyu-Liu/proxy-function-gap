@@ -1,0 +1,332 @@
+{
+ "artifact": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/ppt/proxy_function_gap_group_meeting_v2_2_20261201.pptx",
+ "pptx_sha256": "f863eeade842816d82200f5c0dbe40b4b410eff67b0b68fc50ac1d8578c5b414",
+ "figures_sha256": {
+  "Figure1_rgs_v3_multisurface.png": "396bac1fb87f8e8c9f7f7503fdc2e185e809ceaf4a22c74371f0ad92c973f10f",
+  "Figure2_ablations_degeneracy.png": "0129f4441bd618fa8d6fbc6cc860abf07268e4b636683d34ef711770001262a4",
+  "Figure3_external.png": "06a8cb108da7207b95146d06b94bb3a372cec1acff645086237550b746503157",
+  "Figure4_ctc_certificates.png": "4ee0a67929f30448c6457756eca8e6da27a354834724149ba850726db2056694"
+ },
+ "rounds": [
+  {
+   "round": "round1_style_structure",
+   "n_checks": 8,
+   "n_failed": 0,
+   "pass": true,
+   "checks": [
+    {
+     "check": "slide_count_14_15",
+     "pass": true,
+     "detail": "15 slides"
+    },
+    {
+     "check": "font_all_microsoft_yahei",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "body_size_ge_18",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "line_spacing_1.5",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "palette_okabe_ito",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "title_size_ge_28",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "fill_palette",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "no_banned_words",
+     "pass": true,
+     "detail": "[]"
+    }
+   ]
+  },
+  {
+   "round": "round2_geometry_bbox",
+   "n_checks": 4,
+   "n_failed": 0,
+   "pass": true,
+   "checks": [
+    {
+     "check": "no_bbox_overlap",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "within_slide_bounds",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "text_fits_boxes",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "pictures_aspect_and_hash",
+     "pass": true,
+     "detail": "[(8, True, True), (9, True, True), (10, True, True), (11, True, True)]"
+    }
+   ]
+  },
+  {
+   "round": "round3_numbers_content",
+   "n_checks": 47,
+   "n_failed": 0,
+   "pass": true,
+   "checks": [
+    {
+     "check": "candidates_16",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "deployed_12_all_sig",
+     "pass": true,
+     "detail": "recomputed=12/12"
+    },
+    {
+     "check": "abstained_4",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "predictions_P1_P7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "correct_abstain_null",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "cost_hek_8.65",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "cost_gck_4.20",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "hek_v4_K1000_sig",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "abstain_punchline",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "main_etis_tie_73.75",
+     "pass": true,
+     "detail": "json=73.7474"
+    },
+    {
+     "check": "main_scenario_gfp_58.9",
+     "pass": true,
+     "detail": "json=58.8692"
+    },
+    {
+     "check": "main_ogden_47.4",
+     "pass": true,
+     "detail": "json=47.4314"
+    },
+    {
+     "check": "main_gba1_esm_29.8",
+     "pass": true,
+     "detail": "json=29.7761"
+    },
+    {
+     "check": "rbm20_gen1_8.36",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "rbm20_gen2_minus2.77",
+     "pass": true,
+     "detail": "json=-2.7677788333864175 p=0.9722055588882224"
+    },
+    {
+     "check": "rbm20_gen3_5.51_-1.25",
+     "pass": true,
+     "detail": "json=5.5104/-1.2459 p=0.2907/0.4191"
+    },
+    {
+     "check": "rbm20_stop_rule",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "rbm20_12.94",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "rbm20_p_0.05",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "rbm20_collapse_minus2.41",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ext_gba1_esm_29.8",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ext_rad51d_esm_24.7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ext_gck_missense_esm_9.8",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "scale_35m_31.5_32.7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "scale_paired_all_ns",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "q4_gba1_rho_0.380",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "q4_gba1_p_0.0008",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "q4_rad51d_0.313",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "q4_gck_no_power",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "calibration_3of7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "rad51d_repair_24.7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "gfp_restore_58.9",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ctc_alpha",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ctc_11of13_recomputed",
+     "pass": true,
+     "detail": "recomputed=11"
+    },
+    {
+     "check": "ctc_esm_6of6_recomputed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "cao_edl_2.20_below_10",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "etis_50nt_17nt",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "etis_blind_minus24.06",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "etis_fallback_73.75_boundary",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "stability_minus36.9",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "hek_study_minus2.1",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide8_fig1_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide9_fig2_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide10_fig4_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide11_fig3_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide12_climax_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide13_abstain_topic",
+     "pass": true,
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "all_pass": true
+}

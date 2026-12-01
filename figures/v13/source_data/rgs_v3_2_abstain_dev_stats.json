@@ -1,0 +1,1202 @@
+{
+ "surfaces": {
+  "cao_pc3": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 47,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 58,
+     "hits_guard": 58,
+     "k": 356,
+     "n": 3559,
+     "p_canonical": 6.35632011886066e-05,
+     "p_guard": 6.35632011886066e-05,
+     "power_at_2x_chance": 0.999841540894407,
+     "r2_raw": -0.031149536708261927,
+     "recall": 0.16292134831460675,
+     "recall_guard": 0.16292134831460675,
+     "rho": 0.26601271711637064,
+     "rho2": 0.07076276566763423,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 47,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 61,
+     "hits_guard": 61,
+     "k": 356,
+     "n": 3559,
+     "p_canonical": 7.706859399405418e-06,
+     "p_guard": 7.706859399405418e-06,
+     "power_at_2x_chance": 0.999841540894407,
+     "r2_raw": -9.75388505698754,
+     "recall": 0.17134831460674158,
+     "recall_guard": 0.17134831460674158,
+     "rho": 0.28993346028880307,
+     "rho2": 0.08406141139503895,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.005338578252318067,
+     "max_tie_group9": 19,
+     "n_dev": 3559,
+     "n_unique9": 2526
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.005338578252318067,
+     "max_tie_group9": 19,
+     "n_dev": 3559,
+     "n_unique9": 2526
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "cao_pc3",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "cao_pc3_upgrade": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 31,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 30,
+     "hits_guard": 30,
+     "k": 215,
+     "n": 2141,
+     "p_canonical": 0.03309581997669189,
+     "p_guard": 0.03309581997669189,
+     "power_at_2x_chance": 0.9905365440912327,
+     "r2_raw": 0.01574674937943399,
+     "recall": 0.13953488372093023,
+     "recall_guard": 0.13953488372093023,
+     "rho": 0.24951909499602537,
+     "rho2": 0.06225977876763553,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 31,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 36,
+     "hits_guard": 36,
+     "k": 215,
+     "n": 2141,
+     "p_canonical": 0.0008780699555653589,
+     "p_guard": 0.0008780699555653589,
+     "power_at_2x_chance": 0.9905365440912327,
+     "r2_raw": -0.01585460989976961,
+     "recall": 0.16744186046511628,
+     "recall_guard": 0.16744186046511628,
+     "rho": 0.15556455461507562,
+     "rho2": 0.024200330652586845,
+     "signal": true,
+     "signal_fit": false,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.008874357776739842,
+     "max_tie_group9": 19,
+     "n_dev": 2141,
+     "n_unique9": 1447
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.008874357776739842,
+     "max_tie_group9": 19,
+     "n_dev": 2141,
+     "n_unique9": 1447
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "cao_pc3_upgrade",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "defined_hepg2_r1": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 7,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 4,
+     "hits_guard": 3,
+     "k": 26,
+     "n": 256,
+     "p_canonical": 0.26232556098171234,
+     "p_guard": 0.5078611835037272,
+     "power_at_2x_chance": 0.2575361167477916,
+     "r2_raw": -0.04955177591611304,
+     "recall": 0.15384615384615385,
+     "recall_guard": 0.11538461538461539,
+     "rho": 0.0261145615927997,
+     "rho2": 0.0006819703271841291,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 7,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 7,
+     "hits_guard": 8,
+     "k": 26,
+     "n": 256,
+     "p_canonical": 0.008596305388289946,
+     "p_guard": 0.0017426310236123746,
+     "power_at_2x_chance": 0.2575361167477916,
+     "r2_raw": -0.8666506210934615,
+     "recall": 0.2692307692307692,
+     "recall_guard": 0.3076923076923077,
+     "rho": 0.22064482157912146,
+     "rho2": 0.04868413728968234,
+     "signal": true,
+     "signal_fit": false,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00390625,
+     "max_tie_group9": 1,
+     "n_dev": 256,
+     "n_unique9": 256
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00390625,
+     "max_tie_group9": 1,
+     "n_dev": 256,
+     "n_unique9": 256
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "defined_hepg2_r1",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "defined_tcell_r1": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 7,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 4,
+     "hits_guard": 4,
+     "k": 26,
+     "n": 256,
+     "p_canonical": 0.26232556098171234,
+     "p_guard": 0.26232556098171234,
+     "power_at_2x_chance": 0.2575361167477916,
+     "r2_raw": -0.08308872921614374,
+     "recall": 0.15384615384615385,
+     "recall_guard": 0.15384615384615385,
+     "rho": 0.044555426621082146,
+     "rho2": 0.0019851860413866358,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 7,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 8,
+     "hits_guard": 8,
+     "k": 26,
+     "n": 256,
+     "p_canonical": 0.0017426310236123746,
+     "p_guard": 0.0017426310236123746,
+     "power_at_2x_chance": 0.2575361167477916,
+     "r2_raw": -0.08355549625464853,
+     "recall": 0.3076923076923077,
+     "recall_guard": 0.3076923076923077,
+     "rho": 0.5890526464540691,
+     "rho2": 0.3469830202945425,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00390625,
+     "max_tie_group9": 1,
+     "n_dev": 256,
+     "n_unique9": 256
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00390625,
+     "max_tie_group9": 1,
+     "n_dev": 256,
+     "n_unique9": 256
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "defined_tcell_r1",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "defined_tcell_r2": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 7,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 8,
+     "hits_guard": 8,
+     "k": 26,
+     "n": 256,
+     "p_canonical": 0.0017426310236123746,
+     "p_guard": 0.0017426310236123746,
+     "power_at_2x_chance": 0.2575361167477916,
+     "r2_raw": -0.028520162503905322,
+     "recall": 0.3076923076923077,
+     "recall_guard": 0.3076923076923077,
+     "rho": 0.03173683497045832,
+     "rho2": 0.0010072266939421064,
+     "signal": true,
+     "signal_fit": false,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 7,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 9,
+     "hits_guard": 9,
+     "k": 26,
+     "n": 256,
+     "p_canonical": 0.00028380057216862337,
+     "p_guard": 0.00028380057216862337,
+     "power_at_2x_chance": 0.2575361167477916,
+     "r2_raw": 0.2543977121237908,
+     "recall": 0.34615384615384615,
+     "recall_guard": 0.34615384615384615,
+     "rho": 0.6129787842966098,
+     "rho2": 0.3757429899977497,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00390625,
+     "max_tie_group9": 1,
+     "n_dev": 256,
+     "n_unique9": 256
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00390625,
+     "max_tie_group9": 1,
+     "n_dev": 256,
+     "n_unique9": 256
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "defined_tcell_r2",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "etis_tie": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 24,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 21,
+     "hits_guard": 21,
+     "k": 156,
+     "n": 1555,
+     "p_canonical": 0.08984415166574533,
+     "p_guard": 0.08984415166574533,
+     "power_at_2x_chance": 0.9532835034272454,
+     "r2_raw": 0.14215369800733535,
+     "recall": 0.1346153846153846,
+     "recall_guard": 0.1346153846153846,
+     "rho": 0.29694013990677653,
+     "rho2": 0.08817344668785602,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 24,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 7,
+     "hits_guard": 7,
+     "k": 156,
+     "n": 1555,
+     "p_canonical": 0.9975336162702799,
+     "p_guard": 0.9975336162702799,
+     "power_at_2x_chance": 0.9532835034272454,
+     "r2_raw": -2.2323562537036814,
+     "recall": 0.04487179487179487,
+     "recall_guard": 0.04487179487179487,
+     "rho": -0.15254227493313732,
+     "rho2": 0.023269145641776855,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0012861736334405145,
+     "max_tie_group9": 2,
+     "n_dev": 1555,
+     "n_unique9": 1552
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.01864951768488746,
+     "max_tie_group9": 29,
+     "n_dev": 1555,
+     "n_unique9": 997
+    }
+   },
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 2,
+   "rule_applied": "dual_non_degenerate_frozen_conditions",
+   "surface": "etis_tie",
+   "surface_signal": true,
+   "v31_trusts_primary": false
+  },
+  "gba1_esm": {
+   "arms": {
+    "fallback": {
+     "degenerate": true,
+     "frozen_recall_artifact": 0.061224489795918366,
+     "note": "id-order artifact; excluded before any signal test",
+     "signal": false
+    },
+    "primary": {
+     "alpha_arm": 0.05,
+     "crit_hits": 22,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 47,
+     "hits_guard": 47,
+     "k": 147,
+     "n": 1469,
+     "p_canonical": 2.445539672499067e-15,
+     "p_guard": 2.445539672499067e-15,
+     "power_at_2x_chance": 0.9609076649082222,
+     "r2_raw": 0.2953256148161859,
+     "recall": 0.3197278911564626,
+     "recall_guard": 0.3197278911564626,
+     "rho": 0.5643119238291121,
+     "rho2": 0.31844794737571364,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": true,
+     "max_tie_frac9": 1.0,
+     "max_tie_group9": 1469,
+     "n_dev": 1469,
+     "n_unique9": 1
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0006807351940095302,
+     "max_tie_group9": 1,
+     "n_dev": 1469,
+     "n_unique9": 1469
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "rule_applied": "fallback_degenerate_trust_primary",
+   "surface": "gba1_esm",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "gck_missense_esm": {
+   "arms": {
+    "fallback": {
+     "degenerate": true,
+     "frozen_recall_artifact": 0.11009174311926606,
+     "note": "id-order artifact; excluded before any signal test",
+     "signal": false
+    },
+    "primary": {
+     "alpha_arm": 0.05,
+     "crit_hits": 17,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 25,
+     "hits_guard": 25,
+     "k": 109,
+     "n": 1088,
+     "p_canonical": 2.0529994124166094e-05,
+     "p_guard": 2.0529994124166094e-05,
+     "power_at_2x_chance": 0.9141266820856936,
+     "r2_raw": 0.11555458036097022,
+     "recall": 0.22935779816513763,
+     "recall_guard": 0.22935779816513763,
+     "rho": 0.3886458878867338,
+     "rho2": 0.15104562617126768,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": true,
+     "max_tie_frac9": 1.0,
+     "max_tie_group9": 1088,
+     "n_dev": 1088,
+     "n_unique9": 1
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0009191176470588235,
+     "max_tie_group9": 1,
+     "n_dev": 1088,
+     "n_unique9": 1088
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "rule_applied": "fallback_degenerate_trust_primary",
+   "surface": "gck_missense_esm",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "gse304851_gck": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.05,
+     "crit_hits": 18,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 13,
+     "hits_guard": 13,
+     "k": 115,
+     "n": 1145,
+     "p_canonical": 0.36620673204601883,
+     "p_guard": 0.36620673204601883,
+     "power_at_2x_chance": 0.9184760560606402,
+     "r2_raw": -0.038465404780364976,
+     "recall": 0.11304347826086956,
+     "recall_guard": 0.11304347826086956,
+     "rho": 0.1466750424811617,
+     "rho2": 0.02151356808685059,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "degenerate": true,
+     "frozen_recall_artifact": 0.1391304347826087,
+     "note": "id-order artifact; excluded before any signal test",
+     "signal": false
+    }
+   },
+   "decision": "abstain",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.04978165938864629,
+     "max_tie_group9": 57,
+     "n_dev": 1145,
+     "n_unique9": 366
+    },
+    "primary": {
+     "degenerate": true,
+     "max_tie_frac9": 0.9502183406113537,
+     "max_tie_group9": 1088,
+     "n_dev": 1145,
+     "n_unique9": 2
+    }
+   },
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 1,
+   "rule_applied": "primary_degenerate_trust_fallback",
+   "surface": "gse304851_gck",
+   "surface_signal": false,
+   "v31_trusts_primary": false
+  },
+  "gse349290": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 9,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 3,
+     "hits_guard": 3,
+     "k": 41,
+     "n": 409,
+     "p_canonical": 0.8077060122085977,
+     "p_guard": 0.8077060122085977,
+     "power_at_2x_chance": 0.4412773004772368,
+     "r2_raw": -0.040692273516012456,
+     "recall": 0.07317073170731707,
+     "recall_guard": 0.07317073170731707,
+     "rho": 0.07307937658489323,
+     "rho2": 0.0053405952820366415,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 9,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 3,
+     "hits_guard": 3,
+     "k": 41,
+     "n": 409,
+     "p_canonical": 0.8077060122085977,
+     "p_guard": 0.8077060122085977,
+     "power_at_2x_chance": 0.4412773004772368,
+     "r2_raw": -12.243177675134879,
+     "recall": 0.07317073170731707,
+     "recall_guard": 0.07317073170731707,
+     "rho": 0.05574465084873088,
+     "rho2": 0.003107466098246912,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "abstain",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.004889975550122249,
+     "max_tie_group9": 2,
+     "n_dev": 409,
+     "n_unique9": 404
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.004889975550122249,
+     "max_tie_group9": 2,
+     "n_dev": 409,
+     "n_unique9": 404
+    }
+   },
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "gse349290",
+   "surface_signal": false,
+   "v31_trusts_primary": false
+  },
+  "hek_n50_v4": {
+   "arms": {
+    "blind_proxy": {
+     "alpha_arm": 0.01,
+     "crit_hits": 192,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 184,
+     "hits_guard": 183,
+     "k": 1639,
+     "n": 16384,
+     "p_canonical": 0.04654193637910468,
+     "p_guard": 0.05535070618898773,
+     "power_at_2x_chance": 1.0,
+     "r2_raw": -0.014744607237892726,
+     "recall": 0.11226357535082367,
+     "recall_guard": 0.11165344722391703,
+     "rho": 0.15735242767651897,
+     "rho2": 0.024759786495694134,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "cnn_trainonly": {
+     "alpha_arm": 0.01,
+     "crit_hits": 192,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 181,
+     "hits_guard": 180,
+     "k": 1639,
+     "n": 16384,
+     "p_canonical": 0.07692219036524227,
+     "p_guard": 0.08989250270011713,
+     "power_at_2x_chance": 1.0,
+     "r2_raw": 0.022989173827593135,
+     "recall": 0.11043319097010372,
+     "recall_guard": 0.10982306284319707,
+     "rho": 0.159918060712747,
+     "rho2": 0.025573786142125837,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "ensemble_fallback": {
+     "alpha_arm": 0.01,
+     "crit_hits": 192,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 164,
+     "hits_guard": 168,
+     "k": 1639,
+     "n": 16384,
+     "p_canonical": 0.5122317351006557,
+     "p_guard": 0.3761768311052444,
+     "power_at_2x_chance": 1.0,
+     "r2_raw": -3.056539699620301,
+     "recall": 0.10006101281269067,
+     "recall_guard": 0.10250152532031727,
+     "rho": 0.1515509636212773,
+     "rho2": 0.022967694574537713,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    },
+    "kmer_ridge": {
+     "alpha_arm": 0.01,
+     "crit_hits": 192,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 195,
+     "hits_guard": 191,
+     "k": 1639,
+     "n": 16384,
+     "p_canonical": 0.004675309378362876,
+     "p_guard": 0.01172078960990845,
+     "power_at_2x_chance": 1.0,
+     "r2_raw": 0.019408535382418712,
+     "recall": 0.11897498474679682,
+     "recall_guard": 0.11653447223917023,
+     "rho": 0.14410521678510546,
+     "rho2": 0.020766313504682242,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": true
+    },
+    "onehot_ridge": {
+     "alpha_arm": 0.01,
+     "crit_hits": 192,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 165,
+     "hits_guard": 168,
+     "k": 1639,
+     "n": 16384,
+     "p_canonical": 0.47763411765785596,
+     "p_guard": 0.3761768311052444,
+     "power_at_2x_chance": 1.0,
+     "r2_raw": 0.00848156038164738,
+     "recall": 0.10067114093959731,
+     "recall_guard": 0.10250152532031727,
+     "rho": 0.09944531985461846,
+     "rho2": 0.009889371640987374,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "abstain",
+   "degeneracy": {
+    "blind_proxy": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0001220703125,
+     "max_tie_group9": 2,
+     "n_dev": 16384,
+     "n_unique9": 16362
+    },
+    "cnn_trainonly": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0001220703125,
+     "max_tie_group9": 2,
+     "n_dev": 16384,
+     "n_unique9": 16337
+    },
+    "ensemble_fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 6.103515625e-05,
+     "max_tie_group9": 1,
+     "n_dev": 16384,
+     "n_unique9": 16384
+    },
+    "kmer_ridge": {
+     "degenerate": false,
+     "max_tie_frac9": 6.103515625e-05,
+     "max_tie_group9": 1,
+     "n_dev": 16384,
+     "n_unique9": 16384
+    },
+    "onehot_ridge": {
+     "degenerate": false,
+     "max_tie_frac9": 6.103515625e-05,
+     "max_tie_group9": 1,
+     "n_dev": 16384,
+     "n_unique9": 16384
+    }
+   },
+   "frozen_selected_arm": "cnn_trainonly",
+   "n_arms_tested": 5,
+   "rule_applied": "hek_v4_frozen_regret_argmin",
+   "surface": "hek_n50_v4",
+   "surface_signal": false,
+   "v31_trusts_primary": null
+  },
+  "ogden": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 15,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 41,
+     "hits_guard": 41,
+     "k": 85,
+     "n": 850,
+     "p_canonical": 5.958494341802098e-23,
+     "p_guard": 5.958494341802098e-23,
+     "power_at_2x_chance": 0.7589341877656526,
+     "r2_raw": 0.17512654058971078,
+     "recall": 0.4823529411764706,
+     "recall_guard": 0.4823529411764706,
+     "rho": 0.38082386524988393,
+     "rho2": 0.14502681634386175,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 15,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 61,
+     "hits_guard": 61,
+     "k": 85,
+     "n": 850,
+     "p_canonical": 3.554522349849534e-53,
+     "p_guard": 3.554522349849534e-53,
+     "power_at_2x_chance": 0.7589341877656526,
+     "r2_raw": 0.6170617179597768,
+     "recall": 0.7176470588235294,
+     "recall_guard": 0.7176470588235294,
+     "rho": 0.45856119431485604,
+     "rho2": 0.21027836893146715,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.001176470588235294,
+     "max_tie_group9": 1,
+     "n_dev": 850,
+     "n_unique9": 850
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.001176470588235294,
+     "max_tie_group9": 1,
+     "n_dev": 850,
+     "n_unique9": 850
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "ogden",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "rad51d_esm": {
+   "arms": {
+    "fallback": {
+     "degenerate": true,
+     "frozen_recall_artifact": 0.17204301075268819,
+     "note": "id-order artifact; excluded before any signal test",
+     "signal": false
+    },
+    "primary": {
+     "alpha_arm": 0.05,
+     "crit_hits": 15,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 14,
+     "hits_guard": 14,
+     "k": 93,
+     "n": 927,
+     "p_canonical": 0.06971001299650864,
+     "p_guard": 0.06971001299650864,
+     "power_at_2x_chance": 0.8735791454159018,
+     "r2_raw": 0.04923808038903499,
+     "recall": 0.15053763440860216,
+     "recall_guard": 0.15053763440860216,
+     "rho": 0.3194793228058328,
+     "rho2": 0.10206703770047351,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": true,
+     "max_tie_frac9": 1.0,
+     "max_tie_group9": 927,
+     "n_dev": 927,
+     "n_unique9": 1
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0010787486515641855,
+     "max_tie_group9": 1,
+     "n_dev": 927,
+     "n_unique9": 927
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "rule_applied": "fallback_degenerate_trust_primary",
+   "surface": "rad51d_esm",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "rbm20_splice_esm": {
+   "arms": {
+    "fallback": {
+     "degenerate": true,
+     "frozen_recall_artifact": 0.20833333333333334,
+     "note": "id-order artifact; excluded before any signal test",
+     "signal": false
+    },
+    "primary": {
+     "alpha_arm": 0.05,
+     "crit_hits": 6,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 2,
+     "hits_guard": 2,
+     "k": 24,
+     "n": 231,
+     "p_canonical": 0.7442968613775387,
+     "p_guard": 0.7442968613775387,
+     "power_at_2x_chance": 0.3781206800214113,
+     "r2_raw": -0.2809136336010032,
+     "recall": 0.08333333333333333,
+     "recall_guard": 0.08333333333333333,
+     "rho": 0.06984754376058724,
+     "rho2": 0.00487867936938715,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "abstain",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": true,
+     "max_tie_frac9": 1.0,
+     "max_tie_group9": 231,
+     "n_dev": 231,
+     "n_unique9": 1
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.004329004329004329,
+     "max_tie_group9": 1,
+     "n_dev": 231,
+     "n_unique9": 231
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "rule_applied": "fallback_degenerate_trust_primary",
+   "surface": "rbm20_splice_esm",
+   "surface_signal": false,
+   "v31_trusts_primary": true
+  },
+  "scenario_aav9": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 132,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 522,
+     "hits_guard": 522,
+     "k": 1117,
+     "n": 11165,
+     "p_canonical": 9.532418287545338e-263,
+     "p_guard": 9.532418287545338e-263,
+     "power_at_2x_chance": 0.9999999999999912,
+     "r2_raw": 0.12990195026295748,
+     "recall": 0.4673231871083259,
+     "recall_guard": 0.4673231871083259,
+     "rho": 0.7241284309879548,
+     "rho2": 0.5243619845650772,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 132,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 706,
+     "hits_guard": 706,
+     "k": 1117,
+     "n": 11165,
+     "p_canonical": 0.0,
+     "p_guard": 0.0,
+     "power_at_2x_chance": 0.9999999999999912,
+     "r2_raw": 0.3139056770259032,
+     "recall": 0.6320501342882722,
+     "recall_guard": 0.6320501342882722,
+     "rho": 0.8198627563846648,
+     "rho2": 0.6721749393066602,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 8.956560680698612e-05,
+     "max_tie_group9": 1,
+     "n_dev": 11165,
+     "n_unique9": 11165
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.00017913121361397223,
+     "max_tie_group9": 2,
+     "n_dev": 11165,
+     "n_unique9": 11164
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "scenario_aav9",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  },
+  "scenario_gb1": {
+   "arms": {
+    "fallback": {
+     "alpha_arm": 0.025,
+     "crit_hits": 49,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 77,
+     "hits_guard": 77,
+     "k": 371,
+     "n": 3705,
+     "p_canonical": 4.125210653644907e-11,
+     "p_guard": 4.125210653644907e-11,
+     "power_at_2x_chance": 0.9998838152186474,
+     "r2_raw": 0.05029567260580081,
+     "recall": 0.20754716981132076,
+     "recall_guard": 0.20754716981132076,
+     "rho": 0.3491613325946089,
+     "rho2": 0.1219136361792431,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": true,
+     "tie_sensitive_recall": false
+    },
+    "primary": {
+     "alpha_arm": 0.025,
+     "crit_hits": 49,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 17,
+     "hits_guard": 17,
+     "k": 371,
+     "n": 3705,
+     "p_canonical": 0.9999810188390802,
+     "p_guard": 0.9999810188390802,
+     "power_at_2x_chance": 0.9998838152186474,
+     "r2_raw": -0.06263704995526398,
+     "recall": 0.04582210242587601,
+     "recall_guard": 0.04582210242587601,
+     "rho": 0.09732125074708646,
+     "rho2": 0.009471425846977277,
+     "signal": false,
+     "signal_fit": false,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": false,
+     "max_tie_frac9": 0.005398110661268556,
+     "max_tie_group9": 20,
+     "n_dev": 3705,
+     "n_unique9": 230
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.005398110661268556,
+     "max_tie_group9": 20,
+     "n_dev": 3705,
+     "n_unique9": 2242
+    }
+   },
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 2,
+   "rule_applied": "both_non_degenerate_frozen",
+   "surface": "scenario_gb1",
+   "surface_signal": true,
+   "v31_trusts_primary": false
+  },
+  "scenario_gfp": {
+   "arms": {
+    "fallback": {
+     "degenerate": true,
+     "frozen_recall_artifact": 0.09219858156028368,
+     "note": "id-order artifact; excluded before any signal test",
+     "signal": false
+    },
+    "primary": {
+     "alpha_arm": 0.05,
+     "crit_hits": 21,
+     "degenerate": false,
+     "feasible": true,
+     "hits": 14,
+     "hits_guard": 14,
+     "k": 141,
+     "n": 1410,
+     "p_canonical": 0.5581657967189364,
+     "p_guard": 0.5581657967189364,
+     "power_at_2x_chance": 0.9598745881485252,
+     "r2_raw": 0.17850992852298952,
+     "recall": 0.09929078014184398,
+     "recall_guard": 0.09929078014184398,
+     "rho": 0.28302267750633125,
+     "rho2": 0.08010183598285278,
+     "signal": true,
+     "signal_fit": true,
+     "signal_recall": false,
+     "tie_sensitive_recall": false
+    }
+   },
+   "decision": "deploy",
+   "degeneracy": {
+    "fallback": {
+     "degenerate": true,
+     "max_tie_frac9": 0.7673758865248227,
+     "max_tie_group9": 1082,
+     "n_dev": 1410,
+     "n_unique9": 4
+    },
+    "primary": {
+     "degenerate": false,
+     "max_tie_frac9": 0.0007092198581560284,
+     "max_tie_group9": 1,
+     "n_dev": 1410,
+     "n_unique9": 1410
+    }
+   },
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "rule_applied": "fallback_degenerate_trust_primary",
+   "surface": "scenario_gfp",
+   "surface_signal": true,
+   "v31_trusts_primary": true
+  }
+ }
+}

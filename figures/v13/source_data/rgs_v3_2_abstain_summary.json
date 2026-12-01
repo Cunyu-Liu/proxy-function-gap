@@ -1,0 +1,409 @@
+{
+ "abstained_significant_costs": [
+  {
+   "forgone_p": 0.0003999200159968006,
+   "forgone_rel_pct": 8.654777130545927,
+   "surface": "hek_n50_v4"
+  },
+  {
+   "forgone_p": 0.003199360127974405,
+   "forgone_rel_pct": 4.198278975556361,
+   "surface": "gse304851_gck"
+  }
+ ],
+ "abstained_surfaces": [
+  "hek_n50_v4",
+  "gse349290",
+  "gse304851_gck",
+  "rbm20_splice_esm"
+ ],
+ "all_deployed_significant": true,
+ "analysis_id": "paper1_rgs_v3_2_abstain",
+ "compute": "CPU only; frozen read-only scores; pandas round_trip",
+ "deployed_null_candidates": [],
+ "deployed_surfaces": [
+  "defined_tcell_r1",
+  "defined_tcell_r2",
+  "defined_hepg2_r1",
+  "ogden",
+  "scenario_gb1",
+  "scenario_gfp",
+  "scenario_aav9",
+  "cao_pc3_upgrade",
+  "gba1_esm",
+  "rad51d_esm",
+  "gck_missense_esm",
+  "etis_tie"
+ ],
+ "disclosures": [
+  "HEK row: the v1 1024-construct surface (n50_hek293t_r1, reject 2.60% ns) is REPLACED by the frozen v4 expanded surface (65,536 constructs, 16,384 test, K=1000 seeds, cnn_trainonly 8.65% p=0.0004), per task instruction. v4 is an evaluation-precision amendment, NOT a blind test (v3 already evaluated the same test); all v4 limitations carry over (8.65% < 10% material threshold; gate resolution limited).",
+  "Cao row: per task instruction 'Cao uses the EDL upgrade arm', the Cao DEPLOYMENT surface is cao_pc3_upgrade (gene-isolation split, primary = transformer-EDL, frozen 2.20% p=0.0208). The full-pool frozen-incumbent surface cao_pc3 (different estimator, n_test=14,269 pool) is retained as a LEGACY REFERENCE row, not a deployment candidate: its candidate arm is the pre-upgrade incumbent proxy that the frozen architecture-upgrade experiment (paper1_architecture_upgrade_v1, frozen before this task) superseded with EDL. The two Cao rows are distinct frozen estimators and are never merged or double-counted. Sensitivity S1 below reports what happens if the legacy row IS counted as a deployment candidate.",
+  "GSE349290 and RBM20 splice rows: PRIMARY caliber = the 17-surface main-table v1-origin frozen surfaces (gse349290 n_dev=409; rbm20_splice_esm n_dev=231). Their later re-evaluations (GSE349290 v2 surface-specific CNN; RBM20 splice v2 60/20/20 split) are reported as sensitivities S2/S3 with full disclosure; they do not replace the main-table caliber in the primary counts.",
+  "eTIS row: frozen quasi-prospective evaluation (non-blind, ceiling-censored, short-class excluded, same-family limitations carry over); deployed arm = train-only ridge fallback (73.75% p=0.0004)."
+ ],
+ "elapsed_seconds": null,
+ "goal_met": true,
+ "inputs_verified": 45,
+ "n_abstained": 4,
+ "n_candidates": 16,
+ "n_deployed": 12,
+ "nature": "retrospective gate-design ablation; NOT a blind test; no new test evaluation",
+ "predictions": {
+  "P1_gse_rbm20_abstain": true,
+  "P2_strong_deploy": true,
+  "P3_rank_raw_rescues": true,
+  "P4_gck_full_abstain_cost": true,
+  "P5_hek_abstain_cost": true,
+  "P6_all_deployed_significant": true,
+  "P7_sensitivities": {
+   "S1_legacy_deployed_null": true,
+   "S2_gse_v2_abstain": true,
+   "S3_rbm20_v2_deployed_null": true
+  }
+ },
+ "protocol_sha256": "258ce3154864dba94b92c701e1b439fd709a2a75b5a43f74fd817ee33e4581c2",
+ "rows": [
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "defined_tcell_r1",
+   "test_ci95": [
+    -1.5277300088078545,
+    -0.8407209363122896
+   ],
+   "test_delta": -1.2306256737618497,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 22.761337945922513,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "defined_tcell_r2",
+   "test_ci95": [
+    -1.1942927056166095,
+    -0.05138786662211903
+   ],
+   "test_delta": -0.44093082558556773,
+   "test_p": 0.04319136172765447,
+   "test_rel_pct": 6.820891403781509,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "defined_hepg2_r1",
+   "test_ci95": [
+    -1.733320941480137,
+    -0.4037686575341692
+   ],
+   "test_delta": -0.9059038701943516,
+   "test_p": 0.007998400319936013,
+   "test_rel_pct": 20.53037453046852,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "ogden",
+   "test_ci95": [
+    -5.483523863215084,
+    -4.165721287376387
+   ],
+   "test_delta": -4.723694513116631,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 47.43136396807143,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "abstain",
+   "frozen_selected_arm": "cnn_trainonly",
+   "n_arms_tested": 5,
+   "role": "candidate",
+   "surface": "hek_n50_v4",
+   "test_ci95": [
+    -0.7691988540636263,
+    -0.2345608563078807
+   ],
+   "test_delta": -0.5582518067958544,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 8.654777130545927,
+   "test_significant": true,
+   "v31_trusts_primary": null
+  },
+  {
+   "decision": "abstain",
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "gse349290",
+   "test_ci95": [
+    -0.15623546887008788,
+    0.24335735668359518
+   ],
+   "test_delta": 0.014112873336082465,
+   "test_p": 0.6786642671465707,
+   "test_rel_pct": -0.49239176697652637,
+   "test_significant": false,
+   "v31_trusts_primary": false
+  },
+  {
+   "decision": "abstain",
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 1,
+   "role": "candidate",
+   "surface": "gse304851_gck",
+   "test_ci95": [
+    -0.23602286074099277,
+    -0.048401527702851194
+   ],
+   "test_delta": -0.11569931555524038,
+   "test_p": 0.003199360127974405,
+   "test_rel_pct": 4.198278975556361,
+   "test_significant": true,
+   "v31_trusts_primary": false
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "scenario_gb1",
+   "test_ci95": [
+    -0.9550073439863703,
+    -0.1905631851449864
+   ],
+   "test_delta": -0.11711971732894844,
+   "test_p": 0.003599280143971206,
+   "test_rel_pct": 3.422831302452723,
+   "test_significant": true,
+   "v31_trusts_primary": false
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "role": "candidate",
+   "surface": "scenario_gfp",
+   "test_ci95": [
+    -1.4224380045990026,
+    -1.0927177519477385
+   ],
+   "test_delta": -1.20743806248405,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 58.86923042260469,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "scenario_aav9",
+   "test_ci95": [
+    -6.075381398645993,
+    -3.179855404557073
+   ],
+   "test_delta": -3.738107832838068,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 0.806786843736473,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "cao_pc3_upgrade",
+   "test_ci95": [
+    -2.673134590858284,
+    -0.08114053549573974
+   ],
+   "test_delta": -1.0723048275227072,
+   "test_p": 0.020795840831833633,
+   "test_rel_pct": 2.2006307863303407,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "role": "candidate",
+   "surface": "gba1_esm",
+   "test_ci95": [
+    -0.2458411299653749,
+    -0.12104883730837493
+   ],
+   "test_delta": -0.22463416974000006,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 29.776134238199425,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "role": "candidate",
+   "surface": "rad51d_esm",
+   "test_ci95": [
+    -0.2485905466870216,
+    -0.038091501636588955
+   ],
+   "test_delta": -0.1564036093671431,
+   "test_p": 0.008798240351929614,
+   "test_rel_pct": 24.67379361742245,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "role": "candidate",
+   "surface": "gck_missense_esm",
+   "test_ci95": [
+    -0.33077695150524766,
+    -0.12781116840358359
+   ],
+   "test_delta": -0.27146317209203286,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 9.78593696083704,
+   "test_significant": true,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "abstain",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 1,
+   "role": "candidate",
+   "surface": "rbm20_splice_esm",
+   "test_ci95": [
+    -1.0488019591347506,
+    0.12679419232101066
+   ],
+   "test_delta": -0.40099277928673516,
+   "test_p": 0.17076584683063387,
+   "test_rel_pct": 8.359008638801855,
+   "test_significant": false,
+   "v31_trusts_primary": true
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "fallback",
+   "n_arms_tested": 2,
+   "role": "candidate",
+   "surface": "etis_tie",
+   "test_ci95": [
+    -413.17028499838693,
+    -223.34663237700207
+   ],
+   "test_delta": -421.9903122774949,
+   "test_p": 0.0003999200159968006,
+   "test_rel_pct": 73.74744555572714,
+   "test_significant": true,
+   "v31_trusts_primary": false
+  },
+  {
+   "decision": "deploy",
+   "frozen_selected_arm": "primary",
+   "n_arms_tested": 2,
+   "role": "legacy_reference",
+   "surface": "cao_pc3",
+   "test_ci95": [
+    -0.7636482737254809,
+    0.10924970343660433
+   ],
+   "test_delta": -0.19582468811176312,
+   "test_p": 0.1219756048790242,
+   "test_rel_pct": 0.31875059655481897,
+   "test_significant": false,
+   "v31_trusts_primary": true
+  }
+ ],
+ "sensitivities": {
+  "S1_legacy_cao_pc3_as_candidate": {
+   "decision": "deploy",
+   "deployed_null_if_counted": true,
+   "surface": "cao_pc3",
+   "test_p": 0.1219756048790242,
+   "test_rel_pct": 0.31875059655481897,
+   "test_significant": false
+  },
+  "S2_gse349290_v2": {
+   "arms_dev_trained": true,
+   "cnn_inner_val_r2": 0.023559178215440624,
+   "decision": "abstain",
+   "fit_floor": 0.05,
+   "frozen_selected_arm": "cnn",
+   "recall_channel": "unavailable (inner-val predictions not frozen)",
+   "ridge_inner_val_r2": -0.0047047029039448685,
+   "surface": "gse349290_v2",
+   "surface_signal": false,
+   "test_p": 0.44155584441555845,
+   "test_rel_pct": 0.7482898912141381,
+   "test_significant": false,
+   "v31_trusts_primary": true
+  },
+  "S3_rbm20_splice_v2": {
+   "decision": "deploy",
+   "esm_dev": {
+    "alpha_arm": 0.05,
+    "crit_hits": 8,
+    "feasible": true,
+    "hits": 5,
+    "hits_guard": 5,
+    "k": 40,
+    "n": 396,
+    "p_canonical": 0.37846916298835237,
+    "p_guard": 0.37846916298835237,
+    "power_at_2x_chance": 0.5826984703343254,
+    "r2_raw": 0.14930796649966205,
+    "recall": 0.125,
+    "recall_guard": 0.125,
+    "rho": 0.26356186937126264,
+    "rho2": 0.0694648589864745,
+    "signal": true,
+    "signal_fit": true,
+    "signal_recall": false,
+    "tie_sensitive_recall": false
+   },
+   "frozen_selected_arm": "esm",
+   "onehot_degenerate": true,
+   "surface": "rbm20_splice_v2",
+   "surface_signal": true,
+   "test_p": 0.9722055588882224,
+   "test_rel_pct": -2.7677788333864175,
+   "test_significant": false,
+   "v31_trusts_primary": true
+  },
+  "S4_hek_alpha_025": {
+   "arm_signal": {
+    "blind_proxy": false,
+    "cnn_trainonly": false,
+    "ensemble_fallback": false,
+    "kmer_ridge": true,
+    "onehot_ridge": false
+   },
+   "decision": "deploy",
+   "fwer_disclosure": "<=0.125 over 5 arms",
+   "per_arm_alpha": 0.025
+  }
+ },
+ "version": "v3.2-abstain"
+}

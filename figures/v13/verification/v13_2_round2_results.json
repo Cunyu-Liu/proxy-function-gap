@@ -1,0 +1,998 @@
+{
+ "round": 2,
+ "n_checks": 198,
+ "n_failed": 0,
+ "passed": true,
+ "checks": [
+  {
+   "check": "r2.fig1d.defined_tcell_r1.rel_from_arm_means",
+   "passed": true,
+   "detail": "22.761337945922513 vs 22.761337945922506"
+  },
+  {
+   "check": "r2.fig1d.defined_tcell_r1.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.defined_tcell_r1.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.defined_tcell_r1.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.defined_tcell_r1.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.defined_tcell_r2.rel_from_arm_means",
+   "passed": true,
+   "detail": "6.820891403781509 vs 6.820891403781516"
+  },
+  {
+   "check": "r2.fig1d.defined_tcell_r2.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.defined_tcell_r2.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.dev.defined_tcell_r2.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.defined_tcell_r2.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.defined_hepg2_r1.rel_from_arm_means",
+   "passed": true,
+   "detail": "20.53037453046852 vs 20.53037453046852"
+  },
+  {
+   "check": "r2.fig1d.defined_hepg2_r1.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.defined_hepg2_r1.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.defined_hepg2_r1.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.defined_hepg2_r1.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.ogden.rel_from_arm_means",
+   "passed": true,
+   "detail": "47.43136396807143 vs 47.43136396807142"
+  },
+  {
+   "check": "r2.fig1d.ogden.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.ogden.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.dev.ogden.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.ogden.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.hek_n50_v4.rel_from_arm_means",
+   "passed": true,
+   "detail": "8.654777130545927 vs 8.654777130545924"
+  },
+  {
+   "check": "r2.fig1d.hek_n50_v4.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.hek_n50_v4.blind_proxy.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.hek_n50_v4.cnn_trainonly.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.hek_n50_v4.ensemble_fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.hek_n50_v4.kmer_ridge.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.hek_n50_v4.onehot_ridge.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.fig1d.hek_n50_v4.decision_rederived",
+   "passed": true,
+   "detail": "abstain vs abstain"
+  },
+  {
+   "check": "r2.fig1d.gse349290.rel_from_arm_means",
+   "passed": true,
+   "detail": "-0.49239176697652637 vs -0.49239176697653875"
+  },
+  {
+   "check": "r2.fig1d.gse349290.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.gse349290.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.gse349290.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.fig1d.gse349290.decision_rederived",
+   "passed": true,
+   "detail": "abstain vs abstain"
+  },
+  {
+   "check": "r2.fig1d.gse304851_gck.rel_from_arm_means",
+   "passed": true,
+   "detail": "4.198278975556361 vs 4.198278975556363"
+  },
+  {
+   "check": "r2.fig1d.gse304851_gck.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.gse304851_gck.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.gse304851_gck.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.fig1d.gse304851_gck.decision_rederived",
+   "passed": true,
+   "detail": "abstain vs abstain"
+  },
+  {
+   "check": "r2.fig1d.scenario_gb1.rel_from_arm_means",
+   "passed": true,
+   "detail": "3.422831302452723 vs 3.422831302452721"
+  },
+  {
+   "check": "r2.fig1d.scenario_gb1.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.scenario_gb1.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.dev.scenario_gb1.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.fig1d.scenario_gb1.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.scenario_gfp.rel_from_arm_means",
+   "passed": true,
+   "detail": "58.86923042260469 vs 58.86923042260469"
+  },
+  {
+   "check": "r2.fig1d.scenario_gfp.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.scenario_gfp.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.scenario_gfp.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.scenario_gfp.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.scenario_aav9.rel_from_arm_means",
+   "passed": true,
+   "detail": "0.806786843736473 vs 0.8067868437364751"
+  },
+  {
+   "check": "r2.fig1d.scenario_aav9.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.scenario_aav9.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.dev.scenario_aav9.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.scenario_aav9.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.cao_pc3_upgrade.rel_from_arm_means",
+   "passed": true,
+   "detail": "2.2006307863303407 vs 2.2006307863303363"
+  },
+  {
+   "check": "r2.fig1d.cao_pc3_upgrade.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.cao_pc3_upgrade.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.dev.cao_pc3_upgrade.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.cao_pc3_upgrade.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.gba1_esm.rel_from_arm_means",
+   "passed": true,
+   "detail": "29.776134238199425 vs 29.776134238199433"
+  },
+  {
+   "check": "r2.fig1d.gba1_esm.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.gba1_esm.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.gba1_esm.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.gba1_esm.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.rad51d_esm.rel_from_arm_means",
+   "passed": true,
+   "detail": "24.67379361742245 vs 24.67379361742246"
+  },
+  {
+   "check": "r2.fig1d.rad51d_esm.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.rad51d_esm.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.rad51d_esm.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.rad51d_esm.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.gck_missense_esm.rel_from_arm_means",
+   "passed": true,
+   "detail": "9.78593696083704 vs 9.785936960837049"
+  },
+  {
+   "check": "r2.fig1d.gck_missense_esm.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.gck_missense_esm.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.gck_missense_esm.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.fig1d.gck_missense_esm.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.fig1d.rbm20_splice_esm.rel_from_arm_means",
+   "passed": true,
+   "detail": "8.359008638801855 vs 8.359008638801853"
+  },
+  {
+   "check": "r2.fig1d.rbm20_splice_esm.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.rbm20_splice_esm.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.dev.rbm20_splice_esm.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.fig1d.rbm20_splice_esm.decision_rederived",
+   "passed": true,
+   "detail": "abstain vs abstain"
+  },
+  {
+   "check": "r2.fig1d.etis_tie.rel_from_arm_means",
+   "passed": true,
+   "detail": "73.74744555572714 vs 73.74744555572714"
+  },
+  {
+   "check": "r2.fig1d.etis_tie.sig_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.dev.etis_tie.fallback.signal_flag",
+   "passed": true,
+   "detail": "rederived True vs frozen True"
+  },
+  {
+   "check": "r2.dev.etis_tie.primary.signal_flag",
+   "passed": true,
+   "detail": "rederived False vs frozen False"
+  },
+  {
+   "check": "r2.fig1d.etis_tie.decision_rederived",
+   "passed": true,
+   "detail": "deploy vs deploy"
+  },
+  {
+   "check": "r2.counts.deployed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.abstained",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.all_deployed_sig",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.candidates",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 6.35632e-05 vs frozen 6.35632e-05"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 6.35632e-05 vs frozen 6.35632e-05"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 7.70686e-06 vs frozen 7.70686e-06"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 7.70686e-06 vs frozen 7.70686e-06"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3_upgrade.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.0330958 vs frozen 0.0330958"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3_upgrade.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.0330958 vs frozen 0.0330958"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3_upgrade.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.00087807 vs frozen 0.00087807"
+  },
+  {
+   "check": "r2.hypergeom.cao_pc3_upgrade.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.00087807 vs frozen 0.00087807"
+  },
+  {
+   "check": "r2.hypergeom.defined_hepg2_r1.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.262326 vs frozen 0.262326"
+  },
+  {
+   "check": "r2.hypergeom.defined_hepg2_r1.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.507861 vs frozen 0.507861"
+  },
+  {
+   "check": "r2.hypergeom.defined_hepg2_r1.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.00859631 vs frozen 0.00859631"
+  },
+  {
+   "check": "r2.hypergeom.defined_hepg2_r1.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.00174263 vs frozen 0.00174263"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r1.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.262326 vs frozen 0.262326"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r1.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.262326 vs frozen 0.262326"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r1.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.00174263 vs frozen 0.00174263"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r1.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.00174263 vs frozen 0.00174263"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r2.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.00174263 vs frozen 0.00174263"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r2.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.00174263 vs frozen 0.00174263"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r2.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.000283801 vs frozen 0.000283801"
+  },
+  {
+   "check": "r2.hypergeom.defined_tcell_r2.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.000283801 vs frozen 0.000283801"
+  },
+  {
+   "check": "r2.hypergeom.etis_tie.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.0898442 vs frozen 0.0898442"
+  },
+  {
+   "check": "r2.hypergeom.etis_tie.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.0898442 vs frozen 0.0898442"
+  },
+  {
+   "check": "r2.hypergeom.etis_tie.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.997534 vs frozen 0.997534"
+  },
+  {
+   "check": "r2.hypergeom.etis_tie.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.997534 vs frozen 0.997534"
+  },
+  {
+   "check": "r2.hypergeom.gba1_esm.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 2.44554e-15 vs frozen 2.44554e-15"
+  },
+  {
+   "check": "r2.hypergeom.gba1_esm.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 2.44554e-15 vs frozen 2.44554e-15"
+  },
+  {
+   "check": "r2.hypergeom.gck_missense_esm.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 2.053e-05 vs frozen 2.053e-05"
+  },
+  {
+   "check": "r2.hypergeom.gck_missense_esm.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 2.053e-05 vs frozen 2.053e-05"
+  },
+  {
+   "check": "r2.hypergeom.gse304851_gck.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.366207 vs frozen 0.366207"
+  },
+  {
+   "check": "r2.hypergeom.gse304851_gck.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.366207 vs frozen 0.366207"
+  },
+  {
+   "check": "r2.hypergeom.gse349290.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.807706 vs frozen 0.807706"
+  },
+  {
+   "check": "r2.hypergeom.gse349290.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.807706 vs frozen 0.807706"
+  },
+  {
+   "check": "r2.hypergeom.gse349290.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.807706 vs frozen 0.807706"
+  },
+  {
+   "check": "r2.hypergeom.gse349290.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.807706 vs frozen 0.807706"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.blind_proxy.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.0465419 vs frozen 0.0465419"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.blind_proxy.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.0553507 vs frozen 0.0553507"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.cnn_trainonly.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.0769222 vs frozen 0.0769222"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.cnn_trainonly.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.0898925 vs frozen 0.0898925"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.ensemble_fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.512232 vs frozen 0.512232"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.ensemble_fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.376177 vs frozen 0.376177"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.kmer_ridge.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.00467531 vs frozen 0.00467531"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.kmer_ridge.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.0117208 vs frozen 0.0117208"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.onehot_ridge.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.477634 vs frozen 0.477634"
+  },
+  {
+   "check": "r2.hypergeom.hek_n50_v4.onehot_ridge.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.376177 vs frozen 0.376177"
+  },
+  {
+   "check": "r2.hypergeom.ogden.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 5.95849e-23 vs frozen 5.95849e-23"
+  },
+  {
+   "check": "r2.hypergeom.ogden.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 5.95849e-23 vs frozen 5.95849e-23"
+  },
+  {
+   "check": "r2.hypergeom.ogden.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 3.55452e-53 vs frozen 3.55452e-53"
+  },
+  {
+   "check": "r2.hypergeom.ogden.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 3.55452e-53 vs frozen 3.55452e-53"
+  },
+  {
+   "check": "r2.hypergeom.rad51d_esm.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.06971 vs frozen 0.06971"
+  },
+  {
+   "check": "r2.hypergeom.rad51d_esm.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.06971 vs frozen 0.06971"
+  },
+  {
+   "check": "r2.hypergeom.rbm20_splice_esm.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.744297 vs frozen 0.744297"
+  },
+  {
+   "check": "r2.hypergeom.rbm20_splice_esm.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.744297 vs frozen 0.744297"
+  },
+  {
+   "check": "r2.hypergeom.scenario_aav9.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 9.53242e-263 vs frozen 9.53242e-263"
+  },
+  {
+   "check": "r2.hypergeom.scenario_aav9.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 9.53242e-263 vs frozen 9.53242e-263"
+  },
+  {
+   "check": "r2.hypergeom.scenario_aav9.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0 vs frozen 0"
+  },
+  {
+   "check": "r2.hypergeom.scenario_aav9.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0 vs frozen 0"
+  },
+  {
+   "check": "r2.hypergeom.scenario_gb1.fallback.p_canonical",
+   "passed": true,
+   "detail": "lgamma 4.12521e-11 vs frozen 4.12521e-11"
+  },
+  {
+   "check": "r2.hypergeom.scenario_gb1.fallback.p_guard",
+   "passed": true,
+   "detail": "lgamma 4.12521e-11 vs frozen 4.12521e-11"
+  },
+  {
+   "check": "r2.hypergeom.scenario_gb1.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.999981 vs frozen 0.999981"
+  },
+  {
+   "check": "r2.hypergeom.scenario_gb1.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.999981 vs frozen 0.999981"
+  },
+  {
+   "check": "r2.hypergeom.scenario_gfp.primary.p_canonical",
+   "passed": true,
+   "detail": "lgamma 0.558166 vs frozen 0.558166"
+  },
+  {
+   "check": "r2.hypergeom.scenario_gfp.primary.p_guard",
+   "passed": true,
+   "detail": "lgamma 0.558166 vs frozen 0.558166"
+  },
+  {
+   "check": "r2.hypergeom.coverage",
+   "passed": true,
+   "detail": "62 arm-caliber p checks"
+  },
+  {
+   "check": "r2.cost.hek_n50_v4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.cost.gse304851_gck",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.cost.hek_values",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.cost.gck_values",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.S1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.S3",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.S4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig1c.v32_consistent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes [4.900000095367432]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.scripts_are_subscripts",
+   "passed": true,
+   "detail": "['f', '\u03c0', 'f', '\u03c0', 'f', '2', '2']"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+ArialMT', 'GOFYPY+Arial-BoldMT'}"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.disclosure.fig1.12/12 deployed significant",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.13/14",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.non-blind",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.S1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.S3",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.composition drift",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.conservative cost",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.intrinsic null",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.abstained by v3.2",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.legacy Cao row",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.K=1000",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.0.05",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure3_external.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure3_external.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure3_external.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure3_external.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure3_external.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes [4.900000095367432]"
+  },
+  {
+   "check": "r2.render.Figure3_external.scripts_are_subscripts",
+   "passed": true,
+   "detail": "['\u03c0', 'f', '2', 'p', 'f']"
+  },
+  {
+   "check": "r2.render.Figure3_external.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure3_external.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+ArialMT', 'GOFYPY+Arial-BoldMT'}"
+  },
+  {
+   "check": "r2.render.Figure3_external.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure3_external.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.disclosure.fig3.RBM20 splice, final 35M attempt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.5.51%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.-1.25%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.p=0.291",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.p=0.419",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.intrinsic boundary confirmed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.no further representation attempts",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig3.non-blind",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}
