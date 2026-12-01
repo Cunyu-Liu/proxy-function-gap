@@ -1,0 +1,97 @@
+{
+ "analysis_id": "paper1_rbm20_splice_v2",
+ "title": "RBM20 E-rich domain splicing surface v2: power repair via larger test position-cluster split (60/20/20), frozen ESM2-8M embeddings reused read-only",
+ "frozen_date": "2026-12-01",
+ "prior_evaluation_disclosure": "THIS SURFACE WAS PREVIOUSLY EVALUATED. v1 (paper1_rbm20_esm_v1, protocol sha256 52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94, frozen 2026-11-30) evaluated the splice surface under a 70/15/15 position-cluster split (72/15/16 positions, 1342/231/294 variants): ESM2 single-arm reduction 8.3590% (p=0.17077, ns; 16 test clusters = underpowered), tie-robust RGS-v1 apparent 12.9353% (p=0.04999) exposed as degenerate one-hot id-order artifact by the preregistered perturbation table (1e-12 -> -2.4102%). v2 is a NEW SPLIT / NEW ESTIMATOR on the same frozen data and embeddings: it is NOT a blind test and NOT a first evaluation. The split-fraction change (70/15/15 -> 60/20/20) is a PREREGISTERED EVALUATION-PROTOCOL CHANGE for statistical power, disclosed here before any v2 compute; all v1 test numbers were already observed and are cited above. No hyperparameter, seed, or rule may be changed after observing v2 test.",
+ "freeze_history": [
+  {"protocol": "rbm20_esm_frozen_protocol.json", "sha256": "52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94", "date": "2026-11-30", "status": "superseded_for_splice_power_repair", "reason": "v1 splice test had only 16 position clusters / 294 variants; ESM arm 8.36% p=0.171 underpowered. v1 artifacts remain untouched as the historical record."},
+  {"protocol": "rbm20_splice_v2_frozen_protocol.json", "sha256": "RECORDED_IN_protocol_sha256.txt (self-hash cannot be embedded)", "date": "2026-12-01", "status": "active", "reason": "power repair: 60/20/20 position-cluster split gives more test clusters (20 vs 16) and more test variants (379 vs 294) -> bootstrap degrees of freedom up -> CI narrower. New salt, new evaluation seeds, new estimator; prior evaluation disclosed above."}
+ ],
+ "surface": {
+  "name": "splice",
+  "role": "PRIMARY (only surface re-evaluated in v2; localization surface NOT re-evaluated, v1 record stands)",
+  "mavedb_urn": "urn:mavedb:00001332-a-2",
+  "endpoint": "minigene splicing reporter activity, HeLa Kyoto; score = limma logFC normalized to the mean of the AlphaMissense top-10 benign variants (higher = more WT-like splicing activity; negative = splicing deficiency). Molecular endpoint, NOT clinical fitness.",
+  "n": 1867, "positions": 103,
+  "derived_file": "rbm20_splice_derived.tsv.gz",
+  "derived_sha256": "99c9120635f4c84a80818dafbd371f7436e132198d59ad9f44267a57962e0db5",
+  "expected_split": {"train_positions": 62, "dev_positions": 21, "test_positions": 20,
+                     "train_variants": 1092, "dev_variants": 396, "test_variants": 379},
+  "bootstrap_seed": 20261201
+ },
+ "inputs_readonly": {
+  "v1_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rbm20_esm_v1",
+  "policy": "v1 directory is READ-ONLY for v2: no file in it may be created, modified, or deleted by v2 scripts. All v2 outputs go to paper1_rbm20_splice_v2/.",
+  "embeddings_union_npz": {"path": "results/embeddings_union.npz", "sha256": "3363ca56e5bfee3dea5ef786db0ca82b9381dccd7498cdef894f823f2f910754",
+   "contents": "X_esm (1882,640) float32 = concat[h_mut(pos), h_mut(pos)-h_wt(pos)]; h_wt (1227,320); wt_masked_logprob (1227,); pos (1882,); hgvs (1882,)",
+   "provenance": "extracted once on real CUDA fp32 batch-8 in v1 (facebook/esm2_t6_8M_UR50D revision c731040fcd8d73dceaa04b0a8e6329b345b0f5df, full-length Q5T481 context); v1 round-2 GPU re-extraction (batch 4) reproduced X with maxdiff 0.0. v2 REUSES this frozen npz read-only; NO new embedding extraction, NO GPU required."},
+  "union_sequences": {"file": "rbm20_union_sequences.tsv.gz", "sha256": "b982e615085f719d9d4accf64ff6ac9ec991f297cdca09e46fe1070b3a4d51eb", "n": 1882},
+  "reference_fasta": {"file": "derived/raw/Q5T481.fasta", "sha256": "929d426d8109d73f161631c9654300df61ed6ee90fb1aee95506545420eb7431",
+   "sequence_sha256": "a805e76fbddb9ac7ddc9f0a5f81b0f398d8fc5e4569fb60201416eea78d5d6e9", "length": 1227,
+   "domain": "E-rich domain, 107 aa, full-length positions 839-945 (0-based offset 838)",
+   "domain_sequence": "DDRKENTMAENEAGKEEQEGMEESPQSVGRQEKEAEFSDPENTRTKKEQDWESESEAEGESWYPTNMEELVTVDEVGEEEDFIVEPDIPELEEIVPIDQKDKICPET"},
+  "hash_assertion": "run script asserts ALL input hashes BEFORE any fit/evaluation; abort on mismatch"
+ },
+ "prefreeze_label_free_audit": {
+  "computed_before_freeze": "split counts and v1/v2 position overlap computed from position hashes and derived row counts ONLY (no labels, no model, no scores involved)",
+  "v2_test_positions_vs_v1_split": {"in_v1_train": 13, "in_v1_dev": 3, "in_v1_test": 4},
+  "leakage_statement": "v2 refits every estimator from scratch on v2-train only; v1 fits are not reused, so no v1-trained information enters v2 scores. However 16/20 v2 test positions were seen by the PROJECT in v1 train/dev, and v1 test numbers were observed: the surface is NOT blind at project level (disclosed). This is a power-motivated re-split of an already-evaluated surface, not a prospective evaluation.",
+  "task_heuristic_correction": "the task brief predicted '60/20/20 -> test ~32 clusters'; the splice surface has 103 observed positions, so 60/20/20 actually yields 20 test clusters (62/21/20). The heuristic count was arithmetically wrong; the preregistered split is still 60/20/20 as specified. Expected power gain is therefore moderate: bootstrap cluster df 16 -> 20 (+25%), SE shrinkage factor ~sqrt(16/20)=0.894 IF per-cluster variance is unchanged; significance of an ~8% effect is NOT guaranteed. Recorded honestly before compute."
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "v1's 70/15/15 position-cluster split allocated only 16 test clusters / 294 variants to the splice test set; the position-cluster bootstrap had too few degrees of freedom, giving a wide CI ([-1.049, +0.127]) for a real ~8% ESM effect (test R2=0.165, Spearman=0.311, 294/294 non-degenerate). The failure point is evaluation power, not representation transfer.",
+  "q2_worth_studying_without_method": "Yes: statistical power of small-sample DMS evaluation is a real, general problem. Many variant-effect libraries have tens of positions, not thousands; cluster-respecting splits can leave single-digit test clusters, making genuine proxy benefit undetectable. A documented power-repair protocol (new frozen split, disclosed prior evaluation) is valuable independent of RBM20.",
+  "q3_mechanism": "More test position clusters -> more bootstrap degrees of freedom -> narrower percentile CI on the paired regret contrast -> an effect of the same magnitude can cross the significance threshold. 60/20/20 raises test clusters 16 -> 20 and test variants 294 -> 379 while keeping train >= 1092 variants (vs 1342), a modest train-size cost.",
+  "q4_new_prediction": "Preregistered prediction: with 20 test clusters the ESM single-arm reduction (v1 point estimate 8.36%) has a materially better chance of reaching p<0.05; direction = benefit (negative regret contrast). HONEST CORRECTION recorded prefreeze: the task heuristic '~32 test clusters' does not match the 103 observed positions (actual 20), so the power gain is smaller than the heuristic suggested and success is not guaranteed. If null after the repair, record the boundary honestly (effect may be smaller on the new test composition, or 20 clusters still insufficient); NO post-test tuning."
+ },
+ "split": {
+  "cluster": "protein position (full-length pos; equivalently domain-local pos_local)",
+  "order": "sort positions by sha256(f'{salt}:{pos}') hexdigest",
+  "salt": "20261201rbm20v2",
+  "fractions": {"train": 0.6, "dev": 0.2, "test": 0.2},
+  "rounding": "n_train=round(0.6*n_pos), n_dev=round(0.2*n_pos), test=remainder (same rounding convention as v1)",
+  "note": "splice surface splits its OWN 103 observed positions; expected counts frozen above and asserted at runtime; new salt makes v2 split independent of v1 split assignment"
+ },
+ "model": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "embedding_source": "frozen v1 embeddings_union.npz (read-only, hash-asserted); NO re-extraction in v2",
+  "sequence_context": "FULL-LENGTH RBM20 (1227 aa, Q5T481), identical to v1 (frozen embeddings). v1 caveat inherited: assay measures an isolated domain construct; full-length embedding context is a proxy design choice, not the assay construct.",
+  "features": "X_esm = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (640 dims), float32 storage, float64 for ridge",
+  "arms": {
+   "primary_esm_ridge": {"features": "X_esm 640 dims", "model": "ridge, w=solve(X^T X + alpha I, X^T y), no intercept, float64"},
+   "fallback_onehot_ridge": {"features": "full DOMAIN-sequence one-hot 107*20=2140 dims, AA='ACDEFGHIKLMNPQRSTVWY', index j*20+AA.index(s[j])",
+    "equivalence_rationale": "inherited from v1: non-mutated positions are WT-constant across variants; constant columns contribute a uniform score shift; all evaluation quantities are rank-based and shift-invariant -> domain one-hot is rank-equivalent to full-length one-hot for this library",
+    "model": "ridge, same solver"}
+  },
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "alpha_selection": "train-internal subsplit: order v2-train positions by sha256(f'{salt}_sub:{pos}'), 80% subtrain / 20% subval (cut=int(0.8*n)); pick alpha minimizing subval MSE; refit on full v2-train; dev/test never used for fitting"
+ },
+ "evaluation": {
+  "primary_caliber": "TIE-ROBUST: all arm scores rounded to 9 decimals before evaluation; tail_recall and BoN tie-breaks deterministic by (-score, hgvs, row index)",
+  "budget_cap": 16,
+  "seeds": "list(range(20261400, 20261600)) (200 PCG64 seeds; NEW range, no overlap with v1 seeds 20261130-20261329)",
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max rounded score within first 16 of each permutation, ties by (hgvs, row index); RandomN = row 0",
+  "gate_headline_rgs_v3_1": "degeneracy-aware gate, frozen BEFORE any v2 compute: dev round9 max-tie-group fraction >= 0.5 marks an arm degenerate (threshold 0.5, identical to RGS v3.1). Three branches: (a) both arms degenerate -> reject primary (rgs arm = fallback); (b) primary degenerate only -> trust fallback; (c) fallback degenerate only -> trust primary (ESM); (d) neither degenerate -> frozen v1 dual condition on the NEW dev split: trust ESM iff dev tail_recall(esm) > tail_recall(onehot) AND dev BoN-16 mean regret(esm) < regret(onehot); tail_recall top-decile k=max(3,ceil(0.1*n)). HEADLINE gate arm = rgs (v3.1). v1 dual-condition decision on the new dev is also recorded as a diagnostic (gate_v1), never as headline.",
+  "test_arms": ["esm", "onehot", "random", "rgs"],
+  "test_evaluations": 1,
+  "one_shot_guard": "if results/splice_summary.json already exists the run script aborts BEFORE any compute; a second test evaluation is forbidden",
+  "bootstrap": {"cluster": "test position", "replicates": 5000, "seed": 20261201, "method": "resample the 20 test position clusters with replacement, recompute per-arm mean regret over the 200 seeds with fresh permutations (tie-robust scores, bootstrap-row ids suffixed '#r'); percentile CI95 + two-sided sign p on paired contrasts (identical estimator to v1)"},
+  "contrasts": ["rgs_minus_random", "esm_minus_random", "onehot_minus_random", "rgs_minus_onehot", "rgs_minus_esm"]
+ },
+ "diagnostics": {
+  "degeneracy": "distinct DEV and TEST score counts (raw / round9) for esm and onehot; dev round9 max-tie-group fraction per arm (v3.1 audit fields); degenerate = max_tie_frac9 >= 0.5",
+  "generalization": "test R2 and Spearman of raw scores vs labels for both arms",
+  "perturbation_table": "raw-caliber reduction with additive uniform jitter {0, 1e-12, 1e-10} (seed 20261202) on raw scores, id tie-break, no rounding; computed for BOTH the esm arm and the rgs(v3.1)-selected arm; process record / artifact guard, headline stays tie-robust. Degenerate-arm raw-caliber values are solver-dependent (GBA1/RBM20-v1 precedent): verifiers assert round9 counts and tie-robust quantities for degenerate arms, raw values informational.",
+  "predictability_q4": "SECONDARY diagnostic: per-test-position mean regret reduction (random - esm, 200 seeds) vs ESM2 WT masked-marginal log-probability at that position (frozen wt_masked_logprob from v1 npz); Spearman + 10000 permutations (seed 20261203); preregistered direction = positive; not a headline and not a success criterion",
+  "null_diagnosis_rule": "if null: distinguish (a) representation failure on the new test composition (esm test R2 ~ 0), (b) effect-size shrinkage on new test positions (R2 positive but reduction smaller), (c) residual underpowering (point estimate similar to v1 ~8% but CI still crosses 0 with 20 clusters); record boundary, no post-test tuning"
+ },
+ "success_failure_rules": {
+  "success": "ESM single-arm test regret significantly below random: esm_minus_random bootstrap CI95 upper < 0 AND two-sided sign p < 0.05 => significant equal-budget benefit => RBM20 splice is UPGRADED from underpowered-null boundary to a benefit surface, WITH the mandatory disclosure 'previously evaluated under 70/15/15; new split / new estimator; not blind'. The rgs(v3.1) arm significance is recorded alongside; the preregistered promotion criterion is the ESM arm (task rule), because v1 established the one-hot fallback as degenerate and the v3.1 gate is expected to trust ESM.",
+  "failure_null": "otherwise the surface REMAINS a boundary (underpowered or genuinely null on the new split); record the diagnosis above; NO hyperparameter, seed, split, or rule change after seeing test; a further power repair would require yet another preregistered protocol with cumulative disclosure",
+  "bidirectional": "rules apply symmetrically: a significantly WORSE-than-random ESM arm is reported as significant harm, not hidden",
+  "no_headline_inflation": "v2 does not retroactively alter v1 artifacts or the frozen 17-surface main table; any main-table update is a separate downstream decision with both v1 and v2 numbers disclosed"
+ },
+ "compute": "CPU-only: frozen embeddings reused read-only (hash-asserted), ridge closed form numpy float64 on remote Linux; NO GPU needed and NO embedding re-extraction; long run via nohup + absolute paths + log polling; protocol freeze record must exist at paper1_rbm20_splice_v2/protocol/protocol_sha256.txt BEFORE the run starts",
+ "verification": "3 rounds: (1) this run (remote Linux, numpy float64 closed form, python-loop evaluation); (2) independent remote verifier verify_rbm20_splice_v2_round2.py: scipy Cholesky ridge + fancy-index one-hot + lexsort tie-robust evaluation + independently coded bootstrap with the same frozen seeds; embeddings taken as frozen input (hash-asserted; v1 round-2 already GPU-verified them with maxdiff 0.0); (3) independent local macOS verifier verify_rbm20_splice_v2_round3.py: scipy OpenBLAS (blas.dgemm/dgemv + cho_factor/cho_solve) + scipy.sparse one-hot gram (Apple Accelerate avoidance), independent split/alpha/evaluation/bootstrap/q4/perturbation. Tie-robust summary numbers must match across all three rounds; degenerate-arm raw-caliber quantities informational only."
+}
