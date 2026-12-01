@@ -1,0 +1,60 @@
+# Reproducibility Statement
+
+**Paper:** Reliability-Gated Selection (V2.4 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`, md SHA-256 `071f05d73fe0f2b2c2012fef0b3e1528311b6ed319e7382285b27f41d1fedb3e`; 2026-12-01 RAD51D license alignment, the only content change vs the frozen V2.4 text).
+
+We support reproducibility at four levels: frozen protocols, environment pins, executable data-access scripts, and a hash-verified release index. Every number in the paper is checked against frozen JSON artifacts by independent multi-round verification scripts.
+
+## 1. Frozen-protocol discipline
+
+Every analysis freezes a SHA-256-hashed protocol (estimand, split, gate, success/failure rule) **before** computation; gate audits precede any test computation; input-hash manifests are verified unchanged before and after each run; one-shot guards refuse re-evaluation once a summary exists; flawed runs are retained as negative controls; post-hoc diagnoses lead to new frozen protocols, never silent edits. Representative protocol SHA-256 prefixes (full hashes in `DATA_AVAILABILITY.md` and the frozen summaries):
+
+| Analysis | Protocol SHA-256 (prefix) | Frozen summary (local copy) |
+|---|---|---|
+| RGS v3.1 (16 surfaces) | `9cfe243c…` | `.pool_staging/rgs_v31_staging/results/summary.json` |
+| eTIS quasi-prospective | `212fb242…` | `.pool_staging/etis_staging/round3/summary.json` |
+| RGS v3.2 abstention gate | `258ce315…` | `.pool_staging/rgs_v3_2_abstain_staging/results/summary.json` |
+| CTC-Gate v2.1 fractional ranks | `80e9900a…` | `.pool_staging/ctc_gate_v2_1_staging/results/summary.json` |
+| RCPS-style variant | `ca89a2d3…` | `.pool_staging/rcps_staging/results/summary.json` |
+| Learned-gate LOO ablation | `49847a7f…` | `.pool_staging/learned_gate_staging/results/summary.json` |
+| Exchangeability audit | `ff3ad5a0…` (+ addendum `41408bbc…`) | `.pool_staging/exchangeability_staging/results/summary.json` |
+| ESM2 scale ablation | `36c6859b…` | `.pool_staging/esm_scale_staging/results/summary.json` |
+| Ogden insertion v2 | `b5bfa751…` | `.pool_staging/ogden_insertion_v2_staging/results/summary.json` |
+| MBO incomparability | `29b3f5ef…` | `.pool_staging/mbo_incomparability_staging/results/summary.json` |
+| HEK N50 v4 precision amendment | `0a0c34db…` | `deliverables/reports/docs/HEK_N50_V4_20261201_evidence/summary.json` |
+
+Analysis scripts live in `checks/v11_methods/` of the analysis repository (`github.com/Cunyu-Liu/proxy-function-gap`, branch `paper23-gates-v1`): `run_rgs_v3_1.py`, `run_rgs_v3_2_abstain.py`, `run_ctc_gate_v2.py`, `run_ctc_v2_extended.py`, `run_ctc_gate_v2_1.py`, `run_rcps_gate_variant.py`, `run_learned_gate.py`, `run_etis_quasiprospective.py`, `run_esm_scale_ablation.py`, `run_ogden_insertion_v2.py`, `run_mbo_incomparability.py`, `audit_tie_robustness.py`, each with round-2/3 verifiers.
+
+## 2. Environment pins
+
+The exact compute environment is pinned in `deliverables/reports/docs/reproducibility/`:
+
+- `conda_env_lucaone_cu128.yml` — conda export `--no-builds`, 156 lines;
+- `requirements_freeze.txt` — pip freeze, 120 exact versions (the primary reproducibility layer, including the torch cu128 wheel);
+- `nvidia_smi.txt`, `gpu_info.csv`, `torch_cuda_info.txt`, `os_release.txt`, `uname.txt` — hardware/OS records.
+
+Key values: Python 3.10.22, torch 2.7.1+cu128, transformers 4.49.0, numpy 2.2.6, scipy 1.15.3, pandas 2.3.3; NVIDIA GeForce RTX 5090 (32 GB, compute capability 12.0), driver 595.84 / CUDA 13.2, cuDNN 90701. Deterministic execution requires `CUBLAS_WORKSPACE_CONFIG=:4096:8`, `PYTHONPATH=checks`, `torch.use_deterministic_algorithms(True)`, `cudnn.deterministic=True`, and real CUDA (CPU silent fallback aborts). pandas frame read-back uses `float_precision="round_trip"`. CPU-only statistical rechecks (gate/certificate layer) run on local macOS Python 3.9.6 (numpy 2.0.2, scipy 1.13.1) and are labeled as such.
+
+## 3. Data access and reconstruction
+
+`DATA_AVAILABILITY.md` (workspace root, paste-ready English) lists every external surface's accession, endpoint, license (recorded as-is), frozen protocol SHA-256, per-artifact SHA-256 and byte size, download URL, and reconstruction script. Six surfaces ship executable stdlib-only scripts (Python ≥ 3.9) in `scripts/data_download/` with three modes:
+
+- `--mode dry-run` (default): URL/metadata reachability audit, **no file-body download** — executed, 6/6 surfaces, 92 checks, 0 failures (`scripts/data_download/results/dry_run_20261201/`);
+- `--mode download`: per-artifact download with frozen SHA-256/byte-size assertions (abort on mismatch) + structural audit — implemented, not executed in the packaging task (no RAW downloads by discipline);
+- `--mode audit-local`: zero-network hash + structure audit of frozen local copies — executed on three surfaces, 83 structural assertions, 0 failures.
+
+No raw data, large processed tables or model weights are redistributed; frozen proxy checkpoints and result archives are available from the authors on reasonable request. ESM2 embeddings use the public `facebook/esm2_t6_8M_UR50D` and `facebook/esm2_t12_35M_UR50D` checkpoints (not redistributed).
+
+## 4. Release index v12.3 and verification
+
+Release index v12.3 (`deliverables/paper/release_index_v12_3.json`) catalogs **751 artifacts** (63,499,086 bytes, 61 categories), each with SHA-256 + byte size + source category. Three independent hash paths (hashlib / shasum / openssl) re-verified every artifact: 751 × 3 = 2253 checks, 0 failures, 0 diverge (`deliverables/paper/release_index_v12_3_verification.json`, `all_pass=true`; report `deliverables/reports/docs/RELEASE_V12_3_20261201.md`).
+
+Independent result verification (all 0 failures): paper V2.4 batch **3080** checks (1578 retained + 131 MBO + 469 V2.3 + 902 V2.4 supplement; `deliverables/reports/docs/PAPER_V2_2_VERIFICATION_20261201_ROUND{1,2,3}.json`, `PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201_ROUND{1,2,3}.json`, `PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201_ROUND{1,2,3}.json`, `PAPER_V2_4_SUPPLEMENT_VERIFICATION_20261201_ROUND{1,2,3}.json`); v3.1 243 + 245; eTIS 66 + 59 (GPU re-inference maxdiff = 0); scale ablation 106 + 148; RCPS 356 + 69; insertion 43 + 43; MBO 99 + 104; CTC v2.1 725 + 475; learned gate 109 + 40; exchangeability 514 + 168; v3.2 abstention 376 + 271 (three independent exact-hypergeometric implementations); HEK v4 51 + 100; RBM20 v2 46 + 48, 35M 170 + 167; GSE349290 v2 57+15; appendix §11b 111 × 3 and §12b 554 × 3 (`deliverables/reports/docs/CTC_APPENDIX_11B_VERIFICATION_20261201.json`, `CTC_APPENDIX_12B_VERIFICATION_20261201.json`); reproducibility package 174 + 77 + 61 = 312 (`deliverables/reports/docs/reproducibility/verification/round{1,2,3}_results.json`); figures v13.2 251 + 198 + 91 = 540 (`deliverables/figures/v13/verification/v13_2_round{1,2,3}_results.json`). The full test suite passes (332 passed + 106 subtests, remote `python -m pytest -q`).
+
+## 5. Honest limitations of the reproducibility package
+
+- `--mode download` is implemented but was not executed (task discipline: no RAW/large-file downloads); reachability evidence is dry-run metadata level plus frozen-copy/remote hash level (12 remote raw files verified by read-only `sha256sum`).
+- conda export uses `--no-builds`: conda packages are not build-pinned; the pip freeze (120 exact versions) is the primary reproducibility layer.
+- FASTA file-level hashes are advisory (newline-sensitive); the authoritative invariant is the sequence-level SHA-256 asserted by the scripts.
+- GSE349290 sequence reconstruction requires 1,203 GRCh38 efetch calls (reference genome, not study RAW); the script provides the URL template and a 1-nt probe.
+- Per-experiment wall-clock times are not systematically recorded in frozen summaries; hardware/memory/environment are fully pinned (checklist item 8).
+- The current PDF is a compressed preprint layout (matplotlib renderer, body 7.0 pt), **not** a venue template; venue typesetting is a pre-submission manual item.

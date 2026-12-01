@@ -1,0 +1,63 @@
+# Submission Metadata — Placeholder Sheet (authors must fill)
+
+**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies
+**Draft file:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.4 revision batch; version label 2.2; md SHA-256 `071f05d73fe0f2b2c2012fef0b3e1528311b6ed319e7382285b27f41d1fedb3e`; PDF SHA-256 `c128b870df1ca6742514482885a2e320b2a502b504138a489c03f8b72036aa90`; 10 pages, main text ≤ 9; status `DRAFT_NOT_SUBMITTED`; 2026-12-01 RAD51D license alignment, the only content change vs the frozen V2.4 text).
+
+**Nothing below marked `[TO FILL]` has been invented.** All placeholder fields require the authors' explicit input before submission (per project discipline: author/affiliation placeholders must not be fabricated).
+
+## 1. Bibliographic metadata
+
+| Field | Value | Status |
+|---|---|---|
+| Title | Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies | Fixed (paper front matter, verbatim) |
+| Authors | Anonymous authors (current draft); real names/order | **[TO FILL]** |
+| Affiliations | — | **[TO FILL]** |
+| Corresponding author + email | — | **[TO FILL]** |
+| Author contributions (CRediT) | — | **[TO FILL]** |
+| Funding / grant numbers | — | **[TO FILL]** |
+| Acknowledgments | — | **[TO FILL]** |
+| Target venue | NeurIPS main track (user-locked target; NeurIPS/ICML main track, TMLR/D&B fallback) | **[TO FILL: confirm venue, year, deadline]** |
+| Track / subject areas | Methods track; subject areas (e.g., applications—computational biology; probabilistic methods—conformal prediction; evaluation methodology) | **[TO FILL]** |
+| Conflict-of-interest declarations (COI) | All authors' COI list per venue policy | **[TO FILL]** |
+| Paper license (for the venue proceedings) | — | **[TO FILL]** |
+| Preprint / DOI policy | No preprint posted yet (`DRAFT_NOT_SUBMITTED`); arXiv/DOI decision | **[TO FILL]** |
+| Dual submission / prior publication statement | Not submitted elsewhere; historical internal versions (V1/V2/V2.1/V2.3) are drafts of the same work, not prior publications | Confirm at submission |
+
+## 2. Double-blind compliance (NeurIPS)
+
+| Item | Value | Status |
+|---|---|---|
+| Anonymized author block | "Anonymous authors" in draft front matter | Done (draft) |
+| Anonymized code/repository link for review | Repository is `github.com/Cunyu-Liu/proxy-function-gap` (branch `paper23-gates-v1`, HEAD `8d9653a` per `HANDOVER_20261201.md`) — **identifying**; an anonymized mirror/ZIP must be prepared for submission | **[TO FILL]** |
+| Remove identifying URLs/acknowledgments from submitted PDF | Non-anonymized repo URL appears only in internal handover/reproducibility docs, not in the paper body; verify at typesetting | **[TO CHECK at submission]** |
+| Data accessions | Public GEO/MaveDB accessions are not identifying and may stay | Done |
+
+## 3. Submission package inventory
+
+| Component | Path | Status |
+|---|---|---|
+| Main paper (md, authoritative numbers) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` | Frozen (V2.4 batch, 3080 checks, 0 failures) |
+| Main paper PDF (preprint layout) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf` | **Not a venue template** — re-typeset in official NeurIPS style (main ≤ 9 pages already achieved; current renderer body 7.0 pt) |
+| Supplementary: theorem appendix (§§1–13 + §11b RCPS + §12b exchangeability) | `deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md` (SHA-256 `299af134576f6711abaa6eaf4a5b88e2fe3578e3d44cab25d0cf20b5b4a7a6bf`) | Ready; submit as supplementary |
+| Data availability statement | `DATA_AVAILABILITY.md` (root) | Ready; integrate per venue template |
+| NeurIPS paper checklist (16 items) | `deliverables/paper/neurips_submission_20261201/NEURIPS_PAPER_CHECKLIST.md` | Ready (this package) |
+| Broader impact statement | `deliverables/paper/neurips_submission_20261201/BROADER_IMPACT_STATEMENT.md` | Ready |
+| Reproducibility statement | `deliverables/paper/neurips_submission_20261201/REPRODUCIBILITY_STATEMENT.md` | Ready |
+| Ethics statement | `deliverables/paper/neurips_submission_20261201/ETHICS_STATEMENT.md` | Ready |
+| Figures (v13.2, pdf/png/svg) | `deliverables/figures/v13/Figure{1..4}_*.{pdf,png,svg}` | Frozen (540 checks); do not run legacy build scripts in that directory |
+| Code + frozen protocols + summaries | Repository `paper23-gates-v1`; release index v12.3 (`deliverables/paper/release_index_v12_3.json`, 751 artifacts, 2253 hash checks) | Anonymized link **[TO FILL]** |
+| Data download/audit scripts | `scripts/data_download/` (8 py + README; dry-run executed 6/6, 92 checks) | Ready |
+
+## 4. Pre-submission manual items (from HANDOVER_20261201.md §5, unchanged)
+
+1. Fill author/affiliation/COI/license/venue/DOI fields above.
+2. Re-typeset in the official venue template (current PDF is a matplotlib compressed preprint layout, not NeurIPS style).
+3. Submit CTC theorem appendix (with §11b/§12b) as supplementary; integrate `DATA_AVAILABILITY.md`.
+4. **License wording alignment (done 2026-12-01):** paper §6 and Reference [15] now write CC BY-NC-ND 4.0 for the RAD51D article, matching the authoritative record `DATA_AVAILABILITY.md` (frozen numbers untouched; license-metadata edit only).
+5. Editorial calibers already frozen in both variants (do not cherry-pick): Cao deployment carried by the EDL upgrade surface (legacy full-pool row counted ⇒ 13/14, disclosed as S1); HEK abstention at five-arm Bonferroni (α_arm = 0.025 sensitivity S4 deploys, FWER ≤ 0.125 disclosed).
+6. Prepare anonymized repository mirror/ZIP for double-blind review.
+7. Optional visual spot-check of Figure 1d / Figure 3e (programmatic audits passed).
+
+## 5. Known structural gap (not fixable by metadata)
+
+No prospective blind test exists: 16/17 surfaces retrospective, eTIS quasi-prospective but non-blind. If reviewers require stronger external validity, the only remedy is a new data channel with protocol frozen first and one-shot test evaluation (HANDOVER §7). This is disclosed in the paper and in `ETHICS_STATEMENT.md`.

@@ -1,0 +1,336 @@
+{
+ "checks": [
+  {
+   "check": "R2:v32:n_candidates=16",
+   "detail": "16",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:n_deployed=12",
+   "detail": "12",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:n_abstained=4",
+   "detail": "4",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:all_deployed_significant",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:hek_cost_8.65_p0.0004",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:gck_cost_4.20_p0.0032",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:protocol_258ce315",
+   "detail": "258ce3154864dba9",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:inputs_verified_45",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:v31+etis:13/17_significant",
+   "detail": "13",
+   "pass": true
+  },
+  {
+   "check": "R2:v31+etis:11/17_better",
+   "detail": "11",
+   "pass": true
+  },
+  {
+   "check": "R2:v31+etis:10/17_sig_and_better",
+   "detail": "10",
+   "pass": true
+  },
+  {
+   "check": "R2:v31+etis:7_material",
+   "detail": "7",
+   "pass": true
+  },
+  {
+   "check": "R2:v31:9/16_program_target",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:etis:73.75_p0.0004",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:etis:blind_-24.06_spearman_-0.171",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:etis:protocol_212fb242",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:v31:protocol_9cfe243c",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:19_rows_19_agree_15_trust",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:all_rows_agree",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:protocol_80e9900a",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:mc_frac_range_0.9495-0.9700",
+   "detail": "0.9495..0.97",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:raw_collapse_0.237/0.0795/0.167/0.768",
+   "detail": "{'scenario_gb1': 0.237, 'scenario_gfp': 0.0795, 'scenario_aav9': 0.167, 'rbm20_splice': 0.768}",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:r3_n_fail=0",
+   "detail": "475",
+   "pass": true
+  },
+  {
+   "check": "R2:ctc21:725+475_checks",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:rcps:9/18_vs_15/18_agree12_mech12",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:rcps:hoeffding2_matched7",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:rcps:protocol_ca89a2d3",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:learned:13/12_vs_11/10_vs_14/13",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:learned:protocol_49847a7f",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:scale:31.50/32.72/5.82",
+   "detail": "{'gba1': 31.5, 'rad51d': 32.72, 'gck_missense': 5.82}",
+   "pass": true
+  },
+  {
+   "check": "R2:scale:S1_2of3_sig3of3",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:scale:protocol_36c6859b",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:hek:K1000_SE_0.308->0.143",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:hek:8.65_delta_-0.558_p0.0004_p2_0.0012",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:hek:protocol_0a0c34db",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:exchange:protocol_ff3ad5a0",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:insertion:protocol_b5bfa751",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:mbo:protocol_29b3f5ef",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_2_VERIFICATION_20261201:R1:n_fail=0",
+   "detail": "434",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_2_VERIFICATION_20261201:R2:n_fail=0",
+   "detail": "584",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_2_VERIFICATION_20261201:R3:n_fail=0",
+   "detail": "560",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201:R1:n_fail=0",
+   "detail": "53",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201:R2:n_fail=0",
+   "detail": "37",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201:R3:n_fail=0",
+   "detail": "41",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201:R1:n_fail=0",
+   "detail": "97",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201:R2:n_fail=0",
+   "detail": "254",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201:R3:n_fail=0",
+   "detail": "118",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_4_SUPPLEMENT_VERIFICATION_20261201:R1:n_fail=0",
+   "detail": "254",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_4_SUPPLEMENT_VERIFICATION_20261201:R2:n_fail=0",
+   "detail": "512",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:PAPER_V2_4_SUPPLEMENT_VERIFICATION_20261201:R3:n_fail=0",
+   "detail": "136",
+   "pass": true
+  },
+  {
+   "check": "R2:paper-verify:total_3080",
+   "detail": "3080",
+   "pass": true
+  },
+  {
+   "check": "R2:repro:174+77+61=312",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:appendix:11b_111_12b_554_0fail",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:release:v12.5_801_all_pass",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:v32:376+271_0fail",
+   "detail": "376,271",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:12/12",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:13/17",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:10/17",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:11/17",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:8.65",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:4.20",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:0.9495–0.9700",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:3080",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:751",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "R2:package-contains:2253",
+   "detail": "",
+   "pass": true
+  }
+ ],
+ "description": "independent recomputation of headline counts from frozen JSONs",
+ "failures": [],
+ "n_checks": 65,
+ "n_fail": 0,
+ "package": "deliverables/paper/neurips_submission_20261201",
+ "passed": true,
+ "round": 2
+}

@@ -1,0 +1,117 @@
+\section*{Data Availability}
+
+All datasets analyzed in this study are publicly available from the repositories
+
+listed below. **No raw data, large processed tables, or model weights are
+
+redistributed in the code repository.** Every external surface is reconstructed
+
+from its public source by frozen, hash-asserted code; the frozen protocol
+
+(SHA-256 recorded before any evaluation) and the reconstruction script path are
+
+given for each surface. Executable download + audit scripts (standard library
+
+only, Python $\geq$ 3.9, with a no-download \texttt{-\allowbreak -\allowbreak mode dry-\allowbreak run} \texttt{URL/\allowbreak metadata} audit) are
+
+provided in \texttt{scripts/\allowbreak data\_\allowbreak download/\allowbreak }.
+
+\subsection*{External evaluation surfaces}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{XXXXX}
+\toprule
+\textbf{Surface} & \textbf{Accession(s)} & \textbf{Endpoint} & \textbf{License} & \textbf{Frozen protocol SHA-256} \\
+\midrule
+GBA1 (benefit) & MaveDB \texttt{urn:\allowbreak mavedb:\allowbreak 00001327-\allowbreak a-\allowbreak 1}; GEO \texttt{GSE346421} & lysosomal GCase activity (log2 vs WT) & CC0 & \texttt{1eee9ab9\allowbreak 4bea4e05\allowbreak a91a5f41\allowbreak fed6c548\allowbreak 83dab117\allowbreak 8031425d\allowbreak e01f9520\allowbreak 0c0c0615} \\
+RAD51D (benefit) & GEO \texttt{GSE312720}; Nat Commun 17, 11324 (2026), DOI \texttt{10.\allowbreak 1038/\allowbreak s41467-\allowbreak 026-\allowbreak 77941-\allowbreak y} & olaparib fitness (Rosace aascore, Sup. Data 3) & CC BY-NC-ND 4.0 (article); GEO supplementary under NCBI policy; non-commercial research use & \texttt{a65180ed\allowbreak 64c270fb\allowbreak 65b44fde\allowbreak ffff4409\allowbreak d50e7760\allowbreak d46156d8\allowbreak e3708ceb\allowbreak 300a1f35} \\
+GCK missense (benefit) & GEO \texttt{GSE304851} & GCK Y2H DMS fitness (select t1 enrichment) & GEO public supplementary; no explicit data license stated & \texttt{4025e31a\allowbreak c7d0bf1f\allowbreak ee9e47ca\allowbreak cbe9d44c\allowbreak 5495564c\allowbreak 034e15a7\allowbreak d69e12db\allowbreak b582a15f} \\
+RBM20 (boundary) & MaveDB \texttt{urn:\allowbreak mavedb:\allowbreak 00001332-\allowbreak a-\allowbreak 2} (splicing) / \texttt{urn:\allowbreak mavedb:\allowbreak 00001332-\allowbreak a-\allowbreak 1} (localization); GEO \texttt{GSE348647} & minigene splicing / subcellular localization (HeLa Kyoto) & CC BY 4.0 (both score sets) & \texttt{52dac222\allowbreak d8481126\allowbreak 5c531735\allowbreak dbe8d95e\allowbreak e3743ea1\allowbreak 99855820\allowbreak 29c1c73d\allowbreak 2229df94} \\
+eTIS (boundary; negative transfer) & GEO \texttt{GSE324577}; bioRxiv \texttt{10.\allowbreak 64898/\allowbreak 2026.\allowbreak 05.\allowbreak 12.\allowbreak 723742} & translation initiation efficiency (TIE; RiboScan FACS-seq mean GFP) --- \textbf{not} MRL & GEO public supplementary; no explicit data license stated & \texttt{212fb242\allowbreak cf10b377\allowbreak a6f1409d\allowbreak 51693e2b\allowbreak 3fa54098\allowbreak fa3f9741\allowbreak 92d65aab\allowbreak 13fc5973} \\
+5'UTR polysome (boundary; correct rejection) & GEO \texttt{GSE349290} & polysome-derived mean ribosome load (MRL-like) --- \textbf{not} protein production & GEO public supplementary; no explicit data license stated & \texttt{58b463a7\allowbreak 880ad334\allowbreak 01eeef12\allowbreak cb1d8eba\allowbreak 40f2b3a6\allowbreak 1f3e4990\allowbreak 9bc68168\allowbreak 66d29383} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+ESM2-scale ablation protocols (same \texttt{GBA1/\allowbreak RAD51D/\allowbreak GCK} sources, read-only reuse of
+
+the derived artifacts): \texttt{gba1\_\allowbreak esm\_\allowbreak frozen\_\allowbreak protocol.\allowbreak json}
+
+\texttt{5a4de487\allowbreak b93dad7a\allowbreak 8eb4bc1e\allowbreak d6398f46\allowbreak a4e5f395\allowbreak 1c7a0086\allowbreak 8276ecac\allowbreak f2c14c71},
+
+\texttt{rad51d\_\allowbreak esm\_\allowbreak frozen\_\allowbreak protocol.\allowbreak json}
+
+\texttt{1481d8a0\allowbreak d258d839\allowbreak 67d7d478\allowbreak 9da96c78\allowbreak 9fb65fd4\allowbreak b704efa6\allowbreak 56ff9d3d\allowbreak f3c32175}.
+
+\subsection*{Source artifacts and reconstruction code}
+
+Reconstruction scripts live in \texttt{checks/\allowbreak v11\_\allowbreak methods/\allowbreak } of the analysis repository
+
+(branch \texttt{paper23-\allowbreak gates-\allowbreak v1}, HEAD \texttt{54420bb}). \texttt{Download/\allowbreak audit} scripts in
+
+\texttt{scripts/\allowbreak data\_\allowbreak download/\allowbreak } assert the frozen SHA-256 and byte size of every
+
+artifact before any structural audit (reference-allele assertions, cluster
+
+structure, eligibility counts).
+
+\begin{itemize}
+\item \textbf{GBA1} --- \texttt{gba1\_\allowbreak mavedb\_\allowbreak scores.\allowbreak csv} (730,073 B; SHA-256 \texttt{88a666d7\allowbreak 887ce33b\allowbreak d120150a\allowbreak eaf26ae5\allowbreak e553d306\allowbreak 77a1646d\allowbreak c091ed5f\allowbreak 84fe80e0}) from the MaveDB REST v1 scores endpoint (\url{https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001327-a-1/scores}); reference \texttt{P04062.\allowbreak fasta} (UniProt REST, 536 aa; sequence SHA-256 \texttt{38e97d50\allowbreak 880fc5ed\allowbreak 6f0b961b\allowbreak e3eff310\allowbreak 62d9e7c8\allowbreak ddaa271c\allowbreak 5384bb59\allowbreak ca0ce846}). Reconstruction: \texttt{run\_\allowbreak gba1\_\allowbreak external.\allowbreak py :\allowbreak :\allowbreak  reconstruct()} $\to$ \texttt{gba1\_\allowbreak derived.\allowbreak tsv.\allowbreak gz} (\texttt{e9fc9e8e\allowbreak 757fb5cf\allowbreak 09775323\allowbreak e76197e7\allowbreak 072e4e4f\allowbreak 7035e21b\allowbreak 19a9d12b\allowbreak 10adbb4b}); 9,886 missense / 536 positions, 524 Ter rows skipped, 0 reference mismatches.
+\item \textbf{RAD51D} --- \texttt{GSE312720\_\allowbreak aa\_\allowbreak counts.\allowbreak tsv.\allowbreak gz} (183,200 B; \texttt{2b23ffd8\allowbreak da4e0b84\allowbreak 5826db9a\allowbreak 3b084582\allowbreak 3eeaa53d\allowbreak e683f31e\allowbreak 768ec7f4\allowbreak 776aeac8}) from GEO supplementary; \texttt{rad51d\_\allowbreak suppl\_\allowbreak data.\allowbreak xlsx} (1,844,961 B; \texttt{4418313f\allowbreak 30ec5bb7\allowbreak 209f72c6\allowbreak d12e5322\allowbreak b3775a70\allowbreak a7d5a2b6\allowbreak 13cd65aa\allowbreak ffd38a31}) = Nature MOESM3 (\url{https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-77941-y/MediaObjects/41467_2026_77941_MOESM3_ESM.xlsx}); \texttt{rad51d\_\allowbreak paper\_\allowbreak scores.\allowbreak tsv} (1,563,253 B; \texttt{be29f4fb\allowbreak 95aac0ff\allowbreak 46a2a4f0\allowbreak a9372e1c\allowbreak 9d21718d\allowbreak a0f9a558\allowbreak 791e4813\allowbreak 30b3ca9d}) extracted from the xlsx sheet "Supplementary Data 3 MAVE Scores - All" (header at 0-based row 13); reference \texttt{O75771.\allowbreak fasta} (328 aa; sequence SHA-256 \texttt{f2939789\allowbreak a24de9a3\allowbreak 8805f84d\allowbreak b91e7d8e\allowbreak 992ea7f3\allowbreak bc620c68\allowbreak d361ac25\allowbreak eaa3c537}). Reconstruction: \texttt{run\_\allowbreak rad51d\_\allowbreak external.\allowbreak py :\allowbreak :\allowbreak  reconstruct()} $\to$ \texttt{rad51d\_\allowbreak derived.\allowbreak tsv.\allowbreak gz} (\texttt{b6baeb8e\allowbreak 0d6587df\allowbreak 5b1e2e9d\allowbreak 3f747d83\allowbreak ea9fe80c\allowbreak ff055653\allowbreak b61e8939\allowbreak 05e49c3a}); 6,205 missense / 328 positions; 154 low-abundance variants independently reproduced from aa\_counts (mean P0 cpm $\leq$ 100).
+\item \textbf{GCK (GSE304851)} --- \texttt{GSE304851\_\allowbreak select\_\allowbreak t1\_\allowbreak simple\_\allowbreak aa.\allowbreak csv.\allowbreak gz} (174,426 B; \texttt{9d6de0cc\allowbreak 451e101c\allowbreak 5fe1ea62\allowbreak cd660bb3\allowbreak cc8751a5\allowbreak 4418b1c3\allowbreak 57776a0a\allowbreak c1029720}) and \texttt{GSE304851\_\allowbreak sequence.\allowbreak txt.\allowbreak gz} (555 B; \texttt{67118fe6\allowbreak 26f002fd\allowbreak 80db45bd\allowbreak f057fabb\allowbreak 86801826\allowbreak b6386b44\allowbreak 8ababb7a\allowbreak f556e4ac}) from GEO supplementary. WT = the unique sequence among the 391 synonymous rows (465 aa, X-masked at 19 positions; sequence SHA-256 \texttt{996c6c9c\allowbreak b4e2531b\allowbreak c17209f3\allowbreak 5879cb9b\allowbreak 7cd30490\allowbreak a3714397\allowbreak 605e7871\allowbreak d3ee2410}); the reference DNA Kozak ATG starts at 1-based nt 109. Reconstruction: \texttt{run\_\allowbreak gse304851\_\allowbreak external.\allowbreak py} (v1 full pool) / \texttt{run\_\allowbreak gse304851\_\allowbreak missense.\allowbreak py} (missense-only formal surface, read-only reuse) $\to$ \texttt{gse304851\_\allowbreak derived.\allowbreak tsv.\allowbreak gz} (\texttt{f492065a\allowbreak 84a905b9\allowbreak 0516ad1e\allowbreak e55dab76\allowbreak ba1b1a05\allowbreak a4633ab0\allowbreak befdf109\allowbreak eeeb1add}); 7,642 rows = 391 synonymous + 7,251 missense over 445 positions. The full-pool signal is \texttt{reference/\allowbreak synonymous} detection; the missense-only surface carries the benefit claim.
+\item \textbf{RBM20} --- \texttt{scores\_\allowbreak splicing.\allowbreak csv} (154,054 B; \texttt{b1451385\allowbreak f1eb3ff1\allowbreak 38c5401b\allowbreak 859cd02e\allowbreak 9c0a04e3\allowbreak f8f5347d\allowbreak 61dba8e0\allowbreak 544458ba}) and \texttt{scores\_\allowbreak localization.\allowbreak csv} (153,268 B; \texttt{d90b3c60\allowbreak 4418abd6\allowbreak 44452c1c\allowbreak 13cd68b4\allowbreak 1d498b17\allowbreak 241b7a27\allowbreak f8cf983a\allowbreak e95310d7}) from the MaveDB REST v1 scores endpoints; score-set metadata JSONs (\texttt{detail\_\allowbreak splicing.\allowbreak json} \texttt{195f432c\allowbreak f9c8cf28\allowbreak 0478edf3\allowbreak e45ff462\allowbreak dbf5f51d\allowbreak ffa77a1a\allowbreak 496e3c6b\allowbreak 1f478e87}, \texttt{detail\_\allowbreak localization.\allowbreak json} \texttt{1c5bd5e6\allowbreak 5799e758\allowbreak be589a54\allowbreak 11358c3a\allowbreak 1393834e\allowbreak e4f4b041\allowbreak 5fa82809\allowbreak 6ba2b9cc}); references \texttt{Q5T481.\allowbreak fasta} (UniProt, 1,227 aa; sequence SHA-256 \texttt{a805e76f\allowbreak bddb9ac7\allowbreak ddc9f0a5\allowbreak f81b0f39\allowbreak 8d8fc5e4\allowbreak 569fb602\allowbreak 01416eea\allowbreak 78d5d6e9}) and \texttt{NP\_\allowbreak 001127835.\allowbreak fasta} (RefSeq, identical isoform). Reconstruction: \texttt{build\_\allowbreak rbm20\_\allowbreak derived.\allowbreak py} (E-rich domain offset 838, three-way coordinate cross-check) $\to$ \texttt{rbm20\_\allowbreak splice\_\allowbreak derived.\allowbreak tsv.\allowbreak gz} (\texttt{99c91206\allowbreak 35f4c84a\allowbreak 80818daf\allowbreak bd371f74\allowbreak 36e13219\allowbreak 8d59ad9f\allowbreak 44267a57\allowbreak 962e0db5}), \texttt{rbm20\_\allowbreak loc\_\allowbreak derived.\allowbreak tsv.\allowbreak gz} (\texttt{9b492448\allowbreak 6d983b91\allowbreak 5c168fa0\allowbreak 72716a71\allowbreak 5109286c\allowbreak 090c1533\allowbreak d06b032e\allowbreak e595c6d5}), \texttt{rbm20\_\allowbreak union\_\allowbreak sequences.\allowbreak tsv.\allowbreak gz} (\texttt{b982e615\allowbreak 085f719d\allowbreak 9d4accf6\allowbreak 4ff6ac9e\allowbreak c991f297\allowbreak cdca09e4\allowbreak 6fe1070b\allowbreak 3a4d51eb}); 1,867 splicing / 1,865 localization missense, 1,850 shared. The 84 MB GEO \texttt{processed\_\allowbreak data.\allowbreak xlsx} was deliberately not downloaded.
+\item \textbf{eTIS (GSE324577)} --- 13 processed tables from GEO supplementary; primary \texttt{GSE324577\_\allowbreak RiboScan\_\allowbreak HEK\_\allowbreak library1\_\allowbreak processed\_\allowbreak data.\allowbreak txt.\allowbreak gz} (239,860 B; \texttt{bdf1808c\allowbreak abe722e7\allowbreak 945560ee\allowbreak 88359d32\allowbreak 1f9c8217\allowbreak ee43288d\allowbreak f9031e18\allowbreak 14e05a3b}); cross-cell-line descriptive files \texttt{HEK/\allowbreak CHO/\allowbreak COS7} library4-sublibrary6 (\texttt{11b5b5df\allowbreak 934a5e41\allowbreak c5076c57\allowbreak 568d6832\allowbreak 0dc864ec\allowbreak cb3d714c\allowbreak 4b16d4cd\allowbreak 817538b9}, \texttt{8e4303c4\allowbreak b6fcc348\allowbreak 251d3aa7\allowbreak 2f51555f\allowbreak b0ca3133\allowbreak 5c915314\allowbreak cd7d56f7\allowbreak 9d83eec0}, \texttt{1d843329\allowbreak 5725d9cc\allowbreak 45d70ec4\allowbreak df6e8290\allowbreak 5af7e6f6\allowbreak a0234900\allowbreak 6fcba8b0\allowbreak d2bc9c05}). \texttt{Reconstruction/\allowbreak evaluation}: \texttt{run\_\allowbreak etis\_\allowbreak quasiprospective.\allowbreak py}; 9,685 raw rows $\to$ 7,319 eligible (541 NaN-mean, 21 CTG near-cognate, 1,806 short-class exclusions), 3,774 suffix50 clusters, label-free \texttt{60/\allowbreak 20/\allowbreak 20} cluster split. No RAW download. Endpoint is \texttt{TIE/\allowbreak GFP-output} within the same translation-initiation family as the proxy's MRL training endpoint (disclosed); quasi-prospective first evaluation, not a blind test.
+\item \textbf{5'UTR polysome (GSE349290)} --- \texttt{GSE349290\_\allowbreak RAW.\allowbreak tar} (2,211,840 B; \texttt{78532c26\allowbreak 5ac46d2b\allowbreak 3121f985\allowbreak 3ab74343\allowbreak e3864a7e\allowbreak a4429100\allowbreak 335ae7e6\allowbreak db7c01fd}) from GEO supplementary: 12 per-sample counts tables (LIB-3 and LIB-5, batches 1--3 $\times$ runs 1--2; 6,237 data rows per LIB-5 file). Counts carry no sequences; \texttt{reconstruct\_\allowbreak gse349290.\allowbreak py} fetches 1,203 GRCh38 genomic tiles (155 nt) via NCBI efetch (\url{https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={NC_0000xx.xx}&seq_start=...&seq_stop=...&rettype=fasta}), applies SNVs with reference-allele assertion, excludes \texttt{indel/\allowbreak complex} variants $\to$ \texttt{gse349290\_\allowbreak 5utr\_\allowbreak derived.\allowbreak tsv.\allowbreak gz} (\texttt{3eea5200\allowbreak 403cc424\allowbreak b637b7b6\allowbreak 4df37be7\allowbreak eea97a0c\allowbreak 87c4dce1\allowbreak 1d1db876\allowbreak a9068392}).
+\end{itemize}
+
+\subsection*{Internal \texttt{training/\allowbreak evaluation} data and model weights}
+
+Internal surfaces use previously published datasets, including Castillo-Hair
+
+GEO \texttt{GSE232927} (HEK293T N50), Leppek GEO \texttt{GSE173083}, Ogden GEO \texttt{GSE139657},
+
+and Sample GEO \texttt{GSE114002}; their frozen input manifests and hashes are in the
+
+repository (\texttt{checks/\allowbreak }, release index). ESM2 embeddings use the public
+
+\texttt{facebook/\allowbreak esm2\_\allowbreak t6\_\allowbreak 8M\_\allowbreak UR50D} and \texttt{facebook/\allowbreak esm2\_\allowbreak t12\_\allowbreak 35M\_\allowbreak UR50D} checkpoints
+
+(Hugging Face; not redistributed). Frozen proxy checkpoints (seed \texttt{11/\allowbreak 23/\allowbreak 37}
+
+\texttt{best.\allowbreak pt}, SHA-256 recorded in the eTIS input manifest) and all result archives
+
+are retained in the project results archive and are available from the authors
+
+on reasonable request; they are not committed to the code repository.
+
+\subsection*{Environment and verification}
+
+The exact compute environment is pinned in
+
+\texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak reproducibility/\allowbreak conda\_\allowbreak env\_\allowbreak lucaone\_\allowbreak cu128.\allowbreak yml}
+
+(conda \texttt{-\allowbreak -\allowbreak no-\allowbreak builds}) and \texttt{requirements\_\allowbreak freeze.\allowbreak txt} (pip freeze): Python
+
+3.10.22, torch 2.7.1+cu128, transformers 4.49.0, numpy 2.2.6, scipy 1.15.3,
+
+pandas 2.3.3; NVIDIA RTX 5090 (32 GB, compute capability 12.0), driver
+
+595.84 / CUDA 13.2, cuDNN 90701. Deterministic execution requires
+
+\texttt{CUBLAS\_\allowbreak WORKSPACE\_\allowbreak CONFIG=:\allowbreak 4096:\allowbreak 8}, \texttt{PYTHONPATH=checks},
+
+\texttt{torch.\allowbreak use\_\allowbreak deterministic\_\allowbreak algorithms(True)}, $cudnn.deterministic=True$, and
+
+real CUDA (CPU silent fallback aborts). pandas frame read-back uses
+
+\texttt{float\_\allowbreak precision="round\_\allowbreak trip"}.
+
+Three-round verification of this package (script syntax; \texttt{URL/\allowbreak metadata}
+
+reachability in no-download dry-run; hash manifest against frozen local copies
+
+and read-only server-side \texttt{sha256sum}) is reported in
+
+\texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak REPRODUCIBILITY\_\allowbreak APLUS\_\allowbreak 20261201.\allowbreak md}, with per-round
+
+JSON in \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak reproducibility/\allowbreak verification/\allowbreak }.

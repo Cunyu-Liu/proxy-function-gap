@@ -1,0 +1,1421 @@
+{
+ "checks": [
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_gate_v2_1_staging/results/round2_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_gate_v2_1_staging/results/round3_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_gate_v2_1_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_theorem_appendix/ctc_theorem_check_protocol.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_theorem_appendix/supplement_gate_counterexample.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_theorem_appendix/verification_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ctc_theorem_appendix/verify_ctc_theorem.py",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/esm_scale_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/etis_staging/round3/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/exchangeability_staging/results/audit.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/exchangeability_staging/results/round2_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/exchangeability_staging/results/round3_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/exchangeability_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/mbo_incomparability_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/neurips_checklist_staging/verify_neurips_checklist.py",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/ogden_insertion_v2_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rcps_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rcps_staging/round2_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rcps_staging/round3_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rgs_v31_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rgs_v3_2_abstain_staging/results/round2_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rgs_v3_2_abstain_staging/results/round3_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/rgs_v3_2_abstain_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:.pool_staging/tie_audit_staging/round3_data/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:DATA_AVAILABILITY.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:HANDOVER_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/figures/v13/Figure1_rgs_v3_multisurface.pdf",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/figures/v13/Figure2_ablations_degeneracy.pdf",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/figures/v13/Figure3_external.pdf",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/figures/v13/Figure4_ctc_certificates.pdf",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/figures/v13/verification/v13_2_round1_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/paper/neurips_submission_20261201/BROADER_IMPACT_STATEMENT.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/paper/neurips_submission_20261201/ETHICS_STATEMENT.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/paper/release_index_v12_3.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/paper/release_index_v12_3_verification.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/CTC_APPENDIX_11B_VERIFICATION_20261201.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/CTC_APPENDIX_12B_VERIFICATION_20261201.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/FIGURES_V13_2_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/HEK_N50_V4_20261201_evidence/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/NEURIPS_CHECKLIST_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/NEURIPS_CHECKLIST_VERIFICATION_20261201_ROUND{1,2,3}.json",
+   "detail": "3 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/PAPER_V2_2_VERIFICATION_20261201_ROUND{1,2,3}.json",
+   "detail": "3 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/RELEASE_V12_3_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/REPRODUCIBILITY_APLUS_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/TIE_ROBUST_AUDIT_20261130.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/conda_env_lucaone_cu128.yml",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/gpu_info.csv",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/nvidia_smi.txt",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/os_release.txt",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/requirements_freeze.txt",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/torch_cuda_info.txt",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/uname.txt",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/verification/round1_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/verification/round2_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:deliverables/reports/docs/reproducibility/verification/round3_results.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:scripts/data_download/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:scripts/data_download/README.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:scripts/data_download/common.py",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:scripts/data_download/download_rad51d.py",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:scripts/data_download/results/dry_run_20261201/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:NEURIPS_PAPER_CHECKLIST.md:scripts/data_download/run_all.py",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:repo-script:NEURIPS_PAPER_CHECKLIST.md:",
+   "detail": "script name recorded in HANDOVER_20261201.md §4",
+   "pass": true
+  },
+  {
+   "check": "R1:repo-script:NEURIPS_PAPER_CHECKLIST.md:checks/v11_methods/audit_tie_robustness.py",
+   "detail": "script name recorded in HANDOVER_20261201.md §4",
+   "pass": true
+  },
+  {
+   "check": "R1:repo-script:NEURIPS_PAPER_CHECKLIST.md:checks/v11_methods/run_ctc_gate_v2_1.py",
+   "detail": "script name recorded in HANDOVER_20261201.md §4",
+   "pass": true
+  },
+  {
+   "check": "R1:repo-script:NEURIPS_PAPER_CHECKLIST.md:checks/v11_methods/run_rcps_gate_variant.py",
+   "detail": "script name recorded in HANDOVER_20261201.md §4",
+   "pass": true
+  },
+  {
+   "check": "R1:repo-script:NEURIPS_PAPER_CHECKLIST.md:checks/v11_methods/run_rgs_v3_2_abstain.py",
+   "detail": "script name recorded in HANDOVER_20261201.md §4",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:BROADER_IMPACT_STATEMENT.md:DATA_AVAILABILITY.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:BROADER_IMPACT_STATEMENT.md:deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/ctc_gate_v2_1_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/esm_scale_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/etis_staging/round3/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/exchangeability_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/learned_gate_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/mbo_incomparability_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/ogden_insertion_v2_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/rcps_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/rgs_v31_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:.pool_staging/rgs_v3_2_abstain_staging/results/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:DATA_AVAILABILITY.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/figures/v13/verification/v13_2_round{1,2,3}_results.json",
+   "detail": "3 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/paper/release_index_v12_3.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/paper/release_index_v12_3_verification.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/reports/docs/CTC_APPENDIX_11B_VERIFICATION_20261201.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/reports/docs/HEK_N50_V4_20261201_evidence/summary.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/reports/docs/PAPER_V2_2_VERIFICATION_20261201_ROUND{1,2,3}.json",
+   "detail": "3 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/reports/docs/RELEASE_V12_3_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/reports/docs/reproducibility/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:deliverables/reports/docs/reproducibility/verification/round{1,2,3}_results.json",
+   "detail": "3 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:scripts/data_download/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:REPRODUCIBILITY_STATEMENT.md:scripts/data_download/results/dry_run_20261201/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:ETHICS_STATEMENT.md:DATA_AVAILABILITY.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:ETHICS_STATEMENT.md:deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:ETHICS_STATEMENT.md:scripts/data_download/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:DATA_AVAILABILITY.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:HANDOVER_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/figures/v13/Figure{1..4}_*.{pdf,png,svg}",
+   "detail": "12 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/neurips_submission_20261201/BROADER_IMPACT_STATEMENT.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/neurips_submission_20261201/ETHICS_STATEMENT.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/neurips_submission_20261201/NEURIPS_PAPER_CHECKLIST.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/neurips_submission_20261201/REPRODUCIBILITY_STATEMENT.md",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:deliverables/paper/release_index_v12_3.json",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:pointer:SUBMISSION_METADATA.md:scripts/data_download/",
+   "detail": "1 expansion(s) exist",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:13/17",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:10/17",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:9/16",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:12/12",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:8.65",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.0004",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:4.20",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.0032",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:29.78",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:24.67",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:9.79",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.9",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.8992",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.9495–0.9700",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:11/17",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:8/17",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:62.3%",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:1,806",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:−24.06",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.064",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:73.75",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0/33",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0/40",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:13/14",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.149",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:−2.77",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.972",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:5,000",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:200",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:1000",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:7,243/1,552/1,552",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:3/7",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:5/7",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:18.45",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:−1.62",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:12.94",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:−2.41",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.0075",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:0.025",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:3080",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:243 + 245",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:66 + 59",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:106 + 148",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:356 + 69",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:43 + 43",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:99 + 104",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:725 + 475",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:109 + 40",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:514 + 168",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:376 + 271",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:51 + 100",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:46 + 48",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:170 + 167",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:111",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:554",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:751",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:2253",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:312",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:92",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:83",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:540",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:332 passed + 106 subtests",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:32,607",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:595.84",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:13.2",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:90701",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:3.10.22",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:2.7.1+cu128",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:4.49.0",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:2.2.6",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:1.15.3",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:NEURIPS_PAPER_CHECKLIST.md:2.3.3",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:−24.06",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:73.75",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:12/12",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:8.65",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:4.20",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:18.45",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:−1.62",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:12.94",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:−2.41",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.380",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.0008",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.313",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.028",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:11/17",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:8/17",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.149",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:−2.77",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.972",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0/33",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0/40",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.0004",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.0032",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:BROADER_IMPACT_STATEMENT.md:0.025",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:9cfe243c",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:212fb242",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:258ce315",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:80e9900a",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:ca89a2d3",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:49847a7f",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:ff3ad5a0",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:41408bbc",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:36c6859b",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:b5bfa751",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:29b3f5ef",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:0a0c34db",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:751",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:63,499,086",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:2253",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:3080",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:243 + 245",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:66 + 59",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:106 + 148",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:356 + 69",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:43 + 43",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:99 + 104",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:725 + 475",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:109 + 40",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:514 + 168",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:376 + 271",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:51 + 100",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:46 + 48",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:170 + 167",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:57+15",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:111",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:554",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:312",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:92",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:83",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:540",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:332 passed + 106 subtests",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:156",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:120",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:3.10.22",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:2.7.1+cu128",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:4.49.0",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:2.2.6",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:1.15.3",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:2.3.3",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:595.84",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:13.2",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:90701",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:3.9.6",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:2.0.2",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:1.13.1",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:REPRODUCIBILITY_STATEMENT.md:7.0",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0.20",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0.2655",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0.49",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:9.79",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:5.82",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:8.65",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0.0004",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:4.20",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0.0032",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:13/14",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0/33",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:0/40",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:3080",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:ETHICS_STATEMENT.md:3/7",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:071f05d73fe0f2b2c2012fef0b3e1528311b6ed319e7382285b27f41d1fedb3e",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:c128b870df1ca6742514482885a2e320b2a502b504138a489c03f8b72036aa90",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:299af134576f6711abaa6eaf4a5b88e2fe3578e3d44cab25d0cf20b5b4a7a6bf",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:3080",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:751",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:2253",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:540",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:92",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:13/14",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:0.025",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:0.125",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:7.0",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  },
+  {
+   "check": "R1:number:SUBMISSION_METADATA.md:8d9653a",
+   "detail": "in_file=True in_authoritative=True",
+   "pass": true
+  }
+ ],
+ "description": "evidence-pointer existence + curated verbatim number strings vs V2.4 paper",
+ "failures": [],
+ "n_checks": 282,
+ "n_fail": 0,
+ "package": "deliverables/paper/neurips_submission_20261201",
+ "passed": true,
+ "round": 1
+}

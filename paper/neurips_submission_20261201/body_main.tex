@@ -1,0 +1,189 @@
+\begin{abstract}
+Computational proxies rank biological sequence candidates, but a proxy that predicts an assay well on average can select worse candidates than random; a degenerate (near-constant) proxy can fabricate significant selection benefit through tie-breaking artifacts; and a proxy that works in one study can fail in another. We introduce \textbf{Reliability-Gated Selection (RGS)}, a deployable policy deciding, per surface, whether to trust a frozen proxy for best-of-N selection or fall back to a simple additive model. The final rule, \textbf{RGS v3.1}, adds degeneracy awareness: a dev-score degeneracy detector (largest round-1e-9 tie group $\geq 0.5$) marks an arm's rank-based calibration statistics as untrustworthy; if exactly one arm is degenerate the gate trusts the non-degenerate arm, if both are degenerate it declines, otherwise it applies the frozen two-condition gate (tail recall and equal-budget regret must both favor the proxy). Across \textbf{17 frozen surfaces} spanning mRNA translation, translation initiation, protein function, fluorescence, capsid production and tropism, RGS v3.1 delivers significant equal-budget benefit on \textbf{\texttt{13/\allowbreak 17**} surfaces and is both significant and selects the better selector on }\texttt{10/\allowbreak 17**} (the 16-surface v3.1 program met its pre-registered target $\geq 7$ with \texttt{9/\allowbreak 16}). The degeneracy repair turns RAD51D from a gate-induced null into a \textbf{24.67\%} benefit (p = 0.0088), restores GFP trust (\textbf{58.87\%}, p = 0.0004), and converts an RBM20 tie-artifact "significance" into an honest underpowered null. A pre-registered abstention extension, \textbf{RGS v3.2}, adds the missing deployment option --- \emph{do not deploy}: a dev-only exact hypergeometric tail-recall test (Bonferroni per arm, required to pass under both tie calibers) \textbf{or} a variance-explained floor (raw or rank $R^2 \geq 0.05$), all thresholds frozen a priori. Across 16 candidate deployment surfaces it deploys 12 and \textbf{every deployed surface delivers significant benefit (\texttt{12/\allowbreak 12})}; it correctly abstains on the two intrinsic-null surfaces (GSE349290, RBM20 splice) and conservatively abstains on two significant surfaces, forgoing 8.65\% (HEK, p = 0.0004) and 4.20\% (GCK full pool, p = 0.0032) --- costs disclosed, not tuned away. This is a retrospective gate-design ablation, not a blind test. Three external benefit surfaces are established with ESM2 pretrained embeddings: GBA1 \textbf{29.78\%} (p = 0.0004), RAD51D \textbf{24.67\%}, and GCK missense-only \textbf{9.79\%} (p = 0.0004); all are non-blind and disclosed as such. On a quasi-prospective first evaluation (eTIS, GSE324577, translation-initiation efficiency), the frozen MRL proxy transfers negatively ($-$24.06\%, Spearman $-$0.171; its 50-nt upstream window is structurally blind to the downstream 17 nt that dominate the endpoint); RGS v3.1 and CTC v2 both correctly refuse it, and the train-only 4-mer ridge fallback delivers \textbf{73.75\%} (p = 0.0004). A pre-registered ESM2 scale ablation (35M vs 8M) preserves significance on \texttt{3/\allowbreak 3} surfaces and improves benefit on \texttt{2/\allowbreak 3} (GBA1 \textbf{31.50\%}, RAD51D \textbf{32.72\%}); the GCK decline (9.79\% $\to$ 5.82\%, still significant) falsifies strict scale monotonicity and is disclosed; per-position scale gains are predicted by evolutionary coverage (GBA1 $\rho$ = 0.380, p = 0.0008; RAD51D $\rho$ = 0.313, p = 0.028). The conformal variant \textbf{CTC-Gate v2} calibrates each arm at $\alpha/2$ (Bonferroni) with a finite-sample quantile, a cap-to-infinity fix, and fractional ranks $V=\mathrm{rank}/n$ (v2.1), certifying the selected arm's marginal top-t elite coverage at \textbf{0.9} without the equal-pool-size idealization; it mechanically selects the better arm on \textbf{\texttt{10/\allowbreak 12**} shared surfaces and trusts the non-degenerate ESM arm on }\texttt{6/\allowbreak 6**} ESM certificate surfaces. A pre-registered "absolute immunity to degenerate arms" prediction was \textbf{falsified} and is disclosed: immunity is near-absolute only when the primary has real tail signal. A pre-registered RCPS-style risk-control variant of the certificate gate is markedly more conservative (trusts \textbf{\texttt{9/\allowbreak 18**} surfaces versus CTC's \texttt{15/\allowbreak 18}; infeasible on seven small-dev surfaces) and flips the Ogden decision through an order-statistic crossing --- the two certificates are complements: CTC the default, RCPS the risk-averse deployment option. A powered evaluation of the Ogden insertion-variant pool shows a length-agnostic k-mer ridge scores insertions the fixed-window CNN structurally cannot, delivering }11.92\%** (p = 0.0044); the gate selects the padded one-hot arm (14.83\%), and the paired contrast is not significant. Methodological contributions: tie-robust evaluation, a calibration-hygiene ablation (\texttt{3/\allowbreak 7} to \texttt{5/\allowbreak 7}), degeneracy-aware gating, and a corrected opportunity-loss theorem with explicit quantifiers.
+
+\textbf{Keywords:} sequence design; proxy reliability; best-of-N; functional regret; gated selection; degeneracy; conformal prediction; pre-registration; quasi-prospective evaluation; mRNA; translation initiation; protein; AAV
+\end{abstract}
+
+\section*{1. Introduction}
+
+A predictive model for biological sequence design is trained to minimize average error but deployed to choose one or a few candidates. We ground this mismatch in three concrete, empirically demonstrated failure modes.
+
+\textbf{Failure 1: average accuracy is not selection value.} On the Cao endogenous translation-efficiency study, the frozen mRNA proxy retains a non-trivial global correlation (Spearman 0.248 on PC3) yet its equal-budget best-of-16 benefit is 0.38\% (p = 0.090), two orders of magnitude below the same proxy family's 22.76\% on its training-family T-cell surface. No architecture we tested --- k-mer MLP, additive ridge, transformer, evidential transformer --- crosses a 10\% material-benefit threshold there. Average fit metrics would say deploy; equal-budget regret says do not.
+
+\textbf{Failure 2: degenerate proxies fabricate significance.} Under position-cluster splits, a one-hot ridge has no training support at held-out positions and collapses to a near-constant predictor whose best-of-N "selection" is decided by the tie-breaking key. On GBA1, lexicographic variant-id tie-breaking produced an apparent 18.45\% benefit (p = 0.012) that collapses to $-$1.62\% under a 1e-10 score perturbation. On RBM20 the artifact survives naive reproducibility fixes: with round-9 scores and deterministic id tie-breaking the degenerate arm is \emph{reproducibly} significant (12.94\%, p = 0.04999, bit-identical across three independent implementations) yet collapses to $-$2.41\% under a 1e-12 perturbation. Reproducible is not valid. The same mechanism corrupts \emph{calibration}: the degenerate arm's dev tail recall (RAD51D: 0.172 vs the ESM arm's genuine 0.151) and even its dev regret (RBM20: 3.309 vs 3.494) are id-order artifacts that can mislead any holdout comparison gate.
+
+\textbf{Failure 3: cross-study failure.} On a newly public independent same-endpoint surface (GSE349290, polysome-derived ribosome load), the frozen proxy's tail recall collapses and no selector achieves significant benefit; the correct decision is to decline trust. On eTIS (GSE324577, a FACS-seq translation-initiation assay), the failure is sharper: the frozen MRL proxy transfers \emph{negatively} (point estimate $-$24.06\%, test Spearman $-$0.171), with a mechanism auditable before any test computation --- its 50-nt upstream window cannot see the downstream 17 nt and distal spacer-length classes that dominate the endpoint. The gate refuses the proxy and a train-only full-sequence fallback recovers a 73.75\% benefit: refusal plus fallback is itself deployable value. On other new surfaces (GBA1, RAD51D, GCK missense) a pretrained protein language model genuinely helps. A deployable policy must distinguish these cases before seeing test outcomes.
+
+\textbf{The deployment decision must include "do not deploy."} The v3.1 rule compares arms but never asks whether \emph{any} arm carries signal: on GSE349290 both arms' dev tail recall (0.073) sits below chance (0.100), and on RBM20 splice the ESM arm's dev recall (0.083) is below chance (0.104) with negative dev $R^2$ --- yet a comparison still selects an arm to deploy. RGS v3.2 (Section 2.3b) adds a pre-registered, dev-only abstention gate; all seven of its predictions were confirmed, including the two pre-registered conservative costs, and its two sensitivity failures (a legacy Cao proxy with real dev signal but a null test; an RBM20 re-split with genuine dev signal that does not transfer across position compositions) are disclosed as structural boundaries of dev-only gating (Section 3.1b).
+
+\textbf{Contributions.} (1) RGS v3.1, a pre-registered degeneracy-aware policy: 17 surfaces, 13 significant benefits, 10 significant-and-correct selections (Section 3.1). (2) Ablations isolating the active ingredients --- calibration hygiene (leakage drops better-arm selection from \texttt{5/\allowbreak 7} to \texttt{3/\allowbreak 7}) and degeneracy robustness (four mechanism cases) --- plus a coverage decomposition (Section 3.2) and a learned-gate LOO ablation (Section 3.3e). (3) CTC-Gate v2 with a corrected distribution-free certificate: per-arm $\alpha/2$ calibration, finite-sample quantile, cap-to-infinity, fractional ranks (v2.1), explicit marginal quantifiers; \texttt{10/\allowbreak 12} mechanical better-arm selection, \texttt{6/\allowbreak 6} structurally correct ESM trust, falsified immunity prediction disclosed (Section 3.3). (4) A tie-robust evaluation protocol and external evidence: three ESM2 benefit surfaces, five boundaries including the quasi-prospective eTIS first evaluation, and a pre-registered model-scale ablation whose gains are predicted by evolutionary coverage (Sections 2.6, 3.5--3.5c). (5) Two pre-registered variant ablations: an RCPS-style risk-control certificate gate quantifying the price of finite-sample risk semantics (Section 3.3d), and a powered length-agnostic evaluation of the Ogden insertion pool repairing a length-dependence failure (Section 3.5d). (6) A pre-registered abstention gate (RGS v3.2) making "every deployed surface delivers significant benefit" a provable claim: \texttt{12/\allowbreak 12} deployed surfaces significant, two correct abstentions on intrinsic nulls, two disclosed conservative costs, and two disclosed sensitivity failures bounding dev-only gating (Sections 2.3b, 3.1, 3.1b).
+
+\subsection*{1.1 Related work}
+
+\textbf{Offline model-based optimization.} Design-Bench \citep{trabucco2022designbench} and COM-style conservative objectives \citep{trabucco2021com} evaluate or train surrogates for offline selection, but Design-Bench scores candidates with a learned oracle (its UTR task uses the Sample data \citep{sample2019} we train on), and COM's conservatism targets overestimation on \emph{generated} candidates, not fixed-pool selection value; generative MBO methods (GABO, T3PO, mRNAutilus)\citep{yao2024gabo,t3po,patel2026mrnautilus} emit pool-external sequences that fixed-pool measured regret cannot score (\texttt{0/\allowbreak 33} Ogden; \texttt{0/\allowbreak 40} COM T-cell; Section 5). Our COM-style and one-hot-ridge comparisons under the identical fixed-pool protocol show conservatism buys no selection value there (Section 3.6).
+
+\textbf{Uncertainty-aware selection and conformal prediction.} Deep ensembles and evidential regression \citep{amini2020} quantify predictive uncertainty; split conformal prediction \citep{vovk2005,papadopoulos2002,lei2018,angelopoulos2022gentle} gives distribution-free coverage. CTC-Gate uses a nonconformity score of our own design --- the fractional score rank (\texttt{rank/\allowbreak n}) of a true-elite member --- and corrects the \emph{post-selection} semantics of a two-arm gate. Relative to RCPS \citep{bates2023rcps} and CRC \citep{angelopoulos2022crc}, which calibrate a monotone risk directly, our certificate is coverage-first and exposes an elite-spread term; relative to Learn-then-Test \citep{angelopoulos2021ltt}, our Bonferroni gate is the simplest two-hypothesis instance, and we exhibit an exact counterexample showing why uncorrected selection invalidates per-arm guarantees (CTC Theorem Appendix, Section 11). We implement the RCPS comparison as a frozen 18-surface variant ablation (Section 3.3d).
+
+\textbf{Proxy evaluation in biological design.} Prior work documents the accuracy--selection mismatch and recommends functional regret under equal-budget controls. RGS operationalizes that recommendation as a deployable, pre-registered gate with a released harness, adding degeneracy robustness and tie-robust significance auditing.
+
+\section*{2. Method}
+
+\subsection*{2.1 Setup and estimand}
+
+A deployment surface provides a fixed candidate pool with measured endpoint $Y$, a frozen proxy $\pi$, and a simple additive fallback $\pi_f$ trained on a training split. A budget $B$ is fixed (16 throughout). BoN-$B$ selects the argmax proxy score among the first $B$ rows of a random permutation; RandomN selects row 0 of the same permutation. Regret is $R = \max_x Y(x) - Y(x_{sel})$; the paired BoN$-$RandomN contrast isolates ranking value from candidate opportunity. We use 200 algorithm seeds, 5,000 cluster bootstrap replicates at the surface's biological cluster unit (pool / gene / position / tile), percentile 95\% CIs and two-sided sign p-values. Significant benefit requires the CI upper bound below zero and p $<$ 0.05; a \emph{material} benefit additionally requires $\geq 10\%$ relative regret reduction.
+
+\subsection*{2.2 RGS v1: the two-condition gate}
+
+Split the surface by its biological cluster unit into \texttt{train/\allowbreak dev/\allowbreak test} = \texttt{50/\allowbreak 25/\allowbreak 25} with a deterministic hash ordering (the eTIS surface uses a pre-registered \texttt{60/\allowbreak 20/\allowbreak 20} cluster split; Section 3.5c); train the fallback on train only (regularization selected on a train-internal sub-split). On dev, compute each arm's top-decile tail recall $r$ and mean BoN-$B$ regret $R$. Trust the proxy iff $r_{\pi} > r_f$ \textbf{and} $R_{\pi} < R_f$; otherwise fall back. Dev is unseen by both selectors; the gate decision is recorded before any test computation.
+
+\subsection*{2.3 RGS v3.1: degeneracy-aware gating}
+
+Two independent failure surfaces showed that \emph{both} rank-based dev statistics of a degenerate arm are tie-breaking artifacts: RAD51D (dev recall artifact 0.1720 $>$ genuine ESM 0.1505, causing a false reject) and RBM20 splice (dev recall artifact 0.2083 $>$ 0.0833 \textbf{and} dev regret artifact 3.3087 $<$ 3.4943, defeating a regret-only repair candidate). A constant score carries no ranking information, so comparing it against a genuine arm is meaningless in either direction. The v3.1 rule:
+
+\begin{enumerate}
+\item \textbf{Detect} (dev only): round scores to 1e-9; an arm is \emph{degenerate} if its largest tie group covers $\geq 0.5$ of dev rows.
+\item \textbf{Exactly one arm degenerate}: trust the non-degenerate arm (its scores carry ranking information; the degenerate arm is uncalibratable).
+\item \textbf{Both degenerate}: decline (conservative default; untriggered on all 17 surfaces).
+\item \textbf{Neither degenerate}: apply the frozen v1 two-condition gate unchanged.
+\end{enumerate}
+
+An intermediate version v3.0 (replace only the degenerate arm's recall by its tie-neutral analytic expectation, keep the regret condition) is retained as a control: it repairs RAD51D but fails on RBM20-type regret artifacts and produces a conservative regression on GFP, where dev under-represents the test distribution (Section 3.2). The v3.1 revision was driven by evidence from an \emph{independent new surface} (RBM20), pre-registered with its mechanical consequences for already-run surfaces declared as predictions before any v3.1 test derivation; no threshold or rule changed after seeing v3.1 test results. The 0.5 threshold was fixed a priori; decisions are identical at 0.25 and 0.75 (non-degenerate arms $\leq 0.0498$, degenerate arms $\geq 0.767$).
+
+\subsection*{2.3b RGS v3.2: pre-registered abstention}
+
+A real deployment decision includes \emph{do not deploy}. The v3.1 rule (and both certificate gates) compares arms without asking whether any arm carries deployable signal; on an intrinsic-null surface a comparison still selects a null arm. RGS v3.2 (protocol SHA-256 \texttt{258ce315.\allowbreak .\allowbreak .\allowbreak }, frozen before computation; a retrospective gate-design ablation, \textbf{not} a blind test, with zero new test evaluation) adds a surface-level, dev-only signal gate ahead of the frozen selector:
+
+\begin{enumerate}
+\item \textbf{Degeneracy first}: arms flagged degenerate by the v3.1 round-1e-9 audit are excluded before any signal test (their recall is an id-order artifact).
+\item \textbf{Recall channel}: each remaining arm's top-$k$ dev tail recall ($k = \max(3, \lceil 0.1 n_{dev} \rceil)$) is tested against the chance level $k/n_{dev}$ by an exact hypergeometric upper-tail test (hits $\sim$ Hypergeom($N = n_{dev}, K = k, n = k$)), at family $\delta = 0.05$ Bonferroni-split over the tested arms ($\alpha_{arm} = 0.025$ two-arm, $0.01$ for the five-arm HEK family, $0.05$ single-tested). The signal must pass under \textbf{both} tie calibers (the canonical raw stable argsort and the round-9 + id guard): a recall signal that flips with the tie caliber is not tie-robust and does not count.
+\item \textbf{Fit floor}: raw dev $R^2 \geq 0.05$ \textbf{or} rank $R^2$ (Spearman $\rho^2$) $\geq 0.05$. The 0.05 floor is taken from the GSE349290 v2 diagnostic band frozen \emph{before} this task; the rank channel admits the rank semantics of BoN deployment (T-cell r1 has raw $R^2 = -0.084$ yet genuine recall 0.308). One floor for both channels, no per-surface thresholds.
+\item \textbf{Feasibility cap}: an arm is tested only if $C(n_{dev}, k) \geq 1/\alpha_{arm}$ (even perfect recall must be able to reach significance); non-binding on all evaluated surfaces. Arms trained on dev itself (GSE349290 v2) use only their frozen inner-validation $R^2 \geq 0.05$; their recall channel is unavailable and conservatively treated as no signal.
+\end{enumerate}
+
+\textbf{No arm carries signal $\to$ abstain} --- a correct deployment decision, not a negative headline; otherwise the frozen v3.1 selector chooses the arm unchanged (HEK v4 keeps its frozen regret argmin). Abstention is surface-level: the selected arm may itself carry no individual signal while another arm carries the surface's (HEK v4). Element-level exchangeability under cluster dependence is a modeling approximation shared with \texttt{CTC/\allowbreak RCPS.} No threshold was changed after seeing any test result.
+
+\subsection*{2.4 CTC-Gate v2: a corrected conformal gate}
+
+On dev with $n$ rows, let the true elite $T$ be the top-$k$ rows by measured label, $k = \max(3, \lceil 0.1n \rceil)$, $m = \min(k, n)$. Each elite member's nonconformity score is its \textbf{fractional rank} $V = \mathrm{rank}/n$ under the arm's scores (1 = best; stable ordering makes ranks distinct even under tied scores), dev ranks divided by $n_{dev}$ and deployment ranks by $n_{test}$ (CTC v2.1). Per arm, calibrate at level $\alpha/2$ with $\alpha = 0.1$: $q = \lceil (m+1)(1-\alpha/2) \rceil$; if $q \leq m$, the certificate is $V_{(q)}$ (the $q$-th smallest); if $q > m$, set $V = +\infty$ (vacuous but valid; the arm is untrusted). Trust the primary iff $V_p \leq V_f$ (finite beats infinite; both infinite declines), equivalent to raw-rank $t_p \leq t_f$ (common monotone transform); deploy the top $\lceil V_{sel} \cdot n_{test} \rceil$ rows. Two corrections over v1 were proved necessary before rerunning: (i) per-arm level-$\alpha$ calibration does \textbf{not} certify the selected arm --- an exact two-arm counterexample gives selected-arm coverage 0.8992 $<$ 0.9 --- so each arm is calibrated at $\alpha/2$ (union bound, valid for \emph{any} dev-measurable selection rule); (ii) the v1 implementation capped $q$ at $m$, silently returning an invalid finite certificate when $\alpha < 1/(m+1)$; the cap now returns $+\infty$. The v2.1 semantic correction (frozen read-only rerun, protocol SHA-256 \texttt{80e9900a.\allowbreak .\allowbreak .\allowbreak }) removes the equal-pool-size idealization (C0); all 19 decisions are unchanged (Section 3.3). Proofs, edge cases and three-pass verification are in the CTC Theorem Appendix; its Section 11 discussion of \texttt{RCPS/\allowbreak CRC} is extended by a risk-control theory paragraph prepared with the frozen RCPS variant ablation (Section 3.3d; RCPS variant report, 2026-12-01 --- now appendix Section 11b).
+
+\subsection*{2.5 The certificate theorem (corrected statement)}
+
+\textbf{Theorem 1 (CTC opportunity-loss certificate).} Let $\alpha \in (0,1)$, let $m$ be the number of dev elite members, and assume (i) the selector is frozen before \texttt{dev/\allowbreak test}, (ii) the dev elite fractional score-ranks $V = \mathrm{rank}/n$ and a deployment elite fractional score-rank are exchangeable (condition (E); raw ranks also need equal pool sizes --- C0, removed by fractional ranks, appendix Section 12b), and (iii) $q = \lceil (m+1)(1-\alpha) \rceil \leq m$. Let $V_{(q)}$ be the $q$-th smallest dev elite fractional rank; the deployed prefix is $t = \lceil V_{(q)} \cdot n_{test} \rceil$. Then a uniformly drawn deployment elite member lies in the selector's top-$t$ set with probability $\geq 1-\alpha$ (marginal over the \texttt{dev/\allowbreak test} draw), so the top-$t$ set intersects the true elite with probability $\geq 1-\alpha$. Consequently the elite-miss opportunity loss $L_{opp} = \Delta \cdot 1\\{\mathrm{miss}\\}$, with $\Delta = \max Y - \min Y$ bounded by $\Delta_{max}$, satisfies $P(L_{opp}=0) \geq 1-\alpha$ and $E[L_{opp}] \leq \alpha \Delta_{max}$; for the prefix-best opportunity component the bound is $E[L_{pre}] \leq E[\Delta_k] + \alpha \Delta_{max}$, where $\Delta_k$ is the elite label spread. For a gate choosing between two arms by dev certificates, calibrating each arm at $\alpha/2$ guarantees the selected arm's certificate at level $\alpha$ (union bound, any dev-measurable selection rule); with per-arm level $\alpha$ the valid claim is only $1-2\alpha$.
+
+The three quantifier disciplines accompanying every use of this theorem (non-empty intersection, top-$t$ prefix and marginal quantifiers, exchangeability as a modeling assumption) are stated in full in Appendix A, Section 2.5.
+
+The tie-robust evaluation protocol (Section 2.6) and the pre-registration discipline (Section 2.7) are stated in full in Appendix A.
+
+\section*{3. Results}
+
+\subsection*{3.1 Multi-surface main table: 17 surfaces}
+
+Table 1 reports the frozen v3.1 run: surfaces 1--7 from the v1 program, 8--12 from the v2 extension, 13--16 ESM2 surfaces, and the quasi-prospective eTIS first evaluation (Section 3.5c). The HEK N50 surface derives from Castillo-Hair GSE232927 \citep{castillohair2024}, correcting a v1-era misattribution to Sample \citep{sample2019}.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+\textbf{Surface} & \textbf{Gate} & \textbf{Rel. \%} & \textbf{95\% CI ($\Delta$)} & \textbf{p} & \textbf{Better} & \textbf{Sig.} & \textbf{Deg.} \\
+\midrule
+T-cell MRL r1 & trust & 22.76 & [$-$1.528, $-$0.841] & 0.0004 & Y & Y & -- \\
+T-cell MRL r2 & trust & 6.82 & [$-$1.194, $-$0.051] & 0.0432 & Y & Y & -- \\
+HepG2 defined-end & trust & 20.53 & [$-$1.733, $-$0.404] & 0.0080 & Y & Y & -- \\
+Ogden AAV2 tropism & trust & 47.43 & [$-$5.484, $-$4.166] & 0.0004 & Y & Y & -- \\
+HEK293T N50 (v1) & reject & 2.60 & [$-$1.703, 0.469] & 0.4299 & Y & N & -- \\
+Cao PC3 TE & trust & 0.32 & [$-$0.764, 0.109] & 0.1220 & N & N & -- \\
+GSE349290 polysome & reject & $-$0.49 & [$-$0.156, 0.243] & 0.6787 & N & N & -- \\
+GCK Y2H full pool & reject & 4.20 & [$-$0.236, $-$0.048] & 0.0032 & N & Y & P \\
+GB1 binding & reject & 3.42 & [$-$0.955, $-$0.191] & 0.0036 & N & Y & -- \\
+GFP fluorescence & trust & 58.87 & [$-$1.422, $-$1.093] & 0.0004 & Y & Y & F \\
+AAV9 production & trust & 0.81 & [$-$6.075, $-$3.180] & 0.0004 & Y & Y & -- \\
+Cao PC3 EDL upgrade & trust & 2.20 & [$-$2.673, $-$0.081] & 0.0208 & N & Y & -- \\
+GBA1 ESM2 & trust & 29.78 & [$-$0.246, $-$0.121] & 0.0004 & Y & Y & F \\
+RAD51D ESM2 & trust & 24.67 & [$-$0.249, $-$0.038] & 0.0088 & Y & Y & F \\
+GCK missense ESM2 & trust & 9.79 & [$-$0.331, $-$0.128] & 0.0004 & Y & Y & F \\
+RBM20 splice ESM2 & trust & 8.36 & [$-$1.049, 0.127] & 0.1708 & N & N & F \\
+eTIS TIE (GSE324577) & reject & 73.75 & [$-$413.170, $-$223.347] & 0.0004 & Y & Y & -- \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Rel. \% is the gated arm's relative regret reduction vs RandomN; \texttt{CI/\allowbreak p} are the paired cluster-bootstrap contrast; Better = mechanically selected the lower-test-regret arm; Sig. = significant benefit; Deg. = degenerate arm (P primary / F fallback). Counts: \textbf{\texttt{13/\allowbreak 17} significant}, \textbf{\texttt{11/\allowbreak 17} mechanically better}, \textbf{\texttt{10/\allowbreak 17} significant-and-better} (the 16-surface v3.1 program met its pre-registered target $\geq 7$ with \texttt{9/\allowbreak 16}), 7 material ($\geq 10\%$). All ten doubly non-degenerate v3.1 surfaces keep their frozen \texttt{v1/\allowbreak v2} decisions bit-identically (test numbers unchanged); the six one-degenerate-arm surfaces all trust the non-degenerate arm; eTIS is a doubly non-degenerate surface whose frozen two-condition gate refuses the negatively transferring proxy (Section 3.5c). The Ogden insertion-variant pool (Section 3.5d) is a representation-variant evaluation, not a frozen-proxy deployment surface: it is deliberately excluded from this 17-surface main table and from all headline counts.
+
+Reading the table honestly requires five qualifications. (i) RBM20's "Better = N" compares against an id-artifact: the one-hot arm's apparent test advantage is itself degenerate (Section 3.2); the surface is an underpowered null (16 test position clusters) and contributes to no benefit count. (ii) The GCK full-pool row is the pre-registered conservative cost of the rule (P7): the primary's dev scores are two-layered (largest tie group 0.950) and uncalibratable, so the gate falls back to a significant-but-worse arm (4.20\% vs the primary's 6.21\%); the biologically meaningful GCK benefit claim is carried by the missense-only ESM2 surface (9.79\%), and the full-pool mechanism is \texttt{reference/\allowbreak synonymous} detection, not missense ranking (Section 3.5). (iii) AAV9's 0.81\% and the Cao upgrade's 2.20\% are significant but far below the material threshold --- opportunity-dominated (AAV9) and intrinsically tail-limited (Cao); neither is claimed as material benefit. (iv) GB1 and the Cao upgrade remain wrong-arm selections caused by dev representativeness (5 dev positions; marginal dev regret signal), which the degeneracy repair does not address. (v) The eTIS benefit is ceiling separation, not within-ceiling ranking: 62.3\% of eligible rows pile up at the FACS-gate ceiling, 1,806 short-upstream rows are excluded by the CNN input constraint, and the surface is within the same translation-initiation endpoint family as the proxy's training data (Section 3.5c).
+
+\textbf{\texttt{Deployment/\allowbreak abstention} partition (RGS v3.2).} Applying the pre-registered abstention gate to the 16 candidate deployment surfaces (the 17-surface table with the HEK v1 row replaced by the frozen v4 precision-amended surface, and Cao deployment carried by the EDL upgrade arm; the legacy full-pool Cao proxy is a reference row, Section 3.1b) yields \textbf{12 deployments, all 12 significant (\texttt{12/\allowbreak 12}), and 4 abstentions} --- two correct (intrinsic nulls) and two conservative costs (significant surfaces forgone, disclosed). Test numbers are read-only from the frozen runs; parenthesized values on abstained rows are the frozen published numbers used only to quantify the cost, not deployment claims.
+
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Surface} & \textbf{v3.2} & \textbf{Sel. arm} & \textbf{Rel. \%} & \textbf{p} & \textbf{Sig.} & \textbf{Signal} \\
+\midrule
+T-cell MRL r1 & deploy & primary & 22.76 & 0.0004 & Y & recall \\
+T-cell MRL r2 & deploy & primary & 6.82 & 0.0432 & Y & recall \\
+HepG2 defined-end & deploy & primary & 20.53 & 0.0080 & Y & recall \\
+Ogden AAV2 tropism & deploy & primary & 47.43 & 0.0004 & Y & recall \\
+HEK293T N50 (v4) & abstain & cnn & (8.65) & (0.0004) & (Y) & none* \\
+GSE349290 polysome & abstain & fallback & ($-$0.49) & (0.6787) & (N) & none \\
+GCK Y2H full pool & abstain & fallback & (4.20) & (0.0032) & (Y) & none* \\
+GB1 binding & deploy & fallback & 3.42 & 0.0036 & Y & recall \\
+GFP fluorescence & deploy & primary & 58.87 & 0.0004 & Y & R$^2$ \\
+AAV9 production & deploy & primary & 0.81 & 0.0004 & Y & recall \\
+Cao PC3 EDL upgrade & deploy & primary & 2.20 & 0.0208 & Y & recall \\
+GBA1 ESM2 & deploy & primary & 29.78 & 0.0004 & Y & recall \\
+RAD51D ESM2 & deploy & primary & 24.67 & 0.0088 & Y & $\rho$$^2$ \\
+GCK missense ESM2 & deploy & primary & 9.79 & 0.0004 & Y & recall \\
+RBM20 splice ESM2 & abstain & primary & (8.36) & (0.1708) & (N) & none \\
+eTIS TIE (GSE324577) & deploy & ridge & 73.75 & 0.0004 & Y & R$^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\footnotesize Signal = the channel carrying the surface's dev signal (recall = dual-caliber hypergeometric; R$^2$ / $\rho$$^2$ = fit floor); none* = conservative cost (a significant frozen surface abstained); Sel. arm = the frozen selector's arm (what \texttt{v3.1/\allowbreak v4} would deploy). The v3.1 17-surface diagnostic table above is unchanged: the partition is a gate-design ablation over the same frozen evaluations, not a new test evaluation.}
+
+Figure 1 (Appendix A) visualizes the gate, the per-surface forest and the deployment/abstention partition.
+
+Abstention costs and sensitivity failures (S1--S4): Appendix A, Section 3.1b; all seven pre-registered predictions P1--P7 were confirmed.
+
+Ablations isolating the active ingredients (signal, calibration hygiene, four degeneracy cases, coverage decomposition): Appendix A, Section 3.2.
+
+\subsection*{3.3 CTC-Gate v2: certificates, structural advantage, and a falsified prediction}
+
+Table 2 (Appendix A) reports the v2 certificates on all 19 evaluated surface rows (the 7 v1 surfaces, the 5 v2 surfaces, 6 ESM-family rows, and the eTIS quasi-prospective surface; GCK missense appears under two pre-registered split calibers \texttt{A/\allowbreak B}, RBM20 under two endpoints). Effects are unchanged from the frozen runs (scores read-only); what changed from v1 is the certificate level and hence some decisions.
+
+On the 12 surfaces shared with the RGS v1/v2 program, CTC v2 mechanically selects the better arm on \textbf{10/12}; including the quasi-prospective eTIS surface, \textbf{11/13}. On the six ESM-family rows, CTC v2 trusts the non-degenerate ESM arm on \textbf{6/6}. The correction has a real cost: versus the uncorrected v1 (honest certificate only 0.8), v2's Cao decision flips to the wrong arm, certificates weaken (Ogden 0.250$\to$0.552), and gate margins narrow (T-cell r1: $\Delta t = 1$; Ogden: $\Delta t = 3$). The pre-registered strong degenerate-arm-immunity prediction P5 was \textbf{falsified} on weak-signal primaries (RAD51D P = 0.20; RBM20 splice P = 0.2655; localization P = 0.49) and is disclosed; immunity is near-absolute only where the primary has real tail signal (P $\leq$ 0.0005). Full counts and the quantified boundary: Appendix A, Section 3.3.
+
+\textbf{Fractional-rank semantics (v2.1).} A frozen read-only rerun recomputes all 19 rows with $V = \mathrm{rank}/n$: \textbf{19/19 decisions agree} with frozen v2 (15/19 trust), raw-rank anchors bit-identical, so Table 2 stands unchanged. The selected-arm 0.9 certificate now holds without the equal-pool-size idealization (C0); independent-stream null MC gives fractional-rank coverage \textbf{0.9495--0.9700} on all 19 surfaces, while raw-rank coverage collapses to 0.237/0.0795/0.167/0.768 on the four C0-violating surfaces (GB1/GFP/AAV9/RBM20-splice), retained as a negative control (Appendix A, Section 3.3).
+
+The RCPS-style risk-control variant (Appendix A, Section 3.3d) is more conservative and flips the Ogden decision through an order-statistic crossing; the two certificates are complements, not substitutes.
+
+The learned-gate LOO ablation (Appendix A, Section 3.3e) does not outperform the certificate gate; rule simplicity plus degeneracy auditing plus certificate semantics remains the more reliable design.
+
+Gate-policy baselines (Appendix A, Section 3.4): RGS equals the oracle on 5/7 v1 surfaces and beats always-fallback on 4/7.
+
+\subsection*{3.5 External evidence: three benefit surfaces, four boundaries}
+
+Three external benefit surfaces are established with ESM2 t6\_8M frozen embeddings + ridge head (all non-blind, disclosed). \textbf{GBA1} (GSE346421 / MaveDB, 9,886 variants / 536 positions) delivers \textbf{29.78\%} (CI [$-$0.246, $-$0.121], p = 0.0004), bit-identical under 1e-12/1e-10 perturbation. \textbf{RAD51D} (GSE312720, 6,205 variants / 328 positions) delivers \textbf{24.67\%} (p = 0.0088) after the v3.1 degeneracy repair. \textbf{GCK missense-only} (GSE304851, 7,251 missense variants / 445 positions) delivers \textbf{9.79\%} (p = 0.0004) on caliber A, confirmed at 8.43\% (p = 0.0012) on caliber B. The full-pool GCK v1 headline (6.30\%, tie-robust 4.0--5.5\%) is reference/synonymous detection, not missense tail discrimination; the missense-only surface carries the GCK benefit claim. Full surface details: Appendix A, Section 3.5.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/Figure3_external.pdf}
+\caption{\textbf{Figure 3 | External evidence.} (a) three ESM2 benefit surfaces (GBA1 29.78\%, RAD51D 24.67\%, GCK missense 9.79\%) with perturbation-invariance certificates and the 35M-vs-8M scale-ablation overlay (31.50\% / 32.72\% / 5.82\%); (b) boundaries: GSE349290 correct refusal, RBM20 underpowered null and endpoint decoupling, HEK v3 seed-noise ceiling, Cao architecture ladder; (c) study-level association $\rho$ = 0.927; (d) eTIS quasi-prospective first evaluation: negative transfer ($-24.06\%$), correct refusal by both gates, fallback benefit 73.75\%. Source: \texttt{deliverables/figures/v13/Figure3\_external.pdf} (v13.1 update, same-name delivery).}
+\label{fig:external}
+\end{figure}
+
+The four boundary surfaces (GSE349290; the RBM20 three-evaluation intrinsic boundary; HEK v4; Cao cross-endpoint) are reported in full in Appendix A, Section 3.5.
+
+The pre-registered ESM2 scale ablation (35M vs 8M; Appendix A, Section 3.5b) preserves significance on 3/3 surfaces and improves benefit on 2/3 (GBA1 31.50\%, RAD51D 32.72\%); the GCK decline (9.79\% $\to$ 5.82\%, still significant) falsifies strict scale monotonicity and is disclosed.
+
+On the quasi-prospective eTIS first evaluation (Appendix A, Section 3.5c) the frozen MRL proxy transfers negatively ($-24.06\%$, Spearman $-0.171$); both gates correctly refuse it and the train-only 4-mer ridge fallback delivers 73.75\% (p = 0.0004).
+
+The powered Ogden insertion-variant evaluation (Appendix A, Section 3.5d) shows the length-agnostic k-mer ridge delivers 11.92\% (p = 0.0044); the gate selects the padded one-hot arm (14.83\%) and the paired contrast is not significant.
+
+COM-style and one-hot-ridge baselines buy no fixed-pool selection value; the tail-recall association is robust but superiority over global correlation is not established (Appendix A, Section 3.6).
+
+\section*{5. Limitations}
+
+Sixteen of the 17 surfaces are retrospective and no surface is a prospective blind test; eTIS is quasi-prospective but not blind. The complete limitations statement --- surface status, abstention-gate boundaries, exchangeability approximations, endpoint semantics and the MBO incomparability audit --- is given verbatim in Appendix A, Section 5.
+
+\section*{6. Reproducibility}
+
+Every analysis freezes a SHA-256-hashed protocol before computation, and independent rounds re-derived the estimands with separate implementations (details and all check counts in Appendix A, Section 6). Environment pins, six-surface download/audit scripts and the data-availability statement ship with the repository; the data-availability statement is also included in the supplementary material.

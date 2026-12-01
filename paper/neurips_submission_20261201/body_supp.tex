@@ -1,0 +1,503 @@
+--- Rigorous Proofs, Corrected Statements, and Independent Verification
+
+\textbf{Analysis ID:} \texttt{ctc\_\allowbreak theorem\_\allowbreak appendix\_\allowbreak v1} $\cdot$ \textbf{Date:} 2026-11-30 $\cdot$ \textbf{Status:} complete, verified (3 independent passes)
+
+\textbf{Update 2026-12-01:} Section 11b added (RCPS-style risk-control variant, frozen 18-surface ablation); Section 11 pointer, section index,  and artifact index updated accordingly. Original §§1--13 proofs, counterexamples and verification record unchanged.
+
+\textbf{Update 2026-12-01 (second):} Section 12b added (exchangeability and cluster-split conditions C0--C3, frozen 17-surface audit, sizes-only null-model MC and fractional-rank remedy, integrated from \texttt{EXCHANGEABILITY\_\allowbreak NOTE\_\allowbreak 20261201.\allowbreak md}); header, , section index and artifact index updated accordingly. Original §§1--13 and §11b proof text unchanged (byte guard verified).
+
+\textbf{Companion to:} \texttt{deliverables/\allowbreak paper/\allowbreak PAPER1\_\allowbreak RGS\_\allowbreak METHODS\_\allowbreak V1\_\allowbreak 20261130.\allowbreak md} §3.3b (CTC-Gate); since 2026-12-01 also \texttt{deliverables/\allowbreak paper/\allowbreak PAPER1\_\allowbreak RGS\_\allowbreak METHODS\_\allowbreak V2\_\allowbreak 2\_\allowbreak 20261201.\allowbreak md} §2.4--2.5, §3.3d
+
+\textbf{Frozen inputs:} \texttt{checks/\allowbreak v11\_\allowbreak methods/\allowbreak run\_\allowbreak ctc\_\allowbreak gate.\allowbreak py} (SHA-256 \texttt{c6b9ec79\allowbreak 8a0a35cb\allowbreak 0920944e\allowbreak 96cc19a1\allowbreak 1f86d432\allowbreak 71c7e88a\allowbreak c75e6c1c\allowbreak 0289d174}), \texttt{ctc\_\allowbreak summary.\allowbreak json} (SHA-256 \texttt{e0c5dcde\allowbreak dbddd221\allowbreak 869c22bb\allowbreak d590eaeb\allowbreak a4611838\allowbreak 103186b0\allowbreak 5ad86176\allowbreak 8060b719}; three remote copies verified identical). Check protocol frozen before computation: SHA-256 \texttt{a721b3f3\allowbreak a31b643c\allowbreak 77793bec\allowbreak ce5dc90f\allowbreak 3028a459\allowbreak 95b727c6\allowbreak ce651c2d\allowbreak 0d9945f4}.
+
+\textbf{Constraint compliance:} no training, no GPU, no remote writes; remote artifacts read-only.
+
+---
+
+\section*{1. Scope, frozen artifacts, and what the code actually computes}
+
+This appendix (i) audits the theorem statement in §3.3b of the methods paper, (ii) gives self-contained proofs of the corrected statements, (iii) reports numerical sanity checks against the frozen \texttt{ctc\_\allowbreak summary.\allowbreak json}, and (iv) positions CTC-Gate relative to conformal risk control (\texttt{RCPS/\allowbreak CRC}) and Learn-then-Test (LTT).
+
+\textbf{Frozen protocol facts} (from \texttt{run\_\allowbreak ctc\_\allowbreak gate.\allowbreak py}, read-only):
+
+\begin{itemize}
+\item Surface split by biological cluster, deterministic hash order, \texttt{train/\allowbreak dev/\allowbreak test} = \texttt{50/\allowbreak 25/\allowbreak 25} (cluster counts rounded). The fallback ridge is trained on train only; the primary proxy is frozen. Both selectors are therefore functions independent of the \texttt{dev/\allowbreak test} rows --- a fact the proofs use.
+\item On dev with $n$ rows: $k = \max(3, \lceil 0.1 n \rceil)$; true elite $T$ = top-$k$ rows by measured label $Y$ (stable argsort). Each row's score rank is its position in the descending score order (stable argsort; ranks are a permutation of \texttt{1.\allowbreak .\allowbreak n}, hence \textbf{distinct by construction even under tied scores}). Elite nonconformity scores $V_i$ = ranks of elite members, sorted; $m = |T| = \min(k, n)$.
+\item Quantile index $q = ceil((m+1)(1-\alpha ))$, \textbf{capped at $m$} ($q = \min(q, m)$); $t = V_{(q)}$ (q-th smallest elite rank). Frozen $\alpha = 0.1$.
+\item Gate: trust primary iff $t_\mathrm{primary} \leq t_\mathrm{fallback}$. Deployment evaluation is BoN-16 vs RandomN on test (200 permutation seeds); the certificate itself concerns the \textbf{top-t prefix}, with $t$ ranging 195--2784 on the frozen surfaces, i.e. $t \gg B = 16$.
+\end{itemize}
+
+\textbf{Original statement under audit} (verbatim, §3.3b):
+
+\begin{quote}\small \textbf{Theorem (opportunity-loss bound).} Under exchangeability of \texttt{dev/\allowbreak test}, a certified selector's top-$t$ set covers the true elite with probability $\geq 1-\alpha$; hence the opportunity loss incurred by trusting it is bounded by $\alpha \cdot (\max Y - \min Y)$ with probability $\geq 1-\alpha$. The gate therefore trades a controllable, distribution-free coverage risk for the proxy's ranking benefit.\end{quote}
+
+\section*{2. Audit: four defects in the original statement}
+
+\textbf{Q1 --- Coverage quantifier ("covers the true elite").} Split conformal guarantees \emph{marginal} coverage of \textbf{one new exchangeable elite member}, not (a) coverage of the oracle \texttt{argmax Y}, nor (b) simultaneous coverage of all elite members, nor (c) coverage conditional on the observed dev split. Reading (a) is \textbf{false in general}: Proposition 5.3 below exhibits a frozen selector (score = $-$Y) whose marginal elite coverage holds exactly (\texttt{q/\allowbreak k} $\geq$ 1$-$$\alpha$) while the oracle's rank exceeds $t$ almost surely (oracle coverage 0). Reading (b) would require a multiplicity correction (e.g. \texttt{$\alpha$/\allowbreak k} per member); reading (c) is impossible distribution-free (Barber et al. 2021). The correct, provable consequence is $P(top-t \cap E_\mathrm{test} \neq \emptyset ) \geq 1-\alpha$ (Theorem 5.2).
+
+\textbf{Q2 --- Loss-bound quantifier ("bounded by $\alpha$$\cdot$(maxY$-$minY) with probability $\geq$1$-$$\alpha$").} Coverage does not naturally yield a \emph{high-probability deterministic bound} $\alpha$$\Delta$; it yields a \textbf{high-probability zero-loss event} plus an \textbf{expectation bound} $E[L_\mathrm{opp}] \leq \alpha \cdot \Delta _{\max}$. The written sentence is at best a weak consequence of the zero-loss event (since 0 $\leq$ $\alpha$$\Delta$), and the word "hence" hides an undefined loss: under the indicator semantics $L_\mathrm{opp} = \Delta \cdot 1\{top-t misses \ \mathrm{the}\ \mathrm{elite}\}$ the expectation bound is exactly $\alpha$$\Delta$; under the prefix-best semantics $L_\mathrm{pre} = maxY - \max_{top-t} Y$ (the paper's own "opportunity" component in §3.3) an extra elite-spread term \texttt{E[$\Delta$\_\allowbreak k]} is unavoidable (Theorem 6.2). Also, $\Delta$ is pool-random; the clean bound uses an almost-sure range bound $\Delta _{max}$, and all probabilities are \textbf{marginal over the \texttt{dev/\allowbreak test} draw}, not conditional on the realized pool.
+
+\textbf{Q3 --- Gate selection ("the gate therefore trades...").} The gate selects the arm with the smaller dev certificate $t$. Selection by a dev statistic biases the selected arm's certificate: per-arm level-$\alpha$ validity does \textbf{not} transfer to the selected arm. Exact counterexample (Proposition 7.2): two independent identical arms, i.i.d. continuous elite ranks, m=26, $\alpha$=0.1 $\to$ selected-arm coverage $E[\min(B_1,B_2)] = 0.899207 < 0.9$ with $B_i ~ \mathrm{Beta}(25,2)$ i.i.d. The fix is Bonferroni (each arm at \texttt{$\alpha$/\allowbreak 2}; Theorem 7.1). \textbf{For the frozen v1 run (each arm at $\alpha$=0.1) the honest distribution-free claim is coverage $\geq$ 1$-$2$\alpha$ = 0.8 and $E[L_\mathrm{opp}] \leq 0.2\cdot \Delta _{\max}$} (Corollary 7.3).
+
+\textbf{Q4 --- Implementation cap.} $q = \min(q, m)$ silently returns a finite $t$ when $q > m$, i.e. when $\alpha < 1/(m+1)$. Under the exchangeability assumption the capped quantile (sample max) has coverage exactly $m/(m+1) < 1-\alpha$ in the continuous i.i.d. case --- the guarantee \textbf{fails} (MC: m=5, $\alpha$=0.01 $\to$ 0.833 vs target 0.99; m=1, $\alpha$=0.01 $\to$ 0.500 vs 0.99). The correct behavior is $t = +\infty$ (cover the whole pool; vacuous but valid). Inactive on the frozen run ($\alpha$=0.1 $\geq$ \texttt{1/\allowbreak 27} for all m$\geq$26). Secondary reporting defect: for n$<$30, $k_\mathrm{dev}$ reports the requested $k=\max(3,\cdot )$ rather than the actual $m=\min(k,n)$; inactive on all frozen surfaces ($n_{dev}$ $\geq$ 251).
+
+\textbf{Q5 --- Scope (not an error, but must be stated).} The certificate bounds the opportunity component of the \textbf{top-t prefix} in the §3.3 regret decomposition. It does \textbf{not} bound the realized BoN-B regret for B$\neq$t (frozen B=16 $\ll$ t), does not bound the within-tail component, and is marginal rather than conditional on dev. Exchangeability of \texttt{dev/\allowbreak test} is a modeling assumption (cluster-hashed split of one finite pool, approximately equal but unequal row counts); §8.4 makes the exact conditions explicit.
+
+\section*{3. Corrected formal setup}
+
+Let a \emph{deployment surface} be a random pool of $n$ candidates with measured endpoints $Y \in [y_{\min}, y_{\max}]$ (write $\Delta _{\max} = y_{\max} - y_{\min}$) and scores from a selector $s$ frozen before the pool is drawn. Fix $k$ (elite size) and $\alpha \in (0,1)$.
+
+\begin{itemize}
+\item \textbf{Elite set} $E$ = indices of the top-$k$ labels (ties broken by a fixed symmetric rule, e.g. stable index order).
+\item \textbf{Nonconformity} of an elite member $i \in E$: $V_i = \mathrm{rank} \ \mathrm{of}\ s(i)$ among the pool's $n$ scores, 1 = best (stable argsort $\Rightarrow$ ranks distinct).
+\item \textbf{Dev calibration:} $m$ elite ranks $V_1,\ldots ,V_m$ (sorted $V_{(1)} \leq \ldots \leq V_{(m)}$); $q = \lceil (m+1)(1-\alpha )\rceil$; if $q \leq m$, $t = V_{(q)}$; else $t = +\infty$.
+\item \textbf{Top-t set} $S_t$ = the $\min(t, n_\mathrm{test})$ highest-scoring deployment candidates.
+\item \textbf{Deployment elite rank} $V_{m+1}$: the score rank of a deployment elite member drawn uniformly from $E_\mathrm{test}$ (independently of everything else).
+\end{itemize}
+
+\textbf{Assumptions.}
+
+\begin{itemize}
+\item \textbf{(A1) Frozen selector:} $s$ is measurable w.r.t. data independent of the \texttt{dev/\allowbreak test} pools (true by construction: primary proxy frozen across surfaces; fallback trained on the disjoint train split).
+\item \textbf{(A2) Exchangeability (E):} $(V_1,\ldots ,V_m, V_{m+1})$ is exchangeable. This is the standard split-conformal assumption applied to elite-rank nonconformity. It holds exactly in the idealized model where elite members' ranks are i.i.d. from a fixed distribution; for two i.i.d. equal-size pools with a frozen selector it holds asymptotically (within-pool dependence is O(\texttt{k/\allowbreak n})); §8.4 and the exact small-n enumeration (§10, Pass 3) delimit its validity. \textbf{The theorem is stated under (E); it is not claimed unconditionally for the cluster-split protocol.}
+\item \textbf{(A3) Finite certificate:} $q \leq m$, equivalently $\alpha \geq 1/(m+1)$.
+\item \textbf{(A4) Bounded labels} for the $\Delta _{max}$ form of the loss bound.
+\end{itemize}
+
+All probabilities below are \textbf{marginal over the joint draw of dev pool, deployment pool, and the uniform elite-member selection} --- never conditional on the observed dev split.
+
+\section*{4. Lemma 1 (split-conformal quantile coverage) --- two independent proofs}
+
+\textbf{Lemma 4.1.} Let $V_1,\ldots ,V_{m+1}$ be exchangeable real random variables, $\alpha \in (0,1)$, $q = \lceil (m+1)(1-\alpha )\rceil \leq m$, and $t = V_{(q)}$ the q-th smallest of $V_1,\ldots ,V_m$. Then
+
+$P(V_{m+1} \leq t) \geq q/(m+1) \geq 1-\alpha .$
+
+If the joint law is continuous (a.s. distinct values), equality holds: $P(V_{m+1} \leq t) = q/(m+1) \in [1-\alpha , 1-\alpha + 1/(m+1))$.
+
+This is the standard split-conformal quantile lemma (Papadopoulos et al. 2002; Vovk et al. 2005; Lei et al. 2018), stated for general exchangeable scores and proved self-containedly.
+
+\textbf{Proof route 1 (rank uniformity; works under exchangeability with ties).}
+
+\emph{Step 1 (tie-breaking).} Replace each $V_i$ by $(V_i, U_i)$ with $U_i$ i.i.d. Uniform(0,1) independent of everything, ordered lexicographically. The augmented vector is exchangeable and a.s. distinct, and $V_{m+1} \leq V_{(q)}$ is implied by the augmented rank event below (tie-breaking only refines $\leq$). So assume a.s. distinctness WLOG for the lower bound.
+
+\emph{Step 2 (rank uniformity).} Let $R = \#\{i \leq m+1 : V_i \leq V_{m+1}\}$. For each $r$, the events $E_i = \{V_i \ \mathrm{is}\ \ \mathrm{the}\ r-\mathrm{th} \ \mathrm{smallest}\ \}$, $i = 1..m+1$, partition the sample space and have equal probability by exchangeability (any permutation of indices preserves the joint law and maps $E_i$ to $E_j$). Hence $P(R = r) = P(E_{m+1}) = 1/(m+1)$: \textbf{R is uniform on \{1,...,m+1\}}. [Basis: exchangeability $\Rightarrow$ permutation-invariance of the joint law.]
+
+\emph{Step 3 (event inclusion).} $\{R \leq q\} \subseteq \{V_{m+1} \leq V_{(q)}\}$: if $R \leq q$, at most \texttt{q$-\allowbreak $1} calibration values are strictly below $V_{m+1}$, so the q-th smallest calibration value is $\geq V_{m+1}$. [Basis: definition of order statistic.]
+
+\emph{Step 4.} $P(V_{m+1} \leq t) \geq P(R \leq q) = q/(m+1) \geq (m+1)(1-\alpha )/(m+1) = 1-\alpha$, using $q = \lceil (m+1)(1-\alpha )\rceil \geq (m+1)(1-\alpha )$. Under continuity the inclusion in Step 3 is an equality a.s. (if $R > q$, at least $q$ calibration values are $< V_{m+1}$, so $V_{(q)} < V_{m+1}$), giving exact coverage \texttt{q/\allowbreak (m+1)}. $\blacksquare$
+
+\textbf{Proof route 2 (probability integral transform + Beta expectation; i.i.d. continuous case).}
+
+Let $V_i$ i.i.d. with continuous CDF $F$. Then $U_i = F(V_i)$ are i.i.d. Uniform(0,1) [Basis: PIT]. The q-th order statistic of $m$ i.i.d. uniforms satisfies \texttt{U\_\allowbreak (q) \textasciitilde{} Beta(q, m+1$-\allowbreak $q)} [Basis: standard order-statistic density $m!/( (q-1)!(m-q)! ) u^{q-1}(1-u)^{m-q}$]. Since $V_{m+1}$ is independent of the calibration sample,
+
+$P(V_{m+1} \leq V_{(q)}) = E[ F(V_{(q)}) ] = E[U_{(q)}] = q/(m+1)$
+
+[Basis: conditioning on the calibration sample; mean of Beta(a,b) = a/(a+b)]. $\blacksquare$
+
+Routes 1 and 2 use disjoint machinery (symmetry vs. distribution theory) and agree; §10 Pass 3 confirms both by exact finite enumeration.
+
+\textbf{Finite-sample correction (the $\lceil$(n+1)(1$-$$\alpha$)$\rceil$/n quantile).} The naive empirical \texttt{(1$-\allowbreak $$\alpha$)}-quantile of $m$ scores uses index $\lceil m(1-\alpha )\rceil$ and undercovers: e.g. m=26, $\alpha$=0.1 gives index 24 and coverage \texttt{24/\allowbreak 27} = 0.8889 $<$ 0.9. The corrected index $\lceil (m+1)(1-\alpha )\rceil = 25$ gives \texttt{25/\allowbreak 27} = 0.9259 $\geq$ 0.9; equivalently, take the empirical quantile at level \texttt{$\lceil$(m+1)(1$-\allowbreak $$\alpha$)$\rceil$/\allowbreak m $\in$ (1$-\allowbreak $$\alpha$, 1$-\allowbreak $$\alpha$+1/\allowbreak m]}. The \texttt{+1} accounts for the test point being the (m+1)-th exchangeable draw. The code implements exactly this index (before the Q4 cap).
+
+\textbf{Cap regime ($\alpha$ $<$ 1/(m+1)).} Then $q > m$: no finite order statistic of $m$ calibration scores can guarantee \texttt{1$-\allowbreak $$\alpha$} (the best finite choice, the sample max, has coverage $m/(m+1) < 1-\alpha$ under continuity). The only valid certificate is $t = +\infty$ ($S_t$ = whole pool, coverage 1, zero loss, vacuous). The code's \texttt{min(q,m)} cap instead returns the sample max and is \textbf{invalid} in this regime (Q4; MC demonstration in §10).
+
+\section*{5. From coverage to elite access --- and what coverage does NOT give}
+
+\textbf{Theorem 5.1 (marginal elite coverage).} Under (A1)--(A3) with $V_i$ the elite score ranks of §3, $P(V_{m+1} \leq t) \geq 1-\alpha$.
+
+\emph{Proof.} Immediate from Lemma 4.1 applied to the exchangeable vector (E). $\blacksquare$
+
+\textbf{Theorem 5.2 (elite access / non-empty intersection).} Under the same assumptions, $P(S_t \cap E_\mathrm{test} \neq \emptyset ) \geq 1-\alpha$.
+
+\emph{Proof.} Let $J$ be the uniformly drawn deployment elite member with rank $V_{m+1}$. Then $\{V_{m+1} \leq t\} \subseteq \{J \in S_t\} \subseteq \{S_t \cap E_\mathrm{test} \neq \emptyset \}$; take probabilities. [Basis: event monotonicity.] $\blacksquare$
+
+\textbf{Proposition 5.3 (oracle coverage can fail --- the original reading is false).} There exists a frozen selector whose marginal elite-coverage conclusion holds exactly (coverage \texttt{q/\allowbreak k $\geq$ 1$-\allowbreak $$\alpha$}) yet $P(\mathrm{rank}(\operatorname*\{arg\,max\} Y) \leq t) = 0$.
+
+\emph{Proof (construction).} Take scores $s = -Y$ on pools of size $n$, elite size $k$, and $q < k$. Dev elite ranks are exactly $\{n-k+1,\ldots ,n\}$, so $t = n-k+q < n$. The deployment oracle has score rank $n > t$ almost surely: oracle coverage 0. A uniform deployment elite rank is uniform on $\{n-k+1,\ldots ,n\}$, so its coverage is \texttt{q/\allowbreak k $\geq$ (k+1)(1$-\allowbreak $$\alpha$)/\allowbreak k $>$ 1$-\allowbreak $$\alpha$} --- the certificate's marginal conclusion is valid, computed directly without invoking (E). Hence "top-t covers the true elite" read as oracle coverage is not a consequence of the certificate. $\blacksquare$
+
+\emph{Numerical confirmation:} two-pool MC, n=260 and n=850, $\rho$=$-$1: uniform-elite coverage 0.9623 / 0.9183 ($\geq$0.9), oracle coverage \textbf{0.0000 / 0.0000}, intersection probability 1.0000. Boundary note: if $q = k$ (e.g. n=40, k=4, $\alpha$=0.25), then $t = n$ and the oracle is trivially covered --- the counterexample requires $q < k$, i.e. $\alpha$ strictly above the cap threshold.
+
+\textbf{Remark 5.4 (simultaneous coverage).} Covering \emph{all} \texttt{k'} deployment elite members at once would need a union bound over members (per-member level \texttt{$\alpha$/\allowbreak k}'), inflating $t$; nothing in the code or the certificate provides this. Theorem 5.2's non-empty intersection is the exact semantic content of "covers the true elite" that survives scrutiny.
+
+\textbf{Remark 5.5 (marginal, not conditional).} The guarantee averages over dev draws. Conditional on the observed dev set, the deployment coverage probability is \texttt{F(t)} for the elite-rank marginal CDF $F$, which is random and can be below \texttt{1$-\allowbreak $$\alpha$}; distribution-free conditional coverage is impossible in general (Barber et al. 2021; Vovk 2012). The paper's phrasing should not suggest a per-dev-set guarantee.
+
+\section*{6. The opportunity-loss bound --- corrected derivation}
+
+\textbf{Definition 6.0 (two loss semantics).} On the deployment pool write $Y* = \max Y$, \texttt{Y\_\allowbreak (k)} = k-th largest label, $\Delta = Y* - \min Y \leq \Delta _{\max}$, $\Delta _k = Y* - Y_{(k)}$ (elite label spread).
+
+\begin{itemize}
+\item \emph{Indicator (elite-miss) loss:} $L_\mathrm{opp} = \Delta \cdot 1\{S_t \cap E_\mathrm{test} = \emptyset \}$ --- the full-range penalty paid when the certified prefix misses the elite entirely.
+\item \emph{Prefix-best (opportunity-component) loss:} $L_\mathrm{pre} = Y* - \max_{x \in S_t} Y(x)$ --- exactly the "opportunity" term of the §3.3 regret decomposition with coverage set $S_C = S_t$.
+\end{itemize}
+
+\textbf{Theorem 6.1 (indicator semantics: expectation bound + high-probability zero loss).} Under (A1)--(A4),
+
+$P(L_\mathrm{opp} = 0) \geq 1-\alpha$ and $E[L_\mathrm{opp}] \leq \alpha \cdot \Delta _{\max}$.
+
+\emph{Proof.} $P(L_\mathrm{opp} = 0) = P(S_t \cap E_\mathrm{test} \neq \emptyset ) \geq 1-\alpha$ by Theorem 5.2. Then
+
+$E[L_\mathrm{opp}] = E[\Delta \cdot 1\{\mathrm{miss}\}] \leq \Delta _{\max} \cdot P(\mathrm{miss}) \leq \Delta _{\max} \cdot \alpha$,
+
+using $\Delta \leq \Delta _{\max}$ a.s. and Theorem 5.2. [Basis: monotonicity of expectation; no independence between $\Delta$ and the miss event is needed.] If the pool range is a.s. equal to a known constant $\Delta$, the bound reads $\alpha \cdot \Delta$ --- the paper's form, now with the correct (expectation) quantifier. $\blacksquare$
+
+\textbf{Theorem 6.2 (prefix-best semantics: the unavoidable elite-spread term).} Under (A1)--(A4),
+
+$E[L_\mathrm{pre}] \leq E[\Delta _k] + \alpha \cdot \Delta _{\max}$.
+
+\emph{Proof.} On the hit event $\{S_t \cap E_\mathrm{test} \neq \emptyset \}$, $S_t$ contains an elite member, so $\max_{S_t} Y \geq Y_{(k)}$ and $L_\mathrm{pre} \leq \Delta _k$. Always $L_\mathrm{pre} \leq \Delta \leq \Delta _{\max}$. Hence
+
+$E[L_\mathrm{pre}] = E[L_\mathrm{pre}\cdot 1\{\mathrm{hit}\}] + E[L_\mathrm{pre}\cdot 1\{\mathrm{miss}\}] \leq E[\Delta _k\cdot 1\{\mathrm{hit}\}] + \Delta _{\max}\cdot P(\mathrm{miss}) \leq E[\Delta _k] + \alpha \cdot \Delta _{\max}$. $\blacksquare$
+
+\textbf{Remark 6.3 (why the original "hence $\alpha$$\Delta$" is not derivable for $L_{pre}$).} Theorem 6.2's \texttt{E[$\Delta$\_\allowbreak k]} term vanishes only when the top-k labels are a.s. flat ($\Delta _k = 0$); otherwise the prefix-best opportunity loss has an irreducible within-elite component that coverage cannot control. The paper's $\alpha \cdot (maxY-minY)$ bound is correct \textbf{only} under the indicator semantics of Theorem 6.1 (or as the weak high-probability consequence $P(L_\mathrm{opp} \leq \alpha \Delta ) \geq P(L_\mathrm{opp} = 0) \geq 1-\alpha$, which is strictly weaker than both conclusions of Theorem 6.1 and should not be the headline).
+
+\textbf{Remark 6.4 (scope against the deployed policy).} The deployed rule is BoN-16 on a random prefix, not "best label within top-t" (unimplementable without labels) nor "top-t as candidate set". The certificate therefore bounds the opportunity component of the \emph{coverage set} $S_t$ in the §3.3 decomposition; it does not bound the realized BoN-16 regret (within-tail loss is untouched), and $t \gg 16$ on every frozen surface. This is a reliability certificate used as a \emph{gate statistic}, not a regret guarantee for the deployed selector --- the appendix states this explicitly to prevent overclaiming.
+
+\section*{7. Gate semantics: two arms, selection bias, and the corrected certificate}
+
+\textbf{Theorem 7.1 (Bonferroni gate certificate).} Let each arm $a \in \{p, f\}$ be calibrated on the same dev elite set at level \texttt{$\alpha$/\allowbreak 2}, i.e. \texttt{q\_\allowbreak a = $\lceil$(m+1)(1$-\allowbreak $$\alpha$/\allowbreak 2)$\rceil$ $\leq$ m}, $t_a = V^a_{(q_a)}$, with each arm's elite-rank vector satisfying (E) jointly with its deployment elite rank. Let \texttt{$\hat{a}$} be \textbf{any dev-measurable} arm selection (in particular $\hat{a} = p \iff t_p \leq t_f$). Then, marginally over \texttt{dev/\allowbreak test},
+
+$P(\mathrm{coverage}_{\hat{a}}) \geq 1-\alpha$ and $E[L_\mathrm{opp},\hat{a}] \leq \alpha \cdot \Delta _{\max}$.
+
+\emph{Proof.} On every outcome the selected arm is one of $\{p, f\}$, so $\{\mathrm{coverage}_{\hat{a}} \mathrm{fails}\} \subseteq \{\mathrm{coverage}_p \mathrm{fails}\} \cup \{\mathrm{coverage}_f \mathrm{fails}\}$. By Lemma 4.1 each arm fails with probability $\leq$ \texttt{$\alpha$/\allowbreak 2}; the union bound gives $\leq$ $\alpha$ \textbf{without any independence assumption between arms} (they share dev labels). Dev-measurability of \texttt{$\hat{a}$} ensures all events live on the same \texttt{dev/\allowbreak test} probability space and the per-arm marginal guarantees apply unchanged. The loss bound follows by Theorem 6.1 with level $\alpha$. [Basis: union bound; measurability.] $\blacksquare$
+
+\textbf{Proposition 7.2 (per-arm level $\alpha$ does NOT certify the selected arm --- exact counterexample).} Take m=26, $\alpha$=0.1, two arms whose elite ranks are i.i.d. Uniform(0,1), independent across arms and of the deployment elite ranks (each arm satisfies (E); this is the idealized large-pool limit). Gate: $\hat{a} = \operatorname*\{arg\,min\}(t_p, t_f)$. Then:
+
+\begin{itemize}
+\item per-arm coverage = \texttt{q/\allowbreak (m+1) = 25/\allowbreak 27 $\approx$ 0.\allowbreak 92593 $\geq$ 0.\allowbreak 9} \checkmark;
+\item selected-arm coverage = $E[\min(B_1, B_2)]$ with $B_1, B_2$ i.i.d. \texttt{Beta(25, 2)} (route-2 representation of $F(t_a)$), which evaluates to \textbf{0.899207 $<$ 0.9} (adaptive quadrature, error $<$ 3e$-$10).
+\end{itemize}
+
+\emph{Direct simulation} (500,000 trials, seed 20261134): per-arm coverage 0.92566, selected-arm coverage \textbf{0.89836 $<$ 0.9}. Hence the implication "each arm certified at $\alpha$ $\Rightarrow$ selected arm certified at $\alpha$" is \textbf{false} even within the stated assumption class; the gate's t-minimizing selection is a post-selection inference problem. $\blacksquare$
+
+\textbf{Corollary 7.3 (honest certificate for the frozen v1 run).} The released \texttt{paper1\_\allowbreak ctc\_\allowbreak gate\_\allowbreak v1} calibrates each arm at $\alpha$=0.1 and selects by $t_p \leq t_f$. By the union bound (proof of Theorem 7.1 with level $\alpha$ per arm), the valid distribution-free claims for the \textbf{selected} arm are
+
+$P(\mathrm{coverage}) \geq 1 - 2\alpha = 0.8$, $E[L_\mathrm{opp}] \leq 2\alpha \cdot \Delta _{\max} = 0.2\cdot \Delta _{\max}$.
+
+To claim 0.9 coverage, recalibrate each arm at \texttt{$\alpha$/\allowbreak 2} = 0.05 (q = 26 for m=26; q = 340 for m=356; q = 40 for m=41; q = 82 for m=85) or split dev into selection and calibration halves. \textbf{Recalibration changes t and possibly the gate decisions, so it must be executed as a new frozen protocol run, not claimed post hoc for the existing numbers.} This appendix does not rerun it (task constraint: no \texttt{training/\allowbreak evaluation} reruns).
+
+\textbf{Empirical magnitude of the bias (design-dependent).} In a shared-label, identical-quality two-arm design (n=260, k=26, $\rho$=0.5, 100,000 trials, seed 20261132): marginal arm coverage (0.9293, 0.9277), selected-arm coverage \textbf{0.9026} (bias $\approx$ $-$0.027, yet still $\geq$ 0.9 in this design), Bonferroni-selected coverage \textbf{0.9527 $\geq$ 0.9}. Exact n=4 enumeration: $\alpha$=0.3 $\to$ selected 0.8906 (target 0.7), Bonferroni 1.0000; $\alpha$=0.5 $\to$ selected 0.5625 (target 0.5), Bonferroni 0.9062. \textbf{Conclusion:} the bias is real and quantifiable, but whether it crosses below 1$-$$\alpha$ depends on the design; a theorem must not rely on it not crossing. Bonferroni (or a \texttt{selection/\allowbreak calibration} split) is the design-agnostic fix, and 1$-$2$\alpha$ is the always-valid fallback claim.
+
+\section*{8. Edge cases and boundary audit}
+
+\textbf{8.1 $\alpha$ $\to$ 0 (cap regime).} $\alpha < 1/(m+1)$ $\Rightarrow$ $q > m$: no finite certificate exists; correct $t = +\infty$. The code cap returns the sample max with coverage exactly $m/(m+1) < 1-\alpha$ under (E)+continuity. MC demonstrations (Pass A): m=1, $\alpha$=0.01 $\to$ 0.5000 vs target 0.99; m=5, $\alpha$=0.01 $\to$ 0.8330 vs 0.99; m=26, $\alpha$=0.01 $\to$ 0.9630 vs 0.99. Frozen run: $\alpha$=0.1 $\geq$ 1/(m+1) for all m $\geq$ 26 $\Rightarrow$ cap inactive, all certificates finite and valid.
+
+\textbf{8.2 $\alpha$ $\to$ 1.} $q = 1$, $t$ = smallest elite rank, coverage $1/(m+1) \geq 1-\alpha$ (valid but weak). No pathology.
+
+\textbf{8.3 n = 1 / m = 1.} A finite certificate requires \texttt{$\alpha$ $\geq$ 1/\allowbreak 2} (q = $\lceil$2(1$-$$\alpha$)$\rceil$ $\leq$ 1); coverage then \texttt{1/\allowbreak 2.} With the code's $k = \max(3, \lceil 0.1n \rceil)$, n=1 gives actual m=1 but reported $k_\mathrm{dev}=3$ (reporting defect; also n=2 $\to$ reported 3, actual 2, verified). Inactive on frozen surfaces (m = $k_{dev}$ = \texttt{26/\allowbreak 356/\allowbreak 41/\allowbreak 85}).
+
+\textbf{8.4 Exchangeability delimitation (protocol honesty).} (E) is exact when elite ranks are i.i.d. continuous (idealized generative model) and asymptotic for two i.i.d. equal-size pools with a frozen selector (within-pool without-replacement dependence is O(\texttt{k/\allowbreak n})). Strict exchangeability of the full (m+1)-vector can also be broken by cross-pool ties (ranks are discrete): the deployment elite rank may equal a dev elite rank, an event impossible among the distinct dev ranks themselves; the continuous idealization removes this, and the exact two-pool special cases below plus the small-n enumeration (§10, Pass 3) confirm the coverage conclusion survives in the actual discrete model for all tested configurations. (E) is \textbf{not} literally true for the frozen protocol: \texttt{dev/\allowbreak test} are disjoint subsets of one fixed finite pool, split by cluster hash (cluster-level exchangeability is a modeling assumption), with unequal row counts ($n_{dev}$ $\in$ (10(k$-$1), 10k] vs $n_{test}$ = \texttt{256/\allowbreak 3632/\allowbreak 407/\allowbreak 840}) and possibly different elite sizes $k_{dev}$ $\neq$ k\_test. Exact two-pool results that do not need (E): for a random selector (scores independent of labels), coverage = \texttt{q(n+1)/\allowbreak (n(k+1)) $\geq$ (1$-\allowbreak $$\alpha$)(1+1/\allowbreak n) $>$ 1$-\allowbreak $$\alpha$} exactly (uniform k-subset order statistics); for a perfect selector, coverage = \texttt{q/\allowbreak k} exactly. MC matches both formulas (§10). Unequal pool sizes break the exact two-pool symmetry; the guarantee then holds only approximately, and the paper should say so.
+
+\textbf{8.5 Ties.} Stable argsort makes ranks a permutation of 1..n, so elite ranks are distinct by construction even with tied scores; the $\leq$ quantile preserves the lower bound under ties in general (Pass A discrete model: scores i.i.d. Uniform\{1..5\}, m=26, $\alpha$=0.1 $\to$ coverage 0.9954 $\geq$ 0.9). Using $<$ instead of $\leq$ would lose the guarantee under ties.
+
+\textbf{8.6 t beyond the deployment pool / dev range.} $t$ is a dev elite rank, so $1 \leq q \leq t \leq n_\mathrm{dev}$ always (verified on all frozen surfaces); "t outside dev range" cannot occur. If $t \geq n_\mathrm{test}$, $S_t$ = whole pool: coverage 1, $L_\mathrm{opp} = 0$, certificate \textbf{vacuous} (no discrimination). Frozen selected-arm \texttt{t/\allowbreak n\_\allowbreak test}: Ogden 0.250 (strongest), T-cell r1 0.762, Cao 0.754, T-cell r2 0.820, HepG2 0.867, GSE349290 0.880, HEK 0.949 (near-vacuous). Cross-arm comparison of $t$ values is meaningful only under comparable pool sizes (8.4).
+
+\section*{9. Numerical sanity checks on the frozen \texttt{ctc\_\allowbreak summary.json}}
+
+Deterministic checks (C1, all pass; $\alpha = 0.1$, $q = \lceil (m+1)\cdot 0.9\rceil$):
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccccc}
+\toprule
+\textbf{surface} & \textbf{m=$k_{dev}$} & \textbf{q} & \textbf{dev coverage \texttt{q/\allowbreak m}} & \textbf{$t_{primary}$} & \textbf{$t_{fallback}$} & \textbf{trust ($t_{p}$$\leq$$t_{f}$)} & \textbf{selected \texttt{t/\allowbreak n\_\allowbreak test}} & \textbf{better arm} & \textbf{CTC correct} \\
+\midrule
+defined\_tcell\_r1 & 26 & 25 & 0.9615 & 195 & 233 & true & 0.762 & blind & \checkmark \\
+defined\_tcell\_r2 & 26 & 25 & 0.9615 & 210 & 250 & true & 0.820 & blind & \checkmark \\
+n50\_hek293t\_r1 & 26 & 25 & 0.9615 & 247 & 243 & false & 0.949 & ridge & \checkmark \\
+defined\_hepg2\_r1 & 26 & 25 & 0.9615 & 222 & 241 & true & 0.867 & blind & \checkmark \\
+cao\_pc3 & 356 & 322 & 0.9045 & 2784 & 2740 & false & 0.754 & ridge & \checkmark \\
+gse349290 & 41 & 38 & 0.9268 & 374 & 358 & false & 0.880 & blind & $\times$ \\
+ogden & 85 & 78 & 0.9176 & 210 & 347 & true & 0.250 & blind & \checkmark \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{itemize}
+\item $q \leq m$ on all surfaces (cap inactive); dev coverage \texttt{q/\allowbreak m $\geq$ 0.\allowbreak 9} on all surfaces.
+\item Trust flags reproduce $t_\mathrm{primary} \leq t_\mathrm{fallback}$ exactly; $\mathtt{ctc\_trusts\_count} = 4$ \checkmark.
+\item Arm consistency: \texttt{ctc\_\allowbreak minus\_\allowbreak random} equals \texttt{blind\_\allowbreak minus\_\allowbreak random} iff trust, else \texttt{ridge\_\allowbreak minus\_\allowbreak random}, on all 7 rows (max abs deviation $<$ 1e$-$9) \checkmark.
+\item Better-arm selection: **\texttt{6/\allowbreak 7**} (only GSE349290 wrong, where both arms are null: blind $-$0.102 vs ridge +0.014) --- matches the paper's \texttt{6/\allowbreak 7} claim; \texttt{ctc\_\allowbreak equals\_\allowbreak rgs} false exactly on HEK and Cao, consistent with RGS \texttt{5/\allowbreak 7} $\to$ CTC \texttt{6/\allowbreak 7} (CTC fixes HEK, keeps Cao correct, both miss GSE).
+\item Paper t-values (\texttt{195/\allowbreak 210/\allowbreak 222/\allowbreak 210} vs \texttt{233/\allowbreak 250/\allowbreak 241/\allowbreak 347}) match the frozen JSON digit-for-digit \checkmark.
+\item $t \in [q, n_\mathrm{dev}]$ with $n_\mathrm{dev} \in (10(k-1), 10k]$ on all surfaces \checkmark.
+\end{itemize}
+
+\textbf{Interpretation caveat.} The dev coverage \texttt{q/\allowbreak m} is an \emph{in-sample, deterministic} consequence of the quantile index (the q-th smallest of m distinct ranks covers exactly q of them); it is \textbf{not} an empirical test of the deployment guarantee. Test-side coverage cannot be recomputed from the frozen summary alone (it needs raw \texttt{dev/\allowbreak test} scores, which this task does not rerun); the mechanism is instead validated by the three independent passes below.
+
+\section*{10. Independent verification record (3 passes, protocol frozen first)}
+
+Protocol \texttt{ctc\_\allowbreak theorem\_\allowbreak check\_\allowbreak protocol.\allowbreak json} frozen \textbf{before} computation (SHA-256 \texttt{a721b3f3\allowbreak a31b643c\allowbreak 77793bec\allowbreak ce5dc90f\allowbreak 3028a459\allowbreak 95b727c6\allowbreak ce651c2d\allowbreak 0d9945f4}). Script \texttt{verify\_\allowbreak ctc\_\allowbreak theorem.\allowbreak py} (SHA-256 \texttt{004047c2\allowbreak 828afbf7\allowbreak e0c6957c\allowbreak 2833b230\allowbreak 9e99f4ba\allowbreak 3eaa51cb\allowbreak 9da21708\allowbreak 096c4065}); results \texttt{verification\_\allowbreak results.\allowbreak json} (SHA-256 \texttt{ef92d3c4\allowbreak f21c5f04\allowbreak 3e560b7c\allowbreak adec1094\allowbreak d9d09961\allowbreak cb53ff95\allowbreak cebdaffa\allowbreak 89227095}); supplement \texttt{supplement\_\allowbreak gate\_\allowbreak counterexample.\allowbreak json} (SHA-256 \texttt{354e781d\allowbreak b6a85646\allowbreak 6f52133b\allowbreak 0ae56f55\allowbreak e08c113c\allowbreak 7f88ab8a\allowbreak 115feb71\allowbreak 78d6ecf9}). Environment: local macOS python3 3.9.6, numpy 2.0.2, scipy 1.13.1, CPU only. All files under \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak }.
+
+\textbf{Pass 1 --- textbook route (proof route 1 + i.i.d. MC, C2).} 8 values of m $\times$ 9 values of $\alpha$ (72 cells, 100,000 trials each, seed 20261130): every non-cap cell satisfies coverage $\geq$ 1$-$$\alpha$ within 4 MC standard errors, matching the exact value q/(m+1); all 6 cap-regime cells with $\alpha$ well below 1/(m+1) demonstrate the Q4 flaw (coverage m/(m+1) $<$ 1$-$$\alpha$); the t=+$\infty$ fix gives coverage 1. \textbf{Result: Lemma 4.1 verified; cap flaw confirmed.}
+
+\textbf{Pass 2 --- deployment route (proof route 2 + two-pool MC with an independently rewritten elite-rank quantile, \texttt{C3/\allowbreak C4}).} 16 cells (n $\in$ \{40, 260, 850\}, selector quality $\rho$ $\in$ \{1, 0.5, 0, $-$1\}, 20,000 trials each, seed 20261131): uniform-elite coverage and intersection probability satisfy $\geq$ 1$-$$\alpha$ in every cell; indicator and prefix-best loss bounds hold in every cell; random-selector cells match the exact formula q(n+1)/(n(k+1)) (e.g. n=260: MC 0.9258 vs exact 0.92949, $\approx$2 SE); perfect-selector cells match \texttt{q/\allowbreak k} (0.9621 vs 0.96154); anti-selector cells give oracle coverage 0.0000 when q$<$k (Proposition 5.3) and 1 when q=k (boundary). Gate MC (C4, 100,000 trials, seed 20261132): marginal (0.9293, 0.9277), selected 0.9026, Bonferroni 0.9527; exact Beta quadrature E[min(B$_1$,B$_2$)] = 0.899207 and 500,000-trial direct counterexample MC 0.89836 $<$ 0.9 (Proposition 7.2). \textbf{Result: Theorems \texttt{5.2/\allowbreak 6.1/\allowbreak 6.2/\allowbreak 7.1} and Propositions \texttt{5.3/\allowbreak 7.2} verified under a different implementation and generative model.}
+
+\textbf{Pass 3 --- exact finite enumeration (implementation-independent, C5).} (i) Lemma 4.1 by full permutation enumeration of m+1 distinct values (m+1 $\leq$ 7): exact coverage equals q/(m+1) digit-for-digit in every cell. (ii) Two-pool deployment semantics by full enumeration of (label-perm $\times$ score-perm) \texttt{dev/\allowbreak test} configurations: n=3 (6$^4$ = 1,296 pairs; degenerate elite=pool) and n=4 (24$^4$ = 331,776 pairs): uniform-elite coverage 0.9375 for $\alpha$ $\in$ \{0.1, 0.2, 0.25, 0.3\} (q=3 or cap) and 0.625 for $\alpha$=0.5 (q=2), all $\geq$ 1$-$$\alpha$; intersection probability 1.0000 throughout; cap-regime coverage at n=4 (0.9375) exceeds 1$-$$\alpha$ --- showing the cap flaw is a failure \emph{under the stated exchangeability assumption}, while additional without-replacement structure can accidentally rescue small cases (not distribution-free, hence still a defect). (iii) Gate selection by factorized exact enumeration at n=4 (24$^3$ dev configs $\times$ precomputed test coverage tables): numbers in §7. \textbf{Result: all three derivation routes agree; quantifier audit closed.}
+
+\textbf{Quantifier checklist (each claim $\to$ exact quantifier $\to$ status).}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{XXX}
+\toprule
+\textbf{claim} & \textbf{quantifier} & \textbf{status} \\
+\midrule
+$P(V_{m+1} \leq t) \geq 1-\alpha$ & marginal over dev+test+uniform elite draw, under (E) & proved (2 routes) + MC + exact \\
+$P(S_t \cap E_\mathrm{test} \neq \emptyset ) \geq 1-\alpha$ & same & proved + MC + exact \\
+oracle coverage $\geq$ 1$-$$\alpha$ & --- & \textbf{false} (Prop 5.3, MC 0.0000) \\
+simultaneous elite coverage & --- & not claimed; needs \texttt{$\alpha$/\allowbreak k} union bound \\
+$E[L_\mathrm{opp}] \leq \alpha \Delta _{\max}$, $P(L_\mathrm{opp}=0) \geq 1-\alpha$ & marginal, indicator semantics & proved + MC \\
+$E[L_\mathrm{pre}] \leq E[\Delta _k] + \alpha \Delta _{\max}$ & marginal, prefix semantics & proved + MC \\
+$L \leq \alpha \Delta$ w.p. $\geq$ 1$-$$\alpha$ (original) & weak consequence only & demoted, not headline \\
+selected-arm $\geq$ 1$-$$\alpha$, per-arm $\alpha$ & --- & \textbf{false in general} (Prop 7.2: 0.8992 $<$ 0.9) \\
+selected-arm $\geq$ 1$-$$\alpha$, per-arm \texttt{$\alpha$/\allowbreak 2} & any dev-measurable selection & proved (union bound) + MC + exact \\
+frozen run selected-arm $\geq$ 0.8 & per-arm $\alpha$=0.1 & proved (union bound); honest claim \\
+conditional-on-dev coverage & --- & impossible distribution-free; not claimed \\
+BoN-16 regret bound & --- & not provided by certificate; stated \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{11. Related theory: RCPS, Learn-then-Test, CRC, and learn-to-gate}
+
+\textbf{Split conformal prediction.} Lemma 4.1 is the classical split-conformal quantile guarantee (Papadopoulos et al. 2002; Vovk, Gammerman \& Shafer 2005; Lei et al. 2018; Angelopoulos \& Bates 2022), applied to a \emph{nonconformity score of our own design}: the score rank of a true-elite member. The novelty of CTC-Gate is not a new conformal lemma but (i) the elite-rank nonconformity, which turns "tail reliability" into a distribution-free coverage object, (ii) the selection-level opportunity-loss semantics (Theorems 6.1--6.2), and (iii) the corrected gate certificate (Theorem 7.1). We state this plainly to keep the novelty claim honest.
+
+\textbf{RCPS (risk-controlling prediction sets; Bates et al. \texttt{2021/\allowbreak 2023}) and CRC (conformal risk control; Angelopoulos et al. 2022).} Both calibrate a set-valued predictor's size parameter $\lambda$ on calibration data so that $E[\mathrm{loss}(\lambda )] \leq \alpha$ for a monotone bounded loss, RCPS via high-probability UCBs on the calibration risk, CRC via a simpler super-uniform lemma. Our opportunity loss $L_\mathrm{opp}(t)$ is monotone non-increasing in t and bounded by $\Delta _{max}$, so \textbf{\texttt{RCPS/\allowbreak CRC} could calibrate t directly on dev to obtain $E[L_\mathrm{opp}] \leq \alpha$ in absolute units} --- a strictly stronger, directly risk-controlled variant than our $\alpha \cdot \Delta _{\max}$ bound (which scales with the endpoint range and needs no loss grid). Differences: (a) our certificate is \emph{coverage-first} (a top-t coverage statement that implies the loss bound), whereas \texttt{RCPS/\allowbreak CRC} are \emph{risk-first} (no coverage statement); (b) our bound is derived from exchangeability of elite ranks rather than from monotone-risk calibration, and exposes the elite-spread term $\Delta _{k}$ for the prefix-best loss; (c) \texttt{RCPS/\allowbreak CRC} do not by themselves address \emph{arm selection} --- that is LTT's territory. An RCPS-calibrated CTC variant is a natural, well-scoped upgrade (and a good reviewer-response ablation); it has since been executed as a frozen 18-surface retrospective ablation --- see Section 11b.
+
+\textbf{Learn then Test (LTT; Angelopoulos et al. 2021).} LTT frames \texttt{hyperparameter/\allowbreak algorithm} selection as multiple testing over calibration risks with FWER control, precisely to avoid the post-selection invalidity we exhibit in Proposition 7.2. Our two-arm gate is a two-hypothesis instance: the Bonferroni correction of Theorem 7.1 is exactly LTT's simplest correction, and the uncorrected t-minimizing gate is exactly the naive selection LTT warns against. The union-bound fallback claim (1$-$2$\alpha$ for the frozen run) is the corresponding uncorrected-but-honest statement. This connection also answers the "isn't this just holdout model selection?" objection: the \emph{decision} is holdout model selection, but the \emph{certificate} is a distribution-free coverage object whose post-selection semantics we make precise --- something a plain holdout comparison does not provide.
+
+\textbf{Learn-to-gate / reliability gating.} RGS (the parent method) gates by a point holdout comparison (tail recall + equal-budget regret); CTC-Gate replaces the point comparison with a finite-sample certificate as the gate statistic. Theorem 7.1 shows what the certificate does and does not buy: marginal, selection-corrected coverage of elite access --- not conditional reliability, not a BoN-B regret bound. The empirical gate decisions (\texttt{6/\allowbreak 7} better arm) are unchanged by this appendix; only the \emph{claimed semantics} are corrected.
+
+\textbf{Conditional coverage and beyond exchangeability.} Distribution-free conditional coverage is impossible in general (Vovk 2012; Barber, Cand\`es, Ramdas \& Tibshirani 2021), which is why Remark 5.5 restricts all claims to marginal quantifiers. Cluster dependence and covariate shift between dev and deployment violate (E); weighted conformal (Tibshirani et al. 2019) and the beyond-exchangeability framework (Barber et al. 2023) are the standard repairs if a future deployment surface exhibits measurable shift. The frozen protocol's cluster-hashed split and unequal pool sizes are exactly the places where (E) is an approximation (§8.4), disclosed rather than hidden.
+
+\section*{11b. RCPS-style risk control versus CTC coverage certificates (frozen variant ablation, added 2026-12-01)}
+
+\textbf{Status and frozen artifacts.} This section incorporates the theory paragraph prepared with the RCPS gate-variant ablation (report \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak RCPS\_\allowbreak GATE\_\allowbreak VARIANT\_\allowbreak 20261201.\allowbreak md} §9; methods paper V2.2 §3.3d). The ablation is a \textbf{retrospective, non-blind} read-only rerun on the 18 frozen certificate surfaces (7 v1 + 5 v2 + 6 ESM rows): no new model computation, no new test evaluation; all 18 CTC v2 anchors reproduced bit-identically (maximum deviation 0.0). Protocol frozen before computation: \texttt{rcps\_\allowbreak gate\_\allowbreak variant\_\allowbreak frozen\_\allowbreak protocol.\allowbreak json}, SHA-256 \texttt{ca89a2d3\allowbreak 2de25cb1\allowbreak 68430301\allowbreak e6fe290a\allowbreak ddd6ddc8\allowbreak 10771611\allowbreak a2496e4f\allowbreak 30fd8f83}; frozen summary SHA-256 \texttt{528045b9\allowbreak 4b30389c\allowbreak df557ab8\allowbreak 024dca62\allowbreak dc50354b\allowbreak e1fdea6d\allowbreak 404459dd\allowbreak 49e3bfeb} (deterministic remote rerun byte-identical). Verification: 356 independent round-2 checks (exact-integer binomial coefficients, 60-digit Decimal Bentkus bisection) + 69 round-3 checks (independent-random-stream MC, mechanism profile, byte-identical rebuild), zero failures. The original §§1--13 proofs and verification record of this appendix are unchanged.
+
+\textbf{Theory paragraph (adapted from the RCPS variant report §9; notation aligned with §§3, 7--8).}
+
+\begin{quote}\small \textbf{RCPS-style risk control versus CTC coverage certificates.} CTC-Gate certifies a \emph{coverage quantile}: the top-t prefix covers at least a 1$-$$\alpha$ fraction of the elite in expectation over joint \texttt{dev/\allowbreak test} draws (marginal, exchangeability-based). A deployer may instead require \emph{finite-sample risk control}: the miscoverage risk itself should not exceed $\alpha$, with high probability over the calibration draw. Conformal risk control (RCPS; Bates et al. \texttt{2021/\allowbreak 2023}) provides exactly this statement for monotone bounded losses. Instantiating it on our elite miscoverage loss $L_{i}$(t)=1\{rank(i)$>$t\} with a Bentkus upper confidence bound and per-arm \texttt{$\delta$/\allowbreak 2} Bonferroni calibration ($\alpha$=0.1, $\delta$=0.05, per-arm $\delta _{arm}$=\texttt{$\delta$/\allowbreak 2}=0.025 --- the same union-bound discipline as Theorem 7.1) yields a gate whose selected arm satisfies P(risk$>$$\alpha$)$\leq$$\delta$ --- a statement CTC does not make. The two certificates differ in three ways. \emph{(i) Semantics}: risk-first versus coverage-first; the risk target $\alpha$=0.1 and CTC's per-arm 0.05 coverage level are different quantities, and the effective stringency crosses over with dev size (at k=85 elites RCPS permits only 2.35\% empirical miscoverage, stricter than CTC's 5\% quantile; at k=1117 it permits 7.9\%, looser). \emph{(ii) Sample complexity}: zero-loss Bentkus feasibility requires k$\geq$$\lceil$ln(\texttt{$\delta$\_\allowbreak arm/\allowbreak e})/ln(1$-$$\alpha$)$\rceil$=45 dev elites, versus m$\geq$19 for CTC's finite-sample quantile (and k$\geq$185 for a Hoeffding UCB); on seven small-dev surfaces the RCPS gate is therefore \emph{infeasible for both arms} and rejects, forfeiting three significant mRNA benefits (T-cell r1 22.76\%, r2 6.82\%, HepG2 20.53\%) and the Ogden headline (47.43\%). \emph{(iii) Decision sensitivity}: on Ogden (k=85) the two arms' elite-rank order statistics cross between the 82nd and 83rd order statistics, so the risk-first certificate (j$\leq$2) and the coverage quantile (j=3) select different arms, and the risk-first choice is the test-worse one. Empirically, across 18 frozen surfaces the RCPS gate trusts \texttt{9/\allowbreak 18} versus CTC's \texttt{15/\allowbreak 18}, agrees on \texttt{12/\allowbreak 18}, and agrees on \texttt{6/\allowbreak 7} strong-signal feasible surfaces; a preregistered without-replacement null Monte Carlo confirms the Bentkus certificate is conservative (maximum violation rate 0.0075 $\leq$ 0.025). We read this as a complementarity, not a replacement: RCPS-style calibration is the right upgrade when dev elites are plentiful (k$\geq$45, preferably $\geq$92) and a deployment-grade risk statement is required; CTC's quantile certificate remains preferable on small dev pools; and neither certificate performs degeneracy auditing, which stays the job of the RGS layer. The without-replacement dependence of elite ranks is a modeling approximation shared with CTC's exchangeability assumption (§8.4), disclosed rather than claimed as an exact finite-sample theorem.\end{quote}
+
+\textbf{Ogden crossing profile (frozen round-3 mechanism JSON; t = (k$-$j)-th smallest elite rank, smaller is better).}
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{j (missed elites)} & \textbf{Coverage} & \textbf{$t_{primary}$ (CNN)} & \textbf{$t_{fallback}$ (ridge)} & \textbf{Better arm} \\
+\midrule
+0 & 100\% & 742 & 774 & primary \\
+1 & 98.8\% & 535 & 506 & fallback \\
+2 (RCPS feasible limit) & 97.6\% & 491 & 482 & fallback \\
+3 (CTC q = 82) & 96.5\% & 464 & 467 & primary \\
+4 & 95.3\% & 372 & 458 & primary \\
+5 & 94.1\% & 304 & 399 & primary \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Test ground truth favors the primary (effect $-$4.7237 vs $-$3.4413; the 47.43\% headline arm). The advantage profile is \textbf{non-monotone} --- the primary wins again at j=0 --- so any single-threshold comparison is one point of a profile, and the preregistered strong-signal-agreement prediction P2 was falsified on Ogden and is disclosed. At k=85 the Bentkus bound permits at most j=2 missed elites (u(2)=0.0964$\leq$0.1$<$u(3)), i.e. 97.6\% elite coverage, while CTC v2's q=82 corresponds to j=3 (96.5\%): the two certificate semantics sit on opposite sides of the order-statistic crossing.
+
+\textbf{Quantifier and scope discipline (same standards as §§5--8).}
+
+\begin{itemize}
+\item The RCPS statement $P(\mathrm{risk}(t) > \alpha ) \leq \delta$ is \textbf{marginal over the calibration draw} and concerns the \textbf{top-t prefix}, not the deployed BoN-16 regret; Remark 6.4 and the quantifier checklist of §10 apply unchanged.
+\item \textbf{Semantic asymmetry:} the $\alpha$=0.1 risk target is not comparable to CTC's per-arm 0.05 coverage level. Effective stringency (\texttt{j\_\allowbreak max/\allowbreak k}) crosses over with k: 2.35\% at k=85 versus 7.88\% at k=1117 (looser than CTC's \textasciitilde{}5\%). Secondary diagnostics: matched-$\alpha$=0.05 trusts \texttt{7/\allowbreak 18} (Ogden infeasible, k=85$<$92); Hoeffding trusts \texttt{2/\allowbreak 18} (feasibility k$\geq$185). Neither is a headline.
+\item \textbf{Without-replacement dependence:} Bentkus assumes i.i.d. calibration draws; elite ranks are a without-replacement (hypergeometric) sample. The preregistered null MC (B=2,000 per (n,k) configuration, 18 configurations, uniform without-replacement elite ranks) gives maximum violation rate \textbf{0.0075 $\leq$ $\delta _{arm}$=0.025} --- the binomial bound is conservative, disclosed as a modeling approximation shared with (E) (§8.4), not an exact finite-sample theorem under without-replacement sampling.
+\item \textbf{Small-k rejections are sample-complexity statements}, not evidence against the primary arm: the seven capped surfaces have k $\in$ \{24, 26, 27, 41\} $<$ 45.
+\item \textbf{No degeneracy auditing:} both certificates trust the degenerate GCK full-pool primary (the RGS layer's job, unchanged); the two RBM20 rows compare against id-artifact arms and carry no benefit claim.
+\item \textbf{Selection validity} comes from the two-certificate Bonferroni union bound (Theorem 7.1 discipline), not from RCPS itself; RCPS calibrates a single arm's threshold.
+\end{itemize}
+
+\section*{12. Recommended replacement text for §3.3b (paste-ready)}
+
+\begin{quote}\small \textbf{Theorem (CTC opportunity-loss certificate; corrected).} Let $\alpha$ $\in$ (0,1), let m be the number of dev elite members, and assume (i) the selector is frozen before \texttt{dev/\allowbreak test}, (ii) the dev elite score-ranks and a deployment elite score-rank are exchangeable, and (iii) q = $\lceil$(m+1)(1$-$$\alpha$)$\rceil$ $\leq$ m. Let t be the q-th smallest dev elite rank. Then a uniformly drawn deployment elite member lies in the selector's top-t set with probability $\geq$ 1$-$$\alpha$ (marginal over the \texttt{dev/\allowbreak test} draw), so the top-t set intersects the true elite with probability $\geq$ 1$-$$\alpha$. Consequently the elite-miss opportunity loss $L_{opp}$ = $\Delta$$\cdot$1\{top-t misses the elite\}, with $\Delta$ = max Y $-$ min Y bounded by $\Delta _{max}$, satisfies P($L_{opp}$ = 0) $\geq$ 1$-$$\alpha$ and E[$L_{opp}$] $\leq$ $\alpha$$\cdot$$\Delta _{max}$; for the prefix-best opportunity component the bound is E[$L_{pre}$] $\leq$ E[$\Delta _{k}$] + $\alpha$$\cdot$$\Delta _{max}$, where $\Delta _{k}$ is the elite label spread. For a gate choosing between two arms by dev certificates, calibrating each arm at \texttt{$\alpha$/\allowbreak 2} guarantees the selected arm's certificate at level $\alpha$ (union bound, any dev-measurable selection rule); with per-arm level $\alpha$ the valid claim is 1$-$2$\alpha$. The certificate concerns the top-t prefix (t $\gg$ B on all surfaces), not the realized BoN-B regret, and is marginal, not conditional on the observed dev split. Full proofs, edge cases ($\alpha$ $<$ 1/(m+1) requires t = $\infty$), and three-pass verification are in the CTC Theorem Appendix.\end{quote}
+
+Accompanying edits: replace "covers the true elite" with "intersects the true elite (marginal coverage of a new elite member)"; replace the high-probability $\alpha$$\Delta$ sentence with the expectation bound + zero-loss pair; state the frozen run's selected-arm level as 1$-$2$\alpha$ = 0.8 (or rerun at \texttt{$\alpha$/\allowbreak 2} as a new frozen protocol); fix the \texttt{min(q,m)} cap to return +$\infty$ and report actual m when n $<$ 30.
+
+\section*{12b. Exchangeability and cluster-split conditions: C0--C3, frozen audit, and null-model MC (added 2026-12-01)}
+
+\textbf{Status and frozen artifacts.} This section integrates the standalone exchangeability note (\texttt{deliverables/\allowbreak paper/\allowbreak EXCHANGEABILITY\_\allowbreak NOTE\_\allowbreak 20261201.\allowbreak md}; Chinese execution report \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak EXCHANGEABILITY\_\allowbreak NOTE\_\allowbreak REPORT\_\allowbreak 20261201.\allowbreak md}). It quantifies the gap that assumption (\texttt{A2/\allowbreak E}) and §8.4 explicitly left open: \emph{"The theorem is stated under (E); it is not claimed unconditionally for the cluster-split protocol."} All evidence is a \textbf{retrospective, non-blind} read-only audit of frozen artifacts plus a cluster-size-only null-model Monte Carlo: the MC uses \textbf{cluster size profiles only} --- no frozen label or score is read --- and \textbf{no new test evaluation is performed}. Protocol frozen before computation: \texttt{exchangeability\_\allowbreak note\_\allowbreak frozen\_\allowbreak protocol.\allowbreak json}, SHA-256 \texttt{ff3ad5a0\allowbreak d3bd47d3\allowbreak 44372c9f\allowbreak 09e5adf3\allowbreak d506d620\allowbreak fd14b282\allowbreak c9dbc013\allowbreak 67e7f51e}; the fractional-rank remedy was pre-registered in an addendum frozen before its compute, \texttt{exchangeability\_\allowbreak normrank\_\allowbreak addendum\_\allowbreak protocol.\allowbreak json}, SHA-256 \texttt{41408bbc\allowbreak b1b2ea5e\allowbreak 460f4967\allowbreak ee56aae8\allowbreak 775643f0\allowbreak 81708b6d\allowbreak 438399ec\allowbreak 0c10e6f5}. Frozen summary SHA-256 \texttt{2dfaa279\allowbreak 18d6fbaa\allowbreak b01c529d\allowbreak 1115aac1\allowbreak d4a101ef\allowbreak 32ff8166\allowbreak 5395be68\allowbreak 34f1fca0}. Verification: \textbf{514} independent round-2 checks (independent RNG stream, \texttt{scipy.\allowbreak stats.\allowbreak rankdata} ranks, independent weighted-quantile implementation; coverage tolerance 0.025, \texttt{nominals/\allowbreak integers} exact) + \textbf{168} round-3 checks (same-seed deterministic rebuild with exact JSON equality, audit recomputed from the delivered cluster npz, TV recomputed from size histograms, cap-regime cross-check, \texttt{protocol/\allowbreak addendum} hash guards), zero failures. The original §§1--13 and §11b proof text of this appendix is unchanged (byte guard verified).
+
+\textbf{Setup addendum (notation of §3).} The project's splits are \textbf{cluster splits}: clusters are positions (\texttt{ESM/\allowbreak missense} surfaces), pools (Castillo \texttt{defined/\allowbreak N50} surfaces), \texttt{genes/\allowbreak transcripts} (Cao), tiles (GSE349290), component ids (Ogden), mutation-combination groups (\texttt{GB1/\allowbreak GFP/\allowbreak AAV9} v2), or upstream 50-nt sequences (eTIS). Rows within a cluster share a latent context; dev and test clusters are disjoint. Write $n_\mathrm{dev}$/$n_\mathrm{test}$ for the pool row counts, $C_\mathrm{dev}$/$C_\mathrm{test}$ for the cluster counts, and $m_\mathrm{cl} = k_\mathrm{cl} = \lceil 0.1 \cdot C_\mathrm{dev} \rceil$ for the cluster-level elite size. The frozen code (\texttt{run\_\allowbreak ctc\_\allowbreak v2\_\allowbreak extended.\allowbreak py:\allowbreak ctc\_\allowbreak quantile}, \texttt{ranks\_\allowbreak from\_\allowbreak scores}) uses \textbf{raw integer ranks within each pool}: dev calibration ranks live on $\{1..n_\mathrm{dev}\}$ while the coverage event compares against ranks in $\{1..n_\mathrm{test}\}$. Per-arm level \texttt{$\alpha$\_\allowbreak arm = $\alpha$/\allowbreak 2 = 0.\allowbreak 05} (CTC v2, Theorem 7.1 discipline); nominal coverage $q/(m+1) \in [0.95, 0.95 + 1/(m+1))$.
+
+\textbf{(C0) Scale compatibility of raw-rank nonconformity.} If $V_i$ are raw ranks in a dev pool of size $n_\mathrm{dev}$ and the coverage event compares against ranks in a test pool of size $n_\mathrm{test}$, then even under i.i.d. rows and a frozen selector,
+
+$P(\mathrm{coverage}) \approx E[t] / n_\mathrm{test} \approx (1-\alpha _\mathrm{arm}) \cdot n_\mathrm{dev} / n_\mathrm{test}$  (when $n_\mathrm{test} > n_\mathrm{dev}$; capped at 1 otherwise).
+
+Hence the raw-rank certificate requires $n_\mathrm{dev} = n_\mathrm{test}$ (or the explicit rescaling $t_\mathrm{test} = t_\mathrm{dev} \cdot n_\mathrm{test} / n_\mathrm{dev}$) --- the equal-size idealization already flagged in (A2) and §8.4, now with an exact failure rate. \textbf{Fractional-rank remedy.} Define $V_i = \mathrm{rank}_i / n_\mathrm{dev}$ and compare against $\mathrm{rank}_\mathrm{test} / n_\mathrm{test}$. If rows are i.i.d. from a common law in both pools and the elite fraction \texttt{k/\allowbreak n} is the same (here 0.1 by construction), the fractional elite ranks are approximately exchangeable across pools of \emph{any} sizes (exactly exchangeable in the $n \to \infty$ limit; finite-pool dependence \texttt{O(k/\allowbreak n)}, the same order already disclosed in (A2)). The gate decision $t_p \leq t_f$ is \textbf{unchanged} because normalization is a common monotone transform within the dev pool; the deployed prefix becomes $\lceil t_\mathrm{frac} \cdot n_\mathrm{test} \rceil$.
+
+\textbf{(C1) Deployment unit = cluster.} If the deployment unit is the cluster (e.g., cluster-mean \texttt{label/\allowbreak score} aggregates) and the cluster units --- \emph{including their sizes and within-cluster laws} --- are exchangeable between calibration and deployment, then Lemma 4.1 applies verbatim to cluster-level nonconformity with $m_\mathrm{cl} = k_\mathrm{cl} = \lceil 0.1 \cdot C_\mathrm{dev} \rceil$ elite clusters, giving coverage $\geq q_\mathrm{cl}/(m_\mathrm{cl}+1) \geq 1-\alpha _\mathrm{arm}$. Two caveats:
+
+\begin{itemize}
+\item \emph{Sample complexity}: a finite certificate needs $m_\mathrm{cl} \geq 19$ at $\alpha _\mathrm{arm} = 0.05$ ($q \leq m \Leftrightarrow m \geq 19$, cap regime of §4/§8.1). With few dev clusters the only valid certificate is $t = +\infty$ (vacuous). This is the cluster-level analogue of the RCPS small-k statement (§11b).
+\item \emph{Size exchangeability}: unequal cluster-size compositions across \texttt{dev/\allowbreak test} make cluster aggregates non-identically-distributed (aggregate noise variance \texttt{$\propto$ 1/\allowbreak size}), breaking cluster-unit exchangeability unless the aggregate law is size-invariant.
+\end{itemize}
+
+\textbf{(C2) Row-level exchangeability under cluster splits.} The row-level certificate requires $(V_1..V_m, V_{m+1})$ exchangeable ((\texttt{A2/\allowbreak E})). Under a cluster random-effects model $Y_i = \mu _{c(i)} + \varepsilon _i$, $s_i = \rho \mu _{c(i)} + \eta _i$ with i.i.d. cluster effects:
+
+\begin{itemize}
+\item if cluster effects are absent ($\sigma _b = 0$), rows are i.i.d. and (E) holds up to \texttt{O(k/\allowbreak n)} within-pool dependence;
+\item if \texttt{dev/\allowbreak test} \textbf{size compositions match}, the row laws and dependence structures match across pools and (E) holds approximately;
+\item with \textbf{unequal size compositions}, elite selection is size-biased (large clusters contribute more rows to the elite set), so (E) is a modeling approximation whose error is quantified by MC below (and is small under the tested null once C0 is removed).
+\end{itemize}
+
+\textbf{(C3) Weighted conformal for cluster-size shift (Tibshirani et al. 2019).} Under covariate shift with known likelihood ratio \texttt{w(x) = dP\_\allowbreak test/\allowbreak dP\_\allowbreak calib(x)} and support inclusion $\mathrm{supp}(P_\mathrm{test}) \subseteq \mathrm{supp}(P_calib)$, the weighted split-conformal quantile --- weights $w_i$ on calibration scores plus a point mass at $+\infty$ carrying the test-point weight --- restores marginal coverage $\geq 1-\alpha _\mathrm{arm}$ under weighted exchangeability. For cluster-size imbalance the natural covariate is the cluster size $s$, with row-level density ratio $w(s) = p_\mathrm{test}(s)/p_\mathrm{dev}(s)$ (row shares). A conservative marginal version puts the $+\infty$ mass at \texttt{sup\_\allowbreak s w(s)} over test sizes. \textbf{Limits}: (i) it corrects the size-composition shift, \emph{not} the C0 rank-scale mismatch; (ii) exact size-value support inclusion frequently fails in practice (audit below), forcing the vacuous certificate; (iii) within-cluster dependence remains a modeling approximation (weighted conformal assumes i.i.d. draws under each law).
+
+\textbf{Proof sketches.}
+
+\textbf{Proposition 12b.1 (C0 scale failure, sketch).} Under i.i.d. rows, a uniform test elite member's raw rank $R_t$ is approximately uniform on $\{1..n_\mathrm{test}\}$ (elite fraction fixed), and $t \approx (1-\alpha _\mathrm{arm})\cdot n_\mathrm{dev}$ in expectation (dev elite ranks approximately uniform on $\{1..n_\mathrm{dev}\}$, q-th order statistic). Hence \texttt{P(R\_\allowbreak t $\leq$ t) $\approx$ t/\allowbreak n\_\allowbreak test $\approx$ (1$-\allowbreak $$\alpha$\_\allowbreak arm) n\_\allowbreak dev/\allowbreak n\_\allowbreak test}. The MC R1 regime confirms this on GB1 (0.240 vs 0.95$\cdot$\texttt{3705/\allowbreak 14080} = 0.250), GFP (0.092 vs 0.084), AAV9 (0.165 vs 0.166), RBM20 (0.737 vs 0.747); eTIS ($n_\mathrm{dev} > n_\mathrm{test}$) is conservative (1.000). $\blacksquare$
+
+\textbf{Proposition 12b.2 (cluster-unit certificate, sketch).} Let $Z_c$ be a cluster-level nonconformity score computed by a frozen, size-symmetric rule. If the cluster units $(Z_1..Z_{C_dev}, Z_{test})$ are exchangeable, Lemma 4.1 (§4, route 1: rank uniformity under exchangeability) applies with $m = m_\mathrm{cl}$ and gives $P(Z_\mathrm{test} \leq t_\mathrm{cl}) \geq q_\mathrm{cl}/(m_\mathrm{cl}+1)$. The cap statement $m_\mathrm{cl} < 19 \Rightarrow$ no finite order statistic certifies 0.95 follows from the cap regime of §4: the sample max has coverage $m_\mathrm{cl}/(m_\mathrm{cl}+1) < 0.95$. $\blacksquare$
+
+\textbf{Proposition 12b.3 (fractional-rank remedy, sketch).} For i.i.d. rows with common continuous law and elite fraction \texttt{$\kappa$ = k/\allowbreak n} fixed, the fractional rank of a uniform elite member converges in distribution to \texttt{Uniform(0,1)} as $n \to \infty$ (the elite set is the top-$\kappa$ fraction; a uniform member's fractional rank is the \texttt{(1$-\allowbreak $$\kappa$)}-scaled order-statistic position, asymptotically uniform on \texttt{(0,1)} after the elite conditioning --- exactly the PIT argument of Lemma 4.1 route 2 applied to the elite-rank marginal). The dev quantile $t_\mathrm{frac}$ and the test fractional rank are then asymptotically exchangeable across pools of any sizes, and Lemma 4.1 gives coverage $\geq q/(m+1)$. Finite-pool error is \texttt{O(k/\allowbreak n)} (within-pool dependence of elite ranks, (A2)). MC N1 confirms 0.944--0.973 across all 17 surfaces. $\blacksquare$
+
+\textbf{Proposition 12b.4 (weighted certificate, sketch; Tibshirani et al. 2019, Theorem 1).} Let calibration scores $V_i ~ P_calib$ i.i.d., test $V_{m+1} ~ P_\mathrm{test}$, \texttt{w = dP\_\allowbreak test/\allowbreak dP\_\allowbreak calib}. The weighted empirical measure $\Sigma _i w(V_i) \delta _{V_i} + w(V_{m+1}) \delta _{\infty}$ has the property that the weighted rank of $V_{m+1}$ among \texttt{m+1} weighted draws is uniform (weighted exchangeability: the size-biased permutation of i.i.d. draws with weights equal to the density ratio is exchangeable in law). Taking the \texttt{(1$-\allowbreak $$\alpha$\_\allowbreak arm)}-quantile of this measure gives coverage $\geq 1-\alpha _\mathrm{arm}$. Replacing the random test weight $w(V_{m+1})$ by \texttt{sup w} only adds mass at $+\infty$, inflating $t$ and preserving validity (conservative). Support inclusion is required for $w$ to be finite $P_\mathrm{test}$-a.s.; a missing size value forces $t = +\infty$. $\blacksquare$
+
+\textbf{Remark 12b.5 (what is NOT claimed).} None of these propositions gives \emph{conditional} (per-dev-set) coverage --- the impossibility of distribution-free conditional coverage (Barber et al. 2021; Remark 5.5) applies unchanged. The cluster-effect null is a \emph{model} for quantifying violations; real surfaces may have stronger within-cluster dependence than $\sigma _b = 1, \rho = 0.5$. The MC is a calibration of the assumption gap, not a theorem about the real data.
+
+\textbf{Per-surface violation audit (read-only, frozen artifacts).} Cluster assignments reconstructed read-only by \texttt{cluster\_\allowbreak structure\_\allowbreak v1.\allowbreak py} (procedures frozen in the protocol; TIE4 dev frames lack a cluster column, so the frozen tie-audit hash split is reproduced with bitwise \texttt{id/\allowbreak cluster} anchors against the frozen frames). TV = total-variation distance between \texttt{dev/\allowbreak test} \textbf{row-level cluster-size distributions}; "absent" = test size values with zero dev mass (weighted-conformal support violations); "cluster cert" = whether the cluster-level certificate at $\alpha _\mathrm{arm} = 0.05$ is finite ($m_\mathrm{cl} \geq 19$) or cap-vacuous.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccccc}
+\toprule
+\textbf{surface} & \textbf{\texttt{C\_\allowbreak dev/\allowbreak C\_\allowbreak test}} & \textbf{rows \texttt{d/\allowbreak t}} & \textbf{\texttt{n\_\allowbreak dev/\allowbreak n\_\allowbreak test}} & \textbf{max size \texttt{d/\allowbreak t}} & \textbf{max row share \texttt{d/\allowbreak t}} & \textbf{TV} & \textbf{absent} & \textbf{cluster cert} & \textbf{weighted support-fail freq} \\
+\midrule
+defined\_tcell\_r1 & \texttt{4/\allowbreak 4} & \texttt{256/\allowbreak 256} & 1.000 & \texttt{64/\allowbreak 64} & \texttt{0.250/\allowbreak 0.250} & 0.000 & 0 & cap & 0.000 \\
+defined\_tcell\_r2 & \texttt{4/\allowbreak 4} & \texttt{256/\allowbreak 256} & 1.000 & \texttt{64/\allowbreak 64} & \texttt{0.250/\allowbreak 0.250} & 0.000 & 0 & cap & 0.000 \\
+defined\_hepg2\_r1 & \texttt{4/\allowbreak 4} & \texttt{256/\allowbreak 256} & 1.000 & \texttt{64/\allowbreak 64} & \texttt{0.250/\allowbreak 0.250} & 0.000 & 0 & cap & 0.000 \\
+ogden & \texttt{828/\allowbreak 827} & \texttt{850/\allowbreak 840} & 1.012 & \texttt{4/\allowbreak 5} & \texttt{0.005/\allowbreak 0.006} & 0.024 & 1 & finite & 1.000 \\
+n50\_hek293t\_r1 & \texttt{4/\allowbreak 4} & \texttt{256/\allowbreak 256} & 1.000 & \texttt{64/\allowbreak 64} & \texttt{0.250/\allowbreak 0.250} & 0.000 & 0 & cap & 0.000 \\
+cao\_pc3 & \texttt{1157/\allowbreak 1157} & \texttt{3559/\allowbreak 3632} & 0.980 & \texttt{22/\allowbreak 17} & \texttt{0.006/\allowbreak 0.005} & 0.088 & 0 & finite & 0.000 \\
+gse349290 & \texttt{157/\allowbreak 156} & \texttt{409/\allowbreak 407} & 1.005 & \texttt{10/\allowbreak 16} & \texttt{0.024/\allowbreak 0.039} & 0.123 & 3 & cap & 1.000 \\
+gse304851\_gck & \texttt{67/\allowbreak 66} & \texttt{1145/\allowbreak 1118} & 1.024 & \texttt{20/\allowbreak 20} & \texttt{0.017/\allowbreak 0.018} & 0.142 & 4 & cap & 1.000 \\
+scenario\_gb1 & \texttt{25/\allowbreak 55} & \texttt{3705/\allowbreak 14080} & \textbf{0.263} & \texttt{256/\allowbreak 256} & \texttt{0.069/\allowbreak 0.018} & 0.309 & 0 & cap & 0.000 \\
+scenario\_gfp & \texttt{828/\allowbreak 16} & \texttt{1410/\allowbreak 16000} & \textbf{0.088} & \texttt{7/\allowbreak 1000} & \texttt{0.005/\allowbreak 0.062} & \textbf{1.000} & 1 & finite & 1.000 \\
+scenario\_aav9 & \texttt{11130/\allowbreak 63707} & \texttt{11165/\allowbreak 63941} & \textbf{0.175} & \texttt{2/\allowbreak 2} & \texttt{0.000/\allowbreak 0.000} & 0.001 & 0 & finite & 0.000 \\
+cao\_pc3\_upgrade & \texttt{655/\allowbreak 707} & \texttt{2141/\allowbreak 2138} & 1.001 & \texttt{19/\allowbreak 18} & \texttt{0.009/\allowbreak 0.008} & 0.141 & 1 & finite & 1.000 \\
+gba1\_esm & \texttt{80/\allowbreak 81} & \texttt{1469/\allowbreak 1509} & 0.973 & \texttt{19/\allowbreak 19} & \texttt{0.013/\allowbreak 0.013} & 0.070 & 0 & cap & 0.000 \\
+rad51d\_esm & \texttt{49/\allowbreak 49} & \texttt{927/\allowbreak 928} & 0.999 & \texttt{19/\allowbreak 19} & \texttt{0.020/\allowbreak 0.020} & 0.019 & 0 & cap & 0.000 \\
+gck\_missense\_esm & \texttt{67/\allowbreak 66} & \texttt{1088/\allowbreak 1061} & 1.025 & \texttt{19/\allowbreak 19} & \texttt{0.017/\allowbreak 0.018} & 0.150 & 3 & cap & 1.000 \\
+rbm20\_splice\_esm & \texttt{15/\allowbreak 16} & \texttt{231/\allowbreak 294} & \textbf{0.786} & \texttt{19/\allowbreak 19} & \texttt{0.082/\allowbreak 0.065} & 0.095 & 2 & cap & 1.000 \\
+etis\_tie & \texttt{754/\allowbreak 756} & \texttt{1555/\allowbreak 1392} & 1.117 & \texttt{47/\allowbreak 53} & \texttt{0.030/\allowbreak 0.038} & 0.272 & 4 & finite & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\textbf{Audit headlines.}
+
+\begin{itemize}
+\item \textbf{C0 scale mismatch} on 4 surfaces: GB1 (ratio 0.263), GFP (0.088), AAV9 (0.175), RBM20 (0.786); eTIS (1.117) is conservative-side. Frozen corroboration: \texttt{selected\_\allowbreak t\_\allowbreak over\_\allowbreak n\_\allowbreak test} = 0.2349 (GB1), 0.0721 (GFP), 0.0421 (AAV9) in \texttt{paper1\_\allowbreak ctc\_\allowbreak v2\_\allowbreak extended/\allowbreak results/\allowbreak *.\allowbreak json}.
+\item \textbf{C1 cap-vacuity} on **\texttt{11/\allowbreak 17**} surfaces (dev clusters 4--157 $\Rightarrow$ $m_\mathrm{cl} \leq 16 < 19$); finite cluster certificates on 6 surfaces: ogden, cao\_pc3, gfp, aav9, cao\_pc3\_upgrade, etis (gfp is finite but has only 16 test clusters).
+\item \textbf{C2 size shift}: TV up to 1.000 (GFP: dev mostly singleton mutation-groups vs 16 test clusters of 1000 rows), GB1 0.309, eTIS 0.272.
+\item \textbf{C3 support}: exact size-value support fails on **\texttt{8/\allowbreak 17**} surfaces (weighted certificate vacuous with frequency 1.0 in MC).
+\end{itemize}
+
+\textbf{MC verification (cluster-level null model; sizes only).} Null: $\mu _c ~ N(0, \sigma _b^2)$ i.i.d.; $Y = \mu _c + \varepsilon$, $s = 0.5 \mu _c + \eta$, \texttt{$\varepsilon$, $\eta$ \textasciitilde{} N(0,1)}. Single arm at $\alpha _\mathrm{arm} = 0.05$, $m = \lceil 0.1 N_\mathrm{dev} \rceil$, $q = ceil((m+1)\cdot 0.95)$, cap $\Rightarrow$ coverage 1. 2000 \texttt{trials/\allowbreak regime}; \texttt{SeedSequence(20261201+idx).\allowbreak spawn(3)}; MC error scale \texttt{sqrt(0.\allowbreak 95$\cdot$0.\allowbreak 05/\allowbreak 2000) $\approx$ 0.\allowbreak 0049}. Regimes: \textbf{R1} i.i.d. rows, observed sizes, raw ranks; \textbf{R2} cluster effects, test sizes := dev sizes (matched), row + cluster certificates; \textbf{R3} cluster effects, observed sizes, row / weighted / cluster certificates; addendum **\texttt{N1/\allowbreak N2/\allowbreak N3**} fractional ranks (i.i.d. / cluster observed / cluster matched), \texttt{SeedSequence(20261202+idx)}.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccccc}
+\toprule
+\textbf{surface} & \textbf{nominal} & \textbf{R1 raw iid} & \textbf{R2 row equal} & \textbf{R2 cl equal} & \textbf{R3 row obs} & \textbf{R3 weighted} & \textbf{R3 cl obs} & \textbf{N1 frac iid} & \textbf{N2 frac cl obs} \\
+\midrule
+defined\_tcell\_r1 & 0.963 & 0.968 & 0.957 & 1.000 & 0.953 & 0.945 & 1.000 & 0.964 & 0.953 \\
+defined\_tcell\_r2 & 0.963 & 0.964 & 0.953 & 1.000 & 0.956 & 0.958 & 1.000 & 0.973 & 0.956 \\
+defined\_hepg2\_r1 & 0.963 & 0.973 & 0.956 & 1.000 & 0.948 & 0.955 & 1.000 & 0.972 & 0.959 \\
+ogden & 0.953 & 0.966 & 0.957 & 0.957 & 0.962 & 1.000 & 0.952 & 0.944 & 0.954 \\
+n50\_hek293t\_r1 & 0.963 & 0.967 & 0.953 & 1.000 & 0.960 & 0.952 & 1.000 & 0.970 & 0.947 \\
+cao\_pc3 & 0.952 & 0.928 & 0.955 & 0.967 & 0.956 & 0.939 & 0.960 & 0.952 & 0.959 \\
+gse349290 & 0.952 & 0.952 & 0.963 & 1.000 & 0.952 & 1.000 & 1.000 & 0.949 & 0.957 \\
+gse304851\_gck & 0.957 & 0.979 & 0.958 & 1.000 & 0.976 & 1.000 & 1.000 & 0.962 & 0.960 \\
+scenario\_gb1 & 0.952 & \textbf{0.240} & 0.944 & 1.000 & \textbf{0.386} & 0.398 & 1.000 & 0.949 & 0.946 \\
+scenario\_gfp & 0.951 & \textbf{0.092} & 0.948 & 0.958 & \textbf{0.163} & 1.000 & 1.000 & 0.952 & 0.941 \\
+scenario\_aav9 & 0.951 & \textbf{0.165} & 0.951 & 0.951 & \textbf{0.296} & 0.308 & 0.321 & 0.945 & 0.949 \\
+cao\_pc3\_upgrade & 0.954 & 0.960 & 0.952 & 0.961 & 0.946 & 1.000 & 0.929 & 0.965 & 0.952 \\
+gba1\_esm & 0.953 & 0.934 & 0.954 & 1.000 & 0.944 & 0.933 & 1.000 & 0.956 & 0.953 \\
+rad51d\_esm & 0.957 & 0.957 & 0.959 & 1.000 & 0.957 & 0.953 & 1.000 & 0.956 & 0.968 \\
+gck\_missense\_esm & 0.955 & 0.980 & 0.962 & 1.000 & 0.962 & 1.000 & 1.000 & 0.955 & 0.939 \\
+rbm20\_splice\_esm & 0.960 & \textbf{0.737} & 0.952 & 1.000 & 0.840 & 1.000 & 1.000 & 0.960 & 0.958 \\
+etis\_tie & 0.955 & 1.000 & 0.964 & 0.959 & 0.993 & 1.000 & 0.960 & 0.953 & 0.949 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\textbf{Pre-registered predictions, two-sided outcomes.}
+
+\begin{itemize}
+\item \textbf{Q1} (\texttt{R1/\allowbreak R2} within 3 MC-error of nominal on all surfaces): \textbf{FALSIFIED} --- R1 fails on \texttt{GB1/\allowbreak GFP/\allowbreak AAV9/\allowbreak RBM20} exactly as Proposition 12b.1 predicts (C0 scale). R2 (matched sizes) passes on all 17. The falsification is the finding, not a bug: it isolates the scale convention as the dominant violation.
+\item \textbf{Q2} (some undercoverage at observed sizes): \textbf{CONFIRMED} (min deviation $-$0.788, GFP).
+\item \textbf{Q3} (weighted reduces mean |deviation|): \textbf{CONFIRMED} (0.1328 $\to$ 0.0965) \textbf{with the honest caveat that most of the reduction is vacuity}: on 8 surfaces the weighted certificate is $t = +\infty$ (support fail frequency 1.0), and on \texttt{GB1/\allowbreak AAV9} weighted $\approx$ raw because weights cannot fix C0.
+\item \textbf{Q4} (cluster certificate valid at matched sizes): \textbf{CONFIRMED} where finite (R2 cluster coverage: ogden 0.957, cao\_pc3 0.967, gfp 0.958, aav9 0.951, upgrade 0.961, etis 0.959 vs nominals \texttt{0.952/\allowbreak 0.957/\allowbreak 0.952/\allowbreak 0.951/\allowbreak 0.955/\allowbreak 0.961} --- all within 3 MC-error; etis is 0.0025 below nominal); 11 surfaces cap-vacuous (coverage 1.0 by construction). Under \emph{observed} sizes (R3 cluster) upgrade drops to 0.929 (size-dependent aggregate noise) and aav9 to 0.321 (cluster-level scale mismatch). Q4b (|cluster deviation| vs TV Spearman): $\rho$ = 0.268, p = 0.298 --- \textbf{not significant}; deviations are dominated by \texttt{cap/\allowbreak scale}, not TV.
+\item \textbf{NP1} (fractional-rank i.i.d. near nominal on all 17): \textbf{CONFIRMED} (0.944--0.973). \textbf{NP2} (residual smaller than raw on the 3 scale surfaces): \textbf{CONFIRMED}. \textbf{NP3} (mean |dev| N2 $\leq$ parent R3): \textbf{CONFIRMED} (0.0063 vs 0.1328) --- under this null, once C0 is removed the cluster-size-composition shift alone is mild (max |dev| $\approx$ 0.016).
+\end{itemize}
+
+\textbf{Consequences for the paper (disclosure, not retraction).}
+
+\begin{enumerate}
+\item \textbf{Gate decisions unchanged.} $t_p \leq t_f$ is invariant to the common monotone normalization; the 17-surface decision table and all headline counts stand.
+\item \textbf{Coverage semantics caveat (new, must carry).} On \texttt{GB1/\allowbreak GFP/\allowbreak AAV9} (and mildly RBM20) the frozen raw-rank $t$ is on the dev scale; the marginal coverage claim of Theorem 7.1 applies to the \emph{equal-size idealization} of (A2)/§8.4, not literally to the larger deployed test pool. The honest reading is either (i) rescale \texttt{t\_\allowbreak test = t $\cdot$ n\_\allowbreak test/\allowbreak n\_\allowbreak dev} (equivalently fractional ranks), or (ii) report \texttt{t/\allowbreak n\_\allowbreak test} (already delivered: \texttt{0.235/\allowbreak 0.072/\allowbreak 0.042}) as the certified prefix fraction. eTIS is conservative-side ($n_\mathrm{dev} > n_\mathrm{test}$) and already disclosed as near-trivial (\texttt{t/\allowbreak n\_\allowbreak test = 0.\allowbreak 968}).
+\item \textbf{Cluster-level certificates are mostly vacuous} (\texttt{11/\allowbreak 17} cap) --- a sample-complexity statement parallel to §11b RCPS, not a signal denial.
+\item \textbf{Weighted conformal is not a drop-in fix} here: exact size support fails on \texttt{8/\allowbreak 17} surfaces; coarsened size bins or a size-stratified design would be needed (future protocol, not claimed).
+\item \textbf{Recommended future protocol} (not executed here): fractional-rank nonconformity + size-matched or size-stratified calibration; re-freeze before any re-evaluation.
+\end{enumerate}
+
+All works cited in this section (Tibshirani et al. 2019; Barber et al. 2021; Lei et al. 2018; Vovk et al. 2005; Papadopoulos et al. 2002) are already listed in the References of this appendix. Frozen artifacts and verification scripts are listed in the Artifact index; the standalone note and its Chinese execution report carry the full \texttt{audit/\allowbreak MC} provenance.
+
+\section*{13. Limitations and follow-ups}
+
+\begin{enumerate}
+\item \textbf{No rerun performed.} The \texttt{$\alpha$/\allowbreak 2} recalibration (and the cap fix) change t and possibly gate decisions; they require a new frozen protocol run on the remote GPU environment. This appendix is proof + read-only verification only, per task constraint. \emph{(Update 2026-12-01: the \texttt{$\alpha$/\allowbreak 2} rerun has since been executed as the CTC-Gate v2 frozen run --- paper V2.2 §3.3 --- and the RCPS-style variant as the frozen retrospective ablation incorporated in §11b; the original proof-only scope of this appendix is unchanged.)}
+\item \textbf{(E) is an assumption, not a protocol fact.} Cluster-hashed splits of a fixed finite pool, unequal \texttt{dev/\allowbreak test} sizes, and $k_{dev}$ $\neq$ $k_{test}$ make the guarantee approximate in practice; exact special cases and small-n enumeration delimit the gap (§8.4, §10). A weighted-conformal or cluster-robust variant is future work.
+\item \textbf{Certificate $\neq$ deployed-regret guarantee.} t $\gg$ B=16; the bound is on the top-t prefix's opportunity component. Closing the gap to BoN-B regret would need a different nonconformity (e.g. prefix-regret scores) and is not claimed.
+\item \textbf{Empirical gate performance unchanged.} \texttt{6/\allowbreak 7} better-arm selection stands; the appendix corrects the \emph{theory semantics}, not the experiments. The GSE349290 miss is on a null surface (both arms insignificant), consistent with the paper's boundary narrative.
+\item \textbf{Citation hygiene.} All cited works are standard, verified-from-memory references (listed below); no network verification was possible in this session (data-source credentials absent, arXiv fetch failed). The post-selection validity argument is self-contained (union bound / LTT framing) and does not depend on any unverifiable citation.
+\end{enumerate}
+
+\section*{References}
+
+\begin{itemize}
+\item Vovk, V., Gammerman, A., \& Shafer, G. (2005). \emph{Algorithmic Learning in a Random World}. Springer.
+\item Papadopoulos, H., Proedrou, K., Vovk, V., \& Gammerman, A. (2002). Inductive confidence machines for regression. \emph{ECML 2002}.
+\item Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J., \& Wasserman, L. (2018). Distribution-free predictive inference for regression. \emph{JASA} 113(523).
+\item Angelopoulos, A. N., \& Bates, S. (2022). A gentle introduction to conformal prediction and distribution-free uncertainty quantification. arXiv:2107.07511.
+\item Bates, S., Angelopoulos, A. N., Lei, L., Malik, J., \& Jordan, M. I. (\texttt{2021/\allowbreak 2023}). Distribution-free, risk-controlling prediction sets. arXiv:2101.02703 (Journal of the ACM, 2023).
+\item Angelopoulos, A. N., Bates, S., Cand\`es, E. J., Jordan, M. I., \& Lei, L. (2021). Learn then Test: Calibrating predictive algorithms to achieve risk control. arXiv:2110.01052.
+\item Angelopoulos, A. N., Bates, S., Cand\`es, E. J., Jordan, M. I., \& Lei, L. (2022). Conformal risk control. arXiv:2208.02814.
+\item Vovk, V. (2012). Conditional validity of inductive conformal predictors. \emph{ACML 2012}.
+\item Barber, R. F., Cand\`es, E. J., Ramdas, A., \& Tibshirani, R. J. (2021). The limits of distribution-free conditional predictive inference. \emph{Information and Inference} (arXiv:1903.04684).
+\item Barber, R. F., Cand\`es, E. J., Ramdas, A., \& Tibshirani, R. J. (2023). Conformal prediction beyond exchangeability. \emph{Annals of Statistics} (arXiv:2202.13415).
+\item Tibshirani, R. J., Barber, R. F., Cand\`es, E. J., \& Ramdas, A. (2019). Conformal prediction under covariate shift. \emph{NeurIPS 2019} (arXiv:1904.06019).
+\end{itemize}
+
+\section*{Artifact index}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.26\textwidth}p{0.44\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{artifact} & \textbf{path} & \textbf{SHA-256} \\
+\midrule\endhead
+frozen summary (read-only copy) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak ctc\_\allowbreak summary.\allowbreak json} & \texttt{e0c5dcde.\allowbreak .\allowbreak .\allowbreak 60b719} \\
+frozen code (read-only copy) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak run\_\allowbreak ctc\_\allowbreak gate.\allowbreak py} & \texttt{c6b9ec79.\allowbreak .\allowbreak .\allowbreak c0289d174} \\
+check protocol (frozen before computation) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak ctc\_\allowbreak theorem\_\allowbreak check\_\allowbreak protocol.\allowbreak json} & \texttt{a721b3f3.\allowbreak .\allowbreak .\allowbreak d9945f4} \\
+verification script & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak verify\_\allowbreak ctc\_\allowbreak theorem.\allowbreak py} & \texttt{004047c2.\allowbreak .\allowbreak .\allowbreak 096c4065} \\
+verification results & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak verification\_\allowbreak results.\allowbreak json} & \texttt{ef92d3c4.\allowbreak .\allowbreak .\allowbreak 89227095} \\
+gate counterexample supplement & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak supplement\_\allowbreak gate\_\allowbreak counterexample.\allowbreak json} & \texttt{354e781d.\allowbreak .\allowbreak .\allowbreak 8d6ecf9} \\
+run log & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak verification\_\allowbreak run.\allowbreak log} & --- \\
+this appendix & \texttt{deliverables/\allowbreak paper/\allowbreak CTC\_\allowbreak THEOREM\_\allowbreak APPENDIX\_\allowbreak 20261130.\allowbreak md} & --- \\
+RCPS variant frozen summary (§11b, read-only copy) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak rcps\_\allowbreak staging/\allowbreak results/\allowbreak summary.\allowbreak json} & \texttt{528045b9.\allowbreak .\allowbreak .\allowbreak 49e3bfeb} \\
+RCPS variant frozen protocol (§11b) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak rcps\_\allowbreak staging/\allowbreak rcps\_\allowbreak gate\_\allowbreak variant\_\allowbreak frozen\_\allowbreak protocol.\allowbreak json} & \texttt{ca89a2d3.\allowbreak .\allowbreak .\allowbreak 30fd8f83} \\
+RCPS variant \texttt{round-2/\allowbreak 3} verification (§11b) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak rcps\_\allowbreak staging/\allowbreak round\{2,3\}\_\allowbreak results.\allowbreak json} & --- \\
+§11b number-check script & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak verify\_\allowbreak ctc\_\allowbreak appendix\_\allowbreak 11b.\allowbreak py} & --- \\
+§11b number-check results & \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak CTC\_\allowbreak APPENDIX\_\allowbreak 11B\_\allowbreak VERIFICATION\_\allowbreak 20261201.\allowbreak json} & --- \\
+exchangeability note (integrated as §12b) & \texttt{deliverables/\allowbreak paper/\allowbreak EXCHANGEABILITY\_\allowbreak NOTE\_\allowbreak 20261201.\allowbreak md} & \texttt{95279e27.\allowbreak .\allowbreak .\allowbreak 602933db3} \\
+exchangeability frozen protocol (§12b) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak exchangeability\_\allowbreak staging/\allowbreak protocol/\allowbreak exchangeability\_\allowbreak note\_\allowbreak frozen\_\allowbreak protocol.\allowbreak json} & \texttt{ff3ad5a0.\allowbreak .\allowbreak .\allowbreak 67e7f51e} \\
+fractional-rank addendum protocol (§12b, frozen before its compute) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak exchangeability\_\allowbreak staging/\allowbreak protocol/\allowbreak exchangeability\_\allowbreak normrank\_\allowbreak addendum\_\allowbreak protocol.\allowbreak json} & \texttt{41408bbc.\allowbreak .\allowbreak .\allowbreak c0c10e6f5} \\
+exchangeability frozen summary (§12b, read-only copy) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak exchangeability\_\allowbreak staging/\allowbreak results/\allowbreak summary.\allowbreak json} & \texttt{2dfaa279.\allowbreak .\allowbreak .\allowbreak 834f1fca0} \\
+exchangeability audit / MC / addendum (§12b) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak exchangeability\_\allowbreak staging/\allowbreak results/\allowbreak \{audit,mc\_\allowbreak results,normrank\_\allowbreak addendum\}.\allowbreak json} & --- \\
+exchangeability \texttt{round-2/\allowbreak 3} verification (§12b) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak exchangeability\_\allowbreak staging/\allowbreak results/\allowbreak round\{2,3\}\_\allowbreak results.\allowbreak json} & --- \\
+exchangeability Chinese execution report (§12b) & \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak EXCHANGEABILITY\_\allowbreak NOTE\_\allowbreak REPORT\_\allowbreak 20261201.\allowbreak md} & --- \\
+§12b integration protocol (frozen before edit; byte-guard block hashes) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak appendix\_\allowbreak 12b\_\allowbreak integration\_\allowbreak protocol.\allowbreak json} & \texttt{e11d42e6.\allowbreak .\allowbreak .\allowbreak 957af8ec5} \\
+pre-§12b appendix snapshot (byte guard) & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak appendix\_\allowbreak pre\_\allowbreak 12b\_\allowbreak snapshot.\allowbreak md} & \texttt{614b17b8.\allowbreak .\allowbreak .\allowbreak 51f0c601} \\
+§12b number-check script & \texttt{.\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix/\allowbreak verify\_\allowbreak ctc\_\allowbreak appendix\_\allowbreak 12b.\allowbreak py} & --- \\
+§12b number-check results & \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak CTC\_\allowbreak APPENDIX\_\allowbreak 12B\_\allowbreak VERIFICATION\_\allowbreak 20261201.\allowbreak json} & --- \\
+§12b integration report (Chinese) & \texttt{deliverables/\allowbreak reports/\allowbreak docs/\allowbreak APPENDIX\_\allowbreak 12B\_\allowbreak INTEGRATION\_\allowbreak 20261201.\allowbreak md} & --- \\
+\bottomrule
+\end{longtable}
+}
+
+Reproduce: \texttt{cd .\allowbreak pool\_\allowbreak staging/\allowbreak ctc\_\allowbreak theorem\_\allowbreak appendix \&\& python3 verify\_\allowbreak ctc\_\allowbreak theorem.\allowbreak py} (CPU, \textasciitilde{}3 min, deterministic seeds 20261130--20261134). Section 11b numbers: \texttt{python3 verify\_\allowbreak ctc\_\allowbreak appendix\_\allowbreak 11b.\allowbreak py} (CPU, $<$1 min; checks §11b against the frozen RCPS summary \texttt{528045b9.\allowbreak .\allowbreak .\allowbreak } and the v3.1 surface summaries). Section 12b numbers and byte guard: \texttt{python3 verify\_\allowbreak ctc\_\allowbreak appendix\_\allowbreak 12b.\allowbreak py} (CPU, $<$1 min; checks §12b against the frozen exchangeability summary \texttt{2dfaa279.\allowbreak .\allowbreak .\allowbreak }, \texttt{audit/\allowbreak MC/\allowbreak addendum} JSONs, and the pre-§12b appendix snapshot \texttt{614b17b8.\allowbreak .\allowbreak .\allowbreak }).

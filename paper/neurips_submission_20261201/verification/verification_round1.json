@@ -1,0 +1,101 @@
+{
+ "package": "neurips_submission_20261201",
+ "rounds": {
+  "round1": [
+   {
+    "id": "r1_paper_v24_numeric_tokens",
+    "n_tokens": 583,
+    "missing": [],
+    "pass": true
+   },
+   {
+    "id": "r1_ctc_appendix_numeric_tokens",
+    "n_tokens": 463,
+    "missing": [],
+    "pass": true
+   },
+   {
+    "id": "r1_data_availability_numeric_tokens",
+    "n_tokens": 377,
+    "missing": [],
+    "pass": true
+   },
+   {
+    "id": "r1_headline_strings_in_main",
+    "missing": [],
+    "pass": true
+   }
+  ],
+  "round2": [
+   {
+    "id": "r2_main_text_pages_le_9",
+    "references_start_page": 10,
+    "main_text_pages": 9,
+    "pass": true
+   },
+   {
+    "id": "r2_total_pages",
+    "main": 26,
+    "supplementary": 23,
+    "pass": true
+   },
+   {
+    "id": "r2_no_unresolved_citations",
+    "count": 0,
+    "pass": true
+   },
+   {
+    "id": "r2_overfull_hboxes_le_2pt",
+    "overfull_pt": [],
+    "pass": true
+   },
+   {
+    "id": "r2_four_figures_embedded",
+    "figure_xobjects_in_main_pdf": 4,
+    "pass": true
+   },
+   {
+    "id": "r2_figure_files_present",
+    "pass": true
+   },
+   {
+    "id": "r2_reference_labels_1_to_32",
+    "pass": true
+   },
+   {
+    "id": "r2_supp_sections",
+    "has_11b": true,
+    "has_12b": true,
+    "has_data_availability": true,
+    "pass": true
+   }
+  ],
+  "round3": [
+   {
+    "id": "r3_pdf_tokens_trace_to_sources",
+    "unexplained": [],
+    "pass": true
+   },
+   {
+    "id": "r3_figures_byte_identical_v13",
+    "match": {
+     "Figure1_rgs_v3_multisurface.pdf": true,
+     "Figure2_ablations_degeneracy.pdf": true,
+     "Figure3_external.pdf": true,
+     "Figure4_ctc_certificates.pdf": true
+    },
+    "pass": true
+   },
+   {
+    "id": "r3_sty_official_byte_identical",
+    "pass": true
+   },
+   {
+    "id": "r3_v24_manuscript_sha_unchanged",
+    "sha256": "071f05d73fe0f2b2c2012fef0b3e1528311b6ed319e7382285b27f41d1fedb3e",
+    "pass": true
+   }
+  ]
+ },
+ "all_pass": true
+}
