@@ -2,6 +2,14 @@
 
 日期：2026-11-24 ｜ 状态：**M1a 三种配方均未通过，共享残差方法线停止；不运行 M1b–M1f** ｜ 历史 G1/G3/G4 记录保持不变
 
+> **2026-12-01 当前状态（优先于下文全部历史框）**
+>
+> - **CAFA3 数据质量审计与修复**：独立审计发现 v1 `stress_id30/50/90` 冻结白名单 byte 相同（BLASTP `sp|ACC|` 与裸登录号格式不匹配，只剔精确重复）。修复 `normalize_blast_id`+`--blastp-results`（commit b431fe9）；v2 三遍核验通过（剔除数精确 15619/6582/2633、嵌套正确、main byte 不变），v2 36 组重跑进行中，main 轨道确定性复现 v1（fold0/main/MFO val_bce 逐位一致）。详见 `E6_蛋白迁移/CAFA3_同源轨道缺陷审计与v2修复_2026-12-01.md`。
+> - **微调期限决策细化**（依据 11-28 D-test 规则）：full 五折三 seed 不可行（~62 天 + ~1.8TB，远超窗口与剩余存储）；改为 **LoRA 选定 rank 五折**（fold0 三 seed + folds1-4 先一 seed，~12-12 覆盖五折）+ **full fold0 匹配子集容量探针**（R3，12 实验 head3/mid3/tail6×双轨×三 seed）。续跑驱动 `run_e1_finetune_continuation.sh`+`probe_exps.txt` 就绪。folds1-4 seed 削减供用户复核。详见 `E1_强基线/微调矩阵期限决策与续跑计划_2026-12-01.md`。
+> - **长尾 taxonomy 定位强化**：核验 Zhang et al. TPAMI 2023 综述（arXiv:2110.04596）三大类；手稿 Related Work 以 taxonomy 组织、Discussion 把 M-LDAM/M-A/M-B 三负结果重述为**机制预先预测的失败**（head/loss/aggregation 级修复无法闭合表示级 gap）。详见 `论文证据/长尾方法学调研与迁移性分析_2026-12-01.md`。
+> - **图与手稿**：7 图统一顶刊风格（pubstyle，600dpi 矢量）；手稿 PDF 清理（pandoc 数学缺字 bug 修复，19pp 零告警）；R1/R2 数值零漂移三遍审计；R3 设计章节（含可证伪预测 A/B）写入，结果 PENDING。
+> - **集群**：LoRA rank8→rank16 推进、CAFA v2 重跑并行（GPU 100%）。R3/CAFA v2 结果待验收后写；提交版作者/资助/贡献待用户 finalize。
+
 > **2026-11-29 主线转向（用户决策，优先于下文）**
 >
 > - **主线回归方法论文**，追求尖锐机制洞察与高影响力；测评基准降为次要支撑。四问审视判决：旧基准命题 Q2（问题独立性）强、Q3（机制）/Q4（可预测性）弱；杠杆是把 "proxy function gap" 从命名升级成被验证机制，再演绎 principled 方法，而非堆基线矩阵。
