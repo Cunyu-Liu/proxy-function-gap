@@ -1,0 +1,536 @@
+{
+ "analysis_id": "paper1_ctc_gate_v2_1",
+ "date_frozen": "2026-12-01",
+ "purpose": "Upgrade the C0 fractional-rank remedy (EXCHANGEABILITY_NOTE_20261201.md, N1) from an i.i.d. null-model MC validation to a formal frozen-data rerun on ALL 19 frozen CTC certificate rows (v1 seven surfaces + v2 five surfaces + six ESM rows + eTIS). Nonconformity V = rank/n (dev ranks divided by n_dev, test ranks divided by n_test) removes the implicit equal-pool-size assumption of the raw-rank convention, so the per-arm alpha/2=0.05 + union-bound 0.9 selected-arm coverage claim is semantically valid on every surface under (E). Gate decisions are predicted unchanged (common monotone transform within the dev pool). v2 raw-rank artifacts are NOT modified; they are retained as the negative control / disclosure.",
+ "algorithm": {
+  "name": "CTC-Gate v2.1 (fractional-rank C0 remedy)",
+  "alpha_total": 0.1,
+  "alpha_per_arm": 0.05,
+  "nonconformity": "V_i = rank_i / n_dev for dev elite members; deployment event compares rank_test / n_test (N1 definition, EXCHANGEABILITY_NOTE section 2 C0 fractional-rank remedy)",
+  "rank": "score rank within the pool (1 = best) under the surface family's frozen tie convention: stable_argsort (v1_legacy, v2_multisurface) or id_lexsort = (-score, id, row_index) (esm_tie_robust, gck_missense_stabilized, etis_tie); score transform per surface spec (raw / round9 / r9 columns) verbatim from the frozen upstream runners",
+  "elite": "top-k rows by true label under the same family convention; k = max(3, ceil(0.1*n)); m = min(k, n_dev)",
+  "q": "q = ceil((m+1)*(1-alpha/2)) = ceil((m+1)*19/20), computed by exact integer arithmetic ((m+1)*19+19)//20 and cross-checked against the frozen float formula int(np.ceil((m+1)*(1-0.05)))",
+  "t_raw": "q-th smallest elite RAW dev rank (integer); q > m -> t = +inf (JSON null)",
+  "V_frac": "fractional certificate V = t_raw / n_dev as an exact fractions.Fraction; q > m -> V = +inf (null)",
+  "gate": "trust primary iff V_p <= V_f (exact Fraction comparison) with +inf ordering: (inf,inf)->reject; (inf,finite)->reject; (finite,inf)->trust; equal->trust. Monotone equivalence: V_p <= V_f <=> t_raw_p <= t_raw_f (common denominator n_dev), so the decision MUST equal the frozen v2 decision on every row",
+  "deployed_prefix": "t_deploy = ceil(V_sel * n_test) = (t_raw_sel*n_test + n_dev - 1)//n_dev (exact integer); +inf -> whole pool",
+  "coverage_event": "a deployment elite member with test rank R is covered iff R/n_test <= V_sel, i.e. R*n_dev <= t_raw_sel*n_test (exact integer cross-multiplication; no float rounding)",
+  "dev_empirical_coverage": "in-sample fraction of dev elites with V_i <= V_sel (equals q/m exactly, identical to the raw-rank in-sample coverage by monotonicity); nominal = q/(m+1)",
+  "realized_test_coverage_diagnostic": "DESCRIPTIVE ONLY: fraction of true test elites covered by the selected arm's prefix under (a) the raw-rank reading R <= t_raw_sel (frozen v2 literal deployment semantics) and (b) the fractional reading R*n_dev <= t_raw_sel*n_test. Conditional on the observed dev split; NOT a distribution-free guarantee and NOT a success criterion (Remark 5.5: conditional coverage can deviate from nominal)",
+  "c0_flag": "scale_violation iff n_dev/n_test < 0.9 (raw-rank certificate anti-conservative under the i.i.d. null, Proposition 3.1); conservative_side iff n_dev/n_test > 1.1; pre-registered violation list = {scenario_gb1, scenario_gfp, scenario_aav9, rbm20_splice}",
+  "reference_implementations": [
+   "checks/v11_methods/run_ctc_gate_v2.py (sha f360f260...)",
+   "checks/v11_methods/run_ctc_v2_extended.py (sha a843d443...)",
+   "checks/v11_methods/run_etis_quasiprospective.py ctc_v2 (sha 288d947e...)"
+  ]
+ },
+ "surfaces_order": [
+  "defined_tcell_r1",
+  "defined_tcell_r2",
+  "n50_hek293t_r1",
+  "defined_hepg2_r1",
+  "cao_pc3",
+  "gse349290",
+  "ogden",
+  "gse304851_gck",
+  "scenario_gb1",
+  "scenario_gfp",
+  "scenario_aav9",
+  "cao_pc3_upgrade",
+  "gba1_esm",
+  "rad51d_esm",
+  "rbm20_splice",
+  "rbm20_loc",
+  "gck_missense_A",
+  "gck_missense_B",
+  "etis_tie"
+ ],
+ "mc17_subset": [
+  "defined_tcell_r1",
+  "defined_tcell_r2",
+  "n50_hek293t_r1",
+  "defined_hepg2_r1",
+  "cao_pc3",
+  "gse349290",
+  "ogden",
+  "gse304851_gck",
+  "scenario_gb1",
+  "scenario_gfp",
+  "scenario_aav9",
+  "cao_pc3_upgrade",
+  "gba1_esm",
+  "rad51d_esm",
+  "rbm20_splice",
+  "gck_missense_A",
+  "etis_tie"
+ ],
+ "mc17_subset_note": "the 17 surfaces audited in EXCHANGEABILITY_NOTE (all rows except gck_missense_B and rbm20_loc); success rules are stated on all 19 rows AND on this subset",
+ "surfaces": [
+  {
+   "surface": "defined_tcell_r1",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r1.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 256,
+    "n_test": 256,
+    "m": 26,
+    "q_v2": 26,
+    "t_primary": 239,
+    "t_fallback": 240,
+    "trusts": true,
+    "selected_t_over_n_test": 0.93359375
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "defined_tcell_r2",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r2.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 256,
+    "n_test": 256,
+    "m": 26,
+    "q_v2": 26,
+    "t_primary": 211,
+    "t_fallback": 252,
+    "trusts": true,
+    "selected_t_over_n_test": 0.82421875
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "n50_hek293t_r1",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/n50_hek293t_r1.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 256,
+    "n_test": 256,
+    "m": 26,
+    "q_v2": 26,
+    "t_primary": 255,
+    "t_fallback": 249,
+    "trusts": false,
+    "selected_t_over_n_test": 0.97265625
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "defined_hepg2_r1",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/defined_hepg2_r1.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 256,
+    "n_test": 256,
+    "m": 26,
+    "q_v2": 26,
+    "t_primary": 238,
+    "t_fallback": 247,
+    "trusts": true,
+    "selected_t_over_n_test": 0.9296875
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "cao_pc3",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/cao_pc3.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 3559,
+    "n_test": 3632,
+    "m": 356,
+    "q_v2": 340,
+    "t_primary": 2988,
+    "t_fallback": 3080,
+    "trusts": true,
+    "selected_t_over_n_test": 0.8226872246696035
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "gse349290",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/gse349290.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 409,
+    "n_test": 407,
+    "m": 41,
+    "q_v2": 40,
+    "t_primary": 390,
+    "t_fallback": 385,
+    "trusts": false,
+    "selected_t_over_n_test": 0.9459459459459459
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "ogden",
+   "family": "v1_legacy",
+   "convention": "stable_argsort",
+   "score_source": "paper1_ctc_gate_v2/results/artifacts/ogden.npz",
+   "score_transform": "raw (verbatim frozen v2 artifacts)",
+   "anchors": {
+    "n_dev": 850,
+    "n_test": 840,
+    "m": 85,
+    "q_v2": 82,
+    "t_primary": 464,
+    "t_fallback": 467,
+    "trusts": true,
+    "selected_t_over_n_test": 0.5523809523809524
+   },
+   "anchor_source": "paper1_ctc_gate_v2/results/summary.json"
+  },
+  {
+   "surface": "gse304851_gck",
+   "family": "v2_multisurface",
+   "convention": "stable_argsort",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/gse304851_gck.npz",
+   "caliber": null,
+   "score_transform": "raw (v2 multisurface frozen estimator convention)",
+   "anchors": {
+    "n_dev": 1145,
+    "n_test": 1118,
+    "m": 115,
+    "q_v2": 111,
+    "t_primary": 1050,
+    "t_fallback": 1085,
+    "trusts": true,
+    "selected_t_over_n_test": 0.9391771019677997
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "scenario_gb1",
+   "family": "v2_multisurface",
+   "convention": "stable_argsort",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_gb1.npz",
+   "caliber": null,
+   "score_transform": "raw (v2 multisurface frozen estimator convention)",
+   "anchors": {
+    "n_dev": 3705,
+    "n_test": 14080,
+    "m": 371,
+    "q_v2": 354,
+    "t_primary": 3307,
+    "t_fallback": 3447,
+    "trusts": true,
+    "selected_t_over_n_test": 0.23487215909090908
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "scenario_gfp",
+   "family": "v2_multisurface",
+   "convention": "stable_argsort",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz",
+   "caliber": null,
+   "score_transform": "raw (v2 multisurface frozen estimator convention)",
+   "anchors": {
+    "n_dev": 1410,
+    "n_test": 16000,
+    "m": 141,
+    "q_v2": 135,
+    "t_primary": 1154,
+    "t_fallback": 1331,
+    "trusts": true,
+    "selected_t_over_n_test": 0.072125
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "scenario_aav9",
+   "family": "v2_multisurface",
+   "convention": "stable_argsort",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/scenario_aav9.npz",
+   "caliber": null,
+   "score_transform": "raw (v2 multisurface frozen estimator convention)",
+   "anchors": {
+    "n_dev": 11165,
+    "n_test": 63941,
+    "m": 1117,
+    "q_v2": 1063,
+    "t_primary": 2692,
+    "t_fallback": 4562,
+    "trusts": true,
+    "selected_t_over_n_test": 0.04210131214713564
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "cao_pc3_upgrade",
+   "family": "v2_multisurface",
+   "convention": "stable_argsort",
+   "score_source": "paper1_rgs_multisurface_v2/results/cache/cao_pc3_upgrade.npz",
+   "caliber": null,
+   "score_transform": "raw (v2 multisurface frozen estimator convention)",
+   "anchors": {
+    "n_dev": 2141,
+    "n_test": 2138,
+    "m": 215,
+    "q_v2": 206,
+    "t_primary": 1966,
+    "t_fallback": 1925,
+    "trusts": false,
+    "selected_t_over_n_test": 0.9003741814780168
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "gba1_esm",
+   "family": "esm_tie_robust",
+   "convention": "id_lexsort",
+   "score_source": "paper1_gba1_esm_v1/results/test_scores.npz",
+   "caliber": null,
+   "score_transform": "round9 (esm_tie_robust)",
+   "anchors": {
+    "n_dev": 1469,
+    "n_test": 1509,
+    "m": 147,
+    "q_v2": 141,
+    "t_primary": 1223,
+    "t_fallback": 1342,
+    "trusts": true,
+    "selected_t_over_n_test": 0.8104705102717031
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "rad51d_esm",
+   "family": "esm_tie_robust",
+   "convention": "id_lexsort",
+   "score_source": "paper1_rad51d_esm_v1/results/test_scores.npz",
+   "caliber": null,
+   "score_transform": "round9 (esm_tie_robust)",
+   "anchors": {
+    "n_dev": 927,
+    "n_test": 928,
+    "m": 93,
+    "q_v2": 90,
+    "t_primary": 874,
+    "t_fallback": 900,
+    "trusts": true,
+    "selected_t_over_n_test": 0.9418103448275862
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "rbm20_splice",
+   "family": "esm_tie_robust",
+   "convention": "id_lexsort",
+   "score_source": "paper1_rbm20_esm_v1/results/splice_test_scores.npz",
+   "caliber": null,
+   "score_transform": "round9 (esm_tie_robust)",
+   "anchors": {
+    "n_dev": 231,
+    "n_test": 294,
+    "m": 24,
+    "q_v2": 24,
+    "t_primary": 219,
+    "t_fallback": 226,
+    "trusts": true,
+    "selected_t_over_n_test": 0.7448979591836735
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "rbm20_loc",
+   "family": "esm_tie_robust",
+   "convention": "id_lexsort",
+   "score_source": "paper1_rbm20_esm_v1/results/loc_test_scores.npz",
+   "caliber": null,
+   "score_transform": "round9 (esm_tie_robust)",
+   "anchors": {
+    "n_dev": 268,
+    "n_test": 257,
+    "m": 27,
+    "q_v2": 27,
+    "t_primary": 261,
+    "t_fallback": 265,
+    "trusts": true,
+    "selected_t_over_n_test": 1.0155642023346303
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "gck_missense_A",
+   "family": "gck_missense_stabilized",
+   "convention": "id_lexsort",
+   "score_source": "paper1_gse304851_missense_v1/results/{dev,test}_frame_A_primary.tsv.gz",
+   "caliber": "A_primary",
+   "score_transform": "r9 columns (gck_missense_stabilized)",
+   "anchors": {
+    "n_dev": 1088,
+    "n_test": 1061,
+    "m": 109,
+    "q_v2": 105,
+    "t_primary": 939,
+    "t_fallback": 985,
+    "trusts": true,
+    "selected_t_over_n_test": 0.8850141376060321
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "gck_missense_B",
+   "family": "gck_missense_stabilized",
+   "convention": "id_lexsort",
+   "score_source": "paper1_gse304851_missense_v1/results/{dev,test}_frame_B_secondary.tsv.gz",
+   "caliber": "B_secondary",
+   "score_transform": "r9 columns (gck_missense_stabilized)",
+   "anchors": {
+    "n_dev": 1088,
+    "n_test": 1071,
+    "m": 109,
+    "q_v2": 105,
+    "t_primary": 839,
+    "t_fallback": 945,
+    "trusts": true,
+    "selected_t_over_n_test": 0.7833800186741363
+   },
+   "anchor_source": "paper1_ctc_v2_extended/results/summary.json"
+  },
+  {
+   "surface": "etis_tie",
+   "family": "etis_tie",
+   "convention": "id_lexsort",
+   "score_source": "paper1_etis_quasiprospective_v1/results/scores_all.npz",
+   "score_transform": "round9 (verbatim frozen eTIS ctc_v2 convention)",
+   "anchors": {
+    "n_dev": 1555,
+    "n_test": 1392,
+    "m": 156,
+    "q_v2": 150,
+    "t_primary": 1500,
+    "t_fallback": 1348,
+    "trusts": false,
+    "selected_t_over_n_test": 0.9683908045977011
+   },
+   "anchor_source": "paper1_etis_quasiprospective_v1/results/ctc_audit.json (+ gate_audit.json n_dev)"
+  }
+ ],
+ "frozen_inputs_sha256": {
+  "checks/v11_methods/run_ctc_gate_v2.py": "f360f260a16f35b088ca6b4c3cd1545e930bf6b52e25b296b81c42e4b9c52158",
+  "checks/v11_methods/run_ctc_v2_extended.py": "a843d4432b762fa10f7a5d9a0e82632e4ec4c8483078b87501c69a1ffedb7feb",
+  "checks/v11_methods/ctc_v2_extended_frozen_protocol.json": "ade283c72ceb5d55ef1c48510c5c620a99210b64839994c31fd17d84977b2655",
+  "checks/v11_methods/run_etis_quasiprospective.py": "288d947ea532568b428129d816b7faa08a360ef495273c6621544f9b3338c614",
+  "paper1_ctc_gate_v2/results/summary.json": "b27e6e83de7a4c5680a78f8734e025c25e69d66af69beb1b87499ca08990c53d",
+  "paper1_ctc_v2_extended/results/summary.json": "5727bc8da16a7d4803678263431fd43c0feb1ddd21c0e04f08fe0288f36d1647",
+  "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r1.npz": "5d6a36b738a90c22a9a40e06b9e4cb7a3045ea41c5750a26d9a8d0d9737aa9f1",
+  "paper1_ctc_gate_v2/results/artifacts/defined_tcell_r2.npz": "5f8b89c763ce0fae1fa8e9040a328346e9b38bfe24b43550d9729e4246b57452",
+  "paper1_ctc_gate_v2/results/artifacts/n50_hek293t_r1.npz": "0b9bec087e339a05484986fef4d9e0b501dadc3905cd231846ee4a3a2792a9a7",
+  "paper1_ctc_gate_v2/results/artifacts/defined_hepg2_r1.npz": "6d6488e4137dda07afc661e17433c44801c451e0ead054d6b582ce04a1f20dea",
+  "paper1_ctc_gate_v2/results/artifacts/cao_pc3.npz": "feda432d0ffc20ce27ec777e4953fc970a5165bd91d6e7ce6cac545ac0184778",
+  "paper1_ctc_gate_v2/results/artifacts/gse349290.npz": "5825fe42217ede55cb492590ba88744e3bb1d6ff699769eee44cfdaed31f3ba2",
+  "paper1_ctc_gate_v2/results/artifacts/ogden.npz": "20103fdf02ebcc451a559f12cb09ba58d750ddccb897a854c5a9d89d378d71d2",
+  "paper1_rgs_multisurface_v2/results/cache/gse304851_gck.npz": "8bc7313366184c3c3f443f1d09f4bda1de5e0115e23ff17f31b6e0d8e7774c39",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_gb1.npz": "fbdfa8253a6eb7c0c76c46575a22b56a94efcc36b40c7d6d3b0e9fb2dc20ce56",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz": "e31b11cbeaad488105461162eca012e1f449c5b3187951ce35edebaddc160dfa",
+  "paper1_rgs_multisurface_v2/results/cache/scenario_aav9.npz": "820594f7c5ab6999eabd225b9b44eef83e907ec06ed2049f9cd5b16d2ece2259",
+  "paper1_rgs_multisurface_v2/results/cache/cao_pc3_upgrade.npz": "87983fab14b41fc28bf4bb7cf144abd2906927f171f7a1ce670098ddee97a31f",
+  "paper1_gba1_esm_v1/results/test_scores.npz": "c167e5ae4b3975e4fbbe00c36e9e32312ead9cd50bf9e19c73410e7318f67c0e",
+  "paper1_rad51d_esm_v1/results/test_scores.npz": "db39823a889edefd3751fd186a40ec37f5151959577119346238f5bd93663b1a",
+  "paper1_rbm20_esm_v1/results/splice_test_scores.npz": "512bf94392fa8689da2f8dc01a3fe4be2ac90d34472a411e02728c9c8b723e21",
+  "paper1_rbm20_esm_v1/results/loc_test_scores.npz": "d1fea61c6d917f0b8240fed9cf442f65446761e6ea6a552f908bf2d40c1350ea",
+  "paper1_gse304851_missense_v1/results/dev_frame_A_primary.tsv.gz": "6dd176795cd7b21f08510e3b2cf8e49049f046c2b1988cbc8dc08fea9e1d6580",
+  "paper1_gse304851_missense_v1/results/dev_frame_B_secondary.tsv.gz": "8dcd2d552bd9461748fab53690c7c7d1d170f33ad5a3b8051cc8e5167dd319cc",
+  "paper1_gse304851_missense_v1/results/test_frame_A_primary.tsv.gz": "7965154e8e4f1c72fd4dc6a2000d9acbba01fc51b35df980a1c1713bdb696f1d",
+  "paper1_gse304851_missense_v1/results/test_frame_B_secondary.tsv.gz": "bf57e19a6f4938eacbc2e1db6172e5e401c606f9f326cc19a0fda21bdc3829ae",
+  "paper1_etis_quasiprospective_v1/results/scores_all.npz": "8b201012cd00f993c5414dfe7dc43c30067ab231de15a975d2d0711870a46b6f",
+  "paper1_etis_quasiprospective_v1/results/ctc_audit.json": "76fb4be67a63054340a1c158aa60bc6155e19153496efb169d9597cb515e5d18",
+  "paper1_etis_quasiprospective_v1/results/gate_audit.json": "830a77b0ad07ba6b50382bcdd4bf6a995944d082fe1d93ec4ada6690e07bc81a",
+  "paper1_etis_quasiprospective_v1/results/summary.json": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00",
+  "paper1_exchangeability_note_v1/results/normrank_addendum.json": "c3d5af02cab2cf3d8755c5a4b2baf046833f3edcdb910f03d4d40cbb38260ebd"
+ },
+ "equivalence_gates": {
+  "rule": "ALL anchors must pass BEFORE any v2.1 summary is written; on any failure write results/equivalence_failures.json and abort (bidirectional enforcement)",
+  "raw_anchor_exact": "recomputed raw t_primary/t_fallback (integer), q, m, n_dev, n_test must EQUAL the frozen v2 / v2-extended / eTIS anchors exactly on all 19 rows",
+  "decision_anchor_exact": "recomputed raw-rank gate decision must equal the frozen v2 decision on all 19 rows",
+  "selected_t_over_n_test_tolerance": 1e-12,
+  "input_hashes": "every file in frozen_inputs_sha256 re-verified before AND after computation (manifest before/after identical)",
+  "one_shot": "if results/summary.json exists the runner refuses to re-evaluate"
+ },
+ "success_failure_rules": {
+  "S1_decision_invariance": "CONFIRMED iff v2.1 fractional-rank decision == frozen v2 decision on 19/19 rows (and 17/17 on the MC subset); predicted TRUE by monotonicity; any mismatch aborts delivery and is retained as negative control",
+  "S2_raw_anchors": "CONFIRMED iff all raw-rank anchors reproduce exactly (equivalence gate; failure -> no summary)",
+  "S3_dev_coverage_identity": "CONFIRMED iff fractional dev empirical coverage == raw dev empirical coverage == q/m >= nominal q/(m+1) on all 19 rows (deterministic in-sample identity)",
+  "S4_mc_fractional_validity": "CONFIRMED iff independent-stream i.i.d. null MC fractional-rank coverage is within 3 MC-error of nominal on all 19 rows (round 3); expected range ~0.94-0.97",
+  "S5_no_new_test_evaluation": "no new model computation, no new test evaluation, no hyperparameter/protocol change after freeze; all dev/test scores are read-only frozen artifacts; realized test coverage is a descriptive diagnostic only",
+  "S6_bidirectional": "every prediction miss, every C0 violation face, every near-trivial certificate is reported as-is; v2 raw-rank results retained unchanged as negative control; zero results are boundaries, never headlines"
+ },
+ "preregistered_predictions": {
+  "P1_monotonicity": "fractional-rank gate decision equals raw-rank gate decision on every row (common monotone transform); two-sided: any flip is reported and aborts the summary",
+  "P2_dev_coverage_identity": "fractional and raw in-sample dev coverage both equal q/m on every row; two-sided",
+  "P3_realized_test_direction": "on the four C0 violation faces (ratio<0.9) the fractional realized test elite coverage >= the raw realized test elite coverage (prefix enlargement is monotone); DESCRIPTIVE expectation, reported two-sided, not a pass/fail gate; on other faces the direction may go either way (n_test < n_dev shrinks the prefix)",
+  "MC1_fractional_near_nominal": "independent-stream i.i.d. null (y,s independent N(0,1), observed n_dev/n_test, B=2000, SeedSequence(20261203+idx)): |fractional coverage - nominal| <= 3*sqrt(0.95*0.05/2000) on all 19 rows",
+  "MC2_raw_c0_collapse": "raw-rank null coverage < nominal - 3 MC-error on ALL four severe C0 faces {scenario_gb1, scenario_gfp, scenario_aav9, rbm20_splice} (ratio<0.9, large margin); the full 3-MC-error failing set is reported two-sided - Proposition 3.1 additionally predicts MILD failures on cao_pc3 (ratio 0.980) and gba1_esm (0.973) near the threshold (expected gap ~0.019-0.026 vs 3 MC-error ~0.0146); borderline outcomes on those two faces are descriptive, not pass/fail; any OTHER failing face is reported as-is",
+  "MC3_proposition_3_1": "|raw null coverage - min(1, 0.95*n_dev/n_test)| <= 0.025 on all 19 rows (Proposition 3.1 approximation, independent-stream tolerance)",
+  "MC4_cross_vs_frozen_N1": "|round-3 fractional coverage - frozen N1 coverage (normrank_addendum.json)| <= 0.025 on the 17 shared surfaces (independent-stream sampling noise)"
+ },
+ "mc_cross_design": {
+  "null": "i.i.d. rows: y ~ N(0,1), s ~ N(0,1) independent (sigma_b=0 regime of the exchangeability note; RHO*mu=0), frozen selector implicit",
+  "pools": "observed (n_dev, n_test) per row; k = ceil(0.1*n) (equals max(3,ceil) for all frozen n); elite = top-k labels (stable); ranks stable argsort",
+  "trials": 2000,
+  "seed": "np.random.SeedSequence(20261203+idx) per row (new independent stream; note used 20261201/20261202)",
+  "coverage_event": "uniform test elite draw; raw: R <= t_raw; fractional: R*n_dev <= t_raw*n_test (exact); cap q>m -> covered (t=inf); float-division variant of the fractional event also computed and boundary disagreements counted",
+  "single_arm": "MC validates the per-arm certificate (alpha_arm=0.05); the selected-arm 0.9 claim follows by the Theorem 7.1 union bound, unchanged from v2"
+ },
+ "four_question_audit": {
+  "q1_failure_point": "Specific and triple-verified upstream (C0): the frozen CTC v2 code compares dev-pool raw ranks (1..n_dev) against test-pool ranks (1..n_test); under the i.i.d. null the nominal-0.9 certificate collapses to 0.240/0.092/0.165 on GB1/GFP/AAV9 (n_dev/n_test=0.263/0.088/0.175) and 0.737 on RBM20 splice. The remedy V=rank/n passed the pre-registered N1 MC (17 faces 0.944-0.973) but has NOT been run as a formal frozen-data certificate; this protocol closes that gap.",
+  "q2_problem_independence": "Scale compatibility of rank-based nonconformity scores across unequal calibration/deployment pools is a general split-conformal issue (any rank-score conformal deployment with n_cal != n_deploy), independent of this project's surfaces or the RGS naming.",
+  "q3_mechanism": "Within the dev pool, V = rank/n_dev is a common strictly monotone transform of the raw rank, so the q-th order statistic and the two-arm comparison t_p <= t_f are invariant (exact Fraction arithmetic). Across pools, the fractional elite rank of a uniform elite member is asymptotically Uniform(0,1) regardless of pool size (PIT argument, Proposition 3.3), restoring exchangeability of the nonconformity scale; the deployed prefix rescales to ceil(V*n_test). Finite-pool dependence O(k/n) and cluster-split exchangeability remain modeling assumptions (appendix A2/8.4, note C1/C2) - the remedy removes C0 only.",
+  "q4_new_predictions": "P1-P3 (decision invariance, dev-coverage identity, realized-test direction on C0 faces) and MC1-MC4 (independent-stream fractional validity, raw C0 collapse exactly on the four faces, Proposition 3.1 formula agreement, cross-check vs frozen N1), all falsifiable and checked bidirectionally; plus the realized test elite coverage table under both conventions on real frozen data (descriptive, conditional)."
+ },
+ "verification_plan": {
+  "round1": "main run checks/v11_methods/run_ctc_gate_v2_1.py (remote CPU; numpy family conventions verbatim; exact integer q and Fraction certificates; equivalence gates before summary; input manifest before/after; one-shot guard)",
+  "round2": "checks/v11_methods/verify_ctc_gate_v2_1_round2.py (remote, independent implementation: pure-Python sorted-key ranks + counting-rank formula cross-check on small pools, fractions.Fraction exact quantile, integer ceil, manual coverage counting; NO import of the runner or EXT; recomputes ALL 19 rows from the same hash-locked raw frozen sources; boundary tests: cap m=5 alpha=0.05 -> t=inf, gate (inf,inf)/(inf,finite)/(finite,inf)/equal, integer-vs-float ceil for m in 1..2999, monotonicity on synthetic pools)",
+  "round3": "checks/v11_methods/verify_ctc_gate_v2_1_round3.py (remote, third implementation: pandas sort_values tie keys + scipy.stats.rankdata(method='ordinal') for stable families + empirical-CDF search for t + exact integer cross-multiplication coverage; independent-stream MC cross (MC1-MC4) with SeedSequence(20261203+idx); cross-artifact checks round1/round2 JSONs, frozen anchors, protocol hash guard, frozen-input hashes unchanged after the run)",
+  "agreement_rule": "all three rounds must agree exactly on t_raw/V_frac/q/m/decision/coverage counts for 19/19 rows and on anchor pass/fail; MC predictions evaluated bidirectionally; any disagreement aborts delivery and is retained as a negative control"
+ },
+ "environment": {
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python",
+  "env_vars": {
+   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+   "PYTHONPATH": "checks"
+  },
+  "gpu": "not used (read-only frozen scores, CPU only); real-CUDA discipline inherited for any future model computation",
+  "pandas_readback": "float_precision='round_trip' for all TSV frame reads"
+ },
+ "certificate_semantics": {
+  "selected_arm": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1) with fractional-rank nonconformity V=rank/n (note N1/Proposition 3.3): ANY dev-measurable arm selection certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9, where the deployment prefix is ceil(V_sel*n_test) and coverage compares rank_test/n_test <= V_sel; valid under (E) WITHOUT the equal-pool-size idealization (C0 removed)",
+  "remaining_assumptions": "(E) exchangeability remains a modeling assumption for cluster-hash splits (note C1/C2: cluster-size composition shift, within-cluster dependence O(k/n)); marginal not conditional; top-t prefix not BoN-16 regret; prefix-best semantics adds E[Delta_k]; degeneracy auditing stays the RGS layer's job",
+  "v2_raw_rank_status": "frozen v2 raw-rank t values and decisions are retained UNCHANGED as negative control / disclosure; on C0 violation faces the raw-rank 0.9 claim holds only under the equal-size idealization (appendix A2) and must be read as t/n_test prefix fraction or rescaled",
+  "etis_caveat": "eTIS certificate remains near-trivial (t/n_test=0.968) and conservative-side (n_dev>n_test); all eTIS citation caveats inherited (ceiling censoring, short-class exclusion, same family, non-blind)"
+ },
+ "disclosures": [
+  "Retrospective, NON-BLIND read-only rerun on frozen artifacts; upstream dev-contact disclosures inherited verbatim (v2 multisurface scalar dev hyperparameter selection; GBA1/RAD51D/GCK-missense test splits seen by earlier additive-arm runs; RBM20 first-evaluation quasi-prospective; eTIS quasi-prospective non-blind).",
+  "No new test evaluation: realized test elite coverage is a descriptive conditional diagnostic, never a headline or a pass/fail gate; test arm regrets are NOT recomputed (frozen v2 values remain authoritative).",
+  "Tie conventions heterogeneous across families BY DESIGN (frozen upstream convention reused verbatim so raw anchors are meaningful); v2 tie-break sensitivity tables remain the authoritative disclosure of tie dependence (RBM20 splice flips under jitter; GCK full-pool flips under row_reverse/idhash).",
+  "RBM20 splice/loc mechanical better-arm (one-hot) is an id-order artifact; no benefit claim on those rows. GCK full-pool certificate partly reflects reference/synonymous layer separation; missense-only A/B calibers carry the biological claim.",
+  "The fractional-rank remedy removes C0 (scale mismatch) ONLY; cluster-level cap-vacuity (C1, 11/17 faces) and size-composition shift (C2) are unchanged and remain disclosed; weighted conformal is not a drop-in fix (C3 support failures 8/17).",
+  "v2 artifacts (paper1_ctc_gate_v2, paper1_ctc_v2_extended, eTIS ctc_audit) are read-only; this run writes ONLY to paper1_ctc_gate_v2_1/."
+ ],
+ "freeze_history": [
+  {
+   "version": "v1.0",
+   "date": "2026-12-01",
+   "note": "Initial freeze BEFORE any v2.1 computation. All design choices (fractional-rank definition, exact arithmetic, family conventions, anchors, diagnostics, MC design, success rules) fixed here. Input hashes computed read-only from the frozen artifacts at freeze time. Upstream frozen test results were already public; this task performs NO new test evaluation and NO tuning."
+  }
+ ],
+ "deliverables": {
+  "remote_results": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_gate_v2_1/",
+  "local_report": "deliverables/reports/docs/CTC_GATE_V2_1_20261201.md",
+  "local_staging": ".pool_staging/ctc_gate_v2_1_staging/"
+ }
+}
