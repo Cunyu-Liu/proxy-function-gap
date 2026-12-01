@@ -1,0 +1,341 @@
+{
+ "analysis_id": "paper1_rbm20_splice_35m",
+ "title": "RBM20 E-rich domain splicing surface: FINAL representation attempt with ESM2 t12_35M, dual-split stability criterion (v1 70/15/15 AND v2 60/20/20)",
+ "frozen_date": "2026-12-01",
+ "prior_evaluation_disclosure": "THIS SURFACE HAS BEEN EVALUATED TWICE BEFORE; THIS IS THE THIRD EVALUATION (cumulative disclosure, NOT blind). v1 (paper1_rbm20_esm_v1, protocol 52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94, frozen 2026-11-30): 70/15/15 position-cluster split (72/15/16 positions, 1342/231/294 variants), ESM2-8M single-arm reduction 8.3590% (p=0.17077, ns; 16 test clusters), test R2=0.1652; RGS-v1 apparent 12.9353% (p=0.04999) exposed as degenerate one-hot id-order artifact (1e-12 jitter -> -2.4102%). v2 (paper1_rbm20_splice_v2, protocol 827007d0a2620c779b01c3d7e4a9b21919a7be303e28dc95759402fbd1001955, frozen 2026-12-01): 60/20/20 split (62/21/20 positions, 1092/396/379 variants), same frozen 8M embeddings, ESM arm -2.7678% (p=0.97221, ns), test R2=-0.4987 -> the v1 positive effect is split-composition dependent, not merely underpowered. This run changes ONLY the pretrained representation scale (8M -> 35M, re-extracted embeddings); both frozen splits are evaluated with their ORIGINAL frozen evaluation seeds/bootstrap seeds so the refit 8M reference arm must reproduce the frozen v1/v2 anchors exactly (internal correctness check). No hyperparameter, split, seed, or decision-rule change is permitted after seeing any 35M test result.",
+ "freeze_history": [
+  {
+   "protocol": "rbm20_esm_frozen_protocol.json",
+   "sha256": "52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94",
+   "date": "2026-11-30",
+   "status": "historical_record_untouched",
+   "reason": "v1 first evaluation; artifacts remain read-only."
+  },
+  {
+   "protocol": "rbm20_splice_v2_frozen_protocol.json",
+   "sha256": "827007d0a2620c779b01c3d7e4a9b21919a7be303e28dc95759402fbd1001955",
+   "date": "2026-12-01",
+   "status": "historical_record_untouched",
+   "reason": "v2 power repair; honest null; artifacts remain read-only."
+  },
+  {
+   "protocol": "rbm20_splice_35m_frozen_protocol.json",
+   "sha256": "RECORDED_IN_protocol_sha256.txt (self-hash cannot be embedded)",
+   "date": "2026-12-01",
+   "status": "active",
+   "reason": "FINAL representation attempt: esm2_t12_35M re-extracted embeddings on BOTH frozen splits; preregistered dual-split stability criterion. If null/unstable, the surface is recorded as an intrinsic boundary and NO further representation attempt will be made on this surface with the current data."
+  }
+ ],
+ "surface": {
+  "name": "splice",
+  "mavedb_urn": "urn:mavedb:00001332-a-2",
+  "endpoint": "minigene splicing reporter activity, HeLa Kyoto; score = limma logFC normalized to the mean of the AlphaMissense top-10 benign variants (higher = more WT-like splicing activity; negative = splicing deficiency). Molecular endpoint, NOT clinical fitness.",
+  "n": 1867,
+  "positions": 103,
+  "derived_file": "rbm20_splice_derived.tsv.gz",
+  "derived_sha256": "99c9120635f4c84a80818dafbd371f7436e132198d59ad9f44267a57962e0db5"
+ },
+ "inputs_readonly": {
+  "v1_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rbm20_esm_v1",
+  "v2_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rbm20_splice_v2",
+  "policy": "v1 and v2 directories are READ-ONLY: no file in them may be created, modified, or deleted by this task. All outputs go to paper1_rbm20_splice_35m/.",
+  "embeddings_union_8m_npz": {
+   "path": "results/embeddings_union.npz",
+   "sha256": "3363ca56e5bfee3dea5ef786db0ca82b9381dccd7498cdef894f823f2f910754",
+   "contents": "X_esm (1882,640) float32; h_wt (1227,320); wt_masked_logprob (1227,); pos (1882,); hgvs (1882,)",
+   "use": "READ-ONLY reference arm esm8 (refit ridge per split); NOT used for the 35M primary arm"
+  },
+  "union_sequences": {
+   "file": "rbm20_union_sequences.tsv.gz",
+   "sha256": "b982e615085f719d9d4accf64ff6ac9ec991f297cdca09e46fe1070b3a4d51eb",
+   "n": 1882
+  },
+  "reference_fasta": {
+   "file": "derived/raw/Q5T481.fasta",
+   "sha256": "929d426d8109d73f161631c9654300df61ed6ee90fb1aee95506545420eb7431",
+   "sequence_sha256": "a805e76fbddb9ac7ddc9f0a5f81b0f398d8fc5e4569fb60201416eea78d5d6e9",
+   "length": 1227,
+   "domain": "E-rich domain, 107 aa, full-length positions 839-945 (0-based offset 838)",
+   "domain_sequence": "DDRKENTMAENEAGKEEQEGMEESPQSVGRQEKEAEFSDPENTRTKKEQDWESESEAEGESWYPTNMEELVTVDEVGEEEDFIVEPDIPELEEIVPIDQKDKICPET"
+  },
+  "anchor_sources": {
+   "v1_splice_summary": {
+    "path": "paper1_rbm20_esm_v1/results/splice_summary.json",
+    "sha256": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b"
+   },
+   "v2_splice_summary": {
+    "path": "paper1_rbm20_splice_v2/results/splice_summary.json",
+    "sha256": "910cd6de0e8f62910a84fae9c1abd21f4dcc853536fa5f42a7f3988486a5361b"
+   }
+  },
+  "hash_assertion": "run script asserts ALL input hashes BEFORE any extraction/fit/evaluation and re-verifies after (input_manifest.json / input_manifest_after.json); abort on mismatch"
+ },
+ "model_35m": {
+  "hf_id": "facebook/esm2_t12_35M_UR50D",
+  "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "download_route": "hf-mirror.com (HF_ENDPOINT=https://hf-mirror.com); already cached on remote from paper1_esm_scale_ablation_v1; runtime HF_HUB_OFFLINE=1; refs/main verified present and equal to the pinned revision before freeze",
+  "num_layers": 12,
+  "embedding_dim": 480,
+  "weight_sha256": {
+   "config.json": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+   "model.safetensors": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+   "pytorch_model.bin": "4e62e632f8e625ec86d5f82925afdab71fdf9f1378666a953ad3ab22f5f51b3e",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "inference": "EsmModel + EsmForMaskedLM fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval, no_grad, torch.manual_seed(0), batch_size 8, padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id; identical procedure to the frozen 8M v1 extraction and esm_scale 35M extraction",
+  "batch_size": 8,
+  "oom_policy": "shared GPU: on CUDA OOM, empty_cache, wait 60s, retry the deterministic extraction from scratch (max 120 retries); NEVER change batch size, dtype, or any scientific config; never silently downgrade to CPU",
+  "sequence_context": "FULL-LENGTH RBM20 (1227 aa, Q5T481), identical to v1/v2. Inherited caveat: assay measures an isolated domain construct; full-length embedding context is a proxy design choice, not the assay construct. Domain-only context NOT tested (no post-test switching).",
+  "length_note": "1227 aa + BOS/EOS = 1229 tokens exceeds the typical 1024-aa training crop; ESM2 rotary embeddings support longer inputs (inherited a-priori choice, disclosed).",
+  "features": "X_esm35 = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (960 dims), identical construction to the frozen 8M protocol; float32 storage, float64 for ridge",
+  "extraction_scope": "ONCE for the 1882-variant union (sequence-only, endpoint-independent, labels never touched), saved to results/embeddings_union_35m.npz with pos/hgvs aligned to the union table; reused by both splits",
+  "evolutionary_coverage_proxy": "35M WT masked-marginal log-probability per position (1227 values), identical procedure to 8M (EsmForMaskedLM, batch 8)"
+ },
+ "splits": {
+  "split_v1": {
+   "origin": "frozen v1 split, reused unchanged",
+   "salt": "20261130rbm20",
+   "fractions": {
+    "train": 0.7,
+    "dev": 0.15,
+    "test": 0.15
+   },
+   "rounding": "n_train=round(0.7*n_pos), n_dev=round(0.15*n_pos), test=remainder",
+   "expected_split": {
+    "train_positions": 72,
+    "dev_positions": 15,
+    "test_positions": 16,
+    "train_variants": 1342,
+    "dev_variants": 231,
+    "test_variants": 294
+   },
+   "eval_seeds": "list(range(20261130, 20261330)) (frozen v1 seeds, reused so the esm8 reference arm reproduces the v1 anchor)",
+   "bootstrap_seed": 20261135,
+   "jitter_seed": 20261137,
+   "coverage_perm_seed": 20261138
+  },
+  "split_v2": {
+   "origin": "frozen v2 split, reused unchanged",
+   "salt": "20261201rbm20v2",
+   "fractions": {
+    "train": 0.6,
+    "dev": 0.2,
+    "test": 0.2
+   },
+   "rounding": "n_train=round(0.6*n_pos), n_dev=round(0.2*n_pos), test=remainder",
+   "expected_split": {
+    "train_positions": 62,
+    "dev_positions": 21,
+    "test_positions": 20,
+    "train_variants": 1092,
+    "dev_variants": 396,
+    "test_variants": 379
+   },
+   "eval_seeds": "list(range(20261400, 20261600)) (frozen v2 seeds, reused so the esm8 reference arm reproduces the v2 anchor)",
+   "bootstrap_seed": 20261201,
+   "jitter_seed": 20261202,
+   "coverage_perm_seed": 20261203
+  },
+  "cluster": "protein position (full-length pos)",
+  "order": "sort positions by sha256(f'{salt}:{pos}') hexdigest",
+  "note": "each split uses the splice surface's OWN 103 observed positions; expected counts frozen above and asserted at runtime"
+ },
+ "arms": {
+  "primary_esm35_ridge": {
+   "features": "X_esm35 960 dims (newly extracted)",
+   "model": "ridge w=solve(X^T X + alpha I, X^T y), no intercept, float64"
+  },
+  "reference_esm8_ridge": {
+   "features": "X_esm8 640 dims from frozen v1 embeddings_union.npz (read-only, hash-asserted)",
+   "model": "identical ridge solver; refit independently per split; MUST reproduce the frozen v1/v2 anchors (anchor_tolerance below)",
+   "role": "internal correctness anchor + paired 35M-vs-8M comparison; NOT a headline arm"
+  },
+  "fallback_onehot_ridge": {
+   "features": "full DOMAIN-sequence one-hot 107*20=2140 dims, AA='ACDEFGHIKLMNPQRSTVWY', index j*20+AA.index(s[j])",
+   "equivalence_rationale": "inherited from v1/v2: non-mutated positions are WT-constant; constant columns contribute a uniform score shift; all evaluation quantities are rank-based and shift-invariant",
+   "model": "identical ridge solver"
+  },
+  "random": "RandomN = first row of each seed permutation",
+  "rgs35": "RGS v3.1 gate-selected arm between esm35 (primary) and onehot (fallback)",
+  "alpha_grid": [
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0
+  ],
+  "alpha_selection": "train-internal subsplit per split: order train positions by sha256(f'{split_salt}_sub:{pos}'), stable argsort, cut=int(0.8*n_train_rows), pick alpha minimizing subval MSE, refit on full train; dev/test NEVER used for fitting or selection (identical convention to frozen v1/v2)"
+ },
+ "gate": {
+  "version": "RGS v3.1 degeneracy-aware, primary=esm35, fallback=onehot, evaluated independently per split",
+  "degeneracy_audit": "on dev round9 scores: max tie-group fraction >= 0.5 -> degenerate (threshold fixed a priori, identical to rgs_v3_1)",
+  "rule": "both degenerate -> reject primary (rgs arm = fallback); primary degenerate only -> trust fallback; fallback degenerate only -> trust primary; neither -> frozen v1 dual condition on that split's dev (tie-robust tail recall primary > fallback AND mean dev BoN-16 regret primary < fallback)",
+  "stage_order": "gate audit for BOTH splits written to audit/gate_audit.json BEFORE any test evaluation",
+  "tail_recall": "top-decile k=max(3,ceil(0.1*n)), tie-break (-score, hgvs, row index)",
+  "esm8_reference_gate": "v3.1 gate recomputed for the esm8 reference arm per split and anchored: split_v1 trusts=True rule=fallback_degenerate_trust_primary (frozen rgs_v3_1 row rbm20_splice_esm); split_v2 trusts=True rule=fallback_degenerate_trust_primary (frozen v2 summary)"
+ },
+ "evaluation": {
+  "primary_caliber": "TIE-ROBUST: arm scores rounded to 9 decimals; tail recall and BoN tie-breaks deterministic by (-score, hgvs, row index)",
+  "budget_cap": 16,
+  "regret": "oracle_value - label[chosen]; oracle = max label, ties by (hgvs, row index); BoN chooses max rounded score within first 16 of each permutation; RandomN = row 0",
+  "test_arms": [
+   "esm35",
+   "esm8",
+   "onehot",
+   "random",
+   "rgs35"
+  ],
+  "test_evaluations": "1 per split (one-shot; all arms of both splits evaluated in the same frozen pass)",
+  "one_shot_guard": "if results/splice_35m_summary.json already exists the run script aborts BEFORE any compute; a second test evaluation is forbidden",
+  "bootstrap": {
+   "cluster": "test position",
+   "replicates": 5000,
+   "seeds": {
+    "split_v1": 20261135,
+    "split_v2": 20261201
+   },
+   "method": "resample position clusters with replacement (rng.integers over sorted unique test positions, concatenate position rows), recompute per-arm mean regret over the 200 seeds with fresh permutations; SHARED resampling and permutations across all arms (paired); bootstrap ids hgvs#rank; percentile CI95 + two-sided sign p on paired contrasts; identical code path to frozen v1/v2 so the esm8/onehot/random arms reproduce the frozen anchors"
+  },
+  "contrasts": [
+   "esm35_minus_random",
+   "esm8_minus_random",
+   "rgs35_minus_random",
+   "onehot_minus_random",
+   "esm35_minus_esm8",
+   "rgs35_minus_esm8",
+   "rgs35_minus_onehot",
+   "rgs35_minus_esm35"
+  ],
+  "anchor_tolerance": "esm8 arm, onehot arm and random arm vs frozen v1/v2 summaries: |mean regret diff|, |rel% diff|, |CI diff|, |delta diff|, |R2 diff|, |Spearman(esm) diff|, |subval MSE diff|, |dev regret diff| < 1e-9; p exact equality; alpha exact; dev tail recall exact; round9 distinct counts exact; v3.1 esm8 gate decision and rule exact; any mismatch ABORTS before reporting. Degenerate one-hot RAW-caliber quantities (raw distinct counts, raw Spearman) are solver-dependent (GBA1/RBM20 precedent): informational only, never asserted.",
+  "perturbation_guard": "raw test scores + uniform jitter {0, 1e-12, 1e-10} (per-split frozen jitter seed), id tie-break, no rounding; tables for esm35 arm and rgs35 arm per split; a significant benefit that collapses to <=0 at 1e-12 is tie-fragile and EXCLUDED from benefit claims (frozen esm_scale convention)"
+ },
+ "diagnostics": {
+  "per_split_table": "test R2 / Spearman (raw scores) for esm35/esm8/onehot, selected alpha, subval MSE, train R2 (overfitting gap), dev tail recall, distinct dev/test score counts raw/round9, max round9 tie fraction, rel% / CI / p / gate decision / degeneracy",
+  "predictability_q4": "SECONDARY per split: per-test-position mean regret reduction (random - esm35, 200 seeds, tie-robust) vs 35M WT masked-marginal log-prob; Spearman + two-sided permutation p (10000 perms, per-split frozen seed); preregistered direction positive; NOT a headline and NOT a success criterion",
+  "null_diagnosis_rule": "if S1 fails: classify per split as (a) representation failure (test R2 <= 0), (b) effect shrinkage (R2 > 0 but reduction small), (c) residual underpowering (point estimate materially positive but CI crosses 0); record the intrinsic boundary honestly; NO post-test tuning and NO further representation attempt on this surface with the current data"
+ },
+ "four_question_audit": {
+  "q1_specific_failure_point": "Hypothesized failure point of the 8M proxy on this surface: the 8M (6-layer, 320-dim) representation may be too weak to stably capture the splicing signal across position compositions. Evidence: v1 test R2=0.165 / Spearman=0.311 on the v1 16-cluster test set, but v2 test R2=-0.499 / Spearman=-0.032 on the v2 20-cluster test set with the SAME frozen embeddings -> the transfer evidence is split-composition dependent. The question is whether a stronger representation makes cross-position transfer STABLE, not merely larger on one composition.",
+  "q2_worth_studying_without_method": "Yes: RBM20 is a cardiac splicing factor; DCM variant interpretation requires predicting splicing-deficiency variant effects in the E-rich domain. Variant-effect prediction for splicing is a real problem independent of the RGS gating method.",
+  "q3_mechanism": "esm2_t12_35M (12 layers, 480-dim, ~4.4x parameters, same UR50D corpus) encodes richer evolutionary/structural constraints; deeper residue embeddings may transfer more information across held-out positions, raising test R2/Spearman on BOTH split compositions and stabilizing the equal-budget BoN-16 benefit of the identical concat[h_mut, h_mut-h_wt]+ridge head.",
+  "q4_new_prediction": "Preregistered predictability criterion (dual-split stability): if 35M yields test R2 > 0 on BOTH splits AND significant benefit on at least one split, the splicing signal is robust and the surface is promoted. HONEST PRIOR recorded prefreeze: given the v2 composition-dependence of the 8M signal and the low-complexity E/D/K/R-rich domain, dual-split stability is NOT guaranteed and may be unlikely; a larger model can also overfit the small train sets (1342/1092 variants) more easily. If 35M is null or unstable, record the intrinsic boundary and STOP representation attempts on this surface. Secondary directional predictions (descriptive, not success criteria): P1 test R2(35M) >= R2(8M refit) on both splits; P2 paired esm35-minus-esm8 delta <= 0 on at least one split (two-sided p reported, not required); P3 esm35 scores non-degenerate on both splits (round9 distinct = n)."
+ },
+ "prefreeze_label_free_audit": {
+  "computed_before_freeze": "split counts taken from the frozen v1/v2 protocols (position hashes + row counts only; no labels, no model involved); v2-test vs v1-split overlap inherited from the frozen v2 protocol: 13 positions in v1 train, 3 in v1 dev, 4 in v1 test",
+  "leakage_statement": "every estimator (35M, 8M reference, one-hot) is refit from scratch on each split's own train rows; no fitted information crosses splits. However both test compositions were already observed by the project (v1 and v2), so the surface is NOT blind at project level; this is the THIRD evaluation (cumulative disclosure above).",
+  "gpu_cache_check": "35M HF cache refs/main verified present and equal to pinned revision 6fbf070e... before freeze; all six weight file hashes verified on remote before freeze; all read-only input hashes verified on remote before freeze"
+ },
+ "success_failure_rules": {
+  "S1_dual_split_stability_success": "test R2(esm35 raw scores) > 0 on BOTH split_v1 AND split_v2, AND on at least one split the esm35 arm has esm35_minus_random bootstrap CI95 upper < 0 AND two-sided sign p < 0.05, AND on every such significant split the perturbation guard does not collapse the benefit at 1e-12 (rel% stays > 0). If S1 holds: RBM20 splice is UPGRADED to a benefit surface WITH mandatory cumulative disclosure (third evaluation; v1/v2 numbers cited; not blind).",
+  "failure_null": "if S1 fails: the surface REMAINS a boundary, now characterized as an INTRINSIC limit of the current data/representation (8M AND 35M both evaluated on both frozen splits); record the per-split diagnosis; this is the FINAL representation attempt - no further scale/context/head attempt on this surface with the current data; any future work requires NEW data and a new frozen protocol with cumulative disclosure",
+  "bidirectional": "rules apply symmetrically: a significantly WORSE-than-random esm35 arm on either split, or a significant paired esm35-minus-esm8 degradation, is reported as significant harm, not hidden",
+  "no_headline_inflation": "this run does not alter v1/v2 artifacts or the frozen 17-surface main table; any main-table update is a separate downstream decision with v1, v2 and 35M numbers all disclosed",
+  "no_post_test_tuning": "no hyperparameter, feature, split, seed, or decision-rule change after seeing any 35M test result; any pre-test protocol revision must be appended to freeze_history with the prior sha256 and a reason, before any test evaluation"
+ },
+ "anchors_8m_reference": {
+  "split_v1": {
+   "alpha_esm": 10.0,
+   "alpha_onehot": 1000.0,
+   "subval_mse_esm": 2.2162924831640454,
+   "subval_mse_onehot": 2.4664998234280437,
+   "random_regret_mean": 4.797133208181632,
+   "esm_mean_regret": 4.396140428894896,
+   "esm_rel_pct": 8.359008638801855,
+   "esm_regret_ci95": [
+    3.0873006993044596,
+    4.560769967096373
+   ],
+   "onehot_mean_regret": 4.176610166242389,
+   "onehot_rel_pct": 12.935288953013126,
+   "onehot_regret_ci95": [
+    3.0542411681161514,
+    4.503867778517696
+   ],
+   "esm_minus_random": {
+    "delta": -0.40099277928673516,
+    "ci95": [
+     -1.0488019591347506,
+     0.12679419232101066
+    ],
+    "p": 0.17076584683063387,
+    "significant": false
+   },
+   "onehot_minus_random": {
+    "delta": -0.6205230419392427,
+    "ci95": [
+     -1.1023958785815993,
+     -0.0010853613440069292
+    ],
+    "p": 0.04999000199960008,
+    "significant": true
+   },
+   "test_r2_esm": 0.16519735602813157,
+   "test_spearman_esm": 0.31078609265190427,
+   "dev_tail_recall_esm": 0.08333333333333333,
+   "dev_tail_recall_onehot": 0.20833333333333334,
+   "distinct_dev_esm_round9": 231,
+   "distinct_test_esm_round9": 294,
+   "distinct_dev_onehot_round9": 1,
+   "distinct_test_onehot_round9": 1,
+   "gate_v1_dual_trusts_esm": false,
+   "esm_dev_regret": 3.4943388897765995,
+   "onehot_dev_regret": 3.3087196799077274,
+   "v31_gate_esm8_trusts": true,
+   "v31_gate_esm8_rule": "fallback_degenerate_trust_primary"
+  },
+  "split_v2": {
+   "alpha_esm": 10.0,
+   "alpha_onehot": 0.1,
+   "subval_mse_esm": 1.8646389343890608,
+   "subval_mse_onehot": 2.018179885156123,
+   "random_regret_mean": 5.175037477018873,
+   "esm_mean_regret": 5.318271068927616,
+   "esm_rel_pct": -2.7677788333864175,
+   "esm_regret_ci95": [
+    2.808725216398535,
+    5.66361361715614
+   ],
+   "onehot_mean_regret": 5.198272697730854,
+   "onehot_rel_pct": -0.4489865206805356,
+   "onehot_regret_ci95": [
+    2.7070699798380553,
+    5.544233251904343
+   ],
+   "esm_minus_random": {
+    "delta": 0.14323359190874285,
+    "ci95": [
+     -0.281044545865607,
+     0.4194288592500611
+    ],
+    "p": 0.9722055588882224,
+    "significant": false
+   },
+   "onehot_minus_random": {
+    "delta": 0.02323522071198081,
+    "ci95": [
+     -0.3525571114920938,
+     0.30012232357894214
+    ],
+    "p": 0.5994801039792041,
+    "significant": false
+   },
+   "test_r2_esm": -0.49873120836796603,
+   "test_spearman_esm": -0.032446551735539376,
+   "dev_tail_recall_esm": 0.125,
+   "dev_tail_recall_onehot": 0.125,
+   "distinct_dev_esm_round9": 396,
+   "distinct_test_esm_round9": 379,
+   "distinct_dev_onehot_round9": 1,
+   "distinct_test_onehot_round9": 1,
+   "gate_v1_dual_trusts_esm": false,
+   "esm_dev_regret": 5.592309153701569,
+   "onehot_dev_regret": 6.059368191265762,
+   "v31_gate_esm8_trusts": true,
+   "v31_gate_esm8_rule": "fallback_degenerate_trust_primary"
+  }
+ },
+ "compute": "35M union embedding extraction on real CUDA fp32 batch 8 (CUBLAS_WORKSPACE_CONFIG=:4096:8, PYTHONPATH=checks, HF_HUB_OFFLINE=1, HF_ENDPOINT=https://hf-mirror.com); ridge closed form CPU numpy float64; long run via nohup + absolute paths + log polling; shared GPU OOM -> wait and retry, never change scientific config",
+ "verification": "3 rounds: (1) this frozen run with 8M/onehot/random anchors; (2) independent remote verifier: fresh GPU 35M union re-extraction at batch 4 (max abs diff < 1e-4 vs batch-8 cache), scipy Cholesky ridge (independent solver), independently coded split/features/tie-robust evaluation/bootstrap with the same frozen seeds; anchors and all 35M tie-robust statistics must match; (3) independent local macOS recompute from downloaded derived tsv + both embeddings npz (pandas float_precision='round_trip'), scipy OpenBLAS (NOT Apple Accelerate numpy), independent split/alpha/evaluation/bootstrap/q4/perturbation; tie-robust summary, gate decisions, success rules must match. Degenerate-arm raw-caliber quantities informational only."
+}
