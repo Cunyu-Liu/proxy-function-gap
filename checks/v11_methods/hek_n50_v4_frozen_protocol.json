@@ -1,0 +1,123 @@
+{
+ "analysis_id": "paper1_hek_n50_v4",
+ "title": "HEK N50 surface evaluation-precision amendment v4: BoN proposal seeds 200 -> 1000 under common random numbers (frozen v3 models/splits/scores reused read-only)",
+ "date_frozen": "2026-12-01",
+ "surface": "n50_hek293t_r1_full",
+ "predecessor": "paper1_hek_n50_v3 (null_boundary; rgs_v3 = cnn_trainonly 5.835% relative regret reduction, primary 4-pool cluster bootstrap p=0.0616, secondary construct bootstrap p=0.0860; 200-seed paired delta SE=0.308 regret units identified as the precision bottleneck)",
+ "amendment_class": "evaluation_precision_change_NOT_model_tuning",
+ "amendment_disclosure": {
+  "what_changes": "ONLY the number of BoN proposal algorithm seeds: 200 -> 1000 (fixed, pre-registered). Models, training data, splits, pool definitions, arm scores, gate rule, tie-preference order, budgets, bootstrap replicate counts and primary/secondary inference units are ALL unchanged and reused read-only from the frozen v3 artifacts.",
+  "what_does_not_change": "no retraining, no re-scoring, no hyperparameter change, no split change, no arm addition/removal, no gate-rule change, no bootstrap replicate-count change, no success-threshold change",
+  "prior_evaluation_disclosed": "v3 evaluated this exact frozen test once: rgs_v3 minus random delta=-0.36407739182838306, primary CI95 [-1.1812920932111493, 0.03162016340860774], primary p=0.0615876824635073, secondary p=0.08598280343931214, verdict null_boundary. v2 single-arm cnn 10.54% p=0.044 was previously falsified as small-sample fluctuation by v3.",
+  "blindness_status": "NOT a blind test: the frozen test labels were already evaluated in v3 (and the surface family in v1/v2). v4 is a pre-registered precision amendment re-evaluating the SAME frozen test with a lower-variance estimator. It must never be described as a naive blind evaluation.",
+  "no_escalation_rule": "K=1000 is fixed by this freeze. After seeing v4 results, NO further seed increase (e.g. 2000), estimator change, or threshold change is permitted under this protocol; a null result is recorded as null_boundary. Any further precision change would require a NEW pre-registered protocol with full disclosure of v4.",
+  "rationale": "v3 section 5.3 quantified that the CI width is dominated by proposal-seed Monte Carlo noise (per-seed paired delta sd=4.357, SE=0.308 at K=200), not by construct sample size. Under common random numbers the seed-average SE scales as 1/sqrt(K); K=1000 predicts SE~0.138. This is a methodological evaluation-variance question, independent of the RGS method itself."
+ },
+ "freeze_history": [
+  {"stage": "v1", "note": "original 1024-construct surface, paper1_v3_strict_h1_retry1 (historical)"},
+  {"stage": "v2", "note": "hek_n50_v2_frozen_protocol.json; null_boundary; cnn single-arm 10.54% p=0.044 primary-only, gate mis-selection (historical)"},
+  {"stage": "v3_erratum0", "note": "initial v3 freeze ad6f9343... aborted at prefix-audit wording BEFORE any scoring/test; archived protocol/hek_n50_v3_frozen_protocol_erratum0_original.json + erratum_001.json"},
+  {"stage": "v3", "protocol_sha256": "94bdc35168228e059bdeafc624eae692fd810d2dbcda4156af2011e2c61bd2fb", "note": "final v3 freeze; full-library expansion 65536 constructs; single frozen-test evaluation; verdict null_boundary; three verification rounds passed"},
+  {"stage": "v4", "date": "2026-12-01", "note": "THIS protocol: evaluation-precision amendment (K=200->1000), frozen BEFORE any v4 test computation; v3 artifacts read-only"}
+ ],
+ "four_questions": {
+  "specific_failure_point": "v3 null verdict is precision-limited, not necessarily signal-absent: with 200 proposal seeds the paired rgs-minus-random delta has SE=0.308 regret units (95% ~ +/-0.60), matching the observed CI [-1.181, 0.032] around delta=-0.364; the effect is ~1.2 SE, so p~0.06-0.09 is the resolution floor of the pre-registered estimator. All 4 test pools showed positive cnn reduction (mean 3.67%), i.e. direction-consistent weak signal masked by proposal-seed noise.",
+  "worth_studying_without_method": "yes: evaluation variance from proposal randomness is a general methodological problem for BoN-regret inference on low-SNR surfaces; the 1/sqrt(K) variance-reduction mechanism under common random numbers is method-independent and reusable across all RGS surfaces.",
+  "mechanism": "paired common random numbers: the SAME permutation stream is shared across arms within each seed, and v4's seed list is a prefix superset of v3's (first 200 seeds identical), with identical bootstrap resampling seeds; the seed-average regret estimator has SE = sd_per_seed / sqrt(K); increasing K 200->1000 shrinks the proposal-noise component of the CI by sqrt(5)~2.236 while leaving pool-sampling variance untouched.",
+  "novel_predictions": [
+   "P1: per-seed paired delta SE at K=1000 lies in [0.11, 0.17] regret units (1/sqrt(5) scaling of the v3 SE=0.308; ratio SE200/SE1000 in [1.9, 2.6])",
+   "P2: the 1000-seed dev-argmin gate still selects cnn_trainonly (v3 dev gap to runner-up was 0.294 regret units, far above seed noise)",
+   "P3: rgs_v3 minus random primary contrast becomes significant (CI95 excludes 0 AND p<0.05) with delta<0 (equivalent to the success rule; predicted from delta=-0.364 vs predicted SE~0.138)",
+   "P4: all 4 within-test-pool (n=4096) seed-averaged (K=1000) rgs-minus-random BoN-16 deltas are negative (v3 pool_heterogeneity_diagnostic convention: within-pool permutations order_for_seed(4096, seed); direction-consistency mechanism check)"
+  ]
+ },
+ "readonly_inputs": {
+  "root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v3",
+  "files": {
+   "surface/labels.tsv.gz": "2e0b66d4620f6ea7fcf7022f6ecc7fd091c7f40638dab974fd0729f2ef20f65d",
+   "surface/pool_manifest.json": "13636ef529b7e9eda770f2a681f260522db187cbac24df5c90d2eb34dd95ac57",
+   "results/all_scores.tsv.gz": "5a3eddb76ea8ada7a350021308b17a7ac782dde386c16ba7a3f3c1a968e5f496",
+   "results/test_arm_regrets.npz": "ac3c4ba6443a6adbd5a0485c3594245c56e6b329412f3b1da22a149e61952560",
+   "results/summary.json": "6419667c510f8e79564acc6eff959db325ddd5b6c0194c20dd8747a264189633",
+   "results/gate_audit.json": "d93cb31dcca0ae35b92135f3e0b1a550273fc6cace90ca2109cfe5736fb98f45",
+   "results/pool_heterogeneity_diagnostic.json": "fb26de3cff73e38743ff8e95744c77a581782c664f44adb408d21b7280c21da8",
+   "results/bootstrap_cluster.npz": "9bfd887437b74f1216c4db742ca1c1e819dc567c29183864a6fd7478b5181b9a",
+   "results/bootstrap_construct.npz": "73f7a6a69c96f06f64c1da4c2309f071ad853b32086b0937507c91b6b4fe590c",
+   "protocol/hek_n50_v3_frozen_protocol.json": "94bdc35168228e059bdeafc624eae692fd810d2dbcda4156af2011e2c61bd2fb"
+  },
+  "parsing": "pandas read_csv with float_precision='round_trip' for all float frames (labels and scores); row order of all_scores.tsv.gz is the frozen surface order and defines the permutation index space",
+  "no_write_to_v3": true
+ },
+ "algorithm_seeds": {
+  "K": 1000,
+  "seeds": "range(20261129, 20262129) (1000 seeds; the first 200 are EXACTLY the v3 seed list range(20261129, 20261329): prefix-superset common random numbers)",
+  "permutation": "np.random.default_rng(seed).permutation(n) with n=16384 for dev and test (identical generator to v3)",
+  "pairing": "within each seed the SAME permutation is used for every arm (paired CRN, inherited from v3); bootstrap resampling seeds are also identical to v3 so resampled datasets are paired across v3/v4"
+ },
+ "split": {
+  "seed": 20261252,
+  "method": "identical to v3: sort pool ids by sha256(f'{seed}:{pool_id}').hexdigest(); first 8 train, next 4 dev, last 4 test; runtime recomputation must match both the v3 expected lists and the frozen all_scores split column",
+  "train_pools_expected": ["castillo_n50_hek293t_r1_000", "castillo_n50_hek293t_r1_002", "castillo_n50_hek293t_r1_003", "castillo_n50_hek293t_r1_004", "castillo_n50_hek293t_r1_006", "castillo_n50_hek293t_r1_009", "castillo_n50_hek293t_r1_011", "castillo_n50_hek293t_r1_013"],
+  "dev_pools_expected": ["castillo_n50_hek293t_r1_007", "castillo_n50_hek293t_r1_008", "castillo_n50_hek293t_r1_010", "castillo_n50_hek293t_r1_012"],
+  "test_pools_expected": ["castillo_n50_hek293t_r1_001", "castillo_n50_hek293t_r1_005", "castillo_n50_hek293t_r1_014", "castillo_n50_hek293t_r1_015"]
+ },
+ "arms": {
+  "source": "frozen v3 all_scores.tsv.gz columns, read-only: blind_proxy, onehot_ridge, kmer_ridge, cnn_trainonly, ensemble_fallback, ceiling_cnn_trainplusdev (non-deployable probe); random = uniform proposal BoN-1; rgs_v3 = gate-selected candidate (method name unchanged; only evaluation seeds change)",
+  "no_new_models": true
+ },
+ "gate": {
+  "candidates": ["blind_proxy", "onehot_ridge", "kmer_ridge", "cnn_trainonly", "ensemble_fallback"],
+  "rule": "UNCHANGED from v3: argmin of dev BoN-16 mean regret, now over the 1000 pre-registered seeds; exact-tie preference order [ensemble_fallback, onehot_ridge, cnn_trainonly, kmer_ridge, blind_proxy] (tolerance 1e-12)",
+  "dev_budget": 16,
+  "freeze": "gate_audit.json (1000-seed dev audit + 200-seed prefix reconstruction check against frozen v3 gate_audit) written BEFORE any v4 test computation",
+  "selection_change_policy": "the deployed arm is whatever the unchanged rule selects at K=1000; P2 predicts cnn_trainonly; a change would be reported, not tuned away"
+ },
+ "identity_audits_before_v4_computation": {
+  "A_v3_per_seed_regret_reconstruction": "recompute all 8 arms x 200 v3 seeds per-seed test regrets from the frozen scores using the LITERAL v3 selection code (sorted key (-score, id, index)); require bitwise equality (max abs diff == 0) against frozen results/test_arm_regrets.npz; abort on any mismatch",
+  "B_v3_bootstrap_reconstruction": "the vectorized v4 estimator run at K=200 with v3 bootstrap seeds must reproduce frozen results/bootstrap_cluster.npz and bootstrap_construct.npz bitwise (max abs diff == 0 per arm); this proves the v4 estimator is exactly the v3 estimator and the ONLY difference is K; abort on any mismatch",
+  "C_v3_gate_prefix_reconstruction": "200-seed prefix dev regrets must equal frozen v3 gate_audit dev_regret values bitwise",
+  "D_v3_pool_diagnostic_reconstruction": "within-pool BoN-16 at K=200 (permutations order_for_seed(4096, seed), groupby cluster sorted) must reproduce frozen v3 results/pool_heterogeneity_diagnostic.json bon16_regret / random_bon1_regret values bitwise (input hash recorded at runtime)",
+  "ordering": "audits A/B/C/D use only already-frozen v3 quantities and run BEFORE any K=1000 test computation"
+ },
+ "evaluation": {
+  "test_budget_primary": 16,
+  "test_evaluation_count": 1,
+  "no_tuning_after_test": true,
+  "primary_inference": {"unit": "pool cluster bootstrap over the 4 test pools, seed-averaged (K=1000) regrets recomputed per replicate exactly as v3", "replicates": 5000, "seed": 20261262, "ci": "percentile 2.5/97.5", "p": "two-sided sign p with +1 correction", "note": "bootstrap seed identical to v3 for paired resampling (common random numbers across versions)"},
+  "secondary_inference": {"unit": "construct bootstrap", "replicates": 5000, "seed": 20261272, "precondition": "pool exchangeability re-checked at runtime via Kruskal-Wallis on train+dev labels (must reproduce v3 H=10.835018826583468, p=0.45718672935399074 within 1e-9)"},
+  "significance": "CI95 excludes 0 AND p < 0.05",
+  "contrasts": ["each arm minus random", "rgs_v3 minus blind_proxy", "ensemble_fallback minus onehot_ridge", "cnn_trainonly minus onehot_ridge"],
+  "descriptive": ["per-seed paired delta sd/SE at K=200 and K=1000 (SE/CI/p evolution table v3->v4)", "per-pool seed-averaged deltas at K=200 and K=1000 (within-pool BoN-16, v3 diagnostic convention)", "exhaustive 4^4=256 ordered cluster-resample sign census of the K=1000 seed-averaged rgs-minus-random delta (explains the sign-p floor mechanism exactly)", "budget sweep B in {1,4,16,64}: rgs_v3 BoN-B vs oracle-B relative to random BoN-1 at K=1000", "tie-aware top-decile recall ceiling on test (unchanged labels)"],
+  "tie_robust_triple": {
+   "id_tiebreak": "inherited v3 deterministic key (-score, id, index) in BoN selection and (-label, id, index) for oracle",
+   "round9_guard": "recompute K=1000 per-seed regrets and the FULL primary cluster bootstrap with scores rounded to 9 decimals; report max per-seed regret diff and verdict invariance",
+   "jitter_guards": "sha256(id)-keyed deterministic jitter u=int(sha256(id)[:16],16)/2**64, score' = score + scale*(u-0.5) for scale in {1e-10, 1e-12}; recompute K=1000 per-seed regrets and FULL primary cluster bootstrap; report max diff and verdict invariance",
+   "pass_criterion": "primary verdict unchanged under each guard (descriptive guard, NOT a success criterion); any regret diff reported honestly"
+  }
+ },
+ "success_failure_rules": {
+  "success_precision_repair": "rgs_v3 minus random PRIMARY contrast significant (CI95 excludes 0 AND p<0.05) AND delta < 0; headline caveat: significant under the higher-precision pre-registered evaluation of a previously inspected frozen test, NOT a blind test",
+  "partial_assumption_dependent": "only SECONDARY contrast significant AND delta < 0; reported as exchangeability-dependent, NOT headline",
+  "null_boundary": "neither significant; record honestly as null; NO seed escalation or estimator change afterwards (no_escalation_rule)",
+  "bidirectional": "rules applied exactly as written in both directions; a significant single arm that is NOT the gate-selected arm does not count as repair success",
+  "prediction_scoring": "P1-P4 evaluated against realized numbers and recorded in summary regardless of verdict"
+ },
+ "verification_plan": {
+  "round1": "main run built-in: protocol hash assertion + freeze copy, read-only input hash assertions, split recomputation assertion, identity audits A/B/C (bitwise), gate frozen before test, one-shot guard (existing summary.json refuses re-evaluation), tie-robust guards",
+  "round2": "independent implementation: BoN winner via Python min() over candidate keys (not sorted, not argmin); priority via np.lexsort (not Python sorted); bootstrap selection via running-minimum loop over the 16 candidate slots (not axis argmin); INDEPENDENT bootstrap streams seed 20261282 (cluster) / 20261292 (construct); manual percentile via sorted array + (n-1)q linear interpolation with numpy-style lerp; require per-seed regret diffs == 0 at K=1000 and K=200, point estimates bitwise equal, significance verdicts identical across streams",
+  "round3": "third path: BoN winner via heapq.nsmallest(1, ...) per seed for the main test evaluation; bootstrap selection via argsort+take_along_axis (third vectorization); INDEPENDENT bootstrap streams seed 20261283 (cluster) / 20261293 (construct); quantiles via independent sorted-interpolation implementation (tolerance 1e-12 vs frozen npz-derived values); re-derive guards (round9 + both jitters) independently; verdicts identical; deterministic rebuild of summary numeric core from saved npz"
+ },
+ "environment": {
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python",
+  "compute": "CPU only (numpy 2.2.6 / pandas 2.3.3 / scipy 1.15.3); NO torch, NO GPU, NO model inference or training in v4 (all scores frozen read-only)",
+  "statistics_on_cpu": true,
+  "pandas_float_precision": "round_trip"
+ },
+ "outputs": {
+  "script": "checks/v11_methods/run_hek_n50_v4.py",
+  "verifiers": ["checks/v11_methods/verify_hek_n50_v4_round2.py", "checks/v11_methods/verify_hek_n50_v4_round3.py"],
+  "results_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4",
+  "report_local": "deliverables/reports/docs/HEK_N50_V4_20261201.md",
+  "no_modification_of_v1_v2_v3": true
+ }
+}
