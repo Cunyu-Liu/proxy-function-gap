@@ -13,9 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "figures"
 PAL = {"blue": "#0F4D92", "blue2": "#3775BA", "teal": "#42949E", "red": "#B64342",
        "green": "#8BCF8B", "neutral": "#CFCECE", "ink": "#272727", "bg": "#F2F6FA"}
-plt.rcParams.update({"font.family": "sans-serif",
-                     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-                     "pdf.fonttype": 42, "svg.fonttype": "none"})
+from pubstyle import apply_publication_style, finalize
+apply_publication_style(font_size=15, axes_linewidth=2.0)
 
 fig, ax = plt.subplots(figsize=(12.6, 4.6))
 ax.set_xlim(0, 12.6); ax.set_ylim(0, 4.6); ax.axis("off")
@@ -65,6 +64,5 @@ ax.text(8.95, 0.67, "tested under strict\nfalsification gates", ha="left", va="c
 fig.suptitle("The proxy–function gap in frozen RNA sequence models", fontsize=15, fontweight="bold",
              color=PAL["ink"], y=1.0)
 fig.tight_layout(pad=1)
-for ext in ("png", "pdf", "svg"):
-    fig.savefig(OUT / f"Fig0_graphical_abstract_proxy_function_gap_20261129.{ext}", dpi=300, bbox_inches="tight")
+finalize(fig, OUT / "Fig0_graphical_abstract_proxy_function_gap_20261129", formats=("png", "pdf", "svg"), dpi=600)
 print("FIG0_GRAPHICAL_ABSTRACT_SAVED")

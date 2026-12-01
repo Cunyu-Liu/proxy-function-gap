@@ -13,11 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "figures" / "data_20261128"
 OUT = ROOT / "figures"
 PAL = {"blue": "#0F4D92", "teal": "#42949E", "red": "#B64342", "neutral": "#CFCECE", "ink": "#272727"}
-plt.rcParams.update({"font.family": "sans-serif",
-                     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-                     "font.size": 15, "axes.linewidth": 2.0,
-                     "axes.spines.top": False, "axes.spines.right": False,
-                     "legend.frameon": False, "pdf.fonttype": 42, "svg.fonttype": "none"})
+from pubstyle import apply_publication_style, finalize, panel_label
+apply_publication_style(font_size=15, axes_linewidth=2.0)
 
 rows = []
 for m, tag in (("0.5", "m_ldam_m05"), ("1.0", "m_ldam_m10"), ("2.0", "m_ldam_m20")):
@@ -49,6 +46,6 @@ axes[0].set_ylim(-0.006, 0.006)
 fig.suptitle("Frequency-margin intervention is near-baseline on proxy-dominated frozen representations",
              fontsize=15, y=1.02)
 fig.tight_layout(pad=2)
-for ext in ("png", "pdf", "svg"):
-    fig.savefig(OUT / f"Fig11_LDAM_near_baseline_20261129.{ext}", dpi=300, bbox_inches="tight")
+panel_label(axes[0], "a"); panel_label(axes[1], "b")
+finalize(fig, OUT / "Fig11_LDAM_near_baseline_20261129", formats=("png", "pdf", "svg"), dpi=600)
 print("FIG11_LDAM_SAVED")

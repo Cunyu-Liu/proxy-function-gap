@@ -14,10 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "figures" / "data_20261128"
 OUT = ROOT / "figures"
 PAL = {"blue": "#0F4D92", "teal": "#42949E", "red": "#B64342", "neutral": "#CFCECE", "ink": "#272727"}
-plt.rcParams.update({"font.family": "sans-serif",
-                     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-                     "font.size": 14, "axes.linewidth": 1.6,
-                     "legend.frameon": False, "pdf.fonttype": 42, "svg.fonttype": "none"})
+from pubstyle import apply_publication_style, finalize
+apply_publication_style(font_size=15, axes_linewidth=2.0)
 
 E1_VAL = 0.85317  # E1 frozen BCE fold0 neg1c tail val AUPRC (accepted)
 df = pd.read_csv(DATA / "m_a_select_vals.tsv", sep="\t")
@@ -51,6 +49,5 @@ cb = fig.colorbar(im, ax=ax, shrink=0.85)
 cb.set_label("Validation tail AUPRC (neg1c, fold0)")
 ax.set_title(f"M-A validation selection (E1 reference {E1_VAL:.5f}; red = best)", fontsize=14, pad=12)
 fig.tight_layout(pad=2)
-for ext in ("png", "pdf", "svg"):
-    fig.savefig(OUT / f"Fig13_M_A_selection_landscape_20261129.{ext}", dpi=300, bbox_inches="tight")
+finalize(fig, OUT / "Fig13_M_A_selection_landscape_20261129", formats=("png", "pdf", "svg"), dpi=600)
 print("FIG13_MA_SELECTION_SAVED best=", ranks[best[0]], shrinks[best[1]], grid[best])

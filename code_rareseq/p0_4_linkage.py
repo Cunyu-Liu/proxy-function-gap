@@ -23,11 +23,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 PAL = {"blue": "#0F4D92", "teal": "#42949E", "red": "#B64342", "neutral": "#CFCECE", "ink": "#272727"}
-plt.rcParams.update({"font.family": "sans-serif",
-                     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-                     "font.size": 13, "axes.linewidth": 1.6,
-                     "axes.spines.top": False, "axes.spines.right": False,
-                     "legend.frameon": False, "pdf.fonttype": 42, "svg.fonttype": "none"})
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures"))
+from pubstyle import apply_publication_style, finalize
+apply_publication_style(font_size=14, axes_linewidth=2.0)
 
 
 def main():
@@ -83,8 +82,7 @@ def main():
     axes[0].set_ylabel("Closed-set AUROC − holdout AUROC-OOD")
     fig.suptitle("P0-4 linkage: proxy reliance vs whole-RBP-OOD degradation (descriptive)", fontsize=14, y=1.02)
     fig.tight_layout(pad=2)
-    for ext in ("png", "pdf", "svg"):
-        fig.savefig(os.path.join(args.out, f"Fig12_P0_4_linkage_20261129.{ext}"), dpi=300, bbox_inches="tight")
+    finalize(fig, os.path.join(args.out, "Fig12_P0_4_linkage_20261129"), formats=("png", "pdf", "svg"), dpi=600)
     print(json.dumps(res, indent=2))
     print("P0_4_LINKAGE_DONE", args.out)
 

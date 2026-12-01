@@ -13,11 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "figures" / "data_20261128"
 OUT = ROOT / "figures"
 PAL = {"blue": "#0F4D92", "teal": "#42949E", "ink": "#272727"}
-plt.rcParams.update({"font.family": "sans-serif",
-                     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-                     "font.size": 14, "axes.linewidth": 1.6,
-                     "axes.spines.top": False, "axes.spines.right": False,
-                     "legend.frameon": False, "pdf.fonttype": 42, "svg.fonttype": "none"})
+from pubstyle import apply_publication_style, finalize
+apply_publication_style(font_size=15, axes_linewidth=2.0)
 
 rf = pd.read_csv(DATA / "paired_bootstrap.tsv", sep="\t")
 rn = pd.read_csv(DATA / "rinalmo_paired_bootstrap.tsv", sep="\t")
@@ -45,6 +42,5 @@ ax.legend(fontsize=12, loc="upper right")
 ax.grid(axis="y", color="#EEEEEE", lw=0.7); ax.set_axisbelow(True)
 ax.set_title("Cross-backbone replication: tail advantage persists, smaller for RiNALMo", fontsize=14, pad=10)
 fig.tight_layout(pad=2)
-for ext in ("png", "pdf", "svg"):
-    fig.savefig(OUT / f"Fig15_cross_backbone_tail_20261130.{ext}", dpi=300, bbox_inches="tight")
+finalize(fig, OUT / "Fig15_cross_backbone_tail_20261130", formats=("png", "pdf", "svg"), dpi=600)
 print("FIG15_CROSS_BACKBONE_SAVED")

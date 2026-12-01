@@ -15,11 +15,8 @@ DATA = ROOT / "figures" / "data_20261128" / "m_a_selected"
 OUT = ROOT / "figures"
 PAL = {"blue_main": "#0F4D92", "teal": "#42949E", "red_strong": "#B64342",
        "green_3": "#8BCF8B", "neutral": "#CFCECE", "ink": "#272727"}
-plt.rcParams.update({"font.family": "sans-serif",
-                     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-                     "font.size": 15, "axes.linewidth": 2.0,
-                     "axes.spines.top": False, "axes.spines.right": False,
-                     "legend.frameon": False, "pdf.fonttype": 42, "svg.fonttype": "none"})
+from pubstyle import apply_publication_style, finalize, panel_label
+apply_publication_style(font_size=15, axes_linewidth=2.0)
 
 main = pd.read_csv(DATA / "verdict.tsv", sep="\t")
 perm = pd.read_csv(DATA / "verdict_perm.tsv", sep="\t")
@@ -57,6 +54,7 @@ handles = [Patch(facecolor=PAL["blue_main"], edgecolor="black", label="ΔAUROC")
 axes[0][0].legend(handles=handles, fontsize=11, loc="lower left")
 fig.suptitle("Selected M-A configuration: test verdict with RBP-identity-shuffle control", fontsize=15, y=1.02)
 fig.tight_layout(pad=2)
-for ext in ("png", "pdf", "svg"):
-    fig.savefig(OUT / f"Fig14_M_A_selected_verdict_20261129.{ext}", dpi=300, bbox_inches="tight")
+for k, ax in enumerate(axes[0]):
+    panel_label(ax, chr(ord("a") + k))
+finalize(fig, OUT / "Fig14_M_A_selected_verdict_20261129", formats=("png", "pdf", "svg"), dpi=600)
 print("FIG14_MA_SELECTED_SAVED")
