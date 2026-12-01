@@ -1,0 +1,96 @@
+{
+ "n_checks": 6,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "url_size_match:GSE349290_RAW.tar",
+   "ok": true,
+   "detail": "advertised=2211840 frozen=2211840"
+  },
+  {
+   "name": "url_reachable:GSE349290_RAW.tar",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "geo_metadata_reachable:GSE349290",
+   "ok": true,
+   "detail": "filelist=ok index=n/a"
+  },
+  {
+   "name": "filelist_lists:GSE349290_RAW.tar",
+   "ok": true,
+   "detail": "entries=13"
+  },
+  {
+   "name": "metadata_reachable:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE349290",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000001.11&seq_start=1&seq_stop=1&strand=1&rettype=fasta&retmode=text",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "accessions": [
+  "GSE349290"
+ ],
+ "license": "GEO public supplementary (no explicit data license stated)",
+ "protocol_sha256": "58b463a7880ad33401eeef12cb1d8eba40f2b3a61f3e49909bc6816866d29383",
+ "urls": [
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE349nnn/GSE349290/suppl/GSE349290_RAW.tar?download=1",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 2211840,
+   "content_type": "application/x-tar",
+   "last_modified": "Fri, 13 Nov 2026 05:23:26 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE349290_RAW.tar",
+   "expected_size": 2211840,
+   "size_match": true
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE349290",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 0,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000001.11&seq_start=1&seq_stop=1&strand=1&rettype=fasta&retmode=text",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": null,
+   "content_type": "text/plain",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  }
+ ],
+ "reconstruction": {
+  "script": "checks/v11_methods/reconstruct_gse349290.py",
+  "tile_url_template": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={acc}&seq_start={start1}&seq_stop={stop1}&strand=1&rettype=fasta&retmode=text",
+  "tile_length_nt": 155,
+  "n_tiles": 1203,
+  "reference": "GRCh38 RefSeq chromosomes NC_000001.11 .. NC_000024.10"
+ },
+ "notes": [
+  "dry-run: HEAD probe of the RAW tar only (body NOT downloaded); efetch probe requests a single nucleotide",
+  "counts files contain no sequences; reconstruction fetches 1,203 tiles"
+ ],
+ "surface": "gse349290",
+ "mode": "dry-run",
+ "timestamp_utc": "2026-12-01T01:24:57Z"
+}

@@ -1,0 +1,183 @@
+{
+ "analysis_id": "paper1_rad51d_esm_v1",
+ "protocol_sha256": "1481d8a0d258d83967d7d4789da96c789fb65fd4b704efa656ff9d3df3c32175",
+ "caliber": "tie-robust primary: scores rounded to 1e-9; tail recall and BoN tie-break by (hgvs, row index)",
+ "prior_test_exposure": "test split already evaluated by ridge v1 (honest null); new model family / new estimator, NOT a blind test",
+ "model": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "download_route": "hf-mirror.com (huggingface.co direct unreachable from remote); weights cached in ~/.cache/huggingface/hub",
+  "num_layers": 6,
+  "embedding_dim": 320,
+  "weight_sha256": {
+   "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+   "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+   "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "inference": "EsmModel fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval mode, no_grad, torch.manual_seed(0), batch_size 16, padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id",
+  "batch_size": 16,
+  "features": "X_esm = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (640 dims), where h_mut = last-layer hidden state at the mutated position of the full-length mutant sequence and h_wt = same position from a single WT forward pass; float32 storage, float64 for ridge",
+  "evolutionary_coverage_proxy": "for each WT position p: mask residue p, forward, log_softmax logits at token p+1, log-prob of the WT residue; stored per position (L values)"
+ },
+ "variants": 6205,
+ "train_variants": 4350,
+ "dev_variants": 927,
+ "test_variants": 928,
+ "positions": {
+  "train": 230,
+  "dev": 49,
+  "test": 49
+ },
+ "alpha": {
+  "esm": 100.0,
+  "onehot": 1.0
+ },
+ "subval_mse": {
+  "esm": 0.10721093019245977,
+  "onehot": 0.11863305702929655
+ },
+ "gate": {
+  "esm_tail_recall": 0.15053763440860216,
+  "onehot_tail_recall": 0.17204301075268819,
+  "esm_dev_regret": 0.6583457654281584,
+  "onehot_dev_regret": 0.8189058121968472,
+  "trusts_esm": false
+ },
+ "arms": {
+  "esm": {
+   "mean_regret": 0.47748192843157095,
+   "relative_regret_reduction_pct": 24.67379361742245,
+   "regret_ci95": [
+    0.35451486810019217,
+    0.5644181418845828
+   ]
+  },
+  "onehot": {
+   "mean_regret": 0.6125052908071402,
+   "relative_regret_reduction_pct": 3.372887645586728,
+   "regret_ci95": [
+    0.44133121959649807,
+    0.7163274886793395
+   ]
+  },
+  "random": {
+   "mean_regret": 0.633885537798714,
+   "relative_regret_reduction_pct": 0.0,
+   "regret_ci95": [
+    0.5181796244903744,
+    0.6805111762523489
+   ]
+  },
+  "rgs": {
+   "mean_regret": 0.6125052908071402,
+   "relative_regret_reduction_pct": 3.372887645586728,
+   "regret_ci95": [
+    0.44133121959649807,
+    0.7163274886793395
+   ]
+  }
+ },
+ "contrasts": {
+  "rgs_minus_random": {
+   "delta": -0.021380246991573815,
+   "ci95": [
+    -0.1490251357211275,
+    0.11646104160151033
+   ],
+   "p": 0.8278344331133773,
+   "significant": false
+  },
+  "esm_minus_random": {
+   "delta": -0.1564036093671431,
+   "ci95": [
+    -0.2485905466870216,
+    -0.038091501636588955
+   ],
+   "p": 0.008798240351929614,
+   "significant": true
+  },
+  "onehot_minus_random": {
+   "delta": -0.021380246991573815,
+   "ci95": [
+    -0.1490251357211275,
+    0.11646104160151033
+   ],
+   "p": 0.8278344331133773,
+   "significant": false
+  },
+  "rgs_minus_onehot": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "significant": false
+  },
+  "rgs_minus_esm": {
+   "delta": 0.13502336237556928,
+   "ci95": [
+    -0.02971366593863462,
+    0.2839920865529083
+   ],
+   "p": 0.10837832433513298,
+   "significant": false
+  }
+ },
+ "gate_selected_better_arm": false,
+ "significant_benefit": false,
+ "random_regret_mean": 0.633885537798714,
+ "test_evaluations": 1,
+ "diagnostics": {
+  "distinct_test_scores": {
+   "esm": {
+    "raw": 928,
+    "round9": 928
+   },
+   "onehot": {
+    "raw": 7,
+    "round9": 1
+   }
+  },
+  "test_r2": {
+   "esm": 0.2556568421656552,
+   "onehot": -0.0012190795796265252
+  },
+  "test_spearman": {
+   "esm": 0.3940780368800624,
+   "onehot": 0.05603032690552385
+  },
+  "dev_tail_recall_tie_robust": {
+   "esm": 0.15053763440860216,
+   "onehot": 0.17204301075268819
+  },
+  "perturbation_table_raw_caliber": {
+   "0.0": {
+    "rgs_mean_regret": 0.5736608849788087,
+    "relative_regret_reduction_pct": 9.500871881230585
+   },
+   "1e-12": {
+    "rgs_mean_regret": 0.6334112629570265,
+    "relative_regret_reduction_pct": 0.07482026539594235
+   },
+   "1e-10": {
+    "rgs_mean_regret": 0.6210020906735114,
+    "relative_regret_reduction_pct": 2.032456391092751
+   }
+  }
+ },
+ "predictability_q4": {
+  "proxy": "ESM2 WT masked-marginal log-probability per position (evolutionary coverage proxy)",
+  "outcome": "per-test-position mean regret reduction (random - rgs) over 200 seeds",
+  "n_positions": 49,
+  "spearman_rho": 0.1404081632653061,
+  "permutation_p_two_sided": 0.33666633336666335,
+  "n_permutations": 10000,
+  "preregistered_direction": "positive (better evolutionary coverage -> larger benefit)",
+  "direction_confirmed": false
+ },
+ "compute": "ESM2 embeddings on real CUDA (fp32); ridge closed form CPU numpy float64"
+}

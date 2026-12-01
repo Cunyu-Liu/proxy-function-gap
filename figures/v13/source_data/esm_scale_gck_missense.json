@@ -1,0 +1,270 @@
+{
+ "surface": "gck_missense",
+ "analysis_id": "paper1_esm_scale_ablation_v1",
+ "protocol_sha256": "36c6859b6a702d772a9b7ee964064eec90b41d3d8ae308ba69757532348528f1",
+ "prior_test_exposure": "All three position-cluster splits were already evaluated by ridge v1 (GBA1/RAD51D honest null; GCK full-pool synonymous mechanism), by the ESM2 t6_8M frozen-embedding runs (paper1_gba1_esm_v1, paper1_rad51d_esm_v1, paper1_gse304851_missense_v1 caliber A_primary), and by RGS v3.1. This ablation is a NEW MODEL SCALE (esm2_t12_35M) on the SAME read-only splits: NOT a blind test. Every design choice below is fixed a priori from the frozen 8M protocols (identical features/head/alpha-selection/evaluation caliber); no hyperparameter, split, seed, or decision-rule change is permitted after seeing test results.",
+ "caliber": "tie-robust primary: round9 (+GCK per-half stabilization); BoN-16; ties by (hgvs, row index)",
+ "n_train": 5102,
+ "n_dev": 1088,
+ "n_test": 1061,
+ "test_positions": 66,
+ "gate_esm35": {
+  "degeneracy_primary": {
+   "n": 1088,
+   "n_unique9": 1088,
+   "unique_ratio9": 1.0,
+   "max_tie_group9": 1,
+   "max_tie_frac9": 0.0009191176470588235,
+   "degenerate": false
+  },
+  "degeneracy_fallback": {
+   "n": 1088,
+   "n_unique9": 1,
+   "unique_ratio9": 0.0009191176470588235,
+   "max_tie_group9": 1088,
+   "max_tie_frac9": 1.0,
+   "degenerate": true
+  },
+  "dual_condition_trusts": true,
+  "gate_trusts": true,
+  "rule_applied": "fallback_degenerate_trust_primary"
+ },
+ "gate_esm8_reference": {
+  "degeneracy_primary": {
+   "n": 1088,
+   "n_unique9": 1088,
+   "unique_ratio9": 1.0,
+   "max_tie_group9": 1,
+   "max_tie_frac9": 0.0009191176470588235,
+   "degenerate": false
+  },
+  "degeneracy_fallback": {
+   "n": 1088,
+   "n_unique9": 1,
+   "unique_ratio9": 0.0009191176470588235,
+   "max_tie_group9": 1088,
+   "max_tie_frac9": 1.0,
+   "degenerate": true
+  },
+  "dual_condition_trusts": true,
+  "gate_trusts": true,
+  "rule_applied": "fallback_degenerate_trust_primary"
+ },
+ "arms": {
+  "esm35": {
+   "mean_regret": 2.6126919641146404,
+   "relative_regret_reduction_pct": 5.815442065771984,
+   "regret_ci95": [
+    1.1147425653521756,
+    2.71009651141528
+   ]
+  },
+  "esm8": {
+   "mean_regret": 2.5025499160610845,
+   "relative_regret_reduction_pct": 9.78593696083704,
+   "regret_ci95": [
+    1.0443164039406614,
+    2.609523051126346
+   ]
+  },
+  "onehot": {
+   "mean_regret": 2.635171821991961,
+   "relative_regret_reduction_pct": 5.0050688929371345,
+   "regret_ci95": [
+    1.0960956714884356,
+    2.871757710626801
+   ]
+  },
+  "random": {
+   "mean_regret": 2.7740130881531173,
+   "relative_regret_reduction_pct": 0.0,
+   "regret_ci95": [
+    1.2786482201806286,
+    2.838435470910077
+   ]
+  },
+  "rgs35": {
+   "mean_regret": 2.6126919641146404,
+   "relative_regret_reduction_pct": 5.815442065771984,
+   "regret_ci95": [
+    1.1147425653521756,
+    2.71009651141528
+   ]
+  }
+ },
+ "contrasts": {
+  "esm35_minus_random": {
+   "delta": -0.16132112403847687,
+   "ci95": [
+    -0.2526551382827921,
+    -0.034438914286763
+   ],
+   "p": 0.007598480303939212,
+   "significant": true
+  },
+  "esm8_minus_random": {
+   "delta": -0.27146317209203286,
+   "ci95": [
+    -0.33077695150524766,
+    -0.12781116840358359
+   ],
+   "p": 0.0003999200159968006,
+   "significant": true
+  },
+  "rgs35_minus_random": {
+   "delta": -0.16132112403847687,
+   "ci95": [
+    -0.2526551382827921,
+    -0.034438914286763
+   ],
+   "p": 0.007598480303939212,
+   "significant": true
+  },
+  "onehot_minus_random": {
+   "delta": -0.13884126616115644,
+   "ci95": [
+    -0.29723429297678433,
+    0.1225372765721091
+   ],
+   "p": 0.28394321135772843,
+   "significant": false
+  },
+  "esm35_minus_esm8": {
+   "delta": 0.11014204805355599,
+   "ci95": [
+    -0.007758148818167995,
+    0.1810033515270354
+   ],
+   "p": 0.07558488302339532,
+   "significant": false
+  },
+  "rgs35_minus_esm8": {
+   "delta": 0.11014204805355599,
+   "ci95": [
+    -0.007758148818167995,
+    0.1810033515270354
+   ],
+   "p": 0.07558488302339532,
+   "significant": false
+  }
+ },
+ "anchor_8m_checks": {
+  "esm8_mean_diff": 0.0,
+  "random_mean_diff": 0.0,
+  "esm8_delta_diff": 0.0,
+  "esm8_ci_diff": 0.0,
+  "esm8_rel_diff": 0.0,
+  "esm8_p_diff": 0.0,
+  "test_r2_diff": 0.0,
+  "test_spearman_diff": 0.0
+ },
+ "diagnostics": {
+  "esm35": {
+   "distinct_test_scores_raw": 1061,
+   "distinct_test_scores_round9": 1061,
+   "test_degeneracy": {
+    "n": 1061,
+    "n_unique9": 1061,
+    "unique_ratio9": 1.0,
+    "max_tie_group9": 1,
+    "max_tie_frac9": 0.000942507068803016,
+    "degenerate": false
+   },
+   "test_r2_raw": 0.11149820271338284,
+   "test_spearman_raw": 0.33897692219047043,
+   "train_r2_raw": 0.30436003870996187,
+   "dev_tail_recall_tie_robust": 0.23853211009174313,
+   "alpha": 1000.0,
+   "subval_mse": 0.10676739469532993
+  },
+  "esm8": {
+   "distinct_test_scores_raw": 1061,
+   "distinct_test_scores_round9": 1061,
+   "test_degeneracy": {
+    "n": 1061,
+    "n_unique9": 1061,
+    "unique_ratio9": 1.0,
+    "max_tie_group9": 1,
+    "max_tie_frac9": 0.000942507068803016,
+    "degenerate": false
+   },
+   "test_r2_raw": 0.11720254032586364,
+   "test_spearman_raw": 0.42635394842745195,
+   "train_r2_raw": 0.27793228986399543,
+   "dev_tail_recall_tie_robust": 0.22935779816513763,
+   "alpha": 1000.0,
+   "subval_mse": 0.10262455836911219
+  },
+  "onehot": {
+   "distinct_test_scores_raw": 7,
+   "distinct_test_scores_round9": 1,
+   "test_degeneracy": {
+    "n": 1061,
+    "n_unique9": 1,
+    "unique_ratio9": 0.000942507068803016,
+    "max_tie_group9": 1061,
+    "max_tie_frac9": 1.0,
+    "degenerate": true
+   },
+   "test_r2_raw": -0.00045423874134131736,
+   "test_spearman_raw": 0.07250584518893759,
+   "train_r2_raw": 0.9962862281590295,
+   "dev_tail_recall_tie_robust": 0.11009174311926606,
+   "alpha": 0.1,
+   "subval_mse": 0.12160247675055554
+  }
+ },
+ "perturbation_guard_raw_caliber": {
+  "1e-10": {
+   "min_nonzero_raw_gap_selected_arm": 1.3289007201322534e-06,
+   "esm35": {
+    "mean_regret": 2.6126919641146404,
+    "relative_regret_reduction_pct": 5.815442065771984
+   },
+   "esm8": {
+    "mean_regret": 2.5025499160610845,
+    "relative_regret_reduction_pct": 9.78593696083704
+   },
+   "rgs35": {
+    "mean_regret": 2.6126919641146404,
+    "relative_regret_reduction_pct": 5.815442065771984
+   },
+   "selection_invariant": true
+  },
+  "1e-12": {
+   "min_nonzero_raw_gap_selected_arm": 1.3289007201322534e-06,
+   "esm35": {
+    "mean_regret": 2.6126919641146404,
+    "relative_regret_reduction_pct": 5.815442065771984
+   },
+   "esm8": {
+    "mean_regret": 2.5025499160610845,
+    "relative_regret_reduction_pct": 9.78593696083704
+   },
+   "rgs35": {
+    "mean_regret": 2.6126919641146404,
+    "relative_regret_reduction_pct": 5.815442065771984
+   },
+   "selection_invariant": true
+  }
+ },
+ "predictability_q4": {
+  "proxy": "ESM2 t12_35M WT masked-marginal log-probability per position",
+  "outcome": "per-test-position mean regret reduction (random - esm35, tie-robust, 200 seeds)",
+  "n_positions": 66,
+  "spearman_rho": -0.02707470070808896,
+  "permutation_p_two_sided": 0.824017598240176,
+  "n_permutations": 10000,
+  "preregistered_direction": "positive",
+  "direction_confirmed": false
+ },
+ "significant_benefit_35m": true,
+ "benefit_ge_8m": false,
+ "perturbation_guard_ok": true,
+ "surface_success": false,
+ "bootstrap_replicates": 5000,
+ "bootstrap_seed": 20261283,
+ "algorithm_seeds": 200,
+ "test_evaluations": 1,
+ "compute": "35M embeddings real CUDA fp32 batch 8; ridge CPU numpy float64; 8M from frozen cached embeddings"
+}

@@ -1,0 +1,4328 @@
+{
+ "release": "proxy_function_gap_v12_2_final",
+ "release_date": "2026-12-01",
+ "supersedes": "deliverables/paper/release_index_v12_1.json",
+ "built_utc": "2026-12-01T03:51:08Z",
+ "status": "DRAFT_NOT_SUBMITTED",
+ "scope_note": "v12.1 全部产物（17 项 diverge 已按当前内容重哈希）+ 本轮新增（V2.2 定稿/V2.3 补充核验、附录 §12b、CTC v2.1、学习门控、交换性注记、导师 PPT v2.2、可复现 A+ 包、HANDOVER_FINAL_R2）；旧版论文/deck 作历史保留于 lineage；staging 重型 npz/原始数据/派生帧不收录（summary 级为准）",
+ "hash_algorithm": "SHA-256",
+ "n_artifacts": 616,
+ "total_bytes": 47376100,
+ "artifacts": [
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/verify_ctc_appendix_11b.py",
+   "category": "ctc_appendix_11b",
+   "sha256": "8e294397f969bd6f237f2c5c57a59fe39543d512b86082e94b98fd8cd5b10629",
+   "bytes": 15484,
+   "source": "附录 §11b（MBO 不可比性）核验结果与脚本"
+  },
+  {
+   "path": "deliverables/reports/docs/CTC_APPENDIX_11B_VERIFICATION_20261201.json",
+   "category": "ctc_appendix_11b",
+   "sha256": "6aa5fcb4f427036860b2396820d37761025697476cddb0eb004230db5ac76f5f",
+   "bytes": 11778,
+   "source": "附录 §11b（MBO 不可比性）核验结果与脚本"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/appendix_12b_integration_protocol.json",
+   "category": "ctc_appendix_12b",
+   "sha256": "e11d42e656541828ade99d22491e7a346bc87baa6e752fe00cdaed3957af8ec5",
+   "bytes": 8224,
+   "source": "附录 §12b（交换性注记）整合报告/核验/冻结协议/整合前快照"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/appendix_12b_integration_protocol_sha256.txt",
+   "category": "ctc_appendix_12b",
+   "sha256": "43b8d9ef9de8a3da28a0826503fb4ff2cd164f6c010d55159b6f8bc667a0adb2",
+   "bytes": 65,
+   "source": "附录 §12b（交换性注记）整合报告/核验/冻结协议/整合前快照"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/appendix_pre_12b_snapshot.md",
+   "category": "ctc_appendix_12b",
+   "sha256": "614b17b860c6a6ed0408f2eb7c3038ed7d7ef747c563231414d543a451f0c601",
+   "bytes": 53883,
+   "source": "附录 §12b（交换性注记）整合报告/核验/冻结协议/整合前快照"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/verify_ctc_appendix_12b.py",
+   "category": "ctc_appendix_12b",
+   "sha256": "c5ad8e794abeec7fa1d1ff320e52057158cfbea6655608e6f1c9a79a43a0485b",
+   "bytes": 23247,
+   "source": "附录 §12b（交换性注记）整合报告/核验/冻结协议/整合前快照"
+  },
+  {
+   "path": "deliverables/reports/docs/APPENDIX_12B_INTEGRATION_20261201.md",
+   "category": "ctc_appendix_12b",
+   "sha256": "a25b19e651a79b3b27aa2eccd44cdd4d325cf64bb7c130a92067ff0dd59ea50f",
+   "bytes": 10606,
+   "source": "附录 §12b（交换性注记）整合报告/核验/冻结协议/整合前快照"
+  },
+  {
+   "path": "deliverables/reports/docs/CTC_APPENDIX_12B_VERIFICATION_20261201.json",
+   "category": "ctc_appendix_12b",
+   "sha256": "f3ccfe2a0eda68a7cf61f2d4ac0f779cd768afb41f9c868c1972b1a0140e5ea3",
+   "bytes": 72613,
+   "source": "附录 §12b（交换性注记）整合报告/核验/冻结协议/整合前快照"
+  },
+  {
+   "path": "deliverables/reports/docs/CTC_GATE_V2_1_20261201.md",
+   "category": "ctc_gate_v2_1",
+   "sha256": "2769f8e0552a7f498a808b160963dd793d5a95902c0d29c11ded7c4a24243902",
+   "bytes": 22468,
+   "source": "CTC-Gate v2.1 实验报告（本地）"
+  },
+  {
+   "path": "deliverables/reports/source_data/cross_scenario_tail_audit_v2/association_protocol_frozen.json",
+   "category": "evidence_association",
+   "sha256": "eae5716ca8f9f090b27ac637549a033c5dd564cc3bf73bde64f78cf414c44388",
+   "bytes": 2389,
+   "source": "远端 cross_scenario_tail_audit_v2/ 关联冻结件本地副本"
+  },
+  {
+   "path": "deliverables/reports/source_data/cross_scenario_tail_audit_v2/association_results.json",
+   "category": "evidence_association",
+   "sha256": "4aca6eecbbac8aee3e9a2148f0b2ad4ba5973f690eb97eba9fd2785fdfb1658d",
+   "bytes": 2758,
+   "source": "远端 cross_scenario_tail_audit_v2/ 关联冻结件本地副本"
+  },
+  {
+   "path": "deliverables/reports/source_data/cross_scenario_tail_audit_v2/association_verification_round1.json",
+   "category": "evidence_association",
+   "sha256": "0f1dfe85d1d2636c928de539b3204de2321ef53cae60cad884cd7dbd0e9dfa30",
+   "bytes": 260,
+   "source": "远端 cross_scenario_tail_audit_v2/ 关联冻结件本地副本"
+  },
+  {
+   "path": "deliverables/reports/source_data/cross_scenario_tail_audit_v2/association_verification_round2.json",
+   "category": "evidence_association",
+   "sha256": "694c1995b77aae5a49176c46e8e95707599aacfd2bdd3bd3fc29b0f4896d7eeb",
+   "bytes": 409,
+   "source": "远端 cross_scenario_tail_audit_v2/ 关联冻结件本地副本"
+  },
+  {
+   "path": "deliverables/reports/source_data/cross_scenario_tail_audit_v2/association_verification_round3.json",
+   "category": "evidence_association",
+   "sha256": "04196010352cdd980c80f25f1af2a3604c76937c8b40c6823758d745280f020c",
+   "bytes": 368,
+   "source": "远端 cross_scenario_tail_audit_v2/ 关联冻结件本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_gate_v2_20261130_evidence/artifact_sha256.txt",
+   "category": "evidence_ctc",
+   "sha256": "a01c4bd86f2cf6d1ad704ddfb7afb0f637e8468f3728a8e8aac7c2014c0967ab",
+   "bytes": 350,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_gate_v2_20261130_evidence/ctc_gate_v2_frozen_protocol.json",
+   "category": "evidence_ctc",
+   "sha256": "5f3e8ae9a7c6e5caa6fc6a2a0bc88bc98c1518c8368cd0820a61c978e92ddc4f",
+   "bytes": 6581,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_gate_v2_20261130_evidence/round2_results.json",
+   "category": "evidence_ctc",
+   "sha256": "e2c1e3d09402a75d9d524d00bbac51c3216b20f2d5e6ddffe220aaeaf6af40d2",
+   "bytes": 5682,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_gate_v2_20261130_evidence/round3_results.json",
+   "category": "evidence_ctc",
+   "sha256": "f26912ffbfe056b4f32871a3d28355f90504cf0a000b72026ebfacbe7f71219e",
+   "bytes": 2916,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_gate_v2_20261130_evidence/summary.json",
+   "category": "evidence_ctc",
+   "sha256": "b27e6e83de7a4c5680a78f8734e025c25e69d66af69beb1b87499ca08990c53d",
+   "bytes": 7346,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_v2_extended_20261130_evidence/ctc_v2_extended_frozen_protocol.json",
+   "category": "evidence_ctc",
+   "sha256": "ade283c72ceb5d55ef1c48510c5c620a99210b64839994c31fd17d84977b2655",
+   "bytes": 34662,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_v2_extended_20261130_evidence/round2_results.json",
+   "category": "evidence_ctc",
+   "sha256": "72bdb969bcf5c6e9d36a283364fa9e777b25d552f45bced018cd3cb3af88c13d",
+   "bytes": 5443,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_v2_extended_20261130_evidence/round3_results.json",
+   "category": "evidence_ctc",
+   "sha256": "a564edde9c73511d2298958fc35128da4e6c5b0dd9472c00868889078e282a9a",
+   "bytes": 5888,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/ctc_v2_extended_20261130_evidence/summary.json",
+   "category": "evidence_ctc",
+   "sha256": "5727bc8da16a7d4803678263431fd43c0feb1ddd21c0e04f08fe0288f36d1647",
+   "bytes": 48143,
+   "source": "远端 paper1_ctc_gate_v2 / paper1_ctc_v2_extended 复核证据本地副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/diagnosis2_train_dev.json",
+   "category": "evidence_hek",
+   "sha256": "e54916940da944abe60e71775af22c32e55321d64f2eae116fca1b5f13889a02",
+   "bytes": 2033,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/diagnosis_train_dev.json",
+   "category": "evidence_hek",
+   "sha256": "070d65f4b817a9e835e90a84eadd7c4826851cfdbb0f2572d5d28e0521f3776b",
+   "bytes": 4321,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/gate_audit.json",
+   "category": "evidence_hek",
+   "sha256": "3f15bbe1f9b48c7490d259cfee8d4b23c6f6c977c11674eece6de6181b51d24a",
+   "bytes": 1686,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/hek_n50_v2_frozen_protocol.json",
+   "category": "evidence_hek",
+   "sha256": "9e6af849d963a7d45bbd46e39bfd01df2f846d851616137e903220dd042b8b34",
+   "bytes": 9533,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/hek_n50_v2_protocol_sha256.txt",
+   "category": "evidence_hek",
+   "sha256": "d470a353d54ef59301156257cdf378f619544372de4475756765883f4156ee77",
+   "bytes": 65,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/summary.json",
+   "category": "evidence_hek",
+   "sha256": "8f97f06ff330dbf95fc76971f155120416343f392760c771014757e3a1ce4a4f",
+   "bytes": 9552,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/verify_round2.json",
+   "category": "evidence_hek",
+   "sha256": "ae87c190a8c08e8ac0253227fe57ca895fd4173149f3a75f6dcfc881eb786619",
+   "bytes": 1750,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130_evidence/verify_round3.json",
+   "category": "evidence_hek",
+   "sha256": "76cfd3147ef24deba812d4f620d8e987096e7d8967325c58e36451714d1a9dac",
+   "bytes": 889,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/erratum_001.json",
+   "category": "evidence_hek",
+   "sha256": "bc023c5d014a24b892a5705f83418f7a2c4a90813208441d82a123216a9db667",
+   "bytes": 640,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/gate_audit.json",
+   "category": "evidence_hek",
+   "sha256": "d93cb31dcca0ae35b92135f3e0b1a550273fc6cace90ca2109cfe5736fb98f45",
+   "bytes": 2107,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/hek_n50_v3_frozen_protocol.json",
+   "category": "evidence_hek",
+   "sha256": "94bdc35168228e059bdeafc624eae692fd810d2dbcda4156af2011e2c61bd2fb",
+   "bytes": 12434,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/hek_n50_v3_protocol_sha256.txt",
+   "category": "evidence_hek",
+   "sha256": "a0db4659afa7d75c32947dd7d04715ae3eed707c130ef453e8766202a483f535",
+   "bytes": 65,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/pool_heterogeneity_diagnostic.json",
+   "category": "evidence_hek",
+   "sha256": "fb26de3cff73e38743ff8e95744c77a581782c664f44adb408d21b7280c21da8",
+   "bytes": 5241,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/pool_manifest.json",
+   "category": "evidence_hek",
+   "sha256": "13636ef529b7e9eda770f2a681f260522db187cbac24df5c90d2eb34dd95ac57",
+   "bytes": 3152,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/prefix_superset_audit.json",
+   "category": "evidence_hek",
+   "sha256": "cec91bdf72934f59ef9c9b3dd755fda2306b438783c79013397ba306385a3863",
+   "bytes": 1749,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/proxy_identity_audit.json",
+   "category": "evidence_hek",
+   "sha256": "ea0481248d17f29dd9832b1731110385e13f13a3acb3babf321fc003d48721c4",
+   "bytes": 141,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/summary.json",
+   "category": "evidence_hek",
+   "sha256": "6419667c510f8e79564acc6eff959db325ddd5b6c0194c20dd8747a264189633",
+   "bytes": 13273,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/verify_round2.json",
+   "category": "evidence_hek",
+   "sha256": "fcd3d8128a376d94412918c0ecfa31a1e8b222f3536c87e684987d5a53b917ef",
+   "bytes": 3648,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130_evidence/verify_round3.json",
+   "category": "evidence_hek",
+   "sha256": "cd084dab0f8bc862a02cadfa880050a894c7cad175a02d8b328b2a24977d4ac7",
+   "bytes": 2873,
+   "source": "远端 paper1_hek_n50_v2/v3 冻结协议/summary/复核结果本地证据副本"
+  },
+  {
+   "path": "deliverables/paper/EXCHANGEABILITY_NOTE_20261201.md",
+   "category": "exchangeability",
+   "sha256": "95279e2777e77355198e42b1526ed7d2ae3f5fd52a5c3a8aa47f83b602933db3",
+   "bytes": 22588,
+   "source": "交换性注记正文（附录 §12b 源）与实验报告（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/EXCHANGEABILITY_NOTE_REPORT_20261201.md",
+   "category": "exchangeability",
+   "sha256": "1385648b01fe3cc811668092dd07a83003c666ed348e02735fdda4dfff34650e",
+   "bytes": 8145,
+   "source": "交换性注记正文（附录 §12b 源）与实验报告（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/CTC_GATE_V2_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "435ba0599622da63ef3f5db95cce7e2f47c807d053888c2200a3bbd1ab9cd18d",
+   "bytes": 13223,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/CTC_V2_EXTENDED_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "5cd47655d965af5435b7f9ccc255d4566dc8646d271fd07c0912966975204df9",
+   "bytes": 30730,
+   "source": "本轮新实验报告（远端运行结果的本地记录）",
+   "revision_20261201": "2026-12-01 小口径修正：GBA1 被选 t/n_test 0.811→0.810（冻结 summary 1223/1509=0.81047）"
+  },
+  {
+   "path": "deliverables/reports/docs/EXTERNAL_2026_DATASET_SEARCH_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "d32a6ef7429662ee491bcd898efd5bb194d009d0ed6268db4e3dbbd796eebac6",
+   "bytes": 21509,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/GBA1_RAD51D_ESM_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "7f683156f55e5bad1dede607e3e442746486ad3d1cf21e26b4306387ebc8caea",
+   "bytes": 20295,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/GBA1_RAD51D_EXTERNAL_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "f3f5409791371d8d388ba415fb2a2a7c8061823b01d9cb64f7e73a9f0a6615d2",
+   "bytes": 16893,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/GSE304851_MISSENSE_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "98fbd9de9954bccec05e0fe7f70717613af6d978b9b0d59fd661c315b51ef7f5",
+   "bytes": 20390,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V2_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "39f4e31f0cde514e01fe37628e9753ea40a20b06656d6ef2dff2132bc5565fb0",
+   "bytes": 15267,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/HEK_N50_V3_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "2d8e0c0bc9cfdd5602062e44677bf7a78272665e2e60a61f40c82877be73d989",
+   "bytes": 17094,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/RBM20_ESM_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "292dfbf2b135cd39e4f099429e363d9c3af44acf0ab85c4ff8fb8d7b6d43c815",
+   "bytes": 29440,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/RGS_MULTISURFACE_V2_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "c69e1c4d93bae86226f9c93785ed1359c147222b279a3ac5cece8cc5e6b1f2b9",
+   "bytes": 22796,
+   "source": "本轮新实验报告（远端运行结果的本地记录）",
+   "revision_20261201": "2026-12-01 小口径修正：tail-vs-Spearman 分歧 3 面→2 面（GB1 属 tail-vs-CTC 分歧，冻结 gate_audit 为准）"
+  },
+  {
+   "path": "deliverables/reports/docs/RGS_V3_DEGENERACY_AWARE_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "4acddc948bf79ba479e73ab2fbb420279c2fa22fa6f3bee297afaf9f9529a30f",
+   "bytes": 26480,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/TIE_ROBUST_AUDIT_20261130.md",
+   "category": "experiment_reports",
+   "sha256": "82302174176295365e8c34d5b005c5e414342ac98718f8626542ce1a445f4cdb",
+   "bytes": 21065,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/ESM_SCALE_ABLATION_20261201.md",
+   "category": "experiment_reports_v12_1",
+   "sha256": "712a4b45285518b161523ccce039eb62a75596ad5758cf09a2bf430c509f4909",
+   "bytes": 14640,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/ETIS_QUASIPROSPECTIVE_20261201.md",
+   "category": "experiment_reports_v12_1",
+   "sha256": "1635363a01f793d62eaf5a9829ad93e88d40661134b83262e65696e0ec5f623a",
+   "bytes": 14285,
+   "source": "本轮新实验报告（远端运行结果的本地记录）",
+   "revision_20261201": "2026-12-01 小口径修正：CNN mid/long 均值差 0.023→0.024（冻结 boundary_diagnosis.json test 5.938454−5.914849=0.023605 四舍五入）"
+  },
+  {
+   "path": "deliverables/reports/docs/MBO_INCOMPARABILITY_20261201.md",
+   "category": "experiment_reports_v12_1",
+   "sha256": "cd2289debba7e13bffcdc0d29aae44ebf800101d9209fbe3f12ad665bc21e417",
+   "bytes": 18317,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/OGDEN_INSERTION_V2_20261201.md",
+   "category": "experiment_reports_v12_1",
+   "sha256": "aa2f5510db56695a5ca42ffc647fef2260aaf225714d82ccd7bc62d7a20e911f",
+   "bytes": 19164,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/reports/docs/RCPS_GATE_VARIANT_20261201.md",
+   "category": "experiment_reports_v12_1",
+   "sha256": "9e8492d4818f2c49f5ec2882630ffa4c42b7c270bde6732770829c593fc97e81",
+   "bytes": 18732,
+   "source": "本轮新实验报告（远端运行结果的本地记录）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure1_rgs_v3_multisurface.pdf",
+   "category": "figures_v13",
+   "sha256": "5e5a35bb8929eaf188a14134a6fe69c6cbc77d3deb4e8cc0662e9afe030f7dd3",
+   "bytes": 50408,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure1_rgs_v3_multisurface.png",
+   "category": "figures_v13",
+   "sha256": "37d8b8ed20826a77c3fe02c42d46a176c87036ccb9016febfbb9eaf7f51068fc",
+   "bytes": 330733,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure1_rgs_v3_multisurface.svg",
+   "category": "figures_v13",
+   "sha256": "39469e432e3dce18ec7c77abaa04988f78ddb8ec646ee93ed4f81c0ef2c6c59c",
+   "bytes": 72251,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure2_ablations_degeneracy.pdf",
+   "category": "figures_v13",
+   "sha256": "f53521fb460d04da63eaeaed114292da522da346df99ae366b88b5109c4b2f25",
+   "bytes": 51691,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure2_ablations_degeneracy.png",
+   "category": "figures_v13",
+   "sha256": "0129f4441bd618fa8d6fbc6cc860abf07268e4b636683d34ef711770001262a4",
+   "bytes": 230180,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure2_ablations_degeneracy.svg",
+   "category": "figures_v13",
+   "sha256": "eb9daf7a8384ed63efb81f9d7cd5f84f9a1125294aa20c8dd1ecccb531e6552e",
+   "bytes": 78708,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure3_external.pdf",
+   "category": "figures_v13",
+   "sha256": "470b1ecbe3e063d659b4f6a0ff346a8a1be35fc23bf1b49759e91060e55f342f",
+   "bytes": 49741,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure3_external.png",
+   "category": "figures_v13",
+   "sha256": "f443b2a0eeccd4f8ff63c3d4dcbc965a10359c3cd0f237de94d9dc08b865f1b6",
+   "bytes": 510781,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure3_external.svg",
+   "category": "figures_v13",
+   "sha256": "be6ae1c6adccf1c91ed1aaad62bea1d0578b2a2e231714c9f0b3b43d7ebb6a58",
+   "bytes": 71440,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure4_ctc_certificates.pdf",
+   "category": "figures_v13",
+   "sha256": "9ec4216a5725a0b133b61f74501b35fa3bbb1993125dc28febf3033cb6479882",
+   "bytes": 63085,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure4_ctc_certificates.png",
+   "category": "figures_v13",
+   "sha256": "4ee0a67929f30448c6457756eca8e6da27a354834724149ba850726db2056694",
+   "bytes": 359887,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/Figure4_ctc_certificates.svg",
+   "category": "figures_v13",
+   "sha256": "81bcf206e5af2b4c2b063c8d404f32f23b4f0f8c006aef658ec911c59c0dad81",
+   "bytes": 73791,
+   "source": "本地确定性构建（v13.1，build_v13_1_figures.py 原地更新；Figure2 与 v13 逐字节一致，Figure1/3/4 为 v13.1 内容）"
+  },
+  {
+   "path": "deliverables/figures/v13/build_v13_figures.py",
+   "category": "figures_v13",
+   "sha256": "205f045ee52feadacc7d4c7a7502668c51b4386e4f3e343211aee5fba295ef9d",
+   "bytes": 46604,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/figure_style_v13.py",
+   "category": "figures_v13",
+   "sha256": "462402fe92df9ce7728cb10a7192e4b7a4dea0c5168ab1e29bcf173ae065aec2",
+   "bytes": 3119,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/ctc_gate_v1_summary.json",
+   "category": "figures_v13",
+   "sha256": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+   "bytes": 2261,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/ctc_gate_v2_summary.json",
+   "category": "figures_v13",
+   "sha256": "b27e6e83de7a4c5680a78f8734e025c25e69d66af69beb1b87499ca08990c53d",
+   "bytes": 7346,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/ctc_v2_extended_summary.json",
+   "category": "figures_v13",
+   "sha256": "5727bc8da16a7d4803678263431fd43c0feb1ddd21c0e04f08fe0288f36d1647",
+   "bytes": 48143,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/esm_scale_gba1.json",
+   "category": "figures_v13",
+   "sha256": "38943a8a1a47e4031fb1be7efdb657be68d8e2155f6ac95b6b8cf20440565169",
+   "bytes": 7453,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/esm_scale_gck_missense.json",
+   "category": "figures_v13",
+   "sha256": "ca5dac8338c59609dbd75b443bbd0fd08759edc3d5fe8fedf508345e9e0fc41b",
+   "bytes": 7501,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/esm_scale_rad51d.json",
+   "category": "figures_v13",
+   "sha256": "a37e92fb71d4b5340f7f16069090239039253584c8056487089b86da2afa3e3a",
+   "bytes": 7488,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/esm_scale_summary.json",
+   "category": "figures_v13",
+   "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1",
+   "bytes": 5346,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/etis_boundary_diagnosis.json",
+   "category": "figures_v13",
+   "sha256": "b491c02e1440027e696e1c374e4a02d30885b80300632f50ef8ea986277f097e",
+   "bytes": 2461,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/etis_ctc_audit.json",
+   "category": "figures_v13",
+   "sha256": "76fb4be67a63054340a1c158aa60bc6155e19153496efb169d9597cb515e5d18",
+   "bytes": 299,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/etis_frozen_protocol.json",
+   "category": "figures_v13",
+   "sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+   "bytes": 16764,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/etis_gate_audit.json",
+   "category": "figures_v13",
+   "sha256": "830a77b0ad07ba6b50382bcdd4bf6a995944d082fe1d93ec4ada6690e07bc81a",
+   "bytes": 766,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/etis_secondary_sub6.json",
+   "category": "figures_v13",
+   "sha256": "24578ebb04f10def2d7011c9315617deca919188cb20c1384fba03a1a69fa88e",
+   "bytes": 725,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/etis_summary.json",
+   "category": "figures_v13",
+   "sha256": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00",
+   "bytes": 7177,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/gba1_esm_summary.json",
+   "category": "figures_v13",
+   "sha256": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be",
+   "bytes": 5577,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/gck_missense_summary.json",
+   "category": "figures_v13",
+   "sha256": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972",
+   "bytes": 17102,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/gse349290_quasiprospective_summary.json",
+   "category": "figures_v13",
+   "sha256": "c6c6c074da39c8f026f647f3e4ce2f94bdc9434569517a730c458aac565d9b2b",
+   "bytes": 3630,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/hek_n50_v2_summary.json",
+   "category": "figures_v13",
+   "sha256": "8f97f06ff330dbf95fc76971f155120416343f392760c771014757e3a1ce4a4f",
+   "bytes": 9552,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/hek_n50_v3_pool_heterogeneity.json",
+   "category": "figures_v13",
+   "sha256": "fb26de3cff73e38743ff8e95744c77a581782c664f44adb408d21b7280c21da8",
+   "bytes": 5241,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/hek_n50_v3_summary.json",
+   "category": "figures_v13",
+   "sha256": "6419667c510f8e79564acc6eff959db325ddd5b6c0194c20dd8747a264189633",
+   "bytes": 13273,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/independent_cao_pc3_summary.json",
+   "category": "figures_v13",
+   "sha256": "0d1d6d1a3494d6187dcc5b08672f202cff51f47863a127f9e1439be667fc1096",
+   "bytes": 2736,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/p1c_architecture_cao_summary.json",
+   "category": "figures_v13",
+   "sha256": "b7b1045578ddc325fe44fd813ccc12dfaa76ef431e8bb42b2b149dd0ceb41d0f",
+   "bytes": 3579,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/p2b_coverage_summary.json",
+   "category": "figures_v13",
+   "sha256": "c94d1cbb130ea1d121308d4dc7f93da06da63b440e4e7dc29c34db30ca850856",
+   "bytes": 7387,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rad51d_esm_summary.json",
+   "category": "figures_v13",
+   "sha256": "483a58fb3f80773e8e289b7c4aa8fdc0a35c61f055fbe75a288254b685c7c650",
+   "bytes": 5611,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rbm20_splice_summary.json",
+   "category": "figures_v13",
+   "sha256": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b",
+   "bytes": 7794,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v1_1_summary.json",
+   "category": "figures_v13",
+   "sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+   "bytes": 16935,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v1_flawed_summary.json",
+   "category": "figures_v13",
+   "sha256": "bac8c1ed062c3a67371061e202d162ac8629ea109a3b54336f1f3a1c24ee47b8",
+   "bytes": 14249,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v2_gate_audit.json",
+   "category": "figures_v13",
+   "sha256": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e",
+   "bytes": 3987,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v2_summary.json",
+   "category": "figures_v13",
+   "sha256": "e20b92f7f57ee80872dfe872a257bb8f54b684aac2f7fe4e1e2cb13773dae9ff",
+   "bytes": 5759,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_0_scenario_gfp.json",
+   "category": "figures_v13",
+   "sha256": "213790e3dfe213c4989f8b25dd782be6123a6fe1f02651a99b1ab94936d198e5",
+   "bytes": 4154,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_0_summary.json",
+   "category": "figures_v13",
+   "sha256": "c77820285059b999862456036384ba1d6150b8fb13835b6d90f5a792fd8d0522",
+   "bytes": 8522,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_cao_pc3.json",
+   "category": "figures_v13",
+   "sha256": "7c61ac94be7430d77730dd5e23d9db53f64d944ce72877e877ae056b3681bacb",
+   "bytes": 3780,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_cao_pc3_upgrade.json",
+   "category": "figures_v13",
+   "sha256": "9ab7749be431a7323a4ec3cf48ce80da66ca2b0007c6a2f0573405b5ed04e7bb",
+   "bytes": 3791,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_defined_hepg2_r1.json",
+   "category": "figures_v13",
+   "sha256": "42582f031a75b5d044e30724b2f3df08207909e067cfea4750cffc453b333a48",
+   "bytes": 3642,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_defined_tcell_r1.json",
+   "category": "figures_v13",
+   "sha256": "bbb45b9deadaa106dcfa33f143dd63537cf5177fa5c930bd537e5351c8e089b6",
+   "bytes": 3672,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_defined_tcell_r2.json",
+   "category": "figures_v13",
+   "sha256": "381fdc7fc30bf376ef1faea581567752153f78d130383cc8f43724c23323f118",
+   "bytes": 3671,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_gate_audit.json",
+   "category": "figures_v13",
+   "sha256": "1085d5f210a70b80ef3f37fbaeaa5e8b6f781d95b771f2f4bf8e7e797c40fcb0",
+   "bytes": 13011,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_gba1_esm.json",
+   "category": "figures_v13",
+   "sha256": "9268676b57461afc8f77b307a7d5f5ae4d6081bc6979c447749212a9d18c0582",
+   "bytes": 3707,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_gck_missense_esm.json",
+   "category": "figures_v13",
+   "sha256": "110a06a4b2c490944279ac2d5d714b99e9b6e43150e46d836fdfd780eeaa1db7",
+   "bytes": 3720,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_gse304851_gck.json",
+   "category": "figures_v13",
+   "sha256": "851bb36d7165a6d7b410c5a4d7635a27f62f003b745c1aed14880177817ce585",
+   "bytes": 3801,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_gse349290.json",
+   "category": "figures_v13",
+   "sha256": "0c91a4d5e68a7000fc07a873fa22752d6ef310065b6df8179f0637850f5d10b2",
+   "bytes": 3780,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_n50_hek293t_r1.json",
+   "category": "figures_v13",
+   "sha256": "8414ddb40bbde865dc2448ae4cea706db1cc9e2eca39d27143817440298b596f",
+   "bytes": 3668,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_ogden.json",
+   "category": "figures_v13",
+   "sha256": "c066c09205fb1c062c2623f79a21929799add1c67e2f928b39e8916dee1c6524",
+   "bytes": 3681,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_rad51d_esm.json",
+   "category": "figures_v13",
+   "sha256": "cd54da4753ee939ef5a432edbd97a89b0075e78c11d26fc6b2b6fc6ba91a27a1",
+   "bytes": 3736,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_rbm20_splice_esm.json",
+   "category": "figures_v13",
+   "sha256": "9795acc7ee83382789228b2f689efc5752aedfc54919732e781b2a05bab6b9dd",
+   "bytes": 4074,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_scenario_aav9.json",
+   "category": "figures_v13",
+   "sha256": "bc434fae8e22d8dbd5e8dd5a678ab734ae402a294ae8f8759b8ac868f48833f5",
+   "bytes": 3754,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_scenario_gb1.json",
+   "category": "figures_v13",
+   "sha256": "9e285751f7411abaf7840b1a4ddff4175103d27a766bac17ac6393ecf1e41771",
+   "bytes": 3782,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_scenario_gfp.json",
+   "category": "figures_v13",
+   "sha256": "c5f17f5e1921f48aed7f07c934d00358a6047264214c1d9f670c3d52f8554e67",
+   "bytes": 3733,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/rgs_v3_1_summary.json",
+   "category": "figures_v13",
+   "sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+   "bytes": 12354,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_data/study_level_summary.json",
+   "category": "figures_v13",
+   "sha256": "523b1aeec1574a8695de3cbf062e5d250c70e10d7d3a5fcbb5aedf8060d959a0",
+   "bytes": 2641,
+   "source": "远端冻结 summary/gate_audit JSON 的本地副本（绘图数据源）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_manifest.json",
+   "category": "figures_v13",
+   "sha256": "ef88f4f594761ace2b3f13e98b4ef8289a4193d7c8131bc990fdae6708bcec02",
+   "bytes": 8226,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/v13_plot_data.json",
+   "category": "figures_v13",
+   "sha256": "a5428c938485db9d447bf1b9d2853615919611802cd4efa386615bf68ac00c91",
+   "bytes": 29210,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/verification/round1_results.json",
+   "category": "figures_v13",
+   "sha256": "f72ecec960b47d7352801675f850b8cc5141f62650775e5b125bbab5b1aa9a9f",
+   "bytes": 33241,
+   "source": "v13 三轮核验结果（703 项 0 失败，含 13 文件确定性重建逐字节一致）"
+  },
+  {
+   "path": "deliverables/figures/v13/verification/round2_results.json",
+   "category": "figures_v13",
+   "sha256": "92a4f053a307b3eca67209f85bcbfc71d048ecc796f610921e2fbc92c6a39bf7",
+   "bytes": 21213,
+   "source": "v13 三轮核验结果（703 项 0 失败，含 13 文件确定性重建逐字节一致）"
+  },
+  {
+   "path": "deliverables/figures/v13/verification/round3_results.json",
+   "category": "figures_v13",
+   "sha256": "259c9997a9111f49ae8df782b3930ec2a86c664e8a5b649dcd3498fff7685acf",
+   "bytes": 6503,
+   "source": "v13 三轮核验结果（703 项 0 失败，含 13 文件确定性重建逐字节一致）"
+  },
+  {
+   "path": "deliverables/figures/v13/verify_v13_round1.py",
+   "category": "figures_v13",
+   "sha256": "79b2f57060f6506b275e1b3e203f4b4498ebae07622df1ab97ff6897162e8202",
+   "bytes": 20439,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/verify_v13_round2.py",
+   "category": "figures_v13",
+   "sha256": "4eb67887f0548e48e20208b1125c62ec0d954b74f5deaafb215f5a2d09caf82d",
+   "bytes": 15427,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/verify_v13_round3.py",
+   "category": "figures_v13",
+   "sha256": "7cb33cd82ba48469ec75e085d4ef58112e02f285ab017a4b89de3b26fec2b476",
+   "bytes": 5886,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/FIGURES_V13_20261201.md",
+   "category": "figures_v13",
+   "sha256": "fe1758f0c732dc16c838b882e92ac90712bfb136071a03fd321f50e1ad9f8828",
+   "bytes": 14620,
+   "source": "v13 构建/校验脚本与数据清单（本地）"
+  },
+  {
+   "path": "deliverables/figures/v13/build_v13_1_figures.py",
+   "category": "figures_v13_1",
+   "sha256": "a94652b2c22a9cff19f4c0592e47457edd0fc446184421aa4374f703bb1376f4",
+   "bytes": 47613,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": "deliverables/figures/v13/source_manifest_v13_1.json",
+   "category": "figures_v13_1",
+   "sha256": "b00d835f23c4d669d160516752402521f8b0bc1c41d36c17a636aa2df1fa2a63",
+   "bytes": 10957,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": "deliverables/figures/v13/v13_1_plot_data.json",
+   "category": "figures_v13_1",
+   "sha256": "ca543407360fc52fb2d1bb674d8205632ecc27ee8c73b257cf2df45d4829e7df",
+   "bytes": 34349,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": "deliverables/figures/v13/verification/v13_1_round1_results.json",
+   "category": "figures_v13_1",
+   "sha256": "81a862e6721ad54e60c3336de5ee850ece14b2eb6493feee3de0d9016ba5e517",
+   "bytes": 14386,
+   "source": "v13.1 三轮核验结果"
+  },
+  {
+   "path": "deliverables/figures/v13/verification/v13_1_round2_results.json",
+   "category": "figures_v13_1",
+   "sha256": "46c4724c8e2431470119d2f54b469956635fc2717af195435a42c764b0538849",
+   "bytes": 8740,
+   "source": "v13.1 三轮核验结果"
+  },
+  {
+   "path": "deliverables/figures/v13/verification/v13_1_round3_results.json",
+   "category": "figures_v13_1",
+   "sha256": "9a9f5e55b46cc9766d629d5df53ddde43d6c2e86c9e1952be9d0d60b1a5d29d6",
+   "bytes": 8844,
+   "source": "v13.1 三轮核验结果"
+  },
+  {
+   "path": "deliverables/figures/v13/verify_v13_1_round1.py",
+   "category": "figures_v13_1",
+   "sha256": "d8ea599a0cb3450932bcc3e0af9ccbca1fe5a0262c9443de5e68764ab65996f2",
+   "bytes": 12335,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": "deliverables/figures/v13/verify_v13_1_round2.py",
+   "category": "figures_v13_1",
+   "sha256": "73c034a329b67d43520e7a9bdbbcdc77ad480567082181905b19221cb7af3d7e",
+   "bytes": 10843,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": "deliverables/figures/v13/verify_v13_1_round3.py",
+   "category": "figures_v13_1",
+   "sha256": "9337b0452c7f641c4ee840d1111bba0903040a80906bb6a682c10410ef30065e",
+   "bytes": 7729,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": "deliverables/reports/docs/FIGURES_V13_1_20261201.md",
+   "category": "figures_v13_1",
+   "sha256": "afb1030ba227fa53790edf2b3246f1b83b63e9ccef668d1adf866db8bf5d3c6d",
+   "bytes": 11759,
+   "source": "v13.1 构建/校验脚本、数据清单与交付报告（图件原地更新，见 figures_v13 类）"
+  },
+  {
+   "path": ".pool_staging/handover_staging/git_state_observed.json",
+   "category": "handover_assessment",
+   "sha256": "9a9b1b09c5da969a64c213987ed85312cfe46d2af89689146c703b4bd41368c8",
+   "bytes": 769,
+   "source": "交接与八维评估（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": ".pool_staging/handover_staging/remote_results_dirs.txt",
+   "category": "handover_assessment",
+   "sha256": "89d730c187c2bfee6bbf8341c8ce082bf087ed45f4a49afcbf4797a7769a272a",
+   "bytes": 6652,
+   "source": "交接与八维评估（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": ".pool_staging/handover_staging/verify_handover_assessment.py",
+   "category": "handover_assessment",
+   "sha256": "e69abc38eeb0870ae13173cff6291ba2891fcfec6ecdb88419bc5fcd33d2048e",
+   "bytes": 66945,
+   "source": "交接与八维评估（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "HANDOVER_20261201.md",
+   "category": "handover_assessment",
+   "sha256": "0469ec6e2be36f1a602019aaba7acd7d02a77e369e020fac2a430a6ffa2572a2",
+   "bytes": 59961,
+   "source": "交接与八维评估（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "deliverables/reports/docs/EIGHT_DIMENSION_APLUS_ASSESSMENT_20261201.md",
+   "category": "handover_assessment",
+   "sha256": "578df9e0aabfeb5a16e47ed9471ea2c2a51e7b20ddea59375f3f2207021efbe8",
+   "bytes": 23855,
+   "source": "交接与八维评估（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "deliverables/reports/docs/HANDOVER_ASSESSMENT_VERIFICATION_20261201_ROUND1.json",
+   "category": "handover_assessment",
+   "sha256": "57c5550798d27081297cc9100b164c946da65d02d7bfb13f1782c5862123998e",
+   "bytes": 44563,
+   "source": "交接/八维评估三轮冻结 JSON 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/HANDOVER_ASSESSMENT_VERIFICATION_20261201_ROUND2.json",
+   "category": "handover_assessment",
+   "sha256": "314d0bf7d24dd184e86586aaf26a119177b3d7c41601fc9520aff40850116d6d",
+   "bytes": 16791,
+   "source": "交接/八维评估三轮冻结 JSON 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/HANDOVER_ASSESSMENT_VERIFICATION_20261201_ROUND3.json",
+   "category": "handover_assessment",
+   "sha256": "62601c090d080cfb5a89653fadcf7676f42c4c3801194877e6dad16f3300d9db",
+   "bytes": 118735,
+   "source": "交接/八维评估三轮冻结 JSON 复核结果"
+  },
+  {
+   "path": ".pool_staging/handover_staging/git_state_final.json",
+   "category": "handover_final",
+   "sha256": "d0d6a87a96a3d70f339987372bd86a8d4ffe9023621033c9e5499d9a14f5ee8d",
+   "bytes": 1107,
+   "source": "最终交接与 MBO 附录定稿（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": ".pool_staging/handover_staging/remote_results_dirs_final.txt",
+   "category": "handover_final",
+   "sha256": "53055ef076becbf5180bec6aa3c390495e2ae21f37b0df3d946859400a01a3bd",
+   "bytes": 7087,
+   "source": "最终交接与 MBO 附录定稿（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "deliverables/reports/docs/HANDOVER_FINAL_20261201.md",
+   "category": "handover_final",
+   "sha256": "70dc605a19927b32a1dabb61d02796dc066472cd45cd0a7ef02ad36de9e727fe",
+   "bytes": 11100,
+   "source": "最终交接与 MBO 附录定稿（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_MBO_APPENDIX_FINAL_20261201.md",
+   "category": "handover_final",
+   "sha256": "09130b7c59a09e8244d6afd304efec524eeec2d2514e3ac57e6d870907cd4bbb",
+   "bytes": 15154,
+   "source": "最终交接与 MBO 附录定稿（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": ".pool_staging/handover_staging/git_state_r2.json",
+   "category": "handover_final_r2",
+   "sha256": "7b32738f6ebba152bb1eb8213363cbad05c24776a1ebeb5d61688712b78fd999",
+   "bytes": 878,
+   "source": "最终交接 R2（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": ".pool_staging/handover_staging/remote_results_dirs_r2.txt",
+   "category": "handover_final_r2",
+   "sha256": "04b14937c1de910b8a2b2f8dbe9865adcc215ffed086f4e14ebd6bb25c6dfe5d",
+   "bytes": 7336,
+   "source": "最终交接 R2（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "deliverables/reports/docs/HANDOVER_FINAL_R2_20261201.md",
+   "category": "handover_final_r2",
+   "sha256": "da2f96c10c13fb700193434d5dba19d4e938926c323be4ff8aac51766ede14d1",
+   "bytes": 9909,
+   "source": "最终交接 R2（本地撰写；远端目录/git 状态只读快照）"
+  },
+  {
+   "path": "deliverables/reports/docs/LEARNED_GATE_ABLATION_20261201.md",
+   "category": "learned_gate",
+   "sha256": "2c80b00a9a3a56eca913c29bf96596975d7f739bd7929396a6c93cf4fabbda30",
+   "bytes": 10815,
+   "source": "学习门控消融实验报告（本地）"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/render_v2_pdf.py",
+   "category": "paper_v2",
+   "sha256": "0da4693fd74a2f53469609b26e6f1e343b34cfb80c59fb31d812f295b45a0c5d",
+   "bytes": 10301,
+   "source": "本地构建/撰写；数字权威源为远端冻结 JSON 的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/verify_paper_v2.py",
+   "category": "paper_v2",
+   "sha256": "4195b2636e6fd43ad5aa5fbddd7d5692f767b04a2b36200b51ec159cdd8d1973",
+   "bytes": 44165,
+   "source": "本地构建/撰写；数字权威源为远端冻结 JSON 的本地 staging 副本"
+  },
+  {
+   "path": "deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md",
+   "category": "paper_v2",
+   "sha256": "299af134576f6711abaa6eaf4a5b88e2fe3578e3d44cab25d0cf20b5b4a7a6bf",
+   "bytes": 76148,
+   "source": "CTC 定理附录（2026-12-01 增补 §11b MBO 不可比性 + §12b 交换性注记；核验见 CTC_APPENDIX_11B/12B_VERIFICATION）"
+  },
+  {
+   "path": "deliverables/paper/PAPER1_RGS_METHODS_V2_20261201.md",
+   "category": "paper_v2",
+   "sha256": "9be9d3c788154f6d85edc5f5b018b86aab88c9589e301177a35c12ee4ecb7a21",
+   "bytes": 41512,
+   "source": "本地构建/撰写；数字权威源为远端冻结 JSON 的本地 staging 副本"
+  },
+  {
+   "path": "deliverables/paper/PAPER1_RGS_METHODS_V2_20261201.pdf",
+   "category": "paper_v2",
+   "sha256": "78c87d6777a4c608f67df3731872e29500f79086cda88075cda0aa043fde9a91",
+   "bytes": 119267,
+   "source": "本地构建/撰写；数字权威源为远端冻结 JSON 的本地 staging 副本"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_20261201.md",
+   "category": "paper_v2",
+   "sha256": "038352a4da65627ae0795be8cea92bb972e6928195c9fde79560ed02f18b71c0",
+   "bytes": 13467,
+   "source": "本地构建/撰写；数字权威源为远端冻结 JSON 的本地 staging 副本"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_VERIFICATION_20261201_ROUND1.json",
+   "category": "paper_v2",
+   "sha256": "7d677e35227fa80280b3a2773901026e92839c6783295bc3c549838b9445f99c",
+   "bytes": 34216,
+   "source": "论文 V2 三轮独立核验结果（573 项 0 失败）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_VERIFICATION_20261201_ROUND2.json",
+   "category": "paper_v2",
+   "sha256": "88ff6d2fc44e59cf8d70c95b8561a0c9c4cd7ab55cb60db5019beb1014d6a58d",
+   "bytes": 33222,
+   "source": "论文 V2 三轮独立核验结果（573 项 0 失败）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_VERIFICATION_20261201_ROUND3.json",
+   "category": "paper_v2",
+   "sha256": "c5f6163ef2394a206987ab58be9ffabdd7f8f639dda72d0636c6eb9f055e08d9",
+   "bytes": 30192,
+   "source": "论文 V2 三轮独立核验结果（573 项 0 失败）"
+  },
+  {
+   "path": ".pool_staging/paper_v21_staging/render_v21_pdf.py",
+   "category": "paper_v2_1",
+   "sha256": "a9bd37fbc94e9e112db0e087c6d5f4780889d5baa95d9f85560dbca18b21af50",
+   "bytes": 10360,
+   "source": "论文 V2.1（本地构建/撰写；数字源为远端冻结 JSON staging 副本）"
+  },
+  {
+   "path": ".pool_staging/paper_v21_staging/verify_paper_v21.py",
+   "category": "paper_v2_1",
+   "sha256": "ca60ebcf5300f5df28395c3274751c37af1e02f87e0c1df4c200c4d2bc3532aa",
+   "bytes": 80896,
+   "source": "论文 V2.1（本地构建/撰写；数字源为远端冻结 JSON staging 副本）"
+  },
+  {
+   "path": "deliverables/paper/PAPER1_RGS_METHODS_V2_1_20261201.md",
+   "category": "paper_v2_1",
+   "sha256": "652eff548b4a6afc898ff4f96c3ed5ab58046cd7a2cc88f101f8e8fd9f0ca414",
+   "bytes": 55511,
+   "source": "论文 V2.1（本地构建/撰写；数字源为远端冻结 JSON staging 副本）"
+  },
+  {
+   "path": "deliverables/paper/PAPER1_RGS_METHODS_V2_1_20261201.pdf",
+   "category": "paper_v2_1",
+   "sha256": "6729e014adb39a3b6456edb3cf6139aa54aaebb823d364e7e03f9037c52ceb91",
+   "bytes": 134408,
+   "source": "论文 V2.1（本地构建/撰写；数字源为远端冻结 JSON staging 副本）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_1_20261201.md",
+   "category": "paper_v2_1",
+   "sha256": "485b80a50b610940685816cf3956868c16290e00b7209fb4609cd1e9e9f2af85",
+   "bytes": 10947,
+   "source": "论文 V2.1（本地构建/撰写；数字源为远端冻结 JSON staging 副本）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_1_VERIFICATION_20261201_ROUND1.json",
+   "category": "paper_v2_1",
+   "sha256": "fa63c4db6ff9d2f18568f98e02db5338a70472788a2b4f7cceb0d6c17df29dc2",
+   "bytes": 61141,
+   "source": "论文 V2.1 三轮独立核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_1_VERIFICATION_20261201_ROUND2.json",
+   "category": "paper_v2_1",
+   "sha256": "d3fa06899f78fe0bf5ecf7e9da629315d1dc5c378b8447ae619635d7ab47e142",
+   "bytes": 48070,
+   "source": "论文 V2.1 三轮独立核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_1_VERIFICATION_20261201_ROUND3.json",
+   "category": "paper_v2_1",
+   "sha256": "49251f410ed3500bc48c1205b9920ac29a2b36ba21d03fa245b2c693eccaf0e5",
+   "bytes": 55149,
+   "source": "论文 V2.1 三轮独立核验结果"
+  },
+  {
+   "path": ".pool_staging/paper_v22_staging/render_v22_pdf.py",
+   "category": "paper_v2_2",
+   "sha256": "e30142e9b899b45033cf65cd2bdd90804ad7a474ebd50a97151975ea8ecc9c4f",
+   "bytes": 10660,
+   "source": "论文 V2.2（当前投稿口径；本地构建/撰写）"
+  },
+  {
+   "path": ".pool_staging/paper_v22_staging/verify_paper_v22.py",
+   "category": "paper_v2_2",
+   "sha256": "ece8ded3475006540ed58aff33528b5df6e9de95980b98dfab9413644074d465",
+   "bytes": 115525,
+   "source": "论文 V2.2（当前投稿口径；本地构建/撰写）"
+  },
+  {
+   "path": ".pool_staging/paper_v22_staging/verify_paper_v22_mbo_supplement.py",
+   "category": "paper_v2_2",
+   "sha256": "a7f500cb4261c7e7b2d6f0db0ee911e86a19d9f514ef0e08a60b761b5acdc5f6",
+   "bytes": 23402,
+   "source": "论文 V2.2（当前投稿口径；本地构建/撰写）"
+  },
+  {
+   "path": "deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md",
+   "category": "paper_v2_2",
+   "sha256": "1abc87dfcffb6dbb02242a195978ae0d7ed47fced6e664a5ca54047c11248881",
+   "bytes": 74004,
+   "source": "论文 V2.2 定稿（2026-12-01 最终版，含 §12b 交换性注记与全部修正；当前投稿口径）"
+  },
+  {
+   "path": "deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf",
+   "category": "paper_v2_2",
+   "sha256": "6e68570c98a2e3004fdad13c43f1b02147060860995ee8ce25c18d908587b1a9",
+   "bytes": 152720,
+   "source": "论文 V2.2 定稿 PDF（2026-12-01 最终渲染）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_20261201.md",
+   "category": "paper_v2_2",
+   "sha256": "e4ad3179c394d6cedb739e1298445170aa33497e11df7bb1854074952bbda65a",
+   "bytes": 11616,
+   "source": "论文 V2.2（当前投稿口径；本地构建/撰写）"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201_ROUND1.json",
+   "category": "paper_v2_2",
+   "sha256": "f5c2bec3ed93073d62e598d616448817b3212f4c2f137cee1717b3a7184f0b5e",
+   "bytes": 11008,
+   "source": "论文 V2.2 MBO 补充段落三轮核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201_ROUND2.json",
+   "category": "paper_v2_2",
+   "sha256": "528f655ca334699b381d83a499e15a3b5299f4c5be764d4dfd7331521fc2782c",
+   "bytes": 5826,
+   "source": "论文 V2.2 MBO 补充段落三轮核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_MBO_SUPPLEMENT_VERIFICATION_20261201_ROUND3.json",
+   "category": "paper_v2_2",
+   "sha256": "7ebb20958d7bb4e333e9e3a061758ae75a03a20388269f353351af3ed252ebf9",
+   "bytes": 6035,
+   "source": "论文 V2.2 MBO 补充段落三轮核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_VERIFICATION_20261201_ROUND1.json",
+   "category": "paper_v2_2",
+   "sha256": "93084c4fbcd284bdf83e1c55f52da6089ca07182a9ec55a6dd30711811d89a39",
+   "bytes": 82995,
+   "source": "论文 V2.2 三轮独立核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_VERIFICATION_20261201_ROUND2.json",
+   "category": "paper_v2_2",
+   "sha256": "675d8f10665a1de45237ac01b6dde247d4dbcd0d9196461e57c8a7dee4e6ba3b",
+   "bytes": 77689,
+   "source": "论文 V2.2 三轮独立核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_2_VERIFICATION_20261201_ROUND3.json",
+   "category": "paper_v2_2",
+   "sha256": "4272582ce04fe583ddcc98a2dcfae81321a7e9f377bab08833cbab093d93a253",
+   "bytes": 79911,
+   "source": "论文 V2.2 三轮独立核验结果"
+  },
+  {
+   "path": ".pool_staging/paper_v22_staging/verify_paper_v23_supplement.py",
+   "category": "paper_v2_3_final",
+   "sha256": "11aa7136fee078a890f4afa7df2f5ef9fe67ed84a9d7f43fc97bcb085f5639b3",
+   "bytes": 37617,
+   "source": "论文 V2.3 定稿报告（V2.2 定稿 md/pdf 的补充核验轮）与核验脚本"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_3_FINAL_20261201.md",
+   "category": "paper_v2_3_final",
+   "sha256": "0d4f75fc53620fe4c048ceb39440ad2c1379b5758ac7a430dabb490b02a557ff",
+   "bytes": 14993,
+   "source": "论文 V2.3 定稿报告（V2.2 定稿 md/pdf 的补充核验轮）与核验脚本"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201_ROUND1.json",
+   "category": "paper_v2_3_final",
+   "sha256": "0b376ca9a424b6d94936008fda4184814f59c3bdb8b66c6f71853a6a3df85017",
+   "bytes": 16863,
+   "source": "论文 V2.3 补充三轮核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201_ROUND2.json",
+   "category": "paper_v2_3_final",
+   "sha256": "72de1c9ba3c2f0deeee6824b51cdaa93d51c013bbeb2bcf2de9d107e465b5e55",
+   "bytes": 28107,
+   "source": "论文 V2.3 补充三轮核验结果"
+  },
+  {
+   "path": "deliverables/reports/docs/PAPER_V2_3_SUPPLEMENT_VERIFICATION_20261201_ROUND3.json",
+   "category": "paper_v2_3_final",
+   "sha256": "6b9cf6ad02cdf40488d049bb0cfb6280ed27333be1dc18cd0f7dc3d52740174b",
+   "bytes": 14230,
+   "source": "论文 V2.3 补充三轮核验结果"
+  },
+  {
+   "path": "deliverables/ppt/build_group_meeting_deck_v2_20261201.py",
+   "category": "ppt_v2",
+   "sha256": "f990e8e1b1e4ef4e3436a76d872136da6a43c87f3d121320274f7268b2c4c8e8",
+   "bytes": 17300,
+   "source": "PPT v2 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/build_rgs_full_deck_v2_20261201.py",
+   "category": "ppt_v2",
+   "sha256": "695490098354e144c1ed82b83bf26d66527edcc57ad132e8d594ef51626d1034",
+   "bytes": 40085,
+   "source": "PPT v2 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_render_20261130/fontconfig/fonts.conf",
+   "category": "ppt_v2",
+   "sha256": "e9fa6b1b9187722bc805d984eb7a7b2fc644d152c5651b65570a84d250442d95",
+   "bytes": 467,
+   "source": "组会版 v2 渲染校验所用 FONTCONFIG_FILE（微软雅黑别名配置，沿用 v1 渲染目录）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/fontconfig/fonts.conf",
+   "category": "ppt_v2",
+   "sha256": "e9fa6b1b9187722bc805d984eb7a7b2fc644d152c5651b65570a84d250442d95",
+   "bytes": 467,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/proxy_function_gap_rgs_full_v2_20261201.pdf",
+   "category": "ppt_v2",
+   "sha256": "3a014251acb27f087126fdcfcfb9639467174518a6da6e066d2c9f80e79d459a",
+   "bytes": 1614421,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_01.png",
+   "category": "ppt_v2",
+   "sha256": "1bb32f40ba29edd2bd7eb02564ca3b88c9031e8cf75dece1fef4a682d89c6106",
+   "bytes": 93729,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_02.png",
+   "category": "ppt_v2",
+   "sha256": "c2a8bb413fa0f835fa3ae6b0757a56297afbce450aefcacfe1589af4a29d46a7",
+   "bytes": 151378,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_03.png",
+   "category": "ppt_v2",
+   "sha256": "86e63a862ee590dca7401fad7fe108edcab02d9b783d6c245079f69362accb11",
+   "bytes": 149250,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_04.png",
+   "category": "ppt_v2",
+   "sha256": "1cd5fd79a61db90ac24ef828acb05f7924d71b219f292b2f6b899881f0cb8c00",
+   "bytes": 139789,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_05.png",
+   "category": "ppt_v2",
+   "sha256": "cc3c49154383123b41a04ad5b10d7b435ae29367e76e503827564fe5a15d13e6",
+   "bytes": 148089,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_06.png",
+   "category": "ppt_v2",
+   "sha256": "e8831aca9e38d7a6798c23d16eac315e1aac974af34d816889da15f9163e6bd9",
+   "bytes": 123882,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_07.png",
+   "category": "ppt_v2",
+   "sha256": "4e4b6b5a6cb557586b52b3601ef5c98322674e40d44bd28a0928f91ebe3cbda4",
+   "bytes": 201895,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_08.png",
+   "category": "ppt_v2",
+   "sha256": "feb5e9a60a72c8a49035749e56d4f4660e6677c5750583cd49c3a560ed224a36",
+   "bytes": 111844,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_09.png",
+   "category": "ppt_v2",
+   "sha256": "7f8ae7f8614802c55c7f6b63316ec7aef504956cbcab575fb101f6d0a902b08d",
+   "bytes": 117848,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_10.png",
+   "category": "ppt_v2",
+   "sha256": "8e376f5316c578b909eb378a62525e98e69530b179145b4b053638a8fa932a35",
+   "bytes": 180964,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_11.png",
+   "category": "ppt_v2",
+   "sha256": "effcdc8742c4f1763918734606c6a08e97b62783a009abe1c5160cad2cd40a93",
+   "bytes": 141167,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_12.png",
+   "category": "ppt_v2",
+   "sha256": "bfe21b12ac8146c015d31c409a490158521a0f08ec8757c3f4a0bc42f9c68e6b",
+   "bytes": 201344,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_13.png",
+   "category": "ppt_v2",
+   "sha256": "20b01c8c2a904e02e10bd7ed47d0b87fdba3954d1059831eadd1a05abbc581ba",
+   "bytes": 183413,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_14.png",
+   "category": "ppt_v2",
+   "sha256": "e96d708f8b523000d8aebcdbf314d8366d2cd19714935b4199fec8e8f00eb07d",
+   "bytes": 110024,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_15.png",
+   "category": "ppt_v2",
+   "sha256": "7027bb22b74a060953f2b95e59871090f8343172a9b2239413054587615cf63b",
+   "bytes": 140568,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_render_20261201/slide_16.png",
+   "category": "ppt_v2",
+   "sha256": "2a8d41a856478d186eb0fc04842305599b4c9c40d1e6a5270069260c804ff6d7",
+   "bytes": 125245,
+   "source": "导师版 v2 LibreOffice 渲染证据（PDF+16 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/group_meeting_v2_render_20261201/proxy_function_gap_group_meeting_v2_20261201.pdf",
+   "category": "ppt_v2",
+   "sha256": "b455963e4f7c2c9e9025b42240d05c5681493ff5a00f9a62a70ac05b7a395657",
+   "bytes": 1725746,
+   "source": "组会版 v2 渲染 PDF（2026-12-01 自 /tmp/gm_v2_render/ 固化，SHA-256 同源一致）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_group_meeting_v2_20261201.pptx",
+   "category": "ppt_v2",
+   "sha256": "194eb2d9c5d25724da642d608364ed488b683af511bfa47e6d8a6b586042fb26",
+   "bytes": 1175503,
+   "source": "本地 python-pptx 构建（v3.1 十六表面口径 + v13 四图）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_group_meeting_v2_20261201_render_verification.json",
+   "category": "ppt_v2",
+   "sha256": "8d161a8cb9707a658422ba5fbb92bc68113414622568f04cc95196be748801ff",
+   "bytes": 428,
+   "source": "PPT v2 三轮校验结果（组会版 46 项×3 遍+渲染级；导师版 10854 项 0 失败含渲染级）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_group_meeting_v2_20261201_verification.json",
+   "category": "ppt_v2",
+   "sha256": "160d00c9ee51e6bf8db963e7663d803de5df81a85d8d39a295fffe0c262dd75a",
+   "bytes": 5333,
+   "source": "PPT v2 三轮校验结果（组会版 46 项×3 遍+渲染级；导师版 10854 项 0 失败含渲染级）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_rgs_full_v2_20261201.pptx",
+   "category": "ppt_v2",
+   "sha256": "b7d4efccb980a9ee8fdcbd8b7ea837615d7f7db07c2ec297860717b3aea4f003",
+   "bytes": 1191605,
+   "source": "本地 python-pptx 构建（v3.1 十六表面口径 + v13 四图）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_rgs_full_v2_20261201_verification.json",
+   "category": "ppt_v2",
+   "sha256": "ed7ffcd86c05d0719a11026c40f65f94a480039c727e7921ae89e5c36c413c3e",
+   "bytes": 1180015,
+   "source": "PPT v2 三轮校验结果（组会版 46 项×3 遍+渲染级；导师版 10854 项 0 失败含渲染级）"
+  },
+  {
+   "path": "deliverables/ppt/verify_group_meeting_deck_v2_20261201.py",
+   "category": "ppt_v2",
+   "sha256": "bea05d539c133c208ef311b68857f4323acc6c9ed0eeadab93c3b51ed60d9510",
+   "bytes": 19087,
+   "source": "PPT v2 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/verify_group_meeting_deck_v2_render_20261201.py",
+   "category": "ppt_v2",
+   "sha256": "3cafbf42970321077614c751e4712858befddce7eb6bd1084831c046c4475378",
+   "bytes": 4288,
+   "source": "PPT v2 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/verify_rgs_full_deck_v2_20261201.py",
+   "category": "ppt_v2",
+   "sha256": "da86cdc5648d68acb39369fe6fed7115743056f07fa6490e2296354211ed5c47",
+   "bytes": 24731,
+   "source": "PPT v2 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/FULL_DECK_V2_20261201.md",
+   "category": "ppt_v2",
+   "sha256": "7c3f32460e1091f103ebcfb2d7ffb24617fc657fcddf0c70449941e42402ba6f",
+   "bytes": 9930,
+   "source": "PPT v2 交付报告（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/GROUP_MEETING_DECK_V2_20261201.md",
+   "category": "ppt_v2",
+   "sha256": "6be3bd0238ad21e63d18f487973fd0165333f556330a092900cc14006da49542",
+   "bytes": 9278,
+   "source": "PPT v2 交付报告（本地）"
+  },
+  {
+   "path": "deliverables/ppt/build_group_meeting_deck_v2_1_20261201.py",
+   "category": "ppt_v2_1",
+   "sha256": "1ac585c986ba4e3cf3d99e0277b896b2582a4d046ce475a62ae02dbd73dba6fb",
+   "bytes": 18961,
+   "source": "PPT v2.1 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/build_rgs_full_deck_v2_1_20261201.py",
+   "category": "ppt_v2_1",
+   "sha256": "31abb783179e4467715cd26e2723d89408666a59100e161fa989a84f739ec1b0",
+   "bytes": 49436,
+   "source": "PPT v2.1 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/fontconfig/fonts.conf",
+   "category": "ppt_v2_1",
+   "sha256": "e9fa6b1b9187722bc805d984eb7a7b2fc644d152c5651b65570a84d250442d95",
+   "bytes": 467,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/proxy_function_gap_rgs_full_v2_1_20261201.pdf",
+   "category": "ppt_v2_1",
+   "sha256": "e23b5c50fdd72704e09971f15ab72efc01c95a61b5d919e310a4a28585fc0b7c",
+   "bytes": 1776302,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_01.png",
+   "category": "ppt_v2_1",
+   "sha256": "ac58cb69283eeceb1634164698b6c4ec339d6520f1e98d025cbf94641a40de3b",
+   "bytes": 91292,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_02.png",
+   "category": "ppt_v2_1",
+   "sha256": "5df830eff021626e78db4ec5ce559c8bf029132fd6232056cc982fe203817855",
+   "bytes": 156129,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_03.png",
+   "category": "ppt_v2_1",
+   "sha256": "01a05dd6c6c4bac4b3f4050fa0548fa78d4925d74ac64d9ae5f2f2b11e2c2f23",
+   "bytes": 147910,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_04.png",
+   "category": "ppt_v2_1",
+   "sha256": "714fea56559ff9da3315f4c47a20f95597ddb5f63ac6b38be132068735e017c3",
+   "bytes": 138594,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_05.png",
+   "category": "ppt_v2_1",
+   "sha256": "4543d7a995d8de30a9e923280e5940135b8214ce0b169ce0b7bd58561253a7dc",
+   "bytes": 147018,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_06.png",
+   "category": "ppt_v2_1",
+   "sha256": "88987c43fde94fc7d71f9b0fb9dc8e757d72bcef7f87ab842c1d45be1b83ec2b",
+   "bytes": 123755,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_07.png",
+   "category": "ppt_v2_1",
+   "sha256": "1f072cdd1d53b012f84a95c208d32e0efde69520adfbef200ae7bb6fb7cf98d8",
+   "bytes": 202040,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_08.png",
+   "category": "ppt_v2_1",
+   "sha256": "d2d0f9bd69632128c7da5ba7e4c9328e61f2fc287c3ef96b60d2baddc9cb088e",
+   "bytes": 109233,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_09.png",
+   "category": "ppt_v2_1",
+   "sha256": "4ddec2f542d5d723d55714470bf96a895214a794b64607c15f0aa2b36559fe8b",
+   "bytes": 112570,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_10.png",
+   "category": "ppt_v2_1",
+   "sha256": "e724b9744e4e6477c9f73b8dc2211f6ac3da846384ff87136b63eb55fe452b85",
+   "bytes": 176542,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_11.png",
+   "category": "ppt_v2_1",
+   "sha256": "b5b2ce38f693731243767df81bc825333ef9e4a94dd429cb7cdd27e9ecc908f5",
+   "bytes": 141437,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_12.png",
+   "category": "ppt_v2_1",
+   "sha256": "1110d62e2d5d5db9a377fbbba5b319839aae0994c0d169a71f78fdcf6494ed48",
+   "bytes": 208940,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_13.png",
+   "category": "ppt_v2_1",
+   "sha256": "4ea601ea33cc6f1f06dbc2762438934e36444ce23fa12f79d21c1df8df01301b",
+   "bytes": 150624,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_14.png",
+   "category": "ppt_v2_1",
+   "sha256": "68970fa313c5c3798c731c9dc113fad0c8a4d77e60fc9366f0c9a63772bc00a9",
+   "bytes": 201223,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_15.png",
+   "category": "ppt_v2_1",
+   "sha256": "43d3420c5d6551048d3e35898287518dae91053bcc4ad698176969540f51b804",
+   "bytes": 137145,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_16.png",
+   "category": "ppt_v2_1",
+   "sha256": "9d7af9fee4ea6086c997341f6a0726164a39c98a1497e0068767aaa2588ba9ae",
+   "bytes": 143514,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_17.png",
+   "category": "ppt_v2_1",
+   "sha256": "16926f4a2d1b51b49722bf54fbfdbd5af7198e0b623b2053fa849cc480581659",
+   "bytes": 137168,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_18.png",
+   "category": "ppt_v2_1",
+   "sha256": "3ca9d2827358347053ed9f13d90cc102e57fd0c7a1bedacd1ad674e03b652a1c",
+   "bytes": 111368,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_19.png",
+   "category": "ppt_v2_1",
+   "sha256": "539072320747ccbcb97e1c7920d16884258915517d1be9aca2c2d32d36ae052e",
+   "bytes": 138909,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_1_render_20261201/slide_20.png",
+   "category": "ppt_v2_1",
+   "sha256": "8a95b0fdfc83d407c221a8259a288e70a9d288bac06e687b732824c56e3fcc3a",
+   "bytes": 144340,
+   "source": "导师版 v2.1 LibreOffice 渲染证据（PDF+20 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/group_meeting_v2_1_render_20261201/proxy_function_gap_group_meeting_v2_1_20261201.pdf",
+   "category": "ppt_v2_1",
+   "sha256": "3d39bf415c59a23371f04409ead24c7408b6416cd6cf0403d65beeb977a3677d",
+   "bytes": 1809576,
+   "source": "组会版 v2.1 渲染 PDF（2026-12-01 自 /tmp/gm_v21_render/ 固化，SHA-256 同源一致）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_group_meeting_v2_1_20261201.pptx",
+   "category": "ppt_v2_1",
+   "sha256": "767a5f2073232317312761b85a45011da88bcf50bd0fbb7ee0820c5d50659993",
+   "bytes": 1391346,
+   "source": "本地 python-pptx 构建（V2.1 口径）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_group_meeting_v2_1_20261201_render_verification.json",
+   "category": "ppt_v2_1",
+   "sha256": "1f847af8f7f83689108a097ececff491abadf567f894634bed965760e7a184bd",
+   "bytes": 433,
+   "source": "PPT v2.1 三轮校验结果（含渲染级）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_group_meeting_v2_1_20261201_verification.json",
+   "category": "ppt_v2_1",
+   "sha256": "b53fd2047a6f59551a65ab66585e04000f628ff905ffac68088fbfda41439142",
+   "bytes": 6416,
+   "source": "PPT v2.1 三轮校验结果（含渲染级）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_rgs_full_v2_1_20261201.pptx",
+   "category": "ppt_v2_1",
+   "sha256": "3e9c2df57744c6dddb38b1e841c843f58c585c9531377c2b72479cc599785039",
+   "bytes": 1416402,
+   "source": "本地 python-pptx 构建（V2.1 口径）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_rgs_full_v2_1_20261201_verification.json",
+   "category": "ppt_v2_1",
+   "sha256": "185d993ead557a0a5865cf7afb1b61db2009c1128e687ff91febb69400be12af",
+   "bytes": 1636611,
+   "source": "PPT v2.1 三轮校验结果（含渲染级）"
+  },
+  {
+   "path": "deliverables/ppt/verify_group_meeting_deck_v2_1_20261201.py",
+   "category": "ppt_v2_1",
+   "sha256": "94421721f1318a029eb3c5b3ce3be78ca89da5f64cd57a8bb8002f26e8ed56f4",
+   "bytes": 22320,
+   "source": "PPT v2.1 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/verify_group_meeting_deck_v2_1_render_20261201.py",
+   "category": "ppt_v2_1",
+   "sha256": "2f0f6f64cb7b43015249e0ccd89dd30d5d7486a0fdb3276875fae96435f27cf0",
+   "bytes": 4296,
+   "source": "PPT v2.1 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/ppt/verify_rgs_full_deck_v2_1_20261201.py",
+   "category": "ppt_v2_1",
+   "sha256": "9f5e76ad026c205cbb4fb82841b9d23a4c557749e79fee5e3d5e067f4743217c",
+   "bytes": 26036,
+   "source": "PPT v2.1 构建/校验脚本（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/FULL_DECK_V2_1_20261201.md",
+   "category": "ppt_v2_1",
+   "sha256": "dc2c7db3cb70b249b2fe12b5a2a5d964b6ab280c1804d981fd0cb0d2e7427e10",
+   "bytes": 9561,
+   "source": "PPT v2.1 交付报告（本地）"
+  },
+  {
+   "path": "deliverables/reports/docs/GROUP_MEETING_DECK_V2_1_20261201.md",
+   "category": "ppt_v2_1",
+   "sha256": "96faac660a6ee2b8241220977f833c9b416c3342f27fbb0e87d1221df2510ef2",
+   "bytes": 9336,
+   "source": "PPT v2.1 交付报告（本地）"
+  },
+  {
+   "path": "deliverables/ppt/build_rgs_full_deck_v2_2_20261201.py",
+   "category": "ppt_v2_2",
+   "sha256": "5a4ddf2dfdf0eba0de089c7af3d89b4fe26d757f7b0e0742c85a6d212b764272",
+   "bytes": 55775,
+   "source": "导师版 PPT v2.2（定稿口径）pptx/构建/校验/三轮核验/报告"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/fontconfig/fonts.conf",
+   "category": "ppt_v2_2",
+   "sha256": "e9fa6b1b9187722bc805d984eb7a7b2fc644d152c5651b65570a84d250442d95",
+   "bytes": 467,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/proxy_function_gap_rgs_full_v2_2_20261201.pdf",
+   "category": "ppt_v2_2",
+   "sha256": "b2d45f224e3a31d11bb481f4368c523c0f6c33c42e7fd934e178cf478a595e0e",
+   "bytes": 1850850,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_01.png",
+   "category": "ppt_v2_2",
+   "sha256": "59d1c37cfed81168f0b3d8a00d14bff18a8a55c8262a26a483e8c899b6aa4352",
+   "bytes": 91423,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_02.png",
+   "category": "ppt_v2_2",
+   "sha256": "bac3b19ffc2735efbc50fd9079e3c3277f950998c3863a2a1fb90586f1965e58",
+   "bytes": 156109,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_03.png",
+   "category": "ppt_v2_2",
+   "sha256": "0a41d92a38279d9a4e4982aa26ae53d1d6f8fc244b6943a0396eed71d28aad46",
+   "bytes": 147893,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_04.png",
+   "category": "ppt_v2_2",
+   "sha256": "dbd149a1a3781c6631dad1872f9642504ed067cee90ac32927309ace43af0e9a",
+   "bytes": 138573,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_05.png",
+   "category": "ppt_v2_2",
+   "sha256": "aa5694efca44fa9b884d36a2469a7fd5f6aa9cf9866a7fa51140235dd9cf3819",
+   "bytes": 146996,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_06.png",
+   "category": "ppt_v2_2",
+   "sha256": "01267dc8dc8fa08d522e694368e4ba18416d7be60526464df30a24d40d60932f",
+   "bytes": 123733,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_07.png",
+   "category": "ppt_v2_2",
+   "sha256": "a3b91a4cd7e98eba5851dbcc09050abe2a7be933ff82a8f40f131807ee07aec3",
+   "bytes": 202012,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_08.png",
+   "category": "ppt_v2_2",
+   "sha256": "688034985e307232ec131fdbc367a234f8f3a891da198206c39cc2815c3c87bd",
+   "bytes": 109216,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_09.png",
+   "category": "ppt_v2_2",
+   "sha256": "84f952b2081b37fecd7be41d6a0282f9ea66af9a821e50436460f3bc7c1c6e40",
+   "bytes": 112548,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_10.png",
+   "category": "ppt_v2_2",
+   "sha256": "049c1d1b1468812502148035b91c921549e2870cfabd8afa086a878202f4a8a3",
+   "bytes": 176514,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_11.png",
+   "category": "ppt_v2_2",
+   "sha256": "9609477313a894b48542b2a9c0a71f6acf67459ca63bfb8ac05a113620a5cd1c",
+   "bytes": 141416,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_12.png",
+   "category": "ppt_v2_2",
+   "sha256": "b05e552d7ee586080364c6d8ec4311fc42b4eca5f6d2152c9ea80900e42b64c5",
+   "bytes": 209842,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_13.png",
+   "category": "ppt_v2_2",
+   "sha256": "ef5b1aaaa2f350027721213a80aa9fa73ceab7d77558ba169ea3c26cc29876d9",
+   "bytes": 154964,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_14.png",
+   "category": "ppt_v2_2",
+   "sha256": "21dab29b834d089903fd1baed4131d305d089a292ea549b694221c3519d251d1",
+   "bytes": 150553,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_15.png",
+   "category": "ppt_v2_2",
+   "sha256": "27af25a2fe90bf67443d8925f0b59e8ce50aa61d52487323a81870e9ef6d9284",
+   "bytes": 111258,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_16.png",
+   "category": "ppt_v2_2",
+   "sha256": "2a04b71e6591e8f045073b27132f74c2e61ba5f3205ffda3bb5b3b4a3efa90b9",
+   "bytes": 201112,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_17.png",
+   "category": "ppt_v2_2",
+   "sha256": "33a2dbd015768a9821f04012839566bca45b934ac2c820674e5047b16651a915",
+   "bytes": 137100,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_18.png",
+   "category": "ppt_v2_2",
+   "sha256": "e0b59f16418f9c95fbbba53dec1906d2599a5f417e56b7d643a718e9304644d5",
+   "bytes": 143681,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_19.png",
+   "category": "ppt_v2_2",
+   "sha256": "a31e42b0a3ec0df5ea17ff77c9e57855aced22a36992b3fb2ea6d7bd279b9d49",
+   "bytes": 137273,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_20.png",
+   "category": "ppt_v2_2",
+   "sha256": "1cf11488497b63b312e60e5f13b8859c2eb280f224999f2c28303dc97a91780c",
+   "bytes": 111069,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_21.png",
+   "category": "ppt_v2_2",
+   "sha256": "ce290db57480f608340becb0fbff7e55cac053a59b80ae54e274391754ec6829",
+   "bytes": 138704,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_22.png",
+   "category": "ppt_v2_2",
+   "sha256": "d8bbc340c744cfca4e93a4deac574716976b8c4a9feefbc13e79393b6a1206b7",
+   "bytes": 146151,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/full_deck_v2_2_render_20261201/slide_23.png",
+   "category": "ppt_v2_2",
+   "sha256": "5a7c230330953140858bf3ad2fd58309689401b9d22c743199acc56001db8311",
+   "bytes": 154716,
+   "source": "导师版 v2.2 LibreOffice 渲染证据（PDF+23 页 PNG+字体配置）"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_rgs_full_v2_2_20261201.pptx",
+   "category": "ppt_v2_2",
+   "sha256": "3bd8a5a18dfe41ce9c31550947ffc2ce9f72bf06b0b10e3a9eaf1f33a0d6f891",
+   "bytes": 1424496,
+   "source": "导师版 PPT v2.2（定稿口径）pptx/构建/校验/三轮核验/报告"
+  },
+  {
+   "path": "deliverables/ppt/proxy_function_gap_rgs_full_v2_2_20261201_verification.json",
+   "category": "ppt_v2_2",
+   "sha256": "49dd31bbc8a652de5789a7e7d91320d9b11944dd97d428e511cf527e3076b1ff",
+   "bytes": 1973654,
+   "source": "导师版 PPT v2.2（定稿口径）pptx/构建/校验/三轮核验/报告"
+  },
+  {
+   "path": "deliverables/ppt/verify_rgs_full_deck_v2_2_20261201.py",
+   "category": "ppt_v2_2",
+   "sha256": "e81b809f562025a40f8ed1997fe5dcf321e69b92481253f7923a92bb10ce76ab",
+   "bytes": 29115,
+   "source": "导师版 PPT v2.2（定稿口径）pptx/构建/校验/三轮核验/报告"
+  },
+  {
+   "path": "deliverables/reports/docs/FULL_DECK_V2_2_20261201.md",
+   "category": "ppt_v2_2",
+   "sha256": "034a064fe3e8637ea4729ef7caac2cf677775fe4467b563ead9d8c51256fcc56",
+   "bytes": 7613,
+   "source": "导师版 PPT v2.2（定稿口径）pptx/构建/校验/三轮核验/报告"
+  },
+  {
+   "path": "deliverables/paper/build_release_index_v12.py",
+   "category": "release_lineage",
+   "sha256": "0ebf84fd7e266ff0fb61c6ca7962a3c61324f864439184f7377674fb6155af4d",
+   "bytes": 15031,
+   "source": "v12 历史索引/核验/脚本/报告（v12 核验重跑显示 16 项 diverge，触发本次 v12.1 刷新；v12 文件保留作历史）"
+  },
+  {
+   "path": "deliverables/paper/build_release_index_v12_1.py",
+   "category": "release_lineage",
+   "sha256": "b9086c190b5250fe85ab9acb31198b55a39de9e2c3be623e176f83d4973d3693",
+   "bytes": 11873,
+   "source": "v12.1 历史索引/核验/脚本/报告（v12.1 核验重跑显示 17 项 diverge，触发本次 v12.2 终版刷新）"
+  },
+  {
+   "path": "deliverables/paper/release_index_v12.json",
+   "category": "release_lineage",
+   "sha256": "8b4cc608ebf702d5f7748ba970c0f59e8a4a432c339a37f4c6fc736c5f2bcd66",
+   "bytes": 95295,
+   "source": "v12 历史索引/核验/脚本/报告（v12 核验重跑显示 16 项 diverge，触发本次 v12.1 刷新；v12 文件保留作历史）"
+  },
+  {
+   "path": "deliverables/paper/release_index_v12_1.json",
+   "category": "release_lineage",
+   "sha256": "cc4a3b489a1e7d21a964e70852f13ae8eeb530986bd9f84561b08b8d4cabfa17",
+   "bytes": 150485,
+   "source": "v12.1 历史索引/核验/脚本/报告（v12.1 核验重跑显示 17 项 diverge，触发本次 v12.2 终版刷新）"
+  },
+  {
+   "path": "deliverables/paper/release_index_v12_1_verification.json",
+   "category": "release_lineage",
+   "sha256": "fb6fe49c21efe6741193713719269dcce938ddcf1c4b3b89604f6ea06864cce3",
+   "bytes": 467197,
+   "source": "v12.1 历史索引/核验/脚本/报告（v12.1 核验重跑显示 17 项 diverge，触发本次 v12.2 终版刷新）"
+  },
+  {
+   "path": "deliverables/paper/release_index_v12_verification.json",
+   "category": "release_lineage",
+   "sha256": "ad94aaa91e757b6512bbc278add6f596a8645d86a2cb7a08fe3ceeb608e4d6c5",
+   "bytes": 299202,
+   "source": "v12 历史索引/核验/脚本/报告（v12 核验重跑显示 16 项 diverge，触发本次 v12.1 刷新；v12 文件保留作历史）"
+  },
+  {
+   "path": "deliverables/paper/verify_release_index_v12.py",
+   "category": "release_lineage",
+   "sha256": "e85fc3c490abd50e8b248a991fcd5e887e70556dd9122cdc1922020d3c5ed596",
+   "bytes": 4186,
+   "source": "v12 历史索引/核验/脚本/报告（v12 核验重跑显示 16 项 diverge，触发本次 v12.1 刷新；v12 文件保留作历史）"
+  },
+  {
+   "path": "deliverables/paper/verify_release_index_v12_1.py",
+   "category": "release_lineage",
+   "sha256": "83408eceecf5f97280c14eacbe35b9b6e20c20585280434b957a6c3be9858784",
+   "bytes": 4196,
+   "source": "v12.1 历史索引/核验/脚本/报告（v12.1 核验重跑显示 17 项 diverge，触发本次 v12.2 终版刷新）"
+  },
+  {
+   "path": "deliverables/reports/docs/RELEASE_V12_1_20261201.md",
+   "category": "release_lineage",
+   "sha256": "594a2b64bb06bc18261439378a4964848759d37889c8dae5d722bff97a501513",
+   "bytes": 6217,
+   "source": "v12.1 历史索引/核验/脚本/报告（v12.1 核验重跑显示 17 项 diverge，触发本次 v12.2 终版刷新）"
+  },
+  {
+   "path": "deliverables/reports/docs/RELEASE_V12_20261201.md",
+   "category": "release_lineage",
+   "sha256": "36e96f23491f6f8bc4083f50662e0861378b9a47ef70150a40877284e95e7a2e",
+   "bytes": 6674,
+   "source": "v12 历史索引/核验/脚本/报告（v12 核验重跑显示 16 项 diverge，触发本次 v12.1 刷新；v12 文件保留作历史）"
+  },
+  {
+   "path": "DATA_AVAILABILITY.md",
+   "category": "reproducibility_aplus",
+   "sha256": "3e27a9a17caeefb21c9978e61799f184c277d456286004fcfa0f183d91af6c79",
+   "bytes": 10249,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/REPRODUCIBILITY_APLUS_20261201.md",
+   "category": "reproducibility_aplus",
+   "sha256": "e709e0a71aa06f5832cd0255a83e1585dd4be0f04897da1bcd43b4f57a557eb9",
+   "bytes": 12217,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/MANIFEST_SHA256_20261201.json",
+   "category": "reproducibility_aplus",
+   "sha256": "1226d17bf9204ae02643eb22886e8924aee9c4d99fcb02add152ca449ae9c5ac",
+   "bytes": 2589,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/conda_env_lucaone_cu128.yml",
+   "category": "reproducibility_aplus",
+   "sha256": "6f371f2c5868998c0efb961563384ffc5afc7ebb7a03dea2842d64ef6c278e1b",
+   "bytes": 3873,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/gpu_info.csv",
+   "category": "reproducibility_aplus",
+   "sha256": "35d1b99794e1cf0c6668318a1b82cfc491266944e68d5124280d3c0316adbb3c",
+   "bytes": 103,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/nvidia_smi.txt",
+   "category": "reproducibility_aplus",
+   "sha256": "71e3e7ae029f9284aa245100c6c42964c677bee3ca323000c329f7bf5c2439d6",
+   "bytes": 2057,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/os_release.txt",
+   "category": "reproducibility_aplus",
+   "sha256": "c4109ab26f2402a6ef167a1f21debdff721ba53ad8934f65fb1bb90d9605b53a",
+   "bytes": 382,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/requirements_freeze.txt",
+   "category": "reproducibility_aplus",
+   "sha256": "240471c7ba97a372d0a985380b9ed0f9f517b43e9a1f23f40b113fd730632b8f",
+   "bytes": 2395,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/torch_cuda_info.txt",
+   "category": "reproducibility_aplus",
+   "sha256": "7ce16e89cee5f839da56f44def28ac843d3a604ea4fabfd3aa5046ee0ac65efb",
+   "bytes": 287,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/uname.txt",
+   "category": "reproducibility_aplus",
+   "sha256": "e49a286c269d46258e10dc6473d0bd5c0ac5b4ebe3782465962c378d6cc415b9",
+   "bytes": 108,
+   "source": "可复现 A+ 包：报告、数据可用性声明、环境 7 件与 SHA-256 清单"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/audit_local_round3/etis_audit_local.json",
+   "category": "reproducibility_aplus",
+   "sha256": "0cca66af7c6997f48bd1532a3c2226ae7158d0ed8daaca6e3f8bf86182eb8fc9",
+   "bytes": 7068,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/audit_local_round3/gse304851_audit_local.json",
+   "category": "reproducibility_aplus",
+   "sha256": "243ce69def6c8945fb3af7fd0183360bb681ac69317bcc5d68a0a9868708b725",
+   "bytes": 3102,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/audit_local_round3/gse349290_audit_local.json",
+   "category": "reproducibility_aplus",
+   "sha256": "60f102a41ab2b7f8075c080f64fae9e909a9cc571aa17aa6bc516559933f4f9c",
+   "bytes": 4581,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/audit_local_round3/summary_audit_local.json",
+   "category": "reproducibility_aplus",
+   "sha256": "0f4a0c8bd4a10bee7d496cfa3bf4cf48ddc7cab5c0268b6da28f9ab5c89d0834",
+   "bytes": 1429,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/etis_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "e3089da1f7592b2508f61c36a4f5cf896e97e9e9220aa06feb7f07aaf4c6fa85",
+   "bytes": 13819,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/gba1_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "c9aa08e330eabc0737750c85892dd276ee83d84f06f62f6a235105f66965a7b6",
+   "bytes": 2910,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/gse304851_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "dcab65dafe0653ca423c9d6aea6b100d27c2d69499b831e0def9344fdff65fe1",
+   "bytes": 2849,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/gse349290_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "a77ef7d9c5494cc56a7e67dce965c395445844146e090b29fa175d762258e0a3",
+   "bytes": 2782,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/rad51d_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "df6e27b6d88b6df153af858d32c3ee8fce83287ca147ff987320fcdd6f2bbd2e",
+   "bytes": 4060,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/rbm20_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "d7747d8ec6fc562a2b8acd8e4885e7142c5128e443e779418a8f68130e899948",
+   "bytes": 5753,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/dry_run_round2/summary_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "c39385ab7a2f8109108213224d539a20dccd35a6773a09b520c298cc81725c95",
+   "bytes": 1779,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/round1_results.json",
+   "category": "reproducibility_aplus",
+   "sha256": "bf14fbf43fdee9475dc1edd092b58b866750b85204851e276e5a8a761566b86c",
+   "bytes": 25103,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/round2_results.json",
+   "category": "reproducibility_aplus",
+   "sha256": "3469ab85ea130f18797847e64c264304e0ed0b6f0d3672e4ce8dab8fb76e0f32",
+   "bytes": 11630,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "deliverables/reports/docs/reproducibility/verification/round3_results.json",
+   "category": "reproducibility_aplus",
+   "sha256": "fe1dffe1729bafdf8d1f1d41fdf77a781c881b63cff4161005d50f1f41bd716f",
+   "bytes": 11341,
+   "source": "可复现包三轮核验 + 本地审计 + dry_run 复核结果"
+  },
+  {
+   "path": "scripts/data_download/README.md",
+   "category": "reproducibility_aplus",
+   "sha256": "b6398def40fde80ce034cfef59629f4469eaa6dfbf58499110acf65743fc8ac0",
+   "bytes": 4305,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/common.py",
+   "category": "reproducibility_aplus",
+   "sha256": "9e0c421b46a27cd2cccacacc4a143d9cb578bb00581a6d48f7fc4c7240b4e64d",
+   "bytes": 13400,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/download_etis.py",
+   "category": "reproducibility_aplus",
+   "sha256": "5b33eca5ab1e8813c103fab7dce62216c2369dbc9f336624634352819ef02ea5",
+   "bytes": 8351,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/download_gba1.py",
+   "category": "reproducibility_aplus",
+   "sha256": "5411ab3d61b79bb944009f6a70912cd65a1c27018cb2e71187b04556162b5e02",
+   "bytes": 6526,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/download_gse304851.py",
+   "category": "reproducibility_aplus",
+   "sha256": "6185e6594dc8a4514ed03fd4072456e294926f7f52ab8748e8ede6727f665d94",
+   "bytes": 10781,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/download_gse349290.py",
+   "category": "reproducibility_aplus",
+   "sha256": "09314caf770e8ccc4187554161ebc6fc2e20f0ea10f7e3db3f549a60acdb1dde",
+   "bytes": 7172,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/download_rad51d.py",
+   "category": "reproducibility_aplus",
+   "sha256": "991878212b01a00fe3715f1d48705edef581e9970494eca8d13158d0196c33e3",
+   "bytes": 8807,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/download_rbm20.py",
+   "category": "reproducibility_aplus",
+   "sha256": "e6fe4edb69572a1e2c122f1dfc32e3b3c0d2e11ab2a092243d74be8d6f00819a",
+   "bytes": 10819,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/etis_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "7ae3098805732841c30e665ca208bd31d814220ced7636e332a8199c85e5b7e9",
+   "bytes": 13819,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/gba1_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "a7d015dfa17b054c968b4f6d4c859dc4aabd40a1c52f91b4c09a476bcd3b9e5e",
+   "bytes": 2910,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/gse304851_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "2724bdc294b5816d8dc396594606c016222ce15557f010116b0e7dd50b70868a",
+   "bytes": 2849,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/gse349290_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "72c00c3a62a629b7a907fc526f0b0ee38e74bb4b98d16c9e1ffc270eae04f078",
+   "bytes": 2782,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/rad51d_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "d43b14252194ac04aaa20d18e03437d5f490aed6beb6008d884ce2b5b962142b",
+   "bytes": 4060,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/rbm20_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "eb976559bb73b0964df1adb2dc5f8c95f5774f9001c7cf5fcf273be4d89c60bc",
+   "bytes": 5753,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/results/dry_run_20261201/summary_dry_run.json",
+   "category": "reproducibility_aplus",
+   "sha256": "7bbed1870196b21b6b5c6761ccabb1881bc397e843a4c9ff2a14bb7aacb39c9a",
+   "bytes": 1143,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": "scripts/data_download/run_all.py",
+   "category": "reproducibility_aplus",
+   "sha256": "9567d8e78715128bdb4cb3ad690fa7398c0bae348f412e772e50c6c95eddf379",
+   "bytes": 3359,
+   "source": "数据下载脚本 8 件 + README + dry_run 结果（本地）"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/ctc_summary.json",
+   "category": "staging_ctc_appendix",
+   "sha256": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+   "bytes": 2261,
+   "source": "远端 paper1_ctc_gate_v1/ 定理附录核验（含双臂反例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/ctc_theorem_check_protocol.json",
+   "category": "staging_ctc_appendix",
+   "sha256": "a721b3f3a31b643c77793becce5dc90f3028a45995b727c6ce651c2d0d9945f4",
+   "bytes": 4095,
+   "source": "远端 paper1_ctc_gate_v1/ 定理附录核验（含双臂反例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/protocol_sha256.txt",
+   "category": "staging_ctc_appendix",
+   "sha256": "616f2413e3b2f9169f2a34b1187e5dd5dbfd4da87b1c2177cbf349ff4cb4ef80",
+   "bytes": 98,
+   "source": "远端 paper1_ctc_gate_v1/ 定理附录核验（含双臂反例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/results_summary.json",
+   "category": "staging_ctc_appendix",
+   "sha256": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+   "bytes": 2261,
+   "source": "远端 paper1_ctc_gate_v1/ 定理附录核验（含双臂反例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/supplement_gate_counterexample.json",
+   "category": "staging_ctc_appendix",
+   "sha256": "354e781db6a856466f52133b0ae56f55e08c113c7f88ab8a115feb7178d6ecf9",
+   "bytes": 107,
+   "source": "远端 paper1_ctc_gate_v1/ 定理附录核验（含双臂反例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_theorem_appendix/verification_results.json",
+   "category": "staging_ctc_appendix",
+   "sha256": "ef92d3c4f21c5f043e560b7cadec1094d9d09961cb53ff95cebdaffa89227095",
+   "bytes": 34328,
+   "source": "远端 paper1_ctc_gate_v1/ 定理附录核验（含双臂反例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/ctc_gate_v2_1_frozen_protocol.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "80e9900afc06289896add6e794601abf9fdc1d8eaa12c2579cfbab6fe9204abf",
+   "bytes": 30406,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/input_manifest.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "66df83ec6cd5739b83fbf64b32c5e16f929fea1e314a180cfed6a5e650c9f0d2",
+   "bytes": 3905,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/input_manifest_after.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "66df83ec6cd5739b83fbf64b32c5e16f929fea1e314a180cfed6a5e650c9f0d2",
+   "bytes": 3905,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/report_fidelity_audit.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "071522d56b9b9c1ee80267dfb10106d384f16c5ab6654ad565e22684c03bebfa",
+   "bytes": 107,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/rebuild_summary.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "72cb88e18561ce335256a84fdb9c4ca956022cf0b958b2369c333c5283402b82",
+   "bytes": 39418,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/round2_results.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "d6035e1d1c9eedf7e7ac6f7f210a9704f5828ba989823805cfd59529b5411787",
+   "bytes": 1369,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/round3_results.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "61e781b2bae9c88a09109d0196d93c955ff3fd1786be36b4d1ce339b2e527895",
+   "bytes": 8129,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/run.log",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "7f005759b965e2f3c0278fc80c7a13b94d62108e2355479898a646303887c88c",
+   "bytes": 5140,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/summary.json",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "72cb88e18561ce335256a84fdb9c4ca956022cf0b958b2369c333c5283402b82",
+   "bytes": 39418,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/verify_r2.log",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "747b0896d3af376599ff450962a5819218580dd9fc921fc106171ac6e22ed867",
+   "bytes": 1745,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2_1_staging/results/verify_r3.log",
+   "category": "staging_ctc_gate_v2_1",
+   "sha256": "5c6f4d8e765f10eb60d25cc35f6c6a1b0e26444ef2540af6e25df957ba09bfc6",
+   "bytes": 2661,
+   "source": "远端 paper1_ctc_gate_v2_1/ 冻结协议/summary/复核/报告保真审计本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2/ctc_gate_v2_frozen_protocol.json",
+   "category": "staging_ctc_v2",
+   "sha256": "5f3e8ae9a7c6e5caa6fc6a2a0bc88bc98c1518c8368cd0820a61c978e92ddc4f",
+   "bytes": 6581,
+   "source": "远端 paper1_ctc_gate_v2/ 本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_gate_v2/results/summary.json",
+   "category": "staging_ctc_v2",
+   "sha256": "b27e6e83de7a4c5680a78f8734e025c25e69d66af69beb1b87499ca08990c53d",
+   "bytes": 7346,
+   "source": "远端 paper1_ctc_gate_v2/ 本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/ctc_v2_extended_frozen_protocol.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "ade283c72ceb5d55ef1c48510c5c620a99210b64839994c31fd17d84977b2655",
+   "bytes": 34662,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_gba1_esm_v1_results_summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be",
+   "bytes": 5577,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_gse304851_missense_v1_results_summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972",
+   "bytes": 17102,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rad51d_esm_v1_results_summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "483a58fb3f80773e8e289b7c4aa8fdc0a35c61f055fbe75a288254b685c7c650",
+   "bytes": 5611,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rbm20_esm_v1_results_loc_summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "bab77ef2bf3920477979daf2e7eaaaebb71c1f703b23c8f0186624c5f11af597",
+   "bytes": 7819,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rbm20_esm_v1_results_splice_summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b",
+   "bytes": 7794,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_audit_gate_audit.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e",
+   "bytes": 3987,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_results_cao_pc3_upgrade.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "3b9364ae71f17630608a6f8fc300b3344f75d41d8364884ce74bb69ad6edafbf",
+   "bytes": 3615,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_results_gse304851_gck.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "d05abcd973333d1565a8132593f128d0bc8f8069aeaebad1f201ba984fa83348",
+   "bytes": 3552,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_results_scenario_aav9.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "3aa6ea56e9df10bc098315ec37c137076c83bb99d8daa0c97785638d5c4046be",
+   "bytes": 3642,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_results_scenario_gb1.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "ec17372158bb7bb118135611331e0fcebd39c0048e86057c813a94993290b666",
+   "bytes": 3708,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_results_scenario_gfp.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "13c0c7aac700cd3e0233566c91fe331368611b826eb26d482e8049b08f750093",
+   "bytes": 3603,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/frozen/paper1_rgs_multisurface_v2_results_summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "e20b92f7f57ee80872dfe872a257bb8f54b684aac2f7fe4e1e2cb13773dae9ff",
+   "bytes": 5759,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/cao_pc3_upgrade.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "b8d5a5def080317b67fcd15789bf79839cb5eaa514e0abd855715c17857f589a",
+   "bytes": 3331,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/gba1_esm.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "2aa8de57bf099a9cc072cc1fa01c0dd96668043aa42cc49ca24c4b05e970254a",
+   "bytes": 3623,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/gck_missense_A.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "650e95d9eeb9f4749de5bd5f5b475912b9276b3274055277a9e29098e527aef5",
+   "bytes": 4346,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/gck_missense_B.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "c14b25a96c50b024fa9cd3aff58c98b1796f8ef653bc746509bef181b61af7a0",
+   "bytes": 4342,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/gse304851_gck.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "711c89c645f3407ea4d5a72d9f52d51b3fe68bfae57d5a31952a94b63506502e",
+   "bytes": 3567,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/rad51d_esm.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "a32f425885e21f82fa2262952736ec781fde3df26b0a9aaad8ef259584783ead",
+   "bytes": 3620,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/rbm20_loc.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "0c6ce5fbb6aaa4ca6a337d280dd0a0d372c10c3432ea4bd3c7eeb6335c507e64",
+   "bytes": 3600,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/rbm20_splice.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "7ed12afbdcf59eb64b68134b394d64243f72fe547c209f61eca3f3768d992aca",
+   "bytes": 3622,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/scenario_aav9.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "c2ae7f052357000c83556b045c3b8f9924f0c822736fd9af039e502765645a73",
+   "bytes": 3342,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/scenario_gb1.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "02c7daf7abc3f4110dc67fe0c1f752fbfa07c599984bc5da015f02ef440f2bf7",
+   "bytes": 3326,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/scenario_gfp.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "210751df2f11ea4a5c2fff45d342411998115bb817237eed85cd8fa3a3a8ea45",
+   "bytes": 3710,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/results/summary.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "5727bc8da16a7d4803678263431fd43c0feb1ddd21c0e04f08fe0288f36d1647",
+   "bytes": 48143,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/round2_results.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "72bdb969bcf5c6e9d36a283364fa9e777b25d552f45bced018cd3cb3af88c13d",
+   "bytes": 5443,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ctc_v2_extended/round3_results.json",
+   "category": "staging_ctc_v2_extended",
+   "sha256": "a564edde9c73511d2298958fc35128da4e6c5b0dd9472c00868889078e282a9a",
+   "bytes": 5888,
+   "source": "远端 paper1_ctc_v2_extended/ 及各 v1 实验冻结件的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/esm_scale_ablation_frozen_protocol.json",
+   "category": "staging_esm_scale",
+   "sha256": "36c6859b6a702d772a9b7ee964064eec90b41d3d8ae308ba69757532348528f1",
+   "bytes": 18212,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/gate_audit.json",
+   "category": "staging_esm_scale",
+   "sha256": "925fe2b9b4d44c9fb27a713ecb6b540e70a511352983c70093790311da19c979",
+   "bytes": 6345,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/gba1.json",
+   "category": "staging_esm_scale",
+   "sha256": "38943a8a1a47e4031fb1be7efdb657be68d8e2155f6ac95b6b8cf20440565169",
+   "bytes": 7453,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/gck_missense.json",
+   "category": "staging_esm_scale",
+   "sha256": "ca5dac8338c59609dbd75b443bbd0fd08759edc3d5fe8fedf508345e9e0fc41b",
+   "bytes": 7501,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/predictability_gba1.json",
+   "category": "staging_esm_scale",
+   "sha256": "b8611fd3e0fe4d2425c99095364a2f89b8649a1178e7e1557a7764218296cd9c",
+   "bytes": 9453,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/predictability_gck_missense.json",
+   "category": "staging_esm_scale",
+   "sha256": "5a91e04839f1734e08e1cc77848d5ef25feece8b7865224320dbc7e3ea004682",
+   "bytes": 8015,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/predictability_rad51d.json",
+   "category": "staging_esm_scale",
+   "sha256": "49bcd37eccf29639eee230c09fb8b2074f5d196ba42713649a8e73d7d10e53aa",
+   "bytes": 6104,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/rad51d.json",
+   "category": "staging_esm_scale",
+   "sha256": "a37e92fb71d4b5340f7f16069090239039253584c8056487089b86da2afa3e3a",
+   "bytes": 7488,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/round2_results.json",
+   "category": "staging_esm_scale",
+   "sha256": "cc318bbbf7312277b0edeb30bd428dc974ad69e84b07810e0a5f9306a7549ee9",
+   "bytes": 11433,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/summary.json",
+   "category": "staging_esm_scale",
+   "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1",
+   "bytes": 5346,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/results/summary_table.tsv",
+   "category": "staging_esm_scale",
+   "sha256": "a6453bdbce985b5e1a97589852f419bc3120e5ab06d7099a35f51e2bfac9aab3",
+   "bytes": 1858,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/esm_scale_ablation_frozen_protocol.json",
+   "category": "staging_esm_scale",
+   "sha256": "36c6859b6a702d772a9b7ee964064eec90b41d3d8ae308ba69757532348528f1",
+   "bytes": 18212,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/gate_audit.json",
+   "category": "staging_esm_scale",
+   "sha256": "925fe2b9b4d44c9fb27a713ecb6b540e70a511352983c70093790311da19c979",
+   "bytes": 6345,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/gba1.json",
+   "category": "staging_esm_scale",
+   "sha256": "38943a8a1a47e4031fb1be7efdb657be68d8e2155f6ac95b6b8cf20440565169",
+   "bytes": 7453,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/gck_missense.json",
+   "category": "staging_esm_scale",
+   "sha256": "ca5dac8338c59609dbd75b443bbd0fd08759edc3d5fe8fedf508345e9e0fc41b",
+   "bytes": 7501,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/predictability_gba1.json",
+   "category": "staging_esm_scale",
+   "sha256": "b8611fd3e0fe4d2425c99095364a2f89b8649a1178e7e1557a7764218296cd9c",
+   "bytes": 9453,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/predictability_gck_missense.json",
+   "category": "staging_esm_scale",
+   "sha256": "5a91e04839f1734e08e1cc77848d5ef25feece8b7865224320dbc7e3ea004682",
+   "bytes": 8015,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/predictability_rad51d.json",
+   "category": "staging_esm_scale",
+   "sha256": "49bcd37eccf29639eee230c09fb8b2074f5d196ba42713649a8e73d7d10e53aa",
+   "bytes": 6104,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/protocol_sha256.txt",
+   "category": "staging_esm_scale",
+   "sha256": "cbf34de4b042e8c4f6a5e62229886630ae8aba2de968e099d9a4bfa9e9b4ecf8",
+   "bytes": 65,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/rad51d.json",
+   "category": "staging_esm_scale",
+   "sha256": "a37e92fb71d4b5340f7f16069090239039253584c8056487089b86da2afa3e3a",
+   "bytes": 7488,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/round3_results.json",
+   "category": "staging_esm_scale",
+   "sha256": "68569f487c06d79f6ed0a1a448a1102a637be82bcbe724b299b9a27d0037d161",
+   "bytes": 14677,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/esm_scale_staging/round3_data/summary.json",
+   "category": "staging_esm_scale",
+   "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1",
+   "bytes": 5346,
+   "source": "远端 paper1_esm_scale_ablation_v1/ 冻结 summary/审计/复核本地 staging 副本（嵌入/boot npz 重型件不收录）"
+  },
+  {
+   "path": ".pool_staging/etis_staging/audit_all_libraries.tsv",
+   "category": "staging_etis",
+   "sha256": "e76fd823046f9b7184d17bf378a227078150bef13a676fb04dba43544b897d8b",
+   "bytes": 1708,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/etis_frozen_protocol.json",
+   "category": "staging_etis",
+   "sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+   "bytes": 16764,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/boundary_diagnosis.json",
+   "category": "staging_etis",
+   "sha256": "b491c02e1440027e696e1c374e4a02d30885b80300632f50ef8ea986277f097e",
+   "bytes": 2461,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/ctc_audit.json",
+   "category": "staging_etis",
+   "sha256": "76fb4be67a63054340a1c158aa60bc6155e19153496efb169d9597cb515e5d18",
+   "bytes": 299,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/cuda_inference.json",
+   "category": "staging_etis",
+   "sha256": "0bd09bcf6c0fae2989435a844fee64721e5a3df36b92a2a9831a5f6fdf3956e8",
+   "bytes": 1378,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/etis_frozen_protocol.json",
+   "category": "staging_etis",
+   "sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+   "bytes": 16764,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/etis_protocol_sha256.txt",
+   "category": "staging_etis",
+   "sha256": "5bc6e20cfa514caa9b6528fcbe401009b3c34c08af23211343cdd5067bef58d9",
+   "bytes": 65,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/gate_audit.json",
+   "category": "staging_etis",
+   "sha256": "830a77b0ad07ba6b50382bcdd4bf6a995944d082fe1d93ec4ada6690e07bc81a",
+   "bytes": 766,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/input_manifest.json",
+   "category": "staging_etis",
+   "sha256": "c4eab153993e5e86757e1d09e64bdb6f280c2a647ee5c9af812607609680704c",
+   "bytes": 1449,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/ridge_audit.json",
+   "category": "staging_etis",
+   "sha256": "0ad67763a29454dfbf3890fbe60fa49e06bd79f4c4594625e6e137189079f09a",
+   "bytes": 342,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/round2_results.json",
+   "category": "staging_etis",
+   "sha256": "9ed7e02b1a2848eb0e7ef2646fc1cd83774f00f59470bb295b119e6f358f0564",
+   "bytes": 5881,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/round3_results.json",
+   "category": "staging_etis",
+   "sha256": "a69f9599e3a9ce7e2c39e674eb98c50f2243e5783ba20867da4eabc6fe16fa10",
+   "bytes": 5157,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/secondary_sub6.json",
+   "category": "staging_etis",
+   "sha256": "24578ebb04f10def2d7011c9315617deca919188cb20c1384fba03a1a69fa88e",
+   "bytes": 725,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/etis_staging/round3/summary.json",
+   "category": "staging_etis",
+   "sha256": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00",
+   "bytes": 7177,
+   "source": "远端 paper1_etis_quasiprospective_v1/ 冻结协议/summary/审计/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/protocol/exchangeability_normrank_addendum_protocol.json",
+   "category": "staging_exchangeability",
+   "sha256": "41408bbcb1b2ea5e460f4967ee56aae8775643f081708b6d438399ec0c10e6f5",
+   "bytes": 3039,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/protocol/exchangeability_note_frozen_protocol.json",
+   "category": "staging_exchangeability",
+   "sha256": "ff3ad5a0d3bd47d344372c9f09e5adf3d506d620fd14b282c9dbc01367e7f51e",
+   "bytes": 8119,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/results/audit.json",
+   "category": "staging_exchangeability",
+   "sha256": "1f5497f54ff95b3c7922d2f4520bb913c7a760cdb512a264b6f281db988e1166",
+   "bytes": 10379,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/results/mc_results.json",
+   "category": "staging_exchangeability",
+   "sha256": "2c7409c80af45ad25946184fc963997ee47b830efd7ebdf47b55e37fa2bf88a1",
+   "bytes": 14372,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/results/normrank_addendum.json",
+   "category": "staging_exchangeability",
+   "sha256": "c3d5af02cab2cf3d8755c5a4b2baf046833f3edcdb910f03d4d40cbb38260ebd",
+   "bytes": 7075,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/results/round2_results.json",
+   "category": "staging_exchangeability",
+   "sha256": "edbff88ef5ded020c622b78424f38781833153e79397539c8bab1d2ad32cfc74",
+   "bytes": 148,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/results/round3_results.json",
+   "category": "staging_exchangeability",
+   "sha256": "64a74ef529278f3a14a0b97f425588447123cdc48a3192f944c0d4c73db5ea42",
+   "bytes": 65,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/exchangeability_staging/results/summary.json",
+   "category": "staging_exchangeability",
+   "sha256": "2dfaa27918d6fbaab01c529d1115aac1d4a101ef32ff81665395be6834f1fca0",
+   "bytes": 2821,
+   "source": "远端 paper1_exchangeability_note_v1/ 冻结协议/审计/MC/normrank 附录/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/artifact_manifest.json",
+   "category": "staging_gck_missense",
+   "sha256": "3d2540c82e55ee3f2f48b09d6b31557af68e2fad99d5ab4adc8ee6e9f970219c",
+   "bytes": 1605,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/gse304851_missense_frozen_protocol.json",
+   "category": "staging_gck_missense",
+   "sha256": "4025e31ac7d0bf1fee9e47cacbe9d44c5495564c034e15a7d69e12dbb582a15f",
+   "bytes": 17890,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/input_manifest.json",
+   "category": "staging_gck_missense",
+   "sha256": "a8368da232d79b7609cdc1c6eb458a3f23014a240ee9b2fde6a1be8222e427fc",
+   "bytes": 1094,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/input_manifest_after.json",
+   "category": "staging_gck_missense",
+   "sha256": "a8368da232d79b7609cdc1c6eb458a3f23014a240ee9b2fde6a1be8222e427fc",
+   "bytes": 1094,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/mechanism.json",
+   "category": "staging_gck_missense",
+   "sha256": "f96dd07d3d56b632296614a58041eda284e3def5c0bfd902aa6ed14a70a0044c",
+   "bytes": 777,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/predictability.json",
+   "category": "staging_gck_missense",
+   "sha256": "099e37deefa1aa07853308508a4452edf38885c24709017e5e143d66f7db0ada",
+   "bytes": 7757,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/protocol_sha256.txt",
+   "category": "staging_gck_missense",
+   "sha256": "53241b7542496d1e86e7783d924bb755424cd4916c6abd21881d053a26c7df31",
+   "bytes": 65,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/round2_results.json",
+   "category": "staging_gck_missense",
+   "sha256": "52c0a48f9dcdba53b9f581e169ea086c843737db1e8479af9012e3d18e93c4d1",
+   "bytes": 375,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_data/summary.json",
+   "category": "staging_gck_missense",
+   "sha256": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972",
+   "bytes": 17102,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/gse_missense_staging/round3_results.json",
+   "category": "staging_gck_missense",
+   "sha256": "7da0ac7600959b977a3035cc6e98f404f25c967f8f241edd02890c7b2fe3f82e",
+   "bytes": 460,
+   "source": "远端 paper1_gse304851_missense_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/cluster_structure.json",
+   "category": "staging_learned_gate",
+   "sha256": "54ec4d4fbc6b87b670f0fafd18eef2156d941e595f7c69cefc95273f3d2ee438",
+   "bytes": 2874782,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/protocol/learned_gate_frozen_protocol.json",
+   "category": "staging_learned_gate",
+   "sha256": "49847a7f1108515845f78202feaf446b134f8d6f5863036ff034b59da7fc6c2a",
+   "bytes": 10082,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/results/features_labels.json",
+   "category": "staging_learned_gate",
+   "sha256": "e1b7e5553a3c4ab19ee923f82197140d36c435a4e40282f7f318f604f9c1aa4c",
+   "bytes": 7665,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/results/per_fold.json",
+   "category": "staging_learned_gate",
+   "sha256": "ac02bc44bd72b11ae245452c274bc87ea502042ee870e8e46a6ad63d6d7aceb1",
+   "bytes": 9461,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/results/round2_results.json",
+   "category": "staging_learned_gate",
+   "sha256": "0d06592d7c8cff8e230129e13e0bc1bba8d5a3ebedb9d72baf7db036a7f5e44a",
+   "bytes": 185,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/results/round3_results.json",
+   "category": "staging_learned_gate",
+   "sha256": "aca42785abed5b444b290ec94e83a2b4472fb6ccd6e730e31f1d89e394c60cdd",
+   "bytes": 300,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/learned_gate_staging/results/summary.json",
+   "category": "staging_learned_gate",
+   "sha256": "5463a1f6e82ae73b736dd0e88dcd4b773e733aa188bbf70bd936745ef424ca14",
+   "bytes": 1689,
+   "source": "远端 paper1_learned_gate_v1/ 冻结协议/summary/逐折/复核/簇结构本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/derived/trajectories.json",
+   "category": "staging_mbo",
+   "sha256": "96c7714f0d3948c4b6b81bb92440317835b554764184b4a047dea328283a7b16",
+   "bytes": 13735,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/protocol/mbo_incomparability_frozen_protocol.json",
+   "category": "staging_mbo",
+   "sha256": "29b3f5ef27d27faa08d6f40e624fc4ff3d4ea4140d6c9b232ce2e53b438e62a4",
+   "bytes": 16612,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/protocol/protocol_sha256.txt",
+   "category": "staging_mbo",
+   "sha256": "88509203ee7ecba8d60ebbc7977023b8b386a08f7cacc404a46ec8c695e30635",
+   "bytes": 65,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/results/input_manifest.json",
+   "category": "staging_mbo",
+   "sha256": "b5ea929399db5a8cddd3b220de03c5a0dd5fb7f64c3e8bffea46bbb00b4ef1d5",
+   "bytes": 1008,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/results/input_manifest_after.json",
+   "category": "staging_mbo",
+   "sha256": "b5ea929399db5a8cddd3b220de03c5a0dd5fb7f64c3e8bffea46bbb00b4ef1d5",
+   "bytes": 1008,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/results/summary.json",
+   "category": "staging_mbo",
+   "sha256": "314382cdb08358a1a4b242927f9a3f9d7f44e2f25d7af4cc4cc5ad6c496e4776",
+   "bytes": 8884,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/results_summary.json",
+   "category": "staging_mbo",
+   "sha256": "314382cdb08358a1a4b242927f9a3f9d7f44e2f25d7af4cc4cc5ad6c496e4776",
+   "bytes": 8884,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/verification/round2_results.json",
+   "category": "staging_mbo",
+   "sha256": "34d8458add991d984ff9b1425ebda5dec80726f98f7ede236b18301534bfbd89",
+   "bytes": 8754,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/mbo_incomparability_staging/verification/round3_results.json",
+   "category": "staging_mbo",
+   "sha256": "1266329ffdaa1e06065ec1c9bd31b84e54f820802613baef4e1bd08e8803772d",
+   "bytes": 9091,
+   "source": "远端 paper1_mbo_incomparability_v1/ 冻结 summary/协议/复核本地 staging 副本（derived 重型 tsv.gz 不收录）"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/audit/gate_audit.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "33157286affe20187dc7064bb83b38eaaf576f5190bb813d5560a87d438e8f32",
+   "bytes": 649,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/audit_structure.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "a7985fe66c16b1bae46e02c9c3b6400ffd67da5688dd9531e82d536a2a3ca9d6",
+   "bytes": 541,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/protocol/ogden_insertion_v2_frozen_protocol.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "b5bfa751e7749a5948021b552c8dae72cab81dc7406123c34d1d59d6f48d25ec",
+   "bytes": 16186,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/protocol/protocol_sha256.txt",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "7a1e40a5adddad351e66540ec3f99ad106848ee40d0c79cfbd57e95977326360",
+   "bytes": 65,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/results/cnn_anchor.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "b2761927896c22edb4b710c209de94489af7c9f1c6b7a334dfc3e1098507881f",
+   "bytes": 808,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/results/input_manifest.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "b19c363c4cbd5d20e43710b00b88a8348528e886bfa71723a5176b3653eb2642",
+   "bytes": 265,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/results/input_manifest_after.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "50ac5172352d09e75dc097f1fbf78af507d12e411b9f1a1f29e031a1e36ab632",
+   "bytes": 350,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/results/summary.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "ed143542c6c55684d58c9cd17e8c83268e15e28fce6494179ec1049d2ec0ee06",
+   "bytes": 6270,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/round3_data/round3_results.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "f1bdd28c2cd4647f935079a8a0209280d0ad668facc02447edc4459054a8c594",
+   "bytes": 3658,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/ogden_insertion_v2_staging/verification/round2_results.json",
+   "category": "staging_ogden_insertion_v2",
+   "sha256": "40df22d128b8c4445644fccfe9979f053fe55c7e060adc46d1657d879ef6e9e7",
+   "bytes": 3757,
+   "source": "远端 paper1_ogden_insertion_v2/ 冻结 summary/审计/协议/复核本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/arch/cao_pc3_summary.json",
+   "category": "staging_paper_v2_sources",
+   "sha256": "b7b1045578ddc325fe44fd813ccc12dfaa76ef431e8bb42b2b149dd0ceb41d0f",
+   "bytes": 3579,
+   "source": "远端 paper1_gba1_external_v1 / architecture_upgrade / hek_n50_v3 关键件本地副本"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/arch/ogden_summary.json",
+   "category": "staging_paper_v2_sources",
+   "sha256": "a2b55f5297c870b92bccf92fa08ffded788fc24395bdb8bb5a3ba927ec7a3183",
+   "bytes": 3831,
+   "source": "远端 paper1_gba1_external_v1 / architecture_upgrade / hek_n50_v3 关键件本地副本"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/gba1_external/summary.json",
+   "category": "staging_paper_v2_sources",
+   "sha256": "103094c31938a9064043b723f8dd12bb5b682d74e7d6cebe6ce21bce6fddb8df",
+   "bytes": 2500,
+   "source": "远端 paper1_gba1_external_v1 / architecture_upgrade / hek_n50_v3 关键件本地副本"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/gba1_external/tie_diagnosis.json",
+   "category": "staging_paper_v2_sources",
+   "sha256": "71dead86ec40d84bd736fa470760559efd0e4710f8dfb7ea9cf3109613688140",
+   "bytes": 1388,
+   "source": "远端 paper1_gba1_external_v1 / architecture_upgrade / hek_n50_v3 关键件本地副本"
+  },
+  {
+   "path": ".pool_staging/paper_v2_staging/hek/test_arm_regrets.npz",
+   "category": "staging_paper_v2_sources",
+   "sha256": "ac3c4ba6443a6adbd5a0485c3594245c56e6b329412f3b1da22a149e61952560",
+   "bytes": 14876,
+   "source": "远端 paper1_gba1_external_v1 / architecture_upgrade / hek_n50_v3 关键件本地副本"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/Q5T481.fasta",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "929d426d8109d73f161631c9654300df61ed6ee90fb1aee95506545420eb7431",
+   "bytes": 1337,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/SNAPSHOT_PROVENANCE.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "78e0a84e30e8cca3548fb5b6f406cb55321596d7e57e34d408d9d42d1f334526",
+   "bytes": 650,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/decoupling.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "1ddc7bfd48035c0b0367c54a41ded3b30209a602a3a65b97533c0326e43fe65d",
+   "bytes": 922,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/embeddings_union.npz",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "3363ca56e5bfee3dea5ef786db0ca82b9381dccd7498cdef894f823f2f910754",
+   "bytes": 6492500,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/headline.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "d920b0d13e849e5beda57b5a5ebcf0d6da00bf06f2961d718cc22463eb49c61e",
+   "bytes": 537,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/loc_predictability.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "8146004cd49610df3f4e8b5a95917a697280eb661e765f7375d08aac2365e8d8",
+   "bytes": 3632,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/loc_summary.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "bab77ef2bf3920477979daf2e7eaaaebb71c1f703b23c8f0186624c5f11af597",
+   "bytes": 7819,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/loc_test_scores.npz",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "d1fea61c6d917f0b8240fed9cf442f65446761e6ea6a552f908bf2d40c1350ea",
+   "bytes": 40022,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/rbm20_esm_frozen_protocol.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94",
+   "bytes": 17179,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/rbm20_loc_derived.tsv.gz",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "9b4924486d983b915c168fa072716a715109286c090c1533d06b032ee595c6d5",
+   "bytes": 81034,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/rbm20_splice_derived.tsv.gz",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "99c9120635f4c84a80818dafbd371f7436e132198d59ad9f44267a57962e0db5",
+   "bytes": 82160,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/rbm20_union_sequences.tsv.gz",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "b982e615085f719d9d4accf64ff6ac9ec991f297cdca09e46fe1070b3a4d51eb",
+   "bytes": 32582,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/round2.log",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "4969f1ce6b8bed4c14b295dda533a269ca49f94d9e221e2e74a1ae98fd284268",
+   "bytes": 3861,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/round2_diag.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "766be385c31e3b03bb05623d339d015b676a2face4890ba890a936583d0edccd",
+   "bytes": 1003,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/round3.log",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "620ffdf28c3d93bbdfb4ffb522702ac9c20a93ac7b0a8ddc2307d2b945c23b62",
+   "bytes": 4002,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/round3_diag.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "f1daac4ad1196c169511b6dd4a6f650fdf5baabca223302ee759b0b703f527be",
+   "bytes": 753,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/splice_predictability.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "9491fb6364b5fe6dcf0e014160e748cacc4711b813bd9b7a05df578e799ea0a1",
+   "bytes": 3827,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/splice_summary.json",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b",
+   "bytes": 7794,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rbm20_round3_snapshot/splice_test_scores.npz",
+   "category": "staging_rbm20_snapshot",
+   "sha256": "512bf94392fa8689da2f8dc01a3fe4be2ac90d34472a411e02728c9c8b723e21",
+   "bytes": 40318,
+   "source": "远端 paper1_rbm20_esm_v1/ 复核快照（2026-12-01 自 /tmp/rbm20_round3/ 固化，逐文件哈希同源一致）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/rcps_gate_variant_frozen_protocol.json",
+   "category": "staging_rcps",
+   "sha256": "ca89a2d32de25cb168430301e6fe290addd6ddc810771611a2496e4f30fd8f83",
+   "bytes": 26247,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/cao_pc3.json",
+   "category": "staging_rcps",
+   "sha256": "213e791d9687367f85dfc4237f9cb603306f116f2bf9adccb9da3e339cb64fba",
+   "bytes": 1555,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/cao_pc3_upgrade.json",
+   "category": "staging_rcps",
+   "sha256": "f8c427714d4d8f45ad1178ffa490ae2f4392291b0f29af6cf63c3331faae1979",
+   "bytes": 1565,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/defined_hepg2_r1.json",
+   "category": "staging_rcps",
+   "sha256": "308a0f8fd9c08cef4492910dc506df15d0971b88240e62a6c6c071b8393fe853",
+   "bytes": 1466,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/defined_tcell_r1.json",
+   "category": "staging_rcps",
+   "sha256": "a63f6728f2f41e7aaa6292eb5120f84b89d9bd137b27fdf8b6f9e7d5d135328f",
+   "bytes": 1467,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/defined_tcell_r2.json",
+   "category": "staging_rcps",
+   "sha256": "f81db1b3d0f494cdd75c88032ed488aedd0ce027c27f1f6184f595d99960496d",
+   "bytes": 1467,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/gba1_esm.json",
+   "category": "staging_rcps",
+   "sha256": "c160ed32fdef00dcd5b6b56d824c6266368226bc526d2bd3299ffdcc159b55ce",
+   "bytes": 1553,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/gck_missense_A.json",
+   "category": "staging_rcps",
+   "sha256": "491f9909886c316db2eb66e3fa2caa88d2670aded8c83e2d12975011e964e9f5",
+   "bytes": 1569,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/gck_missense_B.json",
+   "category": "staging_rcps",
+   "sha256": "e2377b8240bfa3529cf5bd1e46195ffa04d442efc2848a1c105b34031908ccaa",
+   "bytes": 1568,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/gse304851_gck.json",
+   "category": "staging_rcps",
+   "sha256": "4a69fbb94f03a646ad97326f31e1007d828605f7d509ce7d3a5e05a4235a8fd9",
+   "bytes": 1557,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/gse349290.json",
+   "category": "staging_rcps",
+   "sha256": "ce70efd3dca8b8aa838d6b6b74ac98239803878a80b1fcfa0e05232ea2ad60cf",
+   "bytes": 1463,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/n50_hek293t_r1.json",
+   "category": "staging_rcps",
+   "sha256": "ddb4785a2fef62abb59f77e76306594ebfb3aa55fd10faf0de26d263a3ac138b",
+   "bytes": 1467,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/ogden.json",
+   "category": "staging_rcps",
+   "sha256": "5430f5c6095fe17e518f57f133d9dea47cf07e13b6bfcbbe0efc5325011f2c26",
+   "bytes": 1522,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/rad51d_esm.json",
+   "category": "staging_rcps",
+   "sha256": "d9734537b0fd8416d96e38f3c1e295b0417c0e2c56b56d1600edbfdf285db90f",
+   "bytes": 1546,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/rbm20_loc.json",
+   "category": "staging_rcps",
+   "sha256": "e4b12da7d5680cb450b045160917e170f9fa4732fde3203af61c484a887a9426",
+   "bytes": 1468,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/rbm20_splice.json",
+   "category": "staging_rcps",
+   "sha256": "efe7fd9ca9d434426e2a1d78f72b4edf592330ffcb02af290e012c1179b8effa",
+   "bytes": 1471,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/scenario_aav9.json",
+   "category": "staging_rcps",
+   "sha256": "6b895c0d6fea6cdbc416d42aae905d785eed0fbd7ddf6d8973cd14caf70b1539",
+   "bytes": 1565,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/scenario_gb1.json",
+   "category": "staging_rcps",
+   "sha256": "3adacd0690c740e9dc66704f71f8349f54f3548549c35475167a53695413bc45",
+   "bytes": 1548,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/scenario_gfp.json",
+   "category": "staging_rcps",
+   "sha256": "65a686a55ffe50a5bf662839cf45ced864bb1792dbd65f09f2a1c080a1275da0",
+   "bytes": 1544,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/results/summary.json",
+   "category": "staging_rcps",
+   "sha256": "528045b94b30389cdf557ab8024dca62dc50354be1fdea6d404459dd49e3bfeb",
+   "bytes": 33596,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/round2_results.json",
+   "category": "staging_rcps",
+   "sha256": "d0e37b49b8cce1dc8ee39a615c44baf370d923ccbc258a86c678e7ef92ec298c",
+   "bytes": 30413,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/round3_results.json",
+   "category": "staging_rcps",
+   "sha256": "d7f6163811972eae2f1bc383332ae7d2a6cde435befa1fd2140727b14bbcc1e4",
+   "bytes": 13333,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/rcps_staging/table.md",
+   "category": "staging_rcps",
+   "sha256": "3351524d1ad1ced595064ce88149d51093964d0daad66900eafd0897cf6414b9",
+   "bytes": 1717,
+   "source": "远端 paper1_rcps_gate_variant_v1/ 冻结 summary/协议/复核本地 staging 副本（v1_artifacts npz 不收录）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/pretest/etis.json",
+   "category": "staging_repro_aplus",
+   "sha256": "c45e18bb38ec53f80a9d8c2c5be3fc55870933acf3acc80449755b1080f20437",
+   "bytes": 6985,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/pretest/gse304851.json",
+   "category": "staging_repro_aplus",
+   "sha256": "fd5e269305b1d38468ac81c185a5407a99de6bffb962c1e47d9d0e1d82e25f32",
+   "bytes": 2999,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/pretest/gse349290.json",
+   "category": "staging_repro_aplus",
+   "sha256": "61eaab782d6a006e37de6022323c7b7f82f58569b70f020e03fded30268fb5a8",
+   "bytes": 4498,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/conda_env_lucaone_cu128.yml",
+   "category": "staging_repro_aplus",
+   "sha256": "6f371f2c5868998c0efb961563384ffc5afc7ebb7a03dea2842d64ef6c278e1b",
+   "bytes": 3873,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/gpu_info.csv",
+   "category": "staging_repro_aplus",
+   "sha256": "35d1b99794e1cf0c6668318a1b82cfc491266944e68d5124280d3c0316adbb3c",
+   "bytes": 103,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/nvidia_smi.txt",
+   "category": "staging_repro_aplus",
+   "sha256": "71e3e7ae029f9284aa245100c6c42964c677bee3ca323000c329f7bf5c2439d6",
+   "bytes": 2057,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/os_release.txt",
+   "category": "staging_repro_aplus",
+   "sha256": "c4109ab26f2402a6ef167a1f21debdff721ba53ad8934f65fb1bb90d9605b53a",
+   "bytes": 382,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/etis_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+   "bytes": 16764,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/gba1_esm_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "5a4de487b93dad7a8eb4bc1ed6398f46a4e5f3951c7a00868276ecacf2c14c71",
+   "bytes": 8956,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/gba1_external_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "1eee9ab94bea4e05a91a5f41fed6c54883dab1178031425de01f95200c0c0615",
+   "bytes": 5624,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/gse304851_missense_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "4025e31ac7d0bf1fee9e47cacbe9d44c5495564c034e15a7d69e12dbb582a15f",
+   "bytes": 17890,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/gse349290_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "58b463a7880ad33401eeef12cb1d8eba40f2b3a61f3e49909bc6816866d29383",
+   "bytes": 4016,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/rad51d_esm_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "1481d8a0d258d83967d7d4789da96c789fb65fd4b704efa656ff9d3df3c32175",
+   "bytes": 9211,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/rad51d_external_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "a65180ed64c270fb65b44fdeffff4409d50e7760d46156d8e3708ceb300a1f35",
+   "bytes": 6158,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/protocols/rbm20_esm_frozen_protocol.json",
+   "category": "staging_repro_aplus",
+   "sha256": "52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94",
+   "bytes": 17179,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/requirements_freeze.txt",
+   "category": "staging_repro_aplus",
+   "sha256": "240471c7ba97a372d0a985380b9ed0f9f517b43e9a1f23f40b113fd730632b8f",
+   "bytes": 2395,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/build_rbm20_derived.py",
+   "category": "staging_repro_aplus",
+   "sha256": "a1f91915f48d1542ba15a42273802a2288657f4d8276f5059750f6734073a863",
+   "bytes": 9042,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/reconstruct_gse349290.py",
+   "category": "staging_repro_aplus",
+   "sha256": "4ee6427c1cb0f5d9d800273e16c548c56e516641392d8038f9899507a3e94431",
+   "bytes": 6954,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_etis_quasiprospective.py",
+   "category": "staging_repro_aplus",
+   "sha256": "288d947ea532568b428129d816b7faa08a360ef495273c6621544f9b3338c614",
+   "bytes": 27831,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_gba1_esm.py",
+   "category": "staging_repro_aplus",
+   "sha256": "467935eb61882a0bd71515644de4246235505c7787342567ee90761066fa9cd8",
+   "bytes": 546,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_gba1_external.py",
+   "category": "staging_repro_aplus",
+   "sha256": "1114a347cbca55a87e991329a91fe3569e89aee88fe10ccfbe1163444361cab5",
+   "bytes": 12600,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_gse304851_external.py",
+   "category": "staging_repro_aplus",
+   "sha256": "27ced2f25edc7624382eadd8c760215e868959442dded2a69a5609311fd232b3",
+   "bytes": 5411,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_gse304851_missense.py",
+   "category": "staging_repro_aplus",
+   "sha256": "d50b95bf4d6254dbfee3e5b9afbda66180b5b7897a0c2bb99944fc68bd01a84c",
+   "bytes": 23552,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_gse349290_eval.py",
+   "category": "staging_repro_aplus",
+   "sha256": "628e0f16ca090e87013f7f0d2fe23074b6d507584e3f6be88dea36d8950c40a4",
+   "bytes": 12393,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_rad51d_esm.py",
+   "category": "staging_repro_aplus",
+   "sha256": "13cc9fee2c7c228eb575100fea397def02ba4b2c7c594893bf5f43fb085906e0",
+   "bytes": 552,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_rad51d_external.py",
+   "category": "staging_repro_aplus",
+   "sha256": "c293d64ad084a1af4f88f9475c0a606278a7b6d5dff413f3291e61c1cc6083a9",
+   "bytes": 13244,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/scripts/run_rbm20_esm.py",
+   "category": "staging_repro_aplus",
+   "sha256": "3420d844547b9858e3d58cd710120dd71d2bc0fef057d3ac2ed8e83198b57b8c",
+   "bytes": 25069,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/torch_cuda_info.txt",
+   "category": "staging_repro_aplus",
+   "sha256": "7ce16e89cee5f839da56f44def28ac843d3a604ea4fabfd3aa5046ee0ac65efb",
+   "bytes": 287,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_export/uname.txt",
+   "category": "staging_repro_aplus",
+   "sha256": "e49a286c269d46258e10dc6473d0bd5c0ac5b4ebe3782465962c378d6cc415b9",
+   "bytes": 108,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/remote_raw_hashes_20261201.json",
+   "category": "staging_repro_aplus",
+   "sha256": "09e0e9bb18d6695c77dc58c64b56810fecec20c0f70e58d93fc50159f8f2e2a8",
+   "bytes": 1992,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/repro_aplus_staging/verify_repro_aplus.py",
+   "category": "staging_repro_aplus",
+   "sha256": "b2de91ef61d50a2a8ed6db7365171d22a80eced96269f30dda6f4ff9529ec9e2",
+   "bytes": 15865,
+   "source": "远端环境/协议/脚本导出与原始数据哈希清单的本地 staging 副本（可复现包证据链）"
+  },
+  {
+   "path": ".pool_staging/rgs_v2_context/gate_audit.json",
+   "category": "staging_rgs_v2",
+   "sha256": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e",
+   "bytes": 3987,
+   "source": "远端 paper1_rgs_multisurface_v2/（含 v1 锚点）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v2_context/rgs_multisurface_v2_frozen_protocol.json",
+   "category": "staging_rgs_v2",
+   "sha256": "45cfe87b037abe6be17a744b569400958161fff97b0670bebb5591c58742715e",
+   "bytes": 13792,
+   "source": "远端 paper1_rgs_multisurface_v2/（含 v1 锚点）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v2_context/summary.json",
+   "category": "staging_rgs_v2",
+   "sha256": "e20b92f7f57ee80872dfe872a257bb8f54b684aac2f7fe4e1e2cb13773dae9ff",
+   "bytes": 5759,
+   "source": "远端 paper1_rgs_multisurface_v2/（含 v1 锚点）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v2_context/summary_table.tsv",
+   "category": "staging_rgs_v2",
+   "sha256": "b0c8b6e1c9e96c2a956dbe60cf19941e21d8daaed701c26a7e529c47f2dd21e8",
+   "bytes": 1941,
+   "source": "远端 paper1_rgs_multisurface_v2/（含 v1 锚点）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v2_context/v1_ctc_summary.json",
+   "category": "staging_rgs_v2",
+   "sha256": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+   "bytes": 2261,
+   "source": "远端 paper1_rgs_multisurface_v2/（含 v1 锚点）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v2_context/v1_rgs_summary.json",
+   "category": "staging_rgs_v2",
+   "sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+   "bytes": 16935,
+   "source": "远端 paper1_rgs_multisurface_v2/（含 v1 锚点）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v3_staging/results/scenario_gfp.json",
+   "category": "staging_rgs_v30",
+   "sha256": "213790e3dfe213c4989f8b25dd782be6123a6fe1f02651a99b1ab94936d198e5",
+   "bytes": 4154,
+   "source": "远端 paper1_rgs_v3/v3_0/ 对照（GFP 保守回归案例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v3_staging/results/summary.json",
+   "category": "staging_rgs_v30",
+   "sha256": "c77820285059b999862456036384ba1d6150b8fb13835b6d90f5a792fd8d0522",
+   "bytes": 8522,
+   "source": "远端 paper1_rgs_v3/v3_0/ 对照（GFP 保守回归案例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v3_staging/results/summary_table.tsv",
+   "category": "staging_rgs_v30",
+   "sha256": "f6a979ba6891a756a4fb3a54b727e13a43225366a339347429ee88b4bb11c843",
+   "bytes": 2993,
+   "source": "远端 paper1_rgs_v3/v3_0/ 对照（GFP 保守回归案例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v3_staging/verification/round2_results.json",
+   "category": "staging_rgs_v30",
+   "sha256": "f05f0b6848189d47f55cd93bdb34e32abbbeee78504ad3013c5120bbf612cb42",
+   "bytes": 38197,
+   "source": "远端 paper1_rgs_v3/v3_0/ 对照（GFP 保守回归案例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v3_staging/verification/round3_results.json",
+   "category": "staging_rgs_v30",
+   "sha256": "e6829e2b1d6023e09e0d70030c43574c40a609b37559c78a8cb59b404b3c09e2",
+   "bytes": 27859,
+   "source": "远端 paper1_rgs_v3/v3_0/ 对照（GFP 保守回归案例）本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/audit/gate_audit.json",
+   "category": "staging_rgs_v31",
+   "sha256": "1085d5f210a70b80ef3f37fbaeaa5e8b6f781d95b771f2f4bf8e7e797c40fcb0",
+   "bytes": 13011,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/protocol/protocol_sha256.txt",
+   "category": "staging_rgs_v31",
+   "sha256": "c3e61dc8892ff6f06f26ab87ab8aa3200380bb756abeb58a0259fd000f67384f",
+   "bytes": 65,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/protocol/rgs_v3_1_frozen_protocol.json",
+   "category": "staging_rgs_v31",
+   "sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+   "bytes": 11223,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/protocol/rgs_v3_frozen_protocol.json",
+   "category": "staging_rgs_v31",
+   "sha256": "3e4b4ca9e83ed707148aad4d24da7e77ee6fd96f7b92583c8f2404b172006f51",
+   "bytes": 12720,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/cao_pc3.json",
+   "category": "staging_rgs_v31",
+   "sha256": "7c61ac94be7430d77730dd5e23d9db53f64d944ce72877e877ae056b3681bacb",
+   "bytes": 3780,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/cao_pc3_upgrade.json",
+   "category": "staging_rgs_v31",
+   "sha256": "9ab7749be431a7323a4ec3cf48ce80da66ca2b0007c6a2f0573405b5ed04e7bb",
+   "bytes": 3791,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/defined_hepg2_r1.json",
+   "category": "staging_rgs_v31",
+   "sha256": "42582f031a75b5d044e30724b2f3df08207909e067cfea4750cffc453b333a48",
+   "bytes": 3642,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/defined_tcell_r1.json",
+   "category": "staging_rgs_v31",
+   "sha256": "bbb45b9deadaa106dcfa33f143dd63537cf5177fa5c930bd537e5351c8e089b6",
+   "bytes": 3672,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/defined_tcell_r2.json",
+   "category": "staging_rgs_v31",
+   "sha256": "381fdc7fc30bf376ef1faea581567752153f78d130383cc8f43724c23323f118",
+   "bytes": 3671,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/gba1_esm.json",
+   "category": "staging_rgs_v31",
+   "sha256": "9268676b57461afc8f77b307a7d5f5ae4d6081bc6979c447749212a9d18c0582",
+   "bytes": 3707,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/gck_missense_esm.json",
+   "category": "staging_rgs_v31",
+   "sha256": "110a06a4b2c490944279ac2d5d714b99e9b6e43150e46d836fdfd780eeaa1db7",
+   "bytes": 3720,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/gse304851_gck.json",
+   "category": "staging_rgs_v31",
+   "sha256": "851bb36d7165a6d7b410c5a4d7635a27f62f003b745c1aed14880177817ce585",
+   "bytes": 3801,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/gse349290.json",
+   "category": "staging_rgs_v31",
+   "sha256": "0c91a4d5e68a7000fc07a873fa22752d6ef310065b6df8179f0637850f5d10b2",
+   "bytes": 3780,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/input_manifest.json",
+   "category": "staging_rgs_v31",
+   "sha256": "31fec5b0068a81362454e9447f4bdd23fffac1f0388d3a4a04d1a4ee6fadc9ce",
+   "bytes": 8828,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/input_manifest_after_frames.json",
+   "category": "staging_rgs_v31",
+   "sha256": "31fec5b0068a81362454e9447f4bdd23fffac1f0388d3a4a04d1a4ee6fadc9ce",
+   "bytes": 8828,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/n50_hek293t_r1.json",
+   "category": "staging_rgs_v31",
+   "sha256": "8414ddb40bbde865dc2448ae4cea706db1cc9e2eca39d27143817440298b596f",
+   "bytes": 3668,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/ogden.json",
+   "category": "staging_rgs_v31",
+   "sha256": "c066c09205fb1c062c2623f79a21929799add1c67e2f928b39e8916dee1c6524",
+   "bytes": 3681,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/rad51d_esm.json",
+   "category": "staging_rgs_v31",
+   "sha256": "cd54da4753ee939ef5a432edbd97a89b0075e78c11d26fc6b2b6fc6ba91a27a1",
+   "bytes": 3736,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/rbm20_splice_esm.json",
+   "category": "staging_rgs_v31",
+   "sha256": "9795acc7ee83382789228b2f689efc5752aedfc54919732e781b2a05bab6b9dd",
+   "bytes": 4074,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/scenario_aav9.json",
+   "category": "staging_rgs_v31",
+   "sha256": "bc434fae8e22d8dbd5e8dd5a678ab734ae402a294ae8f8759b8ac868f48833f5",
+   "bytes": 3754,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/scenario_gb1.json",
+   "category": "staging_rgs_v31",
+   "sha256": "9e285751f7411abaf7840b1a4ddff4175103d27a766bac17ac6393ecf1e41771",
+   "bytes": 3782,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/scenario_gfp.json",
+   "category": "staging_rgs_v31",
+   "sha256": "c5f17f5e1921f48aed7f07c934d00358a6047264214c1d9f670c3d52f8554e67",
+   "bytes": 3733,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/summary.json",
+   "category": "staging_rgs_v31",
+   "sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+   "bytes": 12354,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/results/summary_table.tsv",
+   "category": "staging_rgs_v31",
+   "sha256": "3d09b5abd1391b4936c4b01f285a12378f3d68ee824446a026f89b43cc5c17aa",
+   "bytes": 3570,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/verification/round2_results.json",
+   "category": "staging_rgs_v31",
+   "sha256": "3718d9be384388fbac474cba0b3aae67f4b957edc1f09b1d42b61f18d8b4e748",
+   "bytes": 21594,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/rgs_v31_staging/verification/round3_results.json",
+   "category": "staging_rgs_v31",
+   "sha256": "f4e27abe947fdabd56b57a48850a4a8f7ad3a76e9c0697fbaa145325ae28b2dd",
+   "bytes": 20642,
+   "source": "远端 paper1_rgs_v3/v3_1/ 冻结 summary/表面 JSON/gate 审计/协议/复核的本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/artifact_manifest.json",
+   "category": "staging_tie_audit",
+   "sha256": "42ee8f20a8b1b54c55957c9c4e59e892b7ea3e557a37c9264ec4810a7f8617b2",
+   "bytes": 6449,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/defined_hepg2_r1_audit.json",
+   "category": "staging_tie_audit",
+   "sha256": "2a71df2c6cfea38b637926f056b66e31aaadbde9256299f4cee8363be3d28983",
+   "bytes": 4657,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/defined_tcell_r1_audit.json",
+   "category": "staging_tie_audit",
+   "sha256": "0c49415325f49f18acb84516de7fab041e5b2f5f63ceba8fd0c2e68a4d6ca2ce",
+   "bytes": 4744,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/defined_tcell_r2_audit.json",
+   "category": "staging_tie_audit",
+   "sha256": "0e19b072fbc5c6ec7f2e8ffe60907224741f5fca8b556505641c8a4dd1bbf951",
+   "bytes": 4750,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/gse304851_audit.json",
+   "category": "staging_tie_audit",
+   "sha256": "8eaad47cfefb99c7426f912ccda7ad257e678857f846b62a0320e874640cf844",
+   "bytes": 2905,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/gse304851_mechanism_diagnostic.json",
+   "category": "staging_tie_audit",
+   "sha256": "adb188d364579b6012dbfc0b04029b94512f1790775563ecf983f8e10a5409c3",
+   "bytes": 1815,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/gse_summary.json",
+   "category": "staging_tie_audit",
+   "sha256": "057fcbbddef12c6334fdcfff8852b0d3e5d2621cf8f78fc66170d1f7dc251740",
+   "bytes": 574,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/input_manifest.json",
+   "category": "staging_tie_audit",
+   "sha256": "1142456550af93dfa807b9029fdba9825644c5c0e1f8e57b0157b8ccf9afab9d",
+   "bytes": 16933,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/input_manifest_after.json",
+   "category": "staging_tie_audit",
+   "sha256": "1142456550af93dfa807b9029fdba9825644c5c0e1f8e57b0157b8ccf9afab9d",
+   "bytes": 16933,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/ms_summary.json",
+   "category": "staging_tie_audit",
+   "sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+   "bytes": 16935,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/ogden_audit.json",
+   "category": "staging_tie_audit",
+   "sha256": "4661b7c176fc158bdac994b20261c5805268f901820d342ea1081d9c896897d2",
+   "bytes": 4737,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/protocol_sha256.txt",
+   "category": "staging_tie_audit",
+   "sha256": "2647328765d895cd359925078d61b264ee413cac853bbe70a6aaa17aa845ed9f",
+   "bytes": 65,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/round2_results.json",
+   "category": "staging_tie_audit",
+   "sha256": "3f599c0b39d9f8adc32724c0220dfe7b1cac838539e616377f954bed463b1f6d",
+   "bytes": 10237,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/summary.json",
+   "category": "staging_tie_audit",
+   "sha256": "a176f53d47465ae94ee7bffabd240ee1ccd91b14746e0f31605525783b405174",
+   "bytes": 4391,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/tie_audit_staging/round3_data/tie_robust_audit_frozen_protocol.json",
+   "category": "staging_tie_audit",
+   "sha256": "912e2517829c0a990a3fa3245e3794e619e5f264f50eea104067b7b5ac72e40f",
+   "bytes": 10474,
+   "source": "远端 paper1_tie_robust_audit_v1/ 复核数据本地 staging 副本"
+  },
+  {
+   "path": ".pool_staging/v11_round2/tail_association_extension_summary.json",
+   "category": "staging_v11_association",
+   "sha256": "530fb68e9e4c006d6f7568c6ca3483d0da3ae09b7a4eb35e41dc7a5c7c0aabc0",
+   "bytes": 13517,
+   "source": "远端 paper1_tail_association_v2/v3_extension / gate_signal_comparison 冻结件本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_round3/gate_signal_comparison_frozen_protocol.json",
+   "category": "staging_v11_association",
+   "sha256": "5e636b255dca2f5866b6ce6b922241267121d558120f7eecc4a1fdfc022d591a",
+   "bytes": 4623,
+   "source": "远端 paper1_tail_association_v2/v3_extension / gate_signal_comparison 冻结件本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_round3/v11r3_bundle/figures/v11_round3_delivery.json",
+   "category": "staging_v11_association",
+   "sha256": "11a9c890731d7f1a8ff61da3be93e70f9496747df9dc21e7023d52c7ca0cad86",
+   "bytes": 11034,
+   "source": "远端 paper1_tail_association_v2/v3_extension / gate_signal_comparison 冻结件本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_downloads/v11_bundle/figures/p1a_cao_hek_summary.json",
+   "category": "staging_v11_coverage_arch",
+   "sha256": "e1be1d2f7ec86dfcdd175d906b2ef31026cbf83df114ad67d26c85f90f182813",
+   "bytes": 2762,
+   "source": "远端 paper1_p1c_cao_adaptation_v1 / paper1_p2b_opportunity_coverage_v1 冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_downloads/v11_bundle/figures/p1a_cao_muscle_summary.json",
+   "category": "staging_v11_coverage_arch",
+   "sha256": "21b5ba40cd1df4af5814a6ad80fe938dca44b053d0d5b1ae9cf5c14f5160ea36",
+   "bytes": 2748,
+   "source": "远端 paper1_p1c_cao_adaptation_v1 / paper1_p2b_opportunity_coverage_v1 冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_downloads/v11_bundle/figures/p1a_cao_pc3_summary.json",
+   "category": "staging_v11_coverage_arch",
+   "sha256": "0d1d6d1a3494d6187dcc5b08672f202cff51f47863a127f9e1439be667fc1096",
+   "bytes": 2736,
+   "source": "远端 paper1_p1c_cao_adaptation_v1 / paper1_p2b_opportunity_coverage_v1 冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_downloads/v11_bundle/figures/p2b_coverage_summary.json",
+   "category": "staging_v11_coverage_arch",
+   "sha256": "c94d1cbb130ea1d121308d4dc7f93da06da63b440e4e7dc29c34db30ca850856",
+   "bytes": 7387,
+   "source": "远端 paper1_p1c_cao_adaptation_v1 / paper1_p2b_opportunity_coverage_v1 冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/com_comparison_frozen_protocol.json",
+   "category": "staging_v11_methods",
+   "sha256": "a59f6c24495e75dabc38f68b37d312a8249ef39cfafcb411e9ca1d85f7a2f50d",
+   "bytes": 3247,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/com_comparison_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "3357a90ff80c2035b5a707a553790a9930c3a748fdf2d5527071cc3e60f83ff9",
+   "bytes": 3332,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/ctc_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "e0c5dcdedbddd221869c22bbd590eaeba4611838103186b05ad861768060b719",
+   "bytes": 2261,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/gate_baselines_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "ba935cccb3e73f586c92c8ce70d44ae094558cc6d0f1e534e65c00639a8c2558",
+   "bytes": 2875,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/gse304851_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "057fcbbddef12c6334fdcfff8852b0d3e5d2621cf8f78fc66170d1f7dc251740",
+   "bytes": 574,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/gse349290_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "c6c6c074da39c8f026f647f3e4ce2f94bdc9434569517a730c458aac565d9b2b",
+   "bytes": 3630,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/ogden_insertion_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "e9e86e961e38d16b1fad251e9e839d13c99c970c4d2f0362d65cb9fba79c676d",
+   "bytes": 694,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/onehot_ridge_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "b67ebf765134e49f4b72fab506445829754af5fafd49f8d36e5f712877aa590b",
+   "bytes": 861,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/rgs_ablation_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+   "bytes": 16935,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/rgs_multisurface_frozen_protocol.json",
+   "category": "staging_v11_methods",
+   "sha256": "2b7837cf9ccd6a1208bc8a0792fbb5cfcd1ba46cbb413629f66dd6fd72555a6c",
+   "bytes": 2837,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/rgs_multisurface_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "427252525757b175578cbc006e17ec70f65d0dca1df2e7ba80d91414d171906f",
+   "bytes": 14010,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/study_level_association_frozen_protocol.json",
+   "category": "staging_v11_methods",
+   "sha256": "05429b14944c83c576ba0b5195668dbb8563cb81c75e207a9e5b4cd46d8bb344",
+   "bytes": 2853,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  },
+  {
+   "path": ".pool_staging/v11_methods/study_level_summary.json",
+   "category": "staging_v11_methods",
+   "sha256": "523b1aeec1574a8695de3cbf062e5d250c70e10d7d3a5fcbb5aedf8060d959a0",
+   "bytes": 2641,
+   "source": "远端 paper1_rgs_multisurface_v1 / gate_signal_comparison / gate_policy_baselines / com_fixed_pool / onehot_ridge / study_level_association 等冻结 summary 本地副本"
+  }
+ ]
+}

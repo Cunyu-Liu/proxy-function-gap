@@ -1,0 +1,41 @@
+{
+ "mode": "audit-local",
+ "surfaces": {
+  "gba1": {
+   "skipped": true,
+   "reason": "no complete local frozen copy; raw hashes verified read-only on the analysis server"
+  },
+  "rad51d": {
+   "skipped": true,
+   "reason": "no complete local frozen copy; raw hashes verified read-only on the analysis server"
+  },
+  "rbm20": {
+   "skipped": true,
+   "reason": "no complete local frozen copy; raw hashes verified read-only on the analysis server"
+  },
+  "etis": {
+   "pass": true,
+   "n_checks": 40,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/audit_local_round3/etis_audit_local.json"
+  },
+  "gse349290": {
+   "pass": true,
+   "n_checks": 22,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/audit_local_round3/gse349290_audit_local.json"
+  },
+  "gse304851": {
+   "pass": true,
+   "n_checks": 21,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/audit_local_round3/gse304851_audit_local.json"
+  }
+ },
+ "timestamp_utc": "2026-12-01T01:46:32Z",
+ "n_surfaces_run": 3,
+ "n_surfaces_pass": 3,
+ "total_checks": 83,
+ "total_failed": 0,
+ "pass": true
+}

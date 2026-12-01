@@ -1,0 +1,159 @@
+{
+ "n_checks": 12,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "url_size_match:GSE312720_aa_counts.tsv.gz",
+   "ok": true,
+   "detail": "advertised=183200 frozen=183200"
+  },
+  {
+   "name": "url_reachable:GSE312720_aa_counts.tsv.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:rad51d_suppl_data.xlsx",
+   "ok": true,
+   "detail": "advertised=1844961 frozen=1844961"
+  },
+  {
+   "name": "url_reachable:rad51d_suppl_data.xlsx",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:O75771.fasta",
+   "ok": true,
+   "detail": "advertised=436 frozen=436"
+  },
+  {
+   "name": "url_reachable:O75771.fasta",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "geo_suppl_index_reachable:GSE312720",
+   "ok": true,
+   "detail": "index entries=1; filelist.txt absent"
+  },
+  {
+   "name": "geo_metadata_reachable:GSE312720",
+   "ok": true,
+   "detail": "filelist=HTTPError: HTTP Error 404: Not Found index=ok"
+  },
+  {
+   "name": "filelist_lists:GSE312720_aa_counts.tsv.gz",
+   "ok": true,
+   "detail": "entries=1"
+  },
+  {
+   "name": "metadata_reachable:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312720",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://doi.org/10.1038/s41467-026-77941-y",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://rest.uniprot.org/uniprotkb/O75771",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "accessions": [
+  "GSE312720",
+  "10.1038/s41467-026-77941-y"
+ ],
+ "license": "CC BY-NC-ND 4.0 (article); GEO supplementary NCBI policy; non-commercial research use",
+ "protocol_sha256": "a65180ed64c270fb65b44fdeffff4409d50e7760d46156d8e3708ceb300a1f35",
+ "urls": [
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312720/suppl/GSE312720_aa_counts.tsv.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 183200,
+   "content_type": "application/x-gzip",
+   "last_modified": "Fri, 05 Dec 2025 16:31:14 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE312720_aa_counts.tsv.gz",
+   "expected_size": 183200,
+   "size_match": true
+  },
+  {
+   "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-77941-y/MediaObjects/41467_2026_77941_MOESM3_ESM.xlsx",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 1844961,
+   "content_type": "application/octet-stream",
+   "last_modified": "Sat, 03 Oct 2026 17:43:05 GMT",
+   "etag": "\"bccfe9bd4d30a1a9978a27d68d7f578b\"",
+   "error": null,
+   "name": "rad51d_suppl_data.xlsx",
+   "expected_size": 1844961,
+   "size_match": true
+  },
+  {
+   "url": "https://rest.uniprot.org/uniprotkb/O75771.fasta",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 436,
+   "content_type": "text/plain;format=fasta",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "O75771.fasta",
+   "expected_size": 436,
+   "size_match": true
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312720",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 0,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://doi.org/10.1038/s41467-026-77941-y",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": null,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://rest.uniprot.org/uniprotkb/O75771",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 74851,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  }
+ ],
+ "notes": [
+  "dry-run: URL reachability + metadata only; no RAW download",
+  "rad51d_paper_scores.tsv is extracted from the xlsx, not downloaded"
+ ],
+ "surface": "rad51d",
+ "mode": "dry-run",
+ "timestamp_utc": "2026-12-01T01:43:28Z"
+}

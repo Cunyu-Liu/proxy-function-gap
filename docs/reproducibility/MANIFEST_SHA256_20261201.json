@@ -1,0 +1,70 @@
+{
+ "scripts/data_download/common.py": {
+  "sha256": "9e0c421b46a27cd2cccacacc4a143d9cb578bb00581a6d48f7fc4c7240b4e64d",
+  "bytes": 13400
+ },
+ "scripts/data_download/download_etis.py": {
+  "sha256": "5b33eca5ab1e8813c103fab7dce62216c2369dbc9f336624634352819ef02ea5",
+  "bytes": 8351
+ },
+ "scripts/data_download/download_gba1.py": {
+  "sha256": "5411ab3d61b79bb944009f6a70912cd65a1c27018cb2e71187b04556162b5e02",
+  "bytes": 6526
+ },
+ "scripts/data_download/download_gse304851.py": {
+  "sha256": "6185e6594dc8a4514ed03fd4072456e294926f7f52ab8748e8ede6727f665d94",
+  "bytes": 10781
+ },
+ "scripts/data_download/download_gse349290.py": {
+  "sha256": "09314caf770e8ccc4187554161ebc6fc2e20f0ea10f7e3db3f549a60acdb1dde",
+  "bytes": 7172
+ },
+ "scripts/data_download/download_rad51d.py": {
+  "sha256": "991878212b01a00fe3715f1d48705edef581e9970494eca8d13158d0196c33e3",
+  "bytes": 8807
+ },
+ "scripts/data_download/download_rbm20.py": {
+  "sha256": "e6fe4edb69572a1e2c122f1dfc32e3b3c0d2e11ab2a092243d74be8d6f00819a",
+  "bytes": 10819
+ },
+ "scripts/data_download/run_all.py": {
+  "sha256": "9567d8e78715128bdb4cb3ad690fa7398c0bae348f412e772e50c6c95eddf379",
+  "bytes": 3359
+ },
+ "scripts/data_download/README.md": {
+  "sha256": "b6398def40fde80ce034cfef59629f4469eaa6dfbf58499110acf65743fc8ac0",
+  "bytes": 4305
+ },
+ "DATA_AVAILABILITY.md": {
+  "sha256": "3e27a9a17caeefb21c9978e61799f184c277d456286004fcfa0f183d91af6c79",
+  "bytes": 10249
+ },
+ "deliverables/reports/docs/reproducibility/conda_env_lucaone_cu128.yml": {
+  "sha256": "6f371f2c5868998c0efb961563384ffc5afc7ebb7a03dea2842d64ef6c278e1b",
+  "bytes": 3873
+ },
+ "deliverables/reports/docs/reproducibility/gpu_info.csv": {
+  "sha256": "35d1b99794e1cf0c6668318a1b82cfc491266944e68d5124280d3c0316adbb3c",
+  "bytes": 103
+ },
+ "deliverables/reports/docs/reproducibility/nvidia_smi.txt": {
+  "sha256": "71e3e7ae029f9284aa245100c6c42964c677bee3ca323000c329f7bf5c2439d6",
+  "bytes": 2057
+ },
+ "deliverables/reports/docs/reproducibility/os_release.txt": {
+  "sha256": "c4109ab26f2402a6ef167a1f21debdff721ba53ad8934f65fb1bb90d9605b53a",
+  "bytes": 382
+ },
+ "deliverables/reports/docs/reproducibility/requirements_freeze.txt": {
+  "sha256": "240471c7ba97a372d0a985380b9ed0f9f517b43e9a1f23f40b113fd730632b8f",
+  "bytes": 2395
+ },
+ "deliverables/reports/docs/reproducibility/torch_cuda_info.txt": {
+  "sha256": "7ce16e89cee5f839da56f44def28ac843d3a604ea4fabfd3aa5046ee0ac65efb",
+  "bytes": 287
+ },
+ "deliverables/reports/docs/reproducibility/uname.txt": {
+  "sha256": "e49a286c269d46258e10dc6473d0bd5c0ac5b4ebe3782465962c378d6cc415b9",
+  "bytes": 108
+ }
+}

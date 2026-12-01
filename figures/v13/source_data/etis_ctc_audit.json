@@ -1,0 +1,30 @@
+{
+ "alpha_per_arm": 0.05,
+ "cnn": {
+  "elite_ranks_head": [
+   6,
+   10,
+   15,
+   21,
+   88
+  ],
+  "k": 156,
+  "m": 156,
+  "q": 150,
+  "t": 1500
+ },
+ "ridge": {
+  "elite_ranks_head": [
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "k": 156,
+  "m": 156,
+  "q": 150,
+  "t": 1348
+ },
+ "trusts_primary": false
+}

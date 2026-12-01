@@ -1,0 +1,155 @@
+{
+ "analysis_id": "paper1_rgs_multisurface_v2",
+ "stage": "dev_gate_calibration_before_test",
+ "protocol_sha256": "45cfe87b037abe6be17a744b569400958161fff97b0670bebb5591c58742715e",
+ "surfaces": {
+  "gse304851_gck": {
+   "surface": "gse304851_gck",
+   "dev_rows": 1145,
+   "proxy_recall": 0.1391304347826087,
+   "ridge_recall": 0.11304347826086956,
+   "proxy_dev_regret": 1.448916765517656,
+   "ridge_dev_regret": 1.5967547659629193,
+   "gate_trusts": true,
+   "ridge_alpha": 10.0,
+   "gate_spearman_trusts": false,
+   "ctc": {
+    "t_primary": 1031,
+    "t_fallback": 1018,
+    "k_dev": 115,
+    "trusts": false
+   },
+   "uncertainty": {
+    "dev_mean_std": 0.009087215430075183,
+    "dev_median_std": 0.009085205134248063,
+    "trusts": false
+   },
+   "round1_anchor_checks": {
+    "v1_proxy_minus_random_diff": 5.273559366969494e-16,
+    "v1_random_regret_diff": 0.0
+   },
+   "loader_anchors": {}
+  },
+  "scenario_gb1": {
+   "surface": "scenario_gb1",
+   "dev_rows": 3705,
+   "proxy_recall": 0.04582210242587601,
+   "ridge_recall": 0.20754716981132076,
+   "proxy_dev_regret": 3.2048883829693926,
+   "ridge_dev_regret": 2.595371482914662,
+   "gate_trusts": false,
+   "ridge_alpha": 0.1,
+   "gate_spearman_trusts": false,
+   "ctc": {
+    "t_primary": 3082,
+    "t_fallback": 3224,
+    "k_dev": 371,
+    "trusts": true
+   },
+   "uncertainty": {
+    "dev_mean_std": 1.279286621264899e-15,
+    "dev_median_std": 1.2039650797857923e-15,
+    "trusts": false
+   },
+   "round1_anchor_checks": {
+    "frozen_test_score_max_abs_diff": 0.0
+   },
+   "loader_anchors": {
+    "frozen_test_score_max_abs_diff": 0.0,
+    "test_pools": 55,
+    "test_variants": 14080,
+    "dev_variants": 3705,
+    "train_variants": 268145
+   }
+  },
+  "scenario_gfp": {
+   "surface": "scenario_gfp",
+   "dev_rows": 1410,
+   "proxy_recall": 0.09929078014184398,
+   "ridge_recall": 0.09219858156028368,
+   "proxy_dev_regret": 0.35388466864334034,
+   "ridge_dev_regret": 0.9643219754906501,
+   "gate_trusts": true,
+   "ridge_alpha": 0.1,
+   "gate_spearman_trusts": true,
+   "ctc": {
+    "t_primary": 1056,
+    "t_fallback": 1169,
+    "k_dev": 141,
+    "trusts": true
+   },
+   "uncertainty": {
+    "dev_mean_std": 0.10995845954917312,
+    "dev_median_std": 0.06843127392302198,
+    "trusts": false
+   },
+   "round1_anchor_checks": {},
+   "loader_anchors": {
+    "dev_predictions_frozen": true,
+    "test_ensemble_frozen": true,
+    "train_variants": 7046,
+    "dev_variants": 1410,
+    "test_variants": 16000,
+    "test_pools": 16
+   }
+  },
+  "scenario_aav9": {
+   "surface": "scenario_aav9",
+   "dev_rows": 11165,
+   "proxy_recall": 0.6320501342882722,
+   "ridge_recall": 0.4673231871083259,
+   "proxy_dev_regret": 137.8316386049728,
+   "ridge_dev_regret": 140.39454774328115,
+   "gate_trusts": true,
+   "ridge_alpha": 100.0,
+   "gate_spearman_trusts": true,
+   "ctc": {
+    "t_primary": 2273,
+    "t_fallback": 3687,
+    "k_dev": 1117,
+    "trusts": true
+   },
+   "uncertainty": {
+    "dev_mean_std": 0.19839417934417725,
+    "dev_median_std": 0.12143131345510483,
+    "trusts": false
+   },
+   "round1_anchor_checks": {
+    "frozen_test_per_seed_max_abs_diff": 0.0
+   },
+   "loader_anchors": {
+    "frozen_test_per_seed_max_abs_diff": 0.0,
+    "train_variants": 63270,
+    "dev_variants": 11165,
+    "test_variants": 63941,
+    "test_components": 63707
+   }
+  },
+  "cao_pc3_upgrade": {
+   "surface": "cao_pc3_upgrade",
+   "dev_rows": 2141,
+   "proxy_recall": 0.16744186046511628,
+   "ridge_recall": 0.13953488372093023,
+   "proxy_dev_regret": 15.35210865880221,
+   "ridge_dev_regret": 15.409994185084999,
+   "gate_trusts": true,
+   "ridge_alpha": 1.0,
+   "gate_spearman_trusts": false,
+   "ctc": {
+    "t_primary": 1811,
+    "t_fallback": 1728,
+    "k_dev": 215,
+    "trusts": false
+   },
+   "uncertainty": {
+    "dev_mean_std": 0.1386469006538391,
+    "dev_median_std": 0.13004012405872345,
+    "trusts": false
+   },
+   "round1_anchor_checks": {
+    "upgrade_edl_regret_diff": 0.0
+   },
+   "loader_anchors": {}
+  }
+ }
+}

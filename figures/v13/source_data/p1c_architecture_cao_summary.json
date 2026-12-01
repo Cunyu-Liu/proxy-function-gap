@@ -1,0 +1,105 @@
+{
+ "analysis_id": "paper1_architecture_upgrade_v1",
+ "surface": "cao_pc3",
+ "best_new_architecture": "transformer_edl",
+ "test_constructs": 2138,
+ "test_clusters": 707,
+ "algorithm_seeds": 200,
+ "bootstrap_replicates": 10000,
+ "arms": {
+  "random_n": {
+   "mean_regret": 48.727157421569466,
+   "regret_ci95": [
+    22.565352002900276,
+    49.12519580855706
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 0.0
+  },
+  "transformer_mse": {
+   "mean_regret": 47.949940228430805,
+   "regret_ci95": [
+    21.985745995621606,
+    48.580484842763425
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 1.5950390588444616,
+   "tail_recall_decile": 0.16355140186915887,
+   "k_decile": 214,
+   "global_spearman": 0.1758602148522837
+  },
+  "transformer_edl": {
+   "mean_regret": 47.65485259404676,
+   "regret_ci95": [
+    21.865956499222957,
+    48.64085984206718
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 2.2006307863303407,
+   "tail_recall_decile": 0.14018691588785046,
+   "k_decile": 214,
+   "global_spearman": 0.16923940298607323
+  },
+  "frozen_incumbent": {
+   "mean_regret": 48.62271711350397,
+   "regret_ci95": [
+    22.443607040275605,
+    49.08691989480752
+   ],
+   "random_regret_mean": 48.727157421569466,
+   "relative_regret_reduction_pct": 0.21433696031541422,
+   "tail_recall_decile": 0.09345794392523364,
+   "k_decile": 214,
+   "global_spearman": 0.2070382277588846
+  }
+ },
+ "contrasts": {
+  "transformer_edl_minus_frozen_incumbent": {
+   "delta": -0.9678645194572084,
+   "ci95": [
+    -2.4603110987024,
+    0.03069953181930578
+   ],
+   "p_two_sided_sign": 0.06459354064593541,
+   "significant": false
+  },
+  "transformer_edl_minus_random": {
+   "delta": -1.0723048275227072,
+   "ci95": [
+    -2.6436504241504375,
+    -0.09026606177276682
+   ],
+   "p_two_sided_sign": 0.022797720227977204,
+   "significant": true
+  },
+  "transformer_edl_minus_transformer_mse": {
+   "delta": -0.2950876343840463,
+   "ci95": [
+    -0.7360275068893632,
+    0.6986117195034632
+   ],
+   "p_two_sided_sign": 0.8341165883411659,
+   "significant": false
+  }
+ },
+ "edl_shift": {
+  "dev_epistemic_mean": 0.1386469006538391,
+  "test_epistemic_mean": 0.13434335589408875,
+  "observed_difference": -0.004303544759750366,
+  "permutation_p": 0.9949002549872507
+ },
+ "hypotheses": {
+  "H-ARCH-1_cao": false,
+  "H-ARCH-2_ogden": false,
+  "H-ARCH-3_edl_shift": false
+ },
+ "success_rule": {
+  "H-ARCH-1_cao": "At least one new-architecture arm achieves relative_regret_reduction_pct >= 10.0 with the 95% gene-cluster CI entirely below zero and sign p < 0.05 on the frozen Cao test split, AND its test-split tail recall exceeds the best prior P1c arm (0.154) by at least 0.05",
+  "H-ARCH-2_ogden": "The best new-architecture arm's relative_regret_reduction_pct is at least the CNN incumbent's 39.5 (non-inferiority) and, for a superiority claim, its contrast versus the CNN arm is negative with the 95% component CI excluding zero",
+  "H-ARCH-3_edl_shift": "The EDL epistemic uncertainty is significantly higher on the frozen test split than on dev (two-sided permutation test over construct-level epistemic values, seed 20261214, p < 0.05), i.e. the evidential head detects the isolation-induced distribution shift",
+  "failure": "Any hypothesis that fails is reported as failed; no architecture is selected after seeing test results"
+ },
+ "statistical_compute": "CPU only; CUDA used exclusively for model training and inference",
+ "outer_tuning": false,
+ "negative_results_retained": true
+}

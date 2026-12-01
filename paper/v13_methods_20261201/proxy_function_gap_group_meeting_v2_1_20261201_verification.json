@@ -1,0 +1,327 @@
+{
+ "artifact": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/ppt/proxy_function_gap_group_meeting_v2_1_20261201.pptx",
+ "pptx_sha256": "767a5f2073232317312761b85a45011da88bcf50bd0fbb7ee0820c5d50659993",
+ "figures_sha256": {
+  "Figure1_rgs_v3_multisurface.png": "37d8b8ed20826a77c3fe02c42d46a176c87036ccb9016febfbb9eaf7f51068fc",
+  "Figure2_ablations_degeneracy.png": "0129f4441bd618fa8d6fbc6cc860abf07268e4b636683d34ef711770001262a4",
+  "Figure3_external.png": "f443b2a0eeccd4f8ff63c3d4dcbc965a10359c3cd0f237de94d9dc08b865f1b6",
+  "Figure4_ctc_certificates.png": "4ee0a67929f30448c6457756eca8e6da27a354834724149ba850726db2056694"
+ },
+ "rounds": [
+  {
+   "round": "round1_style_structure",
+   "n_checks": 8,
+   "n_failed": 0,
+   "pass": true,
+   "checks": [
+    {
+     "check": "slide_count_13_15",
+     "pass": true,
+     "detail": "14 slides"
+    },
+    {
+     "check": "font_all_microsoft_yahei",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "body_size_ge_18",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "line_spacing_1.5",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "palette_okabe_ito",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "title_size_ge_28",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "fill_palette",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "no_banned_words",
+     "pass": true,
+     "detail": "[]"
+    }
+   ]
+  },
+  {
+   "round": "round2_geometry_bbox",
+   "n_checks": 4,
+   "n_failed": 0,
+   "pass": true,
+   "checks": [
+    {
+     "check": "no_bbox_overlap",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "within_slide_bounds",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "text_fits_boxes",
+     "pass": true,
+     "detail": "[]"
+    },
+    {
+     "check": "pictures_aspect_and_hash",
+     "pass": true,
+     "detail": "[(8, True, True), (9, True, True), (10, True, True), (11, True, True)]"
+    }
+   ]
+  },
+  {
+   "round": "round3_numbers_content",
+   "n_checks": 46,
+   "n_failed": 0,
+   "pass": true,
+   "checks": [
+    {
+     "check": "n_surfaces_17",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "sig_13_recomputed",
+     "pass": true,
+     "detail": "recomputed=13"
+    },
+    {
+     "check": "both_10_recomputed",
+     "pass": true,
+     "detail": "recomputed=10"
+    },
+    {
+     "check": "better_11_recomputed",
+     "pass": true,
+     "detail": "recomputed=11"
+    },
+    {
+     "check": "etis_73.75",
+     "pass": true,
+     "detail": "json=73.7474"
+    },
+    {
+     "check": "etis_p_0.0004",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "etis_blind_minus24.06_ns",
+     "pass": true,
+     "detail": "json=-24.0625 p=0.0640"
+    },
+    {
+     "check": "etis_gate_reject",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "etis_dev_recalls",
+     "pass": true,
+     "detail": "json=0.0449/0.1346"
+    },
+    {
+     "check": "etis_50nt_17nt_mechanism",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "main_scenario_gfp_58.9",
+     "pass": true,
+     "detail": "json=58.8692"
+    },
+    {
+     "check": "main_ogden_47.4",
+     "pass": true,
+     "detail": "json=47.4314"
+    },
+    {
+     "check": "main_gba1_esm_29.8",
+     "pass": true,
+     "detail": "json=29.7761"
+    },
+    {
+     "check": "rbm20_12.94",
+     "pass": true,
+     "detail": "json=12.9353"
+    },
+    {
+     "check": "rbm20_p_0.05",
+     "pass": true,
+     "detail": "json=0.049990"
+    },
+    {
+     "check": "rbm20_collapse_minus2.41",
+     "pass": true,
+     "detail": "json=-2.4102"
+    },
+    {
+     "check": "rbm20_esm_honest_null",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ext_gba1_esm_29.8",
+     "pass": true,
+     "detail": "json=29.7761"
+    },
+    {
+     "check": "ext_rad51d_esm_24.7",
+     "pass": true,
+     "detail": "json=24.6738"
+    },
+    {
+     "check": "ext_gck_missense_esm_9.8",
+     "pass": true,
+     "detail": "json=9.7859"
+    },
+    {
+     "check": "scale_35m_31.5_32.7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "scale_gck_decline_sig",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "scale_paired_all_ns",
+     "pass": true,
+     "detail": "[0.3347, 0.3859, 0.0756]"
+    },
+    {
+     "check": "q4_gba1_rho_0.380",
+     "pass": true,
+     "detail": "json=0.380011"
+    },
+    {
+     "check": "q4_gba1_p_0.0008",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "q4_rad51d_0.313",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "q4_gck_no_power",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "calibration_3of7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "rad51d_repair_24.7",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "gfp_restore_58.9",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ctc_alpha",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "ctc_11of13_recomputed",
+     "pass": true,
+     "detail": "v1=5 v2=5 etis=1"
+    },
+    {
+     "check": "ctc_esm_6of6_recomputed",
+     "pass": true,
+     "detail": "recomputed=6/6"
+    },
+    {
+     "check": "etis_ctc_reject",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "gse349290_recalls",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "cao_edl_2.20_below_10",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "hek_v3_5.84_null",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "hek_64x",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "hek_seed_se_0.308",
+     "pass": true,
+     "detail": "recomputed=0.3081041630630721"
+    },
+    {
+     "check": "stability_minus36.9",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "hek_study_minus2.1",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide8_fig1_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide9_fig2_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide10_fig4_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide11_fig3_topic",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "slide12_climax_topic",
+     "pass": true,
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "all_pass": true
+}

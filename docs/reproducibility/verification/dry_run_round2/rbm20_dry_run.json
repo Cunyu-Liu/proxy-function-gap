@@ -1,0 +1,228 @@
+{
+ "n_checks": 15,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "url_size_match:scores_splicing.csv",
+   "ok": true,
+   "detail": "advertised=154054 frozen=154054"
+  },
+  {
+   "name": "url_reachable:scores_splicing.csv",
+   "ok": true,
+   "detail": "status=200 method=GET"
+  },
+  {
+   "name": "url_size_match:scores_localization.csv",
+   "ok": true,
+   "detail": "advertised=153268 frozen=153268"
+  },
+  {
+   "name": "url_reachable:scores_localization.csv",
+   "ok": true,
+   "detail": "status=200 method=GET"
+  },
+  {
+   "name": "url_size_match:detail_splicing.json",
+   "ok": true,
+   "detail": "advertised=11100 frozen=11100"
+  },
+  {
+   "name": "url_reachable:detail_splicing.json",
+   "ok": true,
+   "detail": "status=200 method=GET"
+  },
+  {
+   "name": "url_size_match:detail_localization.json",
+   "ok": true,
+   "detail": "advertised=11116 frozen=11116"
+  },
+  {
+   "name": "url_reachable:detail_localization.json",
+   "ok": true,
+   "detail": "status=200 method=GET"
+  },
+  {
+   "name": "url_size_match:Q5T481.fasta",
+   "ok": true,
+   "detail": "advertised=1337 frozen=1337"
+  },
+  {
+   "name": "url_reachable:Q5T481.fasta",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_reachable:NP_001127835.fasta",
+   "ok": true,
+   "detail": "status=200 method=GET"
+  },
+  {
+   "name": "metadata_reachable:https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE348647",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://rest.uniprot.org/uniprotkb/Q5T481",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "accessions": [
+  "urn:mavedb:00001332-a-2",
+  "urn:mavedb:00001332-a-1",
+  "GSE348647"
+ ],
+ "license": "CC BY 4.0 (both score sets)",
+ "protocol_sha256": "52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94",
+ "urls": [
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-2/scores?limit=100000&drop_unused_hgvs_columns=false&drop_na_columns=false",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 154054,
+   "content_type": "text/csv; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "scores_splicing.csv",
+   "expected_size": 154054,
+   "size_match": true
+  },
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-1/scores?limit=100000&drop_unused_hgvs_columns=false&drop_na_columns=false",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 153268,
+   "content_type": "text/csv; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "scores_localization.csv",
+   "expected_size": 153268,
+   "size_match": true
+  },
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-2",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 11100,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "detail_splicing.json",
+   "expected_size": 11100,
+   "size_match": true
+  },
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-1",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 11116,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "detail_localization.json",
+   "expected_size": 11116,
+   "size_match": true
+  },
+  {
+   "url": "https://rest.uniprot.org/uniprotkb/Q5T481.fasta",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 1337,
+   "content_type": "text/plain;format=fasta",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "Q5T481.fasta",
+   "expected_size": 1337,
+   "size_match": true
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_001127835.2&rettype=fasta&retmode=text",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": null,
+   "content_type": "text/plain",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "NP_001127835.fasta",
+   "expected_size": 1300,
+   "size_match": null
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-2",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 11100,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001332-a-1",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 11116,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE348647",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 0,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://rest.uniprot.org/uniprotkb/Q5T481",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 79692,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  }
+ ],
+ "notes": [
+  "dry-run: URL reachability + metadata only; no RAW download",
+  "84M GEO processed_data.xlsx intentionally not part of this surface"
+ ],
+ "surface": "rbm20",
+ "mode": "dry-run",
+ "timestamp_utc": "2026-12-01T01:43:45Z"
+}

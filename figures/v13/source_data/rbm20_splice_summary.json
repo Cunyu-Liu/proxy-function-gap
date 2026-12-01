@@ -1,0 +1,224 @@
+{
+ "analysis_id": "paper1_rbm20_esm_v1",
+ "surface": "splice",
+ "role": "PRIMARY (headline surface; task prioritizes splicing endpoint, largest splicing score set)",
+ "mavedb_urn": "urn:mavedb:00001332-a-2",
+ "endpoint": "minigene splicing reporter activity, HeLa Kyoto; score = limma logFC normalized to the mean of the AlphaMissense top-10 benign variants (higher = more WT-like splicing activity; negative = splicing deficiency). Molecular endpoint, NOT clinical fitness.",
+ "protocol_sha256": "52dac222d84811265c531735dbe8d95ee3743ea19985582029c1c73d2229df94",
+ "caliber": "tie-robust primary: scores rounded to 1e-9; tail recall and BoN tie-break by (hgvs, row index)",
+ "prior_test_exposure": "NONE - first evaluation of RBM20 in this project; quasi-prospective (data public 2026-11-26, protocol frozen before compute)",
+ "model": {
+  "hf_id": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "download_route": "hf-mirror.com (already cached on remote from GBA1/RAD51D runs); HF_HUB_OFFLINE=1 at runtime",
+  "num_layers": 6,
+  "embedding_dim": 320,
+  "weight_sha256": {
+   "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+   "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+   "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+   "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+   "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+   "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+  },
+  "sequence_context": "FULL-LENGTH RBM20 (1227 aa, Q5T481) with the mutation at its full-length position. A-priori modeling choice: (i) task specifies UniProt reference reconstruction; (ii) ESM2 evolutionary context is the full protein family (cross-domain RRM/RS context informs E-rich residues); (iii) consistent with GBA1/RAD51D full-length precedent. CAVEAT disclosed: the assay measures an isolated domain construct, so full-length embedding context is a proxy design choice, not the assay construct; domain-only context is an alternative NOT tested here (no post-test switching).",
+  "length_note": "1227 aa + BOS/EOS = 1229 tokens exceeds the typical 1024-aa training crop; ESM2 rotary embeddings support longer inputs (a-priori choice, disclosed).",
+  "inference": "EsmModel fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval mode, no_grad, torch.manual_seed(0), batch_size 8 (shared GPU + long sequences; a-priori), padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id; embeddings extracted ONCE for the 1882-variant union, reused per surface",
+  "batch_size": 8,
+  "features": "X_esm = concat[h_mut(pos), h_mut(pos) - h_wt(pos)] (640 dims); h_mut = last-layer hidden state at the mutated position of the full-length mutant sequence; h_wt = same position from a single full-length WT forward pass; float32 storage, float64 for ridge",
+  "evolutionary_coverage_proxy": "for each WT position p (1..1227): mask residue p, forward (EsmForMaskedLM, same backbone + LM head), log_softmax logits at token p+1, log-prob of the WT residue; stored per position"
+ },
+ "variants": 1867,
+ "train_variants": 1342,
+ "dev_variants": 231,
+ "test_variants": 294,
+ "positions": {
+  "train": 72,
+  "dev": 15,
+  "test": 16
+ },
+ "alpha": {
+  "esm": 10.0,
+  "onehot": 1000.0
+ },
+ "subval_mse": {
+  "esm": 2.2162924831640454,
+  "onehot": 2.4664998234280437
+ },
+ "gate_v1": {
+  "esm_tail_recall": 0.08333333333333333,
+  "onehot_tail_recall": 0.20833333333333334,
+  "esm_dev_regret": 3.4943388897765995,
+  "onehot_dev_regret": 3.3087196799077274,
+  "trusts_esm": false
+ },
+ "gate_degeneracy_aware_secondary": {
+  "onehot_dev_distinct_round9": 1,
+  "esm_dev_distinct_round9": 231,
+  "onehot_degenerate_dev": true,
+  "rule": "if onehot dev round9 distinct<=1: regret-only condition; else v1 dual condition",
+  "trusts_esm": false
+ },
+ "arms": {
+  "esm": {
+   "mean_regret": 4.396140428894896,
+   "relative_regret_reduction_pct": 8.359008638801855,
+   "regret_ci95": [
+    3.0873006993044596,
+    4.560769967096373
+   ]
+  },
+  "onehot": {
+   "mean_regret": 4.176610166242389,
+   "relative_regret_reduction_pct": 12.935288953013126,
+   "regret_ci95": [
+    3.0542411681161514,
+    4.503867778517696
+   ]
+  },
+  "random": {
+   "mean_regret": 4.797133208181632,
+   "relative_regret_reduction_pct": 0.0,
+   "regret_ci95": [
+    3.3832345131859562,
+    5.259028368657488
+   ]
+  },
+  "rgs": {
+   "mean_regret": 4.176610166242389,
+   "relative_regret_reduction_pct": 12.935288953013126,
+   "regret_ci95": [
+    3.0542411681161514,
+    4.503867778517696
+   ]
+  },
+  "rgs_da": {
+   "mean_regret": 4.176610166242389,
+   "relative_regret_reduction_pct": 12.935288953013126,
+   "regret_ci95": [
+    3.0542411681161514,
+    4.503867778517696
+   ]
+  }
+ },
+ "contrasts": {
+  "rgs_minus_random": {
+   "delta": -0.6205230419392427,
+   "ci95": [
+    -1.1023958785815993,
+    -0.0010853613440069292
+   ],
+   "p": 0.04999000199960008,
+   "significant": true
+  },
+  "esm_minus_random": {
+   "delta": -0.40099277928673516,
+   "ci95": [
+    -1.0488019591347506,
+    0.12679419232101066
+   ],
+   "p": 0.17076584683063387,
+   "significant": false
+  },
+  "onehot_minus_random": {
+   "delta": -0.6205230419392427,
+   "ci95": [
+    -1.1023958785815993,
+    -0.0010853613440069292
+   ],
+   "p": 0.04999000199960008,
+   "significant": true
+  },
+  "rgs_minus_onehot": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "significant": false
+  },
+  "rgs_minus_esm": {
+   "delta": -0.21953026265250752,
+   "ci95": [
+    -0.37479903730315417,
+    0.21075242393942475
+   ],
+   "p": 0.4363127374525095,
+   "significant": false
+  },
+  "rgs_da_minus_random": {
+   "delta": -0.6205230419392427,
+   "ci95": [
+    -1.1023958785815993,
+    -0.0010853613440069292
+   ],
+   "p": 0.04999000199960008,
+   "significant": true
+  }
+ },
+ "gate_selected_better_arm": true,
+ "significant_benefit": true,
+ "random_regret_mean": 4.797133208181632,
+ "test_evaluations": 1,
+ "diagnostics": {
+  "distinct_dev_scores": {
+   "esm": {
+    "raw": 231,
+    "round9": 231
+   },
+   "onehot": {
+    "raw": 7,
+    "round9": 1
+   }
+  },
+  "distinct_test_scores": {
+   "esm": {
+    "raw": 294,
+    "round9": 294
+   },
+   "onehot": {
+    "raw": 3,
+    "round9": 1
+   }
+  },
+  "onehot_degenerate_dev": true,
+  "test_r2": {
+   "esm": 0.16519735602813157,
+   "onehot": -0.04616068876362145
+  },
+  "test_spearman": {
+   "esm": 0.31078609265190427,
+   "onehot": -0.1309846345081319
+  },
+  "dev_tail_recall_tie_robust": {
+   "esm": 0.08333333333333333,
+   "onehot": 0.20833333333333334
+  },
+  "perturbation_table_raw_caliber": {
+   "0.0": {
+    "rgs_mean_regret": 4.223440855885653,
+    "relative_regret_reduction_pct": 11.959066538271893
+   },
+   "1e-12": {
+    "rgs_mean_regret": 4.912754068014371,
+    "relative_regret_reduction_pct": -2.4102074054467524
+   },
+   "1e-10": {
+    "rgs_mean_regret": 4.912754068014371,
+    "relative_regret_reduction_pct": -2.4102074054467524
+   }
+  }
+ },
+ "predictability_q4": {
+  "proxy": "ESM2 WT masked-marginal log-probability per position, full-length context (evolutionary coverage proxy)",
+  "outcome": "per-test-position mean regret reduction (random - rgs_v1) over 200 seeds",
+  "n_positions": 16,
+  "spearman_rho": -0.09411764705882353,
+  "permutation_p_two_sided": 0.7247275272472753,
+  "n_permutations": 10000,
+  "preregistered_direction": "positive (better evolutionary coverage -> larger benefit)",
+  "direction_confirmed": false
+ },
+ "compute": "ESM2 union embeddings on real CUDA (fp32, batch 8); ridge closed form CPU numpy float64"
+}

@@ -1,0 +1,223 @@
+{
+ "analysis_id": "paper1_etis_quasiprospective_v1",
+ "arms": {
+  "blind_frozen_bon": {
+   "global_spearman": -0.17147184045502634,
+   "k_decile": 140,
+   "mean_regret": 709.89797379696,
+   "random_regret_mean": 572.210073308395,
+   "regret_ci95": [
+    454.2192120093482,
+    846.6088770433138
+   ],
+   "relative_regret_reduction_pct": -24.062474065247283,
+   "tail_recall_decile": 0.06428571428571428,
+   "test_degeneracy": {
+    "degenerate": false,
+    "max_tie_frac9": 0.02658045977011494,
+    "max_tie_group9": 37,
+    "n_unique_raw": 929,
+    "n_unique_round9": 929,
+    "score_span": 5.31937567392985
+   }
+  },
+  "random_n": {
+   "mean_regret": 572.210073308395,
+   "random_regret_mean": 572.210073308395,
+   "regret_ci95": [
+    373.0433350807029,
+    570.4510085266176
+   ],
+   "relative_regret_reduction_pct": 0.0
+  },
+  "rgs": {
+   "global_spearman": 0.45583116579226113,
+   "k_decile": 140,
+   "mean_regret": 150.2197610309,
+   "random_regret_mean": 572.210073308395,
+   "regret_ci95": [
+    101.61706386087243,
+    206.5392375152749
+   ],
+   "relative_regret_reduction_pct": 73.74744555572714,
+   "tail_recall_decile": 0.21428571428571427,
+   "test_degeneracy": {
+    "degenerate": false,
+    "max_tie_frac9": 0.0014367816091954023,
+    "max_tie_group9": 2,
+    "n_unique_raw": 1391,
+    "n_unique_round9": 1391,
+    "score_span": 1177.9634527757635
+   }
+  },
+  "ridge_bon": {
+   "global_spearman": 0.45583116579226113,
+   "k_decile": 140,
+   "mean_regret": 150.2197610309,
+   "random_regret_mean": 572.210073308395,
+   "regret_ci95": [
+    101.61706386087243,
+    206.5392375152749
+   ],
+   "relative_regret_reduction_pct": 73.74744555572714,
+   "tail_recall_decile": 0.21428571428571427,
+   "test_degeneracy": {
+    "degenerate": false,
+    "max_tie_frac9": 0.0014367816091954023,
+    "max_tie_group9": 2,
+    "n_unique_raw": 1391,
+    "n_unique_round9": 1391,
+    "score_span": 1177.9634527757635
+   }
+  }
+ },
+ "contrasts": {
+  "blind_frozen_minus_random": {
+   "ci95": [
+    -11.895605057827597,
+    373.6199525402859
+   ],
+   "delta": 137.687900488565,
+   "p_two_sided_sign": 0.0639872025594881,
+   "significant": false
+  },
+  "blind_frozen_minus_ridge": {
+   "ci95": [
+    296.9463551827125,
+    698.055731292801
+   ],
+   "delta": 559.6782127660599,
+   "p_two_sided_sign": 0.0003999200159968006,
+   "significant": true
+  },
+  "rgs_minus_blind_frozen": {
+   "ci95": [
+    -698.0557312928012,
+    -296.94635518271264
+   ],
+   "delta": -559.6782127660599,
+   "p_two_sided_sign": 0.0003999200159968006,
+   "significant": true
+  },
+  "rgs_minus_random": {
+   "ci95": [
+    -413.17028499838693,
+    -223.34663237700207
+   ],
+   "delta": -421.9903122774949,
+   "p_two_sided_sign": 0.0003999200159968006,
+   "significant": true
+  },
+  "ridge_minus_random": {
+   "ci95": [
+    -413.17028499838693,
+    -223.34663237700207
+   ],
+   "delta": -421.9903122774949,
+   "p_two_sided_sign": 0.0003999200159968006,
+   "significant": true
+  }
+ },
+ "ctc": {
+  "alpha_per_arm": 0.05,
+  "cnn": {
+   "elite_ranks_head": [
+    6,
+    10,
+    15,
+    21,
+    88
+   ],
+   "k": 156,
+   "m": 156,
+   "q": 150,
+   "t": 1500
+  },
+  "ridge": {
+   "elite_ranks_head": [
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "k": 156,
+   "m": 156,
+   "q": 150,
+   "t": 1348
+  },
+  "trusts_primary": false
+ },
+ "ctc_selected_arm_t": 1348,
+ "ctc_t_over_n_test": 0.9683908045977011,
+ "endpoint_semantics": "translation initiation efficiency (TIE) measured as mean GFP intensity of the RiboScan FACS-seq reporter (average of two biological replicates GFP1/GFP2). THIS IS NOT MRL, NOT polysome load, NOT protein yield. All reports must name the endpoint TIE/GFP-output; frozen-proxy scores remain MRL-unit predictions used ONLY for ranking transfer.",
+ "family_disclosure": "eTIS belongs to the SAME translation-initiation endpoint family as the Optimus 5'UTR MRL training data of the frozen proxy. 'External' here means a new library, new assay (FACS-seq start-codon recognition vs polysome profiling), new lab, 2026 public release - NOT a new endpoint family. This surface is a cross-study proxy-transfer test within the translation family and must be labeled as such.",
+ "gate": {
+  "degeneracy": {
+   "cnn": {
+    "degenerate": false,
+    "max_tie_frac9": 0.01864951768488746,
+    "max_tie_group9": 29,
+    "n_unique_raw": 997,
+    "n_unique_round9": 997,
+    "score_span": 5.580641905466715
+   },
+   "ridge": {
+    "degenerate": false,
+    "max_tie_frac9": 0.0012861736334405145,
+    "max_tie_group9": 2,
+    "n_unique_raw": 1552,
+    "n_unique_round9": 1552,
+    "score_span": 1242.5279079107174
+   }
+  },
+  "dev_bon16_regret": {
+   "cnn": 616.5025989044202,
+   "ridge": 251.3814155899251
+  },
+  "dev_tail_recall": {
+   "cnn": 0.04487179487179487,
+   "ridge": 0.1346153846153846
+  },
+  "gate_trusts_primary": false,
+  "k_decile": 156,
+  "n_dev": 1555,
+  "recorded_before_test_evaluation": true,
+  "rule": "dual_non_degenerate_frozen_conditions",
+  "selected_arm": "ridge"
+ },
+ "jitter_point_sensitivity": {
+  "cnn": {
+   "rel_pct_jitter_1e-10": -24.063345431398922,
+   "rel_pct_jitter_1e-12": -24.063345431398922
+  },
+  "ridge": {
+   "rel_pct_jitter_1e-10": 73.74744555572714,
+   "rel_pct_jitter_1e-12": 73.74744555572714
+  }
+ },
+ "mechanical_better_arm": "ridge",
+ "n_test": 1392,
+ "negative_results_retained": true,
+ "perturbation_guard": {
+  "min_nonzero_raw_gap": 0.00038194364822174975,
+  "selected_arm": "ridge",
+  "selection_invariance_certificate": true
+ },
+ "protocol_sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+ "quasi_prospective_note": "First evaluation of this surface (no prior arm has ever been scored on it). Quasi-prospective, NOT a blind test: the data were public before freeze and were audited structurally; the frozen proxy was trained without any eTIS data; protocol frozen before any test statistic; test evaluated exactly once; no tuning after test.",
+ "rgs_positive": true,
+ "selected_arm": "ridge",
+ "selected_better_arm_mechanical": true,
+ "selection_selftest": "PASS (200 random tied cases, duplicate ids)",
+ "statistical_compute": "CPU float64; CUDA used exclusively for frozen CNN inference",
+ "success_rules": {
+  "S1_transfer_positive": "blind_frozen_minus_random significant (CI upper < 0 AND p < 0.05) AND rel >= 10% -> candidate FOURTH external benefit surface, always carrying the same-translation-family disclosure and the ceiling-censoring limitation.",
+  "S2_null_boundary": "if not S1: report whether the gate correctly rejected (selected arm vs mechanical better arm), the dev recall/regret evidence, and the boundary diagnosis (ceiling censoring, downstream blindness, within-ceiling noise). A correct rejection is a valid boundary result, never a headline benefit.",
+  "S3_bidirectional": "every arm's significant/negative result retained; no protocol/threshold change after test; implementation-bug fixes logged in freeze_history and must not alter the frozen estimator caliber.",
+  "S4_certificate": "CTC v2 certificate reported for the selected arm regardless of significance; cap-to-inf and degenerate-arm semantics enforced."
+ },
+ "surface": "etis_hek_library1",
+ "test_clusters": 756,
+ "transfer_positive_S1": false
+}

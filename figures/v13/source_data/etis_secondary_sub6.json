@@ -1,0 +1,34 @@
+{
+ "P3_same_sign": true,
+ "descriptive_only": true,
+ "per_cell": {
+  "CHO": {
+   "ceiling_fraction": 0.0,
+   "k_decile": 16,
+   "n_eligible": 166,
+   "n_shared": 154,
+   "score_span": 4.006170590718588,
+   "spearman": -0.5692024610430683,
+   "tail_recall_decile": 0.0
+  },
+  "COS7": {
+   "ceiling_fraction": 0.0,
+   "k_decile": 16,
+   "n_eligible": 161,
+   "n_shared": 154,
+   "score_span": 4.006170590718588,
+   "spearman": -0.5400938087845109,
+   "tail_recall_decile": 0.0
+  },
+  "HEK": {
+   "ceiling_fraction": 0.006493506493506494,
+   "k_decile": 16,
+   "n_eligible": 160,
+   "n_shared": 154,
+   "score_span": 4.006170590718588,
+   "spearman": -0.5519202630809176,
+   "tail_recall_decile": 0.0
+  }
+ },
+ "shared_n": 154
+}

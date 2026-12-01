@@ -1,0 +1,394 @@
+{
+ "round": 2,
+ "description": "URL/metadata reachability re-run (no-download dry-run) vs first run",
+ "n_checks": 77,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "dry_run_all_pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dry_run_surfaces_run",
+   "ok": true,
+   "detail": "got=6 want=6"
+  },
+  {
+   "name": "dry_run_surfaces_pass",
+   "ok": true,
+   "detail": "got=6 want=6"
+  },
+  {
+   "name": "dry_run_total_failed",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "name": "reproducible_pass:gba1",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable_set:gba1",
+   "ok": true,
+   "detail": "got={'gba1_mavedb_scores.csv': True, 'P04062.fasta': True} want={'gba1_mavedb_scores.csv': True, 'P04062.fasta': True}"
+  },
+  {
+   "name": "url_reachable:gba1:gba1_mavedb_scores.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:gba1:gba1_mavedb_scores.csv",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:gba1:P04062.fasta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:gba1:P04062.fasta",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "checks_nonempty:gba1",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "name": "reproducible_pass:rad51d",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable_set:rad51d",
+   "ok": true,
+   "detail": "got={'GSE312720_aa_counts.tsv.gz': True, 'rad51d_suppl_data.xlsx': True, 'O75771.fasta': True} want={'GSE312720_aa_counts.tsv.gz': True, 'rad51d_suppl_data.xlsx': True, 'O75771.fasta': True}"
+  },
+  {
+   "name": "url_reachable:rad51d:GSE312720_aa_counts.tsv.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rad51d:GSE312720_aa_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rad51d:rad51d_suppl_data.xlsx",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rad51d:rad51d_suppl_data.xlsx",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rad51d:O75771.fasta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rad51d:O75771.fasta",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "checks_nonempty:rad51d",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "name": "reproducible_pass:rbm20",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable_set:rbm20",
+   "ok": true,
+   "detail": "got={'scores_splicing.csv': True, 'scores_localization.csv': True, 'detail_splicing.json': True, 'detail_localization.json': True, 'Q5T481.fasta': True, 'NP_001127835.fasta': True} want={'scores_splicing.csv': True, 'scores_localization.csv': True, 'detail_splicing.json': True, 'detail_localization.json': True, 'Q5T481.fasta': True, 'NP_001127835.fasta': True}"
+  },
+  {
+   "name": "url_reachable:rbm20:scores_splicing.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rbm20:scores_splicing.csv",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rbm20:scores_localization.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rbm20:scores_localization.csv",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rbm20:detail_splicing.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rbm20:detail_splicing.json",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rbm20:detail_localization.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rbm20:detail_localization.json",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rbm20:Q5T481.fasta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:rbm20:Q5T481.fasta",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:rbm20:NP_001127835.fasta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_not_advertised:rbm20:NP_001127835.fasta",
+   "ok": true,
+   "detail": "server sends no Content-Length (e.g. NCBI efetch chunked); byte size asserted at download time instead"
+  },
+  {
+   "name": "checks_nonempty:rbm20",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "name": "reproducible_pass:etis",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable_set:etis",
+   "ok": true,
+   "detail": "got={'GSE324577_RiboScan_HEK_library1_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz': True, 'GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz': True} want={'GSE324577_RiboScan_HEK_library1_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz': True, 'GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz': True, 'GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz': True, 'GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz': True}"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:etis:GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:etis:GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "checks_nonempty:etis",
+   "ok": true,
+   "detail": "43"
+  },
+  {
+   "name": "reproducible_pass:gse349290",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable_set:gse349290",
+   "ok": true,
+   "detail": "got={'GSE349290_RAW.tar': True} want={'GSE349290_RAW.tar': True}"
+  },
+  {
+   "name": "url_reachable:gse349290:GSE349290_RAW.tar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:gse349290:GSE349290_RAW.tar",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "checks_nonempty:gse349290",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "reproducible_pass:gse304851",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable_set:gse304851",
+   "ok": true,
+   "detail": "got={'GSE304851_select_t1_simple_aa.csv.gz': True, 'GSE304851_sequence.txt.gz': True} want={'GSE304851_select_t1_simple_aa.csv.gz': True, 'GSE304851_sequence.txt.gz': True}"
+  },
+  {
+   "name": "url_reachable:gse304851:GSE304851_select_t1_simple_aa.csv.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:gse304851:GSE304851_select_t1_simple_aa.csv.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "url_reachable:gse304851:GSE304851_sequence.txt.gz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "size_match:gse304851:GSE304851_sequence.txt.gz",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "name": "checks_nonempty:gse304851",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "no_bodies_downloaded",
+   "ok": true,
+   "detail": "7 files, all JSON"
+  }
+ ]
+}

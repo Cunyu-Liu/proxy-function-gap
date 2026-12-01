@@ -1,0 +1,9 @@
+python: 3.10.22 (main, Oct  1 2026, 20:14:04) [GCC 14.3.0]
+platform: Linux-5.15.0-161-generic-x86_64-with-glibc2.31
+torch: 2.7.1+cu128
+torch.version.cuda: 12.8
+cudnn: 90701
+cuda_available: True
+device: NVIDIA GeForce RTX 5090
+capability: (12, 0)
+numpy: 2.2.6 scipy: 1.15.3 pandas: 2.3.3

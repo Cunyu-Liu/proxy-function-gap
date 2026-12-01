@@ -1,0 +1,126 @@
+{
+ "n_checks": 22,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "raw_tar_sha256",
+   "ok": true,
+   "detail": "got='78532c265ac46d2b3121f9853ab74343e3864a7ea4429100335ae7e6db7c01fd' want='78532c265ac46d2b3121f9853ab74343e3864a7ea4429100335ae7e6db7c01fd'"
+  },
+  {
+   "name": "raw_tar_bytes",
+   "ok": true,
+   "detail": "got=2211840 want=2211840"
+  },
+  {
+   "name": "tar_members",
+   "ok": true,
+   "detail": "got=12 want=12"
+  },
+  {
+   "name": "tar_lib5_members",
+   "ok": true,
+   "detail": "got=['GSM10090799_LIB-5_batch1_run1_counts.tsv.gz', 'GSM10090799_LIB-5_batch1_run2_counts.tsv.gz', 'GSM10090800_LIB-5_batch2_run1_counts.tsv.gz', 'GSM10090800_LIB-5_batch2_run2_counts.tsv.gz', 'GSM10090801_LIB-5_batch3_run1_counts.tsv.gz', 'GSM10090801_LIB-5_batch3_run2_counts.tsv.gz'] want=['GSM10090799_LIB-5_batch1_run1_counts.tsv.gz', 'GSM10090799_LIB-5_batch1_run2_counts.tsv.gz', 'GSM10090800_LIB-5_batch2_run1_counts.tsv.gz', 'GSM10090800_LIB-5_batch2_run2_counts.tsv.gz', 'GSM10090801_LIB-5_batch3_run1_counts.tsv.gz', 'GSM10090801_LIB-5_batch3_run2_counts.tsv.gz']"
+  },
+  {
+   "name": "tar_lib3_members",
+   "ok": true,
+   "detail": "got=['GSM10090796_LIB-3_batch1_run1_counts.tsv.gz', 'GSM10090796_LIB-3_batch1_run2_counts.tsv.gz', 'GSM10090797_LIB-3_batch2_run1_counts.tsv.gz', 'GSM10090797_LIB-3_batch2_run2_counts.tsv.gz', 'GSM10090798_LIB-3_batch3_run1_counts.tsv.gz', 'GSM10090798_LIB-3_batch3_run2_counts.tsv.gz'] want=['GSM10090796_LIB-3_batch1_run1_counts.tsv.gz', 'GSM10090796_LIB-3_batch1_run2_counts.tsv.gz', 'GSM10090797_LIB-3_batch2_run1_counts.tsv.gz', 'GSM10090797_LIB-3_batch2_run2_counts.tsv.gz', 'GSM10090798_LIB-3_batch3_run1_counts.tsv.gz', 'GSM10090798_LIB-3_batch3_run2_counts.tsv.gz']"
+  },
+  {
+   "name": "lib5_data_rows:GSM10090799_LIB-5_batch1_run1_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=6237 want=6237"
+  },
+  {
+   "name": "lib5_header:GSM10090799_LIB-5_batch1_run1_counts.tsv.gz",
+   "ok": true,
+   "detail": "chr\tstart\tend\tFree\t40S\tPol1\tPol2\tPol3\tPol4\tPol5\tPol6\tPol7\tPo"
+  },
+  {
+   "name": "lib5_data_rows:GSM10090799_LIB-5_batch1_run2_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=6237 want=6237"
+  },
+  {
+   "name": "lib5_header:GSM10090799_LIB-5_batch1_run2_counts.tsv.gz",
+   "ok": true,
+   "detail": "chr\tstart\tend\tFree\t40S\tPol1\tPol2\tPol3\tPol4\tPol5\tPol6\tPol7\tPo"
+  },
+  {
+   "name": "lib5_data_rows:GSM10090800_LIB-5_batch2_run1_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=6237 want=6237"
+  },
+  {
+   "name": "lib5_header:GSM10090800_LIB-5_batch2_run1_counts.tsv.gz",
+   "ok": true,
+   "detail": "chr\tstart\tend\tFree\t40S\tPol1\tPol2\tPol3\tPol4\tPol5\tPol6\tPol7\tPo"
+  },
+  {
+   "name": "lib5_data_rows:GSM10090800_LIB-5_batch2_run2_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=6237 want=6237"
+  },
+  {
+   "name": "lib5_header:GSM10090800_LIB-5_batch2_run2_counts.tsv.gz",
+   "ok": true,
+   "detail": "chr\tstart\tend\tFree\t40S\tPol1\tPol2\tPol3\tPol4\tPol5\tPol6\tPol7\tPo"
+  },
+  {
+   "name": "lib5_data_rows:GSM10090801_LIB-5_batch3_run1_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=6237 want=6237"
+  },
+  {
+   "name": "lib5_header:GSM10090801_LIB-5_batch3_run1_counts.tsv.gz",
+   "ok": true,
+   "detail": "chr\tstart\tend\tFree\t40S\tPol1\tPol2\tPol3\tPol4\tPol5\tPol6\tPol7\tPo"
+  },
+  {
+   "name": "lib5_data_rows:GSM10090801_LIB-5_batch3_run2_counts.tsv.gz",
+   "ok": true,
+   "detail": "got=6237 want=6237"
+  },
+  {
+   "name": "lib5_header:GSM10090801_LIB-5_batch3_run2_counts.tsv.gz",
+   "ok": true,
+   "detail": "chr\tstart\tend\tFree\t40S\tPol1\tPol2\tPol3\tPol4\tPol5\tPol6\tPol7\tPo"
+  },
+  {
+   "name": "parsed_rows",
+   "ok": true,
+   "detail": "got=6231 want=6231"
+  },
+  {
+   "name": "tiles",
+   "ok": true,
+   "detail": "got=1203 want=1203"
+  },
+  {
+   "name": "parsed_libs",
+   "ok": true,
+   "detail": "LIB-5 only (5M mut / 5P ref)"
+  },
+  {
+   "name": "tile_key_format",
+   "ok": true,
+   "detail": "chr:start:strand"
+  },
+  {
+   "name": "derived_sha256",
+   "ok": true,
+   "detail": "got='3eea5200403cc424b637b7b64df37be7eea97a0c87c4dce11d1db876a9068392' want='3eea5200403cc424b637b7b64df37be7eea97a0c87c4dce11d1db876a9068392'"
+  }
+ ],
+ "accessions": [
+  "GSE349290"
+ ],
+ "license": "GEO public supplementary (no explicit data license stated)",
+ "protocol_sha256": "58b463a7880ad33401eeef12cb1d8eba40f2b3a61f3e49909bc6816866d29383",
+ "local": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/.pool_staging/v11_methods",
+ "surface": "gse349290",
+ "mode": "audit-local",
+ "timestamp_utc": "2026-12-01T01:46:32Z"
+}

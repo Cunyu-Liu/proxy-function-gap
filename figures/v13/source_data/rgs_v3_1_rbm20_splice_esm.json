@@ -1,0 +1,161 @@
+{
+ "surface": "rbm20_splice_esm",
+ "origin": "esm",
+ "version": "v3.1",
+ "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+ "test_constructs": 294,
+ "gate": {
+  "surface": "rbm20_splice_esm",
+  "origin": "esm",
+  "degeneracy_primary": {
+   "n_dev": 231,
+   "n_unique9": 231,
+   "unique_ratio9": 1.0,
+   "max_tie_group9": 1,
+   "max_tie_frac9": 0.004329004329004329,
+   "degenerate": false
+  },
+  "degeneracy_fallback": {
+   "n_dev": 231,
+   "n_unique9": 1,
+   "unique_ratio9": 0.004329004329004329,
+   "max_tie_group9": 231,
+   "max_tie_frac9": 1.0,
+   "degenerate": true
+  },
+  "frozen_recall_primary": 0.08333333333333333,
+  "frozen_recall_fallback": 0.20833333333333334,
+  "dev_regret_primary": 3.4943388897765995,
+  "dev_regret_fallback": 3.3087196799077274,
+  "frozen_gate_trusts": false,
+  "gate_v31_trusts": true,
+  "rule_applied": "fallback_degenerate_trust_primary",
+  "decision_changed": true
+ },
+ "test_degeneracy": {
+  "primary": {
+   "n_dev": 294,
+   "n_unique9": 294,
+   "unique_ratio9": 1.0,
+   "max_tie_group9": 1,
+   "max_tie_frac9": 0.003401360544217687,
+   "degenerate": false
+  },
+  "fallback": {
+   "n_dev": 294,
+   "n_unique9": 1,
+   "unique_ratio9": 0.003401360544217687,
+   "max_tie_group9": 294,
+   "max_tie_frac9": 1.0,
+   "degenerate": true
+  }
+ },
+ "arms": {
+  "blind_proxy": {
+   "mean_regret": 4.396140428894896,
+   "relative_regret_reduction_pct": 8.359008638801855,
+   "regret_ci95": [
+    3.0873006993044596,
+    4.560769967096373
+   ]
+  },
+  "fallback": {
+   "mean_regret": 4.176610166242389,
+   "relative_regret_reduction_pct": 12.935288953013126,
+   "regret_ci95": [
+    3.0542411681161514,
+    4.503867778517696
+   ]
+  },
+  "random": {
+   "mean_regret": 4.797133208181632,
+   "relative_regret_reduction_pct": 0.0,
+   "regret_ci95": [
+    3.3832345131859562,
+    5.259028368657488
+   ]
+  },
+  "rgs_v31": {
+   "mean_regret": 4.396140428894896,
+   "relative_regret_reduction_pct": 8.359008638801855,
+   "regret_ci95": [
+    3.0873006993044596,
+    4.560769967096373
+   ]
+  },
+  "rgs_frozen": {
+   "mean_regret": 4.176610166242389,
+   "relative_regret_reduction_pct": 12.935288953013126,
+   "regret_ci95": [
+    3.0542411681161514,
+    4.503867778517696
+   ]
+  }
+ },
+ "contrasts": {
+  "rgs_v31_minus_random": {
+   "delta": -0.40099277928673516,
+   "ci95": [
+    -1.0488019591347506,
+    0.12679419232101066
+   ],
+   "p": 0.17076584683063387,
+   "significant": false
+  },
+  "rgs_frozen_minus_random": {
+   "delta": -0.6205230419392427,
+   "ci95": [
+    -1.1023958785815993,
+    -0.0010853613440069292
+   ],
+   "p": 0.04999000199960008,
+   "significant": true
+  },
+  "rgs_v31_minus_other_arm": {
+   "delta": 0.21953026265250752,
+   "ci95": [
+    -0.21075242393942484,
+    0.3747990373031541
+   ],
+   "p": 0.4363127374525095,
+   "significant": false
+  },
+  "blind_proxy_minus_random": {
+   "delta": -0.40099277928673516,
+   "ci95": [
+    -1.0488019591347506,
+    0.12679419232101066
+   ],
+   "p": 0.17076584683063387,
+   "significant": false
+  },
+  "fallback_minus_random": {
+   "delta": -0.6205230419392427,
+   "ci95": [
+    -1.1023958785815993,
+    -0.0010853613440069292
+   ],
+   "p": 0.04999000199960008,
+   "significant": true
+  }
+ },
+ "gate_v31_selected_better_arm": false,
+ "significant_benefit_v31": false,
+ "material_benefit_v31": false,
+ "perturbation_1e-10": {
+  "mode": "selection_invariance_certificate",
+  "min_nonzero_raw_gap": 1.1440647648824909e-05
+ },
+ "bootstrap_replicates": 5000,
+ "bootstrap_seed": 20261135,
+ "algorithm_seeds": 200,
+ "frozen_test_point_anchor": {
+  "esm_mean_diff": 0.0,
+  "onehot_mean_diff": 0.0,
+  "random_diff": 0.0,
+  "esm_delta_diff": 0.0
+ },
+ "boot_source": "fresh",
+ "test_clusters": 16,
+ "better_arm_artifact_disclosure": "mechanical better-arm flag compares test mean regrets; the one-hot fallback's lower mean (4.17661 vs ESM 4.39614) is an id artifact: frozen source perturbation table collapses it to -2.41% at jitter 1e-12 (one-hot test Spearman -0.131, round9 test unique=1). Surface is an underpowered null (ESM p=0.171) and enters no benefit count."
+}

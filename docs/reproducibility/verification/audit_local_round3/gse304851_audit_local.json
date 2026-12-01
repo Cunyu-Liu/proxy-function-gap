@@ -1,0 +1,121 @@
+{
+ "n_checks": 21,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "sha256:GSE304851_select_t1_simple_aa.csv.gz",
+   "ok": true,
+   "detail": "got='9d6de0cc451e101c5fe1ea62cd660bb3cc8751a54418b1c357776a0ac1029720' want='9d6de0cc451e101c5fe1ea62cd660bb3cc8751a54418b1c357776a0ac1029720'"
+  },
+  {
+   "name": "sha256:GSE304851_sequence.txt.gz",
+   "ok": true,
+   "detail": "got='67118fe626f002fd80db45bdf057fabb86801826b6386b448ababb7af556e4ac' want='67118fe626f002fd80db45bdf057fabb86801826b6386b448ababb7af556e4ac'"
+  },
+  {
+   "name": "sha256:gse304851_derived.tsv.gz",
+   "ok": true,
+   "detail": "got='f492065a84a905b90516ad1ee55dab76ba1b1a05a4633ab0befdf109eeeb1add' want='f492065a84a905b90516ad1ee55dab76ba1b1a05a4633ab0befdf109eeeb1add'"
+  },
+  {
+   "name": "raw_data_rows",
+   "ok": true,
+   "detail": "got=8387 want=8387"
+  },
+  {
+   "name": "raw_columns",
+   "ok": true,
+   "detail": "['hgvs_pro', 'score', 'se', 'df']"
+  },
+  {
+   "name": "reference_dna_length",
+   "ok": true,
+   "detail": "got=1607 want=1607"
+  },
+  {
+   "name": "kozak_atg_present",
+   "ok": true,
+   "detail": "GCCACC index=102"
+  },
+  {
+   "name": "derived_rows",
+   "ok": true,
+   "detail": "got=7642 want=7642"
+  },
+  {
+   "name": "synonymous_rows",
+   "ok": true,
+   "detail": "got=391 want=391"
+  },
+  {
+   "name": "missense_rows",
+   "ok": true,
+   "detail": "got=7251 want=7251"
+  },
+  {
+   "name": "assayed_positions",
+   "ok": true,
+   "detail": "got=445 want=445"
+  },
+  {
+   "name": "synonymous_sequences_identical",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "name": "wt_length",
+   "ok": true,
+   "detail": "got=465 want=465"
+  },
+  {
+   "name": "wt_sequence_sha256",
+   "ok": true,
+   "detail": "got='996c6c9cb4e2531bc17209f35879cb9b7cd30490a3714397605e7871d3ee2410' want='996c6c9cb4e2531bc17209f35879cb9b7cd30490a3714397605e7871d3ee2410'"
+  },
+  {
+   "name": "x_masked_positions",
+   "ok": true,
+   "detail": "got=[12, 13, 15, 31, 39, 56, 90, 102, 104, 136, 140, 142, 161, 169, 291, 346, 414, 458, 459] want=[12, 13, 15, 31, 39, 56, 90, 102, 104, 136, 140, 142, 161, 169, 291, 346, 414, 458, 459]"
+  },
+  {
+   "name": "no_variant_rows_at_x_or_pos1",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "name": "row_sequence_consistency_violations",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "name": "missense_alt_violations",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "name": "duplicate_hgvs",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "name": "dna_translation_length",
+   "ok": true,
+   "detail": "got=465 want=465"
+  },
+  {
+   "name": "dna_translation_vs_wt_non_x_mismatches",
+   "ok": true,
+   "detail": "got=0 want=0"
+  }
+ ],
+ "accessions": [
+  "GSE304851"
+ ],
+ "license": "GEO public supplementary (no explicit data license stated)",
+ "protocol_sha256": "4025e31ac7d0bf1fee9e47cacbe9d44c5495564c034e15a7d69e12dbb582a15f",
+ "local": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/.pool_staging/v11_methods",
+ "surface": "gse304851",
+ "mode": "audit-local",
+ "timestamp_utc": "2026-12-01T01:46:33Z"
+}

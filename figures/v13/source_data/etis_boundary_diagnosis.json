@@ -1,0 +1,112 @@
+{
+ "post_test_descriptive": true,
+ "note": "boundary diagnosis computed AFTER the one-shot frozen test; no protocol/arm/threshold change; not a new evaluation",
+ "dev": {
+  "cnn_spearman_label": -0.15254227493313732,
+  "ridge_spearman_label": 0.29694013990677653,
+  "cnn_spearman_uaug": -0.17131110862007184,
+  "cnn_spearman_gc": -0.5438484968606803,
+  "cnn_mean_ceiling": 5.784840750611491,
+  "cnn_mean_nonceiling": 5.9158608120028715,
+  "cnn_pointbiserial_ceiling": -0.05956803934048381,
+  "ridge_mean_ceiling": 760.3180608423271,
+  "ridge_mean_nonceiling": 590.1572970244607,
+  "label_mean_ceiling": 1037.4171275739584,
+  "label_mean_nonceiling": 149.87998039096638,
+  "cnn_mean_midclass": 5.78594158414258,
+  "cnn_mean_longclass": 5.913869672040279,
+  "label_ceiling_frac_mid": 1.0,
+  "label_ceiling_frac_long": 0.0016778523489932886
+ },
+ "test": {
+  "cnn_spearman_label": -0.17147184045502634,
+  "ridge_spearman_label": 0.45583116579226113,
+  "cnn_spearman_uaug": -0.36745050096092313,
+  "cnn_spearman_gc": -0.4676334727113728,
+  "cnn_mean_ceiling": 5.912679029446023,
+  "cnn_mean_nonceiling": 5.941813559109875,
+  "cnn_pointbiserial_ceiling": -0.013107276611050574,
+  "ridge_mean_ceiling": 771.3457110858706,
+  "ridge_mean_nonceiling": 549.7218008069165,
+  "label_mean_ceiling": 1037.3906721988235,
+  "label_mean_nonceiling": 147.01345869550738,
+  "cnn_mean_midclass": 5.914848892351622,
+  "cnn_mean_longclass": 5.938454189788246,
+  "label_ceiling_frac_mid": 0.9976498237367802,
+  "label_ceiling_frac_long": 0.0018484288354898336
+ },
+ "ridge_top_negative_4mers": [
+  [
+   "CGGT",
+   -5396.56
+  ],
+  [
+   "CTAA",
+   -4089.88
+  ],
+  [
+   "GCGA",
+   -3946.8
+  ],
+  [
+   "CTGG",
+   -3841.62
+  ],
+  [
+   "ACAG",
+   -3827.18
+  ],
+  [
+   "TTAC",
+   -3805.53
+  ],
+  [
+   "CTCG",
+   -3654.66
+  ],
+  [
+   "CAGT",
+   -3424.99
+  ]
+ ],
+ "ridge_top_positive_4mers": [
+  [
+   "ATGG",
+   5026.54
+  ],
+  [
+   "GATG",
+   4420.8
+  ],
+  [
+   "TCAC",
+   4376.03
+  ],
+  [
+   "CACA",
+   4070.99
+  ],
+  [
+   "ACGA",
+   3966.43
+  ],
+  [
+   "TTTG",
+   3915.49
+  ],
+  [
+   "TTGT",
+   3911.6
+  ],
+  [
+   "ACCA",
+   3799.17
+  ]
+ ],
+ "top_pos_motif": "ATGG",
+ "top_pos_motif_in_downstream_frac": 0.11108074873616615,
+ "top_pos_motif_in_upstream_frac": 0.0896297308375461,
+ "top_pos_motif_label_mean_present": 647.187100187941,
+ "top_pos_motif_label_mean_absent": 699.4378566993366,
+ "ridge_weights_solver": "scipy OpenBLAS dgemm + cho_factor (diagnostic refit, alpha=0.1 train-only)"
+}

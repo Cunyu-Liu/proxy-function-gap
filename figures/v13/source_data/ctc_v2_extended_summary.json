@@ -1,0 +1,1573 @@
+{
+ "analysis_id": "paper1_ctc_v2_extended",
+ "protocol_sha256": "ade283c72ceb5d55ef1c48510c5c620a99210b64839994c31fd17d84977b2655",
+ "script_sha256": "a843d4432b762fa10f7a5d9a0e82632e4ec4c8483078b87501c69a1ffedb7feb",
+ "alpha_total": 0.1,
+ "alpha_per_arm": 0.05,
+ "null_encodes": "t=null means t=+inf (cap regime, arm untrusted)",
+ "n_surfaces": 11,
+ "rows": [
+  {
+   "surface": "gse304851_gck",
+   "family": "v2_multisurface",
+   "role": "primary_extension",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "n_dev": 1145,
+   "n_test": 1118,
+   "k_dev": 115,
+   "m": 115,
+   "q_v2": 111,
+   "t_primary": 1050,
+   "t_fallback": 1085,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.9391771019677997,
+   "gate_margin_t_f_minus_t_p": 35,
+   "t_primary_v1_recomputed": 1031,
+   "t_fallback_v1_recomputed": 1018,
+   "ctc_v1_anchor_match": true,
+   "decision_v1_frozen": false,
+   "decision_changed_vs_v1": true,
+   "dev_recall": {
+    "primary": 0.1391304347826087,
+    "fallback": 0.11304347826086956
+   },
+   "dev_bon16_regret": {
+    "primary": 1.448916765517656,
+    "fallback": 1.5967547659629193
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 2.582329579449339,
+    "fallback": 2.6401755614807185,
+    "random": 2.755874877035959
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 2.582329579449339,
+    "random": 2.755874877035959,
+    "ridge": 2.6401755614807185
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 4,
+      "n_unique_round9": 2,
+      "largest_tie_group_fraction_frozen_convention": 0.8323144104803494,
+      "largest_tie_group_fraction_round9": 0.9502183406113537,
+      "score_span": 0.0018270674301531509,
+      "class": "layered",
+      "layers_dev_descriptive": [
+       {
+        "round9_value": 0.862723259,
+        "n": 1088,
+        "mean_label": 0.7682453381725524
+       },
+       {
+        "round9_value": 0.864550327,
+        "n": 57,
+        "mean_label": 1.0691853217318836
+       }
+      ]
+     },
+     "test": {
+      "n_unique_raw_INFO": 6,
+      "n_unique_round9": 2,
+      "largest_tie_group_fraction_frozen_convention": 0.7477638640429338,
+      "largest_tie_group_fraction_round9": 0.9490161001788909,
+      "score_span": 0.0018270674301527068,
+      "class": "layered"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 366,
+      "n_unique_round9": 366,
+      "largest_tie_group_fraction_frozen_convention": 0.04978165938864629,
+      "largest_tie_group_fraction_round9": 0.04978165938864629,
+      "score_span": 0.5665730573838461,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 302,
+      "n_unique_round9": 302,
+      "largest_tie_group_fraction_frozen_convention": 0.050983899821109124,
+      "largest_tie_group_fraction_round9": 0.050983899821109124,
+      "score_span": 0.5665730573838461,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": false,
+   "decision_quality_class": "mechanical",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 1050,
+     "t_fallback": 1085,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 1132,
+     "t_fallback": 1084,
+     "trusts": false
+    },
+    "idhash": {
+     "t_primary": 1124,
+     "t_fallback": 1084,
+     "trusts": false
+    },
+    "jitter_1e-12": {
+     "t_primary": 1068,
+     "t_fallback": 1085,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 1068,
+     "t_fallback": 1085,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [
+    "row_reverse",
+    "idhash"
+   ],
+   "mc_fallback_immunity": null,
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "scenario_gb1",
+   "family": "v2_multisurface",
+   "role": "primary_extension",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "n_dev": 3705,
+   "n_test": 14080,
+   "k_dev": 371,
+   "m": 371,
+   "q_v2": 354,
+   "t_primary": 3307,
+   "t_fallback": 3447,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.23487215909090908,
+   "gate_margin_t_f_minus_t_p": 140,
+   "t_primary_v1_recomputed": 3082,
+   "t_fallback_v1_recomputed": 3224,
+   "ctc_v1_anchor_match": true,
+   "decision_v1_frozen": true,
+   "decision_changed_vs_v1": false,
+   "dev_recall": {
+    "primary": 0.04582210242587601,
+    "fallback": 0.20754716981132076
+   },
+   "dev_bon16_regret": {
+    "primary": 3.2048883829693926,
+    "fallback": 2.595371482914662
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 2.251888546017388,
+    "fallback": 3.304600694221078,
+    "random": 3.4217204115500266
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 2.251888546017388,
+    "random": 3.4217204115500266,
+    "ridge": 3.304600694221078
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 2530,
+      "n_unique_round9": 2242,
+      "largest_tie_group_fraction_frozen_convention": 0.0032388663967611335,
+      "largest_tie_group_fraction_round9": 0.005398110661268556,
+      "score_span": 0.003908721448159458,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 6195,
+      "n_unique_round9": 6187,
+      "largest_tie_group_fraction_frozen_convention": 0.0013494318181818182,
+      "largest_tie_group_fraction_round9": 0.0013494318181818182,
+      "score_span": 0.006150606073791476,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 230,
+      "n_unique_round9": 230,
+      "largest_tie_group_fraction_frozen_convention": 0.005398110661268556,
+      "largest_tie_group_fraction_round9": 0.005398110661268556,
+      "score_span": 3.5647123518346464,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 210,
+      "n_unique_round9": 210,
+      "largest_tie_group_fraction_frozen_convention": 0.006392045454545455,
+      "largest_tie_group_fraction_round9": 0.006392045454545455,
+      "score_span": 2.809990877862604,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": false,
+   "decision_quality_class": "mechanical",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 3307,
+     "t_fallback": 3447,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 3308,
+     "t_fallback": 3458,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 3307,
+     "t_fallback": 3454,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 3308,
+     "t_fallback": 3445,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 3308,
+     "t_fallback": 3445,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": null,
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "scenario_gfp",
+   "family": "v2_multisurface",
+   "role": "primary_extension",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "n_dev": 1410,
+   "n_test": 16000,
+   "k_dev": 141,
+   "m": 141,
+   "q_v2": 135,
+   "t_primary": 1154,
+   "t_fallback": 1331,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.072125,
+   "gate_margin_t_f_minus_t_p": 177,
+   "t_primary_v1_recomputed": 1056,
+   "t_fallback_v1_recomputed": 1169,
+   "ctc_v1_anchor_match": true,
+   "decision_v1_frozen": true,
+   "decision_changed_vs_v1": false,
+   "dev_recall": {
+    "primary": 0.09929078014184398,
+    "fallback": 0.09219858156028368
+   },
+   "dev_bon16_regret": {
+    "primary": 0.35388466864334034,
+    "fallback": 0.9643219754906501
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 0.843613146808498,
+    "fallback": 1.797417704693598,
+    "random": 2.051051209292548
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 0.843613146808498,
+    "random": 2.051051209292548,
+    "ridge": 1.797417704693598
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 1410,
+      "n_unique_round9": 1410,
+      "largest_tie_group_fraction_frozen_convention": 0.0007092198581560284,
+      "largest_tie_group_fraction_round9": 0.0007092198581560284,
+      "score_span": 1.8056376218795775,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 15972,
+      "n_unique_round9": 15972,
+      "largest_tie_group_fraction_frozen_convention": 0.000125,
+      "largest_tie_group_fraction_round9": 0.000125,
+      "score_span": 4.640544354915619,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 26,
+      "n_unique_round9": 4,
+      "largest_tie_group_fraction_frozen_convention": 0.35602836879432626,
+      "largest_tie_group_fraction_round9": 0.7673758865248227,
+      "score_span": 0.47585463725157595,
+      "class": "layered",
+      "layers_dev_descriptive": [
+       {
+        "round9_value": 4.170964691,
+        "n": 301,
+        "mean_label": 3.4419291283603672
+       },
+       {
+        "round9_value": 4.170964692,
+        "n": 6,
+        "mean_label": 3.383058218772153
+       },
+       {
+        "round9_value": 4.646819327,
+        "n": 1082,
+        "mean_label": 3.344587711623619
+       },
+       {
+        "round9_value": 4.646819328,
+        "n": 21,
+        "mean_label": 2.548808872704286
+       }
+      ]
+     },
+     "test": {
+      "n_unique_raw_INFO": 15990,
+      "n_unique_round9": 15951,
+      "largest_tie_group_fraction_frozen_convention": 0.0003125,
+      "largest_tie_group_fraction_round9": 0.0008125,
+      "score_span": 13.32032633715213,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": false,
+   "decision_quality_class": "mechanical",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 1154,
+     "t_fallback": 1331,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 1154,
+     "t_fallback": 1317,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 1154,
+     "t_fallback": 1343,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 1154,
+     "t_fallback": 1294,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 1154,
+     "t_fallback": 1294,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": null,
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "scenario_aav9",
+   "family": "v2_multisurface",
+   "role": "primary_extension",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "n_dev": 11165,
+   "n_test": 63941,
+   "k_dev": 1117,
+   "m": 1117,
+   "q_v2": 1063,
+   "t_primary": 2692,
+   "t_fallback": 4562,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.04210131214713564,
+   "gate_margin_t_f_minus_t_p": 1870,
+   "t_primary_v1_recomputed": 2273,
+   "t_fallback_v1_recomputed": 3687,
+   "ctc_v1_anchor_match": true,
+   "decision_v1_frozen": true,
+   "decision_changed_vs_v1": false,
+   "dev_recall": {
+    "primary": 0.6320501342882722,
+    "fallback": 0.4673231871083259
+   },
+   "dev_bon16_regret": {
+    "primary": 137.8316386049728,
+    "fallback": 140.39454774328115
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 459.59466238510004,
+    "fallback": 460.725959453362,
+    "random": 463.3327702179381
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 459.59466238510004,
+    "random": 463.3327702179381,
+    "ridge": 460.725959453362
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 11164,
+      "n_unique_round9": 11164,
+      "largest_tie_group_fraction_frozen_convention": 0.00017913121361397223,
+      "largest_tie_group_fraction_round9": 0.00017913121361397223,
+      "score_span": 22.359174489974976,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 63886,
+      "n_unique_round9": 63886,
+      "largest_tie_group_fraction_frozen_convention": 3.127883517617804e-05,
+      "largest_tie_group_fraction_round9": 3.127883517617804e-05,
+      "score_span": 29.989924669265747,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 11165,
+      "n_unique_round9": 11165,
+      "largest_tie_group_fraction_frozen_convention": 8.956560680698612e-05,
+      "largest_tie_group_fraction_round9": 8.956560680698612e-05,
+      "score_span": 8.070539374674135,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 63941,
+      "n_unique_round9": 63941,
+      "largest_tie_group_fraction_frozen_convention": 1.563941758808902e-05,
+      "largest_tie_group_fraction_round9": 1.563941758808902e-05,
+      "score_span": 8.834157924474939,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": false,
+   "decision_quality_class": "mechanical",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 2692,
+     "t_fallback": 4562,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 2692,
+     "t_fallback": 4562,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 2692,
+     "t_fallback": 4562,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 2692,
+     "t_fallback": 4562,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 2692,
+     "t_fallback": 4562,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": null,
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "cao_pc3_upgrade",
+   "family": "v2_multisurface",
+   "role": "primary_extension",
+   "primary_arm": "proxy",
+   "fallback_arm": "ridge",
+   "n_dev": 2141,
+   "n_test": 2138,
+   "k_dev": 215,
+   "m": 215,
+   "q_v2": 206,
+   "t_primary": 1966,
+   "t_fallback": 1925,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": false,
+   "selected_arm": "fallback",
+   "selected_t_over_n_test": 0.9003741814780168,
+   "gate_margin_t_f_minus_t_p": -41,
+   "t_primary_v1_recomputed": 1811,
+   "t_fallback_v1_recomputed": 1728,
+   "ctc_v1_anchor_match": true,
+   "decision_v1_frozen": false,
+   "decision_changed_vs_v1": false,
+   "dev_recall": {
+    "primary": 0.16744186046511628,
+    "fallback": 0.13953488372093023
+   },
+   "dev_bon16_regret": {
+    "primary": 15.35210865880221,
+    "fallback": 15.409994185084999
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 47.65485259404676,
+    "fallback": 47.53204326193081,
+    "random": 48.727157421569466
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 47.65485259404676,
+    "random": 48.727157421569466,
+    "ridge": 47.53204326193081
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 1447,
+      "n_unique_round9": 1447,
+      "largest_tie_group_fraction_frozen_convention": 0.008874357776739842,
+      "largest_tie_group_fraction_round9": 0.008874357776739842,
+      "score_span": 0.9184988141059875,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1524,
+      "n_unique_round9": 1524,
+      "largest_tie_group_fraction_frozen_convention": 0.007483629560336763,
+      "largest_tie_group_fraction_round9": 0.007483629560336763,
+      "score_span": 0.9170951843261719,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 1447,
+      "n_unique_round9": 1447,
+      "largest_tie_group_fraction_frozen_convention": 0.008874357776739842,
+      "largest_tie_group_fraction_round9": 0.008874357776739842,
+      "score_span": 1.9329915536920084,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1524,
+      "n_unique_round9": 1524,
+      "largest_tie_group_fraction_frozen_convention": 0.007483629560336763,
+      "largest_tie_group_fraction_round9": 0.007483629560336763,
+      "score_span": 2.0706294580109,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "fallback",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": false,
+   "decision_quality_class": "mechanical",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 1966,
+     "t_fallback": 1925,
+     "trusts": false
+    },
+    "row_reverse": {
+     "t_primary": 1966,
+     "t_fallback": 1925,
+     "trusts": false
+    },
+    "idhash": {
+     "t_primary": 1966,
+     "t_fallback": 1925,
+     "trusts": false
+    },
+    "jitter_1e-12": {
+     "t_primary": 1966,
+     "t_fallback": 1925,
+     "trusts": false
+    },
+    "jitter_1e-10": {
+     "t_primary": 1966,
+     "t_fallback": 1925,
+     "trusts": false
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": null,
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "gba1_esm",
+   "family": "esm_tie_robust",
+   "role": "primary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "n_dev": 1469,
+   "n_test": 1509,
+   "k_dev": 147,
+   "m": 147,
+   "q_v2": 141,
+   "t_primary": 1223,
+   "t_fallback": 1342,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.8104705102717031,
+   "gate_margin_t_f_minus_t_p": 119,
+   "t_primary_v1_recomputed": null,
+   "t_fallback_v1_recomputed": null,
+   "ctc_v1_anchor_match": null,
+   "decision_v1_frozen": null,
+   "decision_changed_vs_v1": null,
+   "dev_recall": {
+    "primary": 0.3197278911564626,
+    "fallback": 0.061224489795918366
+   },
+   "dev_bon16_regret": {
+    "primary": 0.36719371824999997,
+    "fallback": 0.589449766
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 0.52977594926,
+    "fallback": 0.7666174122000001,
+    "random": 0.7544101190000001
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 0.52977594926,
+    "random": 0.7544101190000001,
+    "ridge": 0.7666174122000001
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 1469,
+      "n_unique_round9": 1469,
+      "largest_tie_group_fraction_frozen_convention": 0.0006807351940095302,
+      "largest_tie_group_fraction_round9": 0.0006807351940095302,
+      "score_span": 0.6038913810000001,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1509,
+      "n_unique_round9": 1509,
+      "largest_tie_group_fraction_frozen_convention": 0.0006626905235255136,
+      "largest_tie_group_fraction_round9": 0.0006626905235255136,
+      "score_span": 0.609179667,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 13,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 8,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": true,
+   "decision_quality_class": "structurally_sound",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 1223,
+     "t_fallback": 1342,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 1223,
+     "t_fallback": 1441,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 1223,
+     "t_fallback": 1407,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 1223,
+     "t_fallback": 1354,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 1223,
+     "t_fallback": 1354,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": {
+    "B": 2000,
+    "seed": 20261141,
+    "n_dev": 1469,
+    "k": 147,
+    "q": 141,
+    "t_perm_over_n_dev_mean": 0.9531235534377127,
+    "t_perm_over_n_dev_p5": 0.9210347174948945,
+    "t_perm_over_n_dev_p95": 0.9768550034036759,
+    "P_t_perm_le_t_primary_frozen": 0.0,
+    "P_recall_perm_ge_recall_primary_frozen": 0.0,
+    "P_recall_perm_gt_recall_primary_frozen": 0.0,
+    "recall_perm_mean": 0.09953061224489795,
+    "actual_t_fallback_percentile_in_MC": 0.0245
+   },
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "rad51d_esm",
+   "family": "esm_tie_robust",
+   "role": "primary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "n_dev": 927,
+   "n_test": 928,
+   "k_dev": 93,
+   "m": 93,
+   "q_v2": 90,
+   "t_primary": 874,
+   "t_fallback": 900,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.9418103448275862,
+   "gate_margin_t_f_minus_t_p": 26,
+   "t_primary_v1_recomputed": null,
+   "t_fallback_v1_recomputed": null,
+   "ctc_v1_anchor_match": null,
+   "decision_v1_frozen": null,
+   "decision_changed_vs_v1": null,
+   "dev_recall": {
+    "primary": 0.15053763440860216,
+    "fallback": 0.17204301075268819
+   },
+   "dev_bon16_regret": {
+    "primary": 0.6583457654281584,
+    "fallback": 0.8189058121968472
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 0.47748192843157095,
+    "fallback": 0.6125052908071402,
+    "random": 0.633885537798714
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 0.47748192843157095,
+    "random": 0.633885537798714,
+    "ridge": 0.6125052908071402
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 927,
+      "n_unique_round9": 927,
+      "largest_tie_group_fraction_frozen_convention": 0.0010787486515641855,
+      "largest_tie_group_fraction_round9": 0.0010787486515641855,
+      "score_span": 0.796379744,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 928,
+      "n_unique_round9": 928,
+      "largest_tie_group_fraction_frozen_convention": 0.0010775862068965517,
+      "largest_tie_group_fraction_round9": 0.0010775862068965517,
+      "score_span": 0.9036859220000001,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 5,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 7,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": true,
+   "decision_quality_class": "structurally_sound",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 874,
+     "t_fallback": 900,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 874,
+     "t_fallback": 918,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 874,
+     "t_fallback": 889,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 874,
+     "t_fallback": 895,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 874,
+     "t_fallback": 895,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": {
+    "B": 2000,
+    "seed": 20261141,
+    "n_dev": 927,
+    "k": 93,
+    "q": 90,
+    "t_perm_over_n_dev_mean": 0.9581952535059332,
+    "t_perm_over_n_dev_p5": 0.9223300970873787,
+    "t_perm_over_n_dev_p95": 0.9848975188781014,
+    "P_t_perm_le_t_primary_frozen": 0.2,
+    "P_recall_perm_ge_recall_primary_frozen": 0.0645,
+    "P_recall_perm_gt_recall_primary_frozen": 0.033,
+    "recall_perm_mean": 0.09996774193548384,
+    "actual_t_fallback_percentile_in_MC": 0.7345
+   },
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "rbm20_splice",
+   "family": "esm_tie_robust",
+   "role": "primary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "n_dev": 231,
+   "n_test": 294,
+   "k_dev": 24,
+   "m": 24,
+   "q_v2": 24,
+   "t_primary": 219,
+   "t_fallback": 226,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.7448979591836735,
+   "gate_margin_t_f_minus_t_p": 7,
+   "t_primary_v1_recomputed": null,
+   "t_fallback_v1_recomputed": null,
+   "ctc_v1_anchor_match": null,
+   "decision_v1_frozen": null,
+   "decision_changed_vs_v1": null,
+   "dev_recall": {
+    "primary": 0.08333333333333333,
+    "fallback": 0.20833333333333334
+   },
+   "dev_bon16_regret": {
+    "primary": 3.4943388897765995,
+    "fallback": 3.3087196799077274
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 4.396140428894896,
+    "fallback": 4.176610166242389,
+    "random": 4.797133208181632
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 4.396140428894896,
+    "random": 4.797133208181632,
+    "ridge": 4.176610166242389
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 231,
+      "n_unique_round9": 231,
+      "largest_tie_group_fraction_frozen_convention": 0.004329004329004329,
+      "largest_tie_group_fraction_round9": 0.004329004329004329,
+      "score_span": 2.469932086,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 294,
+      "n_unique_round9": 294,
+      "largest_tie_group_fraction_frozen_convention": 0.003401360544217687,
+      "largest_tie_group_fraction_round9": 0.003401360544217687,
+      "score_span": 3.036063661,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 7,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 3,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "fallback",
+   "selected_better_arm_mechanical": false,
+   "artifact_contaminated": true,
+   "decision_quality_class": "structurally_sound",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 219,
+     "t_fallback": 226,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 219,
+     "t_fallback": 223,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 219,
+     "t_fallback": 225,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 219,
+     "t_fallback": 210,
+     "trusts": false
+    },
+    "jitter_1e-10": {
+     "t_primary": 219,
+     "t_fallback": 210,
+     "trusts": false
+    }
+   },
+   "decision_flips_under_tie_variants": [
+    "jitter_1e-12",
+    "jitter_1e-10"
+   ],
+   "mc_fallback_immunity": {
+    "B": 2000,
+    "seed": 20261141,
+    "n_dev": 231,
+    "k": 24,
+    "q": 24,
+    "t_perm_over_n_dev_mean": 0.9640043290043291,
+    "t_perm_over_n_dev_p5": 0.8961038961038961,
+    "t_perm_over_n_dev_p95": 1.0,
+    "P_t_perm_le_t_primary_frozen": 0.2655,
+    "P_recall_perm_ge_recall_primary_frozen": 0.7235,
+    "P_recall_perm_gt_recall_primary_frozen": 0.444,
+    "recall_perm_mean": 0.100625,
+    "actual_t_fallback_percentile_in_MC": 0.5835
+   },
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "rbm20_loc",
+   "family": "esm_tie_robust",
+   "role": "secondary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "n_dev": 268,
+   "n_test": 257,
+   "k_dev": 27,
+   "m": 27,
+   "q_v2": 27,
+   "t_primary": 261,
+   "t_fallback": 265,
+   "t_kmer_reference": null,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 1.0155642023346303,
+   "gate_margin_t_f_minus_t_p": 4,
+   "t_primary_v1_recomputed": null,
+   "t_fallback_v1_recomputed": null,
+   "ctc_v1_anchor_match": null,
+   "decision_v1_frozen": null,
+   "decision_changed_vs_v1": null,
+   "dev_recall": {
+    "primary": 0.14814814814814814,
+    "fallback": 0.1111111111111111
+   },
+   "dev_bon16_regret": {
+    "primary": 6.039548637430894,
+    "fallback": 5.799526628212235
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 5.461235421485436,
+    "fallback": 4.436248584609479,
+    "random": 5.305387676417737
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 5.461235421485436,
+    "random": 5.305387676417737,
+    "ridge": 4.436248584609479
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 268,
+      "n_unique_round9": 268,
+      "largest_tie_group_fraction_frozen_convention": 0.0037313432835820895,
+      "largest_tie_group_fraction_round9": 0.0037313432835820895,
+      "score_span": 1.266936671,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 257,
+      "n_unique_round9": 257,
+      "largest_tie_group_fraction_frozen_convention": 0.0038910505836575876,
+      "largest_tie_group_fraction_round9": 0.0038910505836575876,
+      "score_span": 1.4588211839999998,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 11,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 6,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "fallback",
+   "selected_better_arm_mechanical": false,
+   "artifact_contaminated": true,
+   "decision_quality_class": "structurally_sound",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 261,
+     "t_fallback": 265,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 261,
+     "t_fallback": 261,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 261,
+     "t_fallback": 264,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 261,
+     "t_fallback": 261,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 261,
+     "t_fallback": 261,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": {
+    "B": 2000,
+    "seed": 20261141,
+    "n_dev": 268,
+    "k": 27,
+    "q": 27,
+    "t_perm_over_n_dev_mean": 0.9668227611940299,
+    "t_perm_over_n_dev_p5": 0.8990671641791045,
+    "t_perm_over_n_dev_p95": 1.0,
+    "P_t_perm_le_t_primary_frozen": 0.49,
+    "P_recall_perm_ge_recall_primary_frozen": 0.2605,
+    "P_recall_perm_gt_recall_primary_frozen": 0.101,
+    "recall_perm_mean": 0.09866666666666665,
+    "actual_t_fallback_percentile_in_MC": 0.7455
+   },
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "gck_missense_A",
+   "family": "gck_missense_stabilized",
+   "role": "primary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "n_dev": 1088,
+   "n_test": 1061,
+   "k_dev": 109,
+   "m": 109,
+   "q_v2": 105,
+   "t_primary": 939,
+   "t_fallback": 985,
+   "t_kmer_reference": 1058,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.8850141376060321,
+   "gate_margin_t_f_minus_t_p": 46,
+   "t_primary_v1_recomputed": null,
+   "t_fallback_v1_recomputed": null,
+   "ctc_v1_anchor_match": null,
+   "decision_v1_frozen": null,
+   "decision_changed_vs_v1": null,
+   "dev_recall": {
+    "primary": 0.22935779816513763,
+    "fallback": 0.11009174311926606,
+    "kmer": 0.09174311926605505
+   },
+   "dev_bon16_regret": {
+    "primary": 1.4048029355321647,
+    "fallback": 1.6156022882869974,
+    "kmer": 1.6231972384446567
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 2.5025499160610845,
+    "fallback": 2.635171821991961,
+    "kmer": 2.812866631502199,
+    "random": 2.7740130881531173
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 2.5025499160610845,
+    "kmer": 2.812866631502199,
+    "random": 2.7740130881531173,
+    "ridge": 2.635171821991961
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 1088,
+      "n_unique_round9": 1088,
+      "largest_tie_group_fraction_frozen_convention": 0.0009191176470588235,
+      "largest_tie_group_fraction_round9": 0.0009191176470588235,
+      "score_span": 0.7274883079999999,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1061,
+      "n_unique_round9": 1061,
+      "largest_tie_group_fraction_frozen_convention": 0.000942507068803016,
+      "largest_tie_group_fraction_round9": 0.000942507068803016,
+      "score_span": 0.9345291129999999,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 6,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 7,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     }
+    },
+    "kmer": {
+     "dev": {
+      "n_unique_raw_INFO": 1088,
+      "n_unique_round9": 1088,
+      "largest_tie_group_fraction_frozen_convention": 0.0009191176470588235,
+      "largest_tie_group_fraction_round9": 0.0009191176470588235,
+      "score_span": 0.01893825199999999,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1043,
+      "n_unique_round9": 1043,
+      "largest_tie_group_fraction_frozen_convention": 0.001885014137606032,
+      "largest_tie_group_fraction_round9": 0.001885014137606032,
+      "score_span": 0.020184718999999962,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": true,
+   "decision_quality_class": "structurally_sound",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 939,
+     "t_fallback": 985,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 939,
+     "t_fallback": 1032,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 939,
+     "t_fallback": 1017,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 939,
+     "t_fallback": 1011,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 939,
+     "t_fallback": 1011,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": {
+    "B": 2000,
+    "seed": 20261141,
+    "n_dev": 1088,
+    "k": 109,
+    "q": 105,
+    "t_perm_over_n_dev_mean": 0.9551737132352941,
+    "t_perm_over_n_dev_p5": 0.921875,
+    "t_perm_over_n_dev_p95": 0.9806985294117647,
+    "P_t_perm_le_t_primary_frozen": 0.0005,
+    "P_recall_perm_ge_recall_primary_frozen": 0.0,
+    "P_recall_perm_gt_recall_primary_frozen": 0.0,
+    "recall_perm_mean": 0.10027064220183488,
+    "actual_t_fallback_percentile_in_MC": 0.014
+   },
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  },
+  {
+   "surface": "gck_missense_B",
+   "family": "gck_missense_stabilized",
+   "role": "secondary",
+   "primary_arm": "esm",
+   "fallback_arm": "onehot",
+   "n_dev": 1088,
+   "n_test": 1071,
+   "k_dev": 109,
+   "m": 109,
+   "q_v2": 105,
+   "t_primary": 839,
+   "t_fallback": 945,
+   "t_kmer_reference": 1052,
+   "primary_finite": true,
+   "fallback_finite": true,
+   "cap_fired_primary": false,
+   "cap_fired_fallback": false,
+   "ctc_v2_trusts": true,
+   "selected_arm": "primary",
+   "selected_t_over_n_test": 0.7833800186741363,
+   "gate_margin_t_f_minus_t_p": 106,
+   "t_primary_v1_recomputed": null,
+   "t_fallback_v1_recomputed": null,
+   "ctc_v1_anchor_match": null,
+   "decision_v1_frozen": null,
+   "decision_changed_vs_v1": null,
+   "dev_recall": {
+    "primary": 0.2018348623853211,
+    "fallback": 0.06422018348623854,
+    "kmer": 0.11926605504587157
+   },
+   "dev_bon16_regret": {
+    "primary": 1.12478265006292,
+    "fallback": 1.4187488823654366,
+    "kmer": 1.2516784104895742
+   },
+   "test_mean_regret_recomputed": {
+    "primary": 2.5546477646917527,
+    "fallback": 2.6880745940543953,
+    "kmer": 2.678529073232748,
+    "random": 2.789693933648347
+   },
+   "test_mean_regret_frozen": {
+    "blind_proxy": 2.5546477646917527,
+    "kmer": 2.678529073232748,
+    "random": 2.789693933648347,
+    "ridge": 2.6880745940543953
+   },
+   "max_anchor_deviation": 0.0,
+   "degeneracy": {
+    "primary": {
+     "dev": {
+      "n_unique_raw_INFO": 1088,
+      "n_unique_round9": 1088,
+      "largest_tie_group_fraction_frozen_convention": 0.0009191176470588235,
+      "largest_tie_group_fraction_round9": 0.0009191176470588235,
+      "score_span": 0.87176503,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1071,
+      "n_unique_round9": 1071,
+      "largest_tie_group_fraction_frozen_convention": 0.0009337068160597573,
+      "largest_tie_group_fraction_round9": 0.0009337068160597573,
+      "score_span": 0.74881405,
+      "class": "non_degenerate"
+     }
+    },
+    "fallback": {
+     "dev": {
+      "n_unique_raw_INFO": 3,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 9,
+      "n_unique_round9": 1,
+      "largest_tie_group_fraction_frozen_convention": 1.0,
+      "largest_tie_group_fraction_round9": 1.0,
+      "score_span": 0.0,
+      "class": "degenerate"
+     }
+    },
+    "kmer": {
+     "dev": {
+      "n_unique_raw_INFO": 1082,
+      "n_unique_round9": 1082,
+      "largest_tie_group_fraction_frozen_convention": 0.001838235294117647,
+      "largest_tie_group_fraction_round9": 0.001838235294117647,
+      "score_span": 0.017210921999999962,
+      "class": "non_degenerate"
+     },
+     "test": {
+      "n_unique_raw_INFO": 1071,
+      "n_unique_round9": 1071,
+      "largest_tie_group_fraction_frozen_convention": 0.0009337068160597573,
+      "largest_tie_group_fraction_round9": 0.0009337068160597573,
+      "score_span": 0.01987018000000007,
+      "class": "non_degenerate"
+     }
+    }
+   },
+   "mechanical_better_arm": "primary",
+   "selected_better_arm_mechanical": true,
+   "artifact_contaminated": true,
+   "decision_quality_class": "structurally_sound",
+   "tie_break_sensitivity": {
+    "frozen": {
+     "t_primary": 839,
+     "t_fallback": 945,
+     "trusts": true
+    },
+    "row_reverse": {
+     "t_primary": 839,
+     "t_fallback": 994,
+     "trusts": true
+    },
+    "idhash": {
+     "t_primary": 839,
+     "t_fallback": 1008,
+     "trusts": true
+    },
+    "jitter_1e-12": {
+     "t_primary": 839,
+     "t_fallback": 1043,
+     "trusts": true
+    },
+    "jitter_1e-10": {
+     "t_primary": 839,
+     "t_fallback": 1043,
+     "trusts": true
+    }
+   },
+   "decision_flips_under_tie_variants": [],
+   "mc_fallback_immunity": {
+    "B": 2000,
+    "seed": 20261141,
+    "n_dev": 1088,
+    "k": 109,
+    "q": 105,
+    "t_perm_over_n_dev_mean": 0.9544623161764705,
+    "t_perm_over_n_dev_p5": 0.9200367647058824,
+    "t_perm_over_n_dev_p95": 0.9797794117647058,
+    "P_t_perm_le_t_primary_frozen": 0.0,
+    "P_recall_perm_ge_recall_primary_frozen": 0.0005,
+    "P_recall_perm_gt_recall_primary_frozen": 0.0,
+    "recall_perm_mean": 0.10091284403669726,
+    "actual_t_fallback_percentile_in_MC": 0.0005
+   },
+   "mc_primary_immunity": null,
+   "certificate_semantics": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9"
+  }
+ ],
+ "ctc_v2_trusts_count": 10,
+ "selected_better_arm_mechanical_count": 9,
+ "structurally_sound_count": 6,
+ "structurally_unsound_count": 0,
+ "artifact_contaminated_surfaces": [
+  "gba1_esm",
+  "rad51d_esm",
+  "rbm20_splice",
+  "rbm20_loc",
+  "gck_missense_A",
+  "gck_missense_B"
+ ],
+ "decision_changes_vs_v1": [
+  "gse304851_gck"
+ ],
+ "cap_fired_surfaces": [],
+ "equivalence": {
+  "all_pass": true,
+  "max_anchor_deviation": 0.0
+ },
+ "predictions": {
+  "P1_trust_esm_gba1_rad51d": {
+   "predicted": true,
+   "observed": true,
+   "confirmed": true
+  },
+  "P2_trust_esm_gck_missense": {
+   "predicted": true,
+   "observed": true,
+   "confirmed": true
+  },
+  "P3_trust_esm_rbm20": {
+   "predicted": true,
+   "observed": true,
+   "confirmed": true,
+   "note": "no benefit claimed; upstream ESM single-arm nulls"
+  },
+  "P4_v2ms_no_direction": {
+   "cap_fired": [],
+   "decision_changes": [
+    "gse304851_gck"
+   ]
+  },
+  "P5_mc_immunity": {
+   "predicted": "P(t_perm<=t_p)<=0.01 all degenerate fallbacks",
+   "observed": {
+    "gba1_esm": 0.0,
+    "rad51d_esm": 0.2,
+    "gck_missense_A": 0.0005,
+    "gck_missense_B": 0.0,
+    "rbm20_splice": 0.2655,
+    "rbm20_loc": 0.49
+   },
+   "confirmed": false
+  }
+ },
+ "S2_structural_advantage_confirmed": false,
+ "certificate_semantics": {
+  "exchangeability": "(E) exchangeability is a modeling assumption for cluster-hash splits and unequal dev/test pool sizes (appendix 8.4); cluster-robust / weighted conformal variants are future work",
+  "infinite_t": "t=+inf (null) = cap regime: the arm is untrusted; the certificate is trivially valid but empty",
+  "inherited_from": "paper1_ctc_gate_v2 summary certificate_semantics + CTC_THEOREM_APPENDIX_20261130.md",
+  "quantifiers": "probabilities are MARGINAL over joint dev/test draws, not conditional on the observed dev; the certificate bounds the TOP-T PREFIX opportunity-loss component (t >> B=16 on all surfaces), NOT the deployed BoN-16 regret; prefix-best semantics add an elite-label widening term E[Delta_k]; 'covers the true elite' means top-t prefix intersects the elite set (marginal elite coverage), not oracle coverage",
+  "selected_arm": "per-arm alpha/2=0.05 + union bound (appendix Theorem 7.1): ANY dev-measurable arm selection rule certifies the selected arm's marginal top-t elite coverage >= 1-alpha = 0.9 and E[L_opp] <= 0.1*Delta_max, P(L_opp=0) >= 0.9",
+  "single_preregistered_arm": ">= 1-alpha/2 = 0.95 coverage, E[L_opp] <= 0.05*Delta_max"
+ },
+ "disclosures": [
+  "All 11 surfaces are retrospective reuses of frozen upstream runs; upstream dev-contact disclosures are inherited (v2 multisurface primaries had scalar dev hyperparameter/early-stopping selection; GBA1/RAD51D/GCK-missense test splits were seen by earlier additive-arm runs - NOT blind; RBM20 is first-evaluation quasi-prospective per its frozen protocol).",
+  "Tie conventions are heterogeneous across families BY DESIGN (each family's frozen upstream convention is reused verbatim so that equivalence anchors are meaningful); the tie-break sensitivity table quantifies the dependence.",
+  "gse304851_gck primary certificate partly reflects real reference/synonymous layer separation (upstream tie audit: v1 headline 6.30% is reference detection, within-missense discrimination null); within-layer ranks are row-order artifacts. The missense-only calibers A/B are the biologically meaningful ESM evaluation.",
+  "RBM20 splice/loc mechanical better-arm (one-hot) is an id-order artifact exposed by the upstream preregistered perturbation tables; the artifact-aware decision_quality_class is the honest reading there.",
+  "scenario_gfp fallback is layered on dev (round9=4); scenario_gb1 primary dev recall is weak (0.046) but its scores are non-degenerate - CTC and RGS disagree there in v1 (CTC trust correct, RGS reject wrong); this task reports the v2 recalibration.",
+  "No GPU computation is performed: all scores are read-only frozen artifacts (GPU discipline applies to new model computation, of which there is none). CUBLAS_WORKSPACE_CONFIG=:4096:8 and PYTHONPATH=checks are still enforced by the runner.",
+  "Fallback alpha hyperparameters are train-internal on all 11 surfaces (v1.1 estimator / ESM protocols); the v1 CTC dev-alpha-selection deviation does NOT apply here. gse304851_gck PRIMARY alpha=1000 was dev-selected in upstream v1 (scalar, inherited disclosure)."
+ ]
+}

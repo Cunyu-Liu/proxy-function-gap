@@ -1,0 +1,120 @@
+{
+ "n_checks": 7,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "url_size_match:gba1_mavedb_scores.csv",
+   "ok": true,
+   "detail": "advertised=730073 frozen=730073"
+  },
+  {
+   "name": "url_reachable:gba1_mavedb_scores.csv",
+   "ok": true,
+   "detail": "status=200 method=GET"
+  },
+  {
+   "name": "url_size_match:P04062.fasta",
+   "ok": true,
+   "detail": "advertised=643 frozen=643"
+  },
+  {
+   "name": "url_reachable:P04062.fasta",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "metadata_reachable:https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001327-a-1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE346421",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable:https://rest.uniprot.org/uniprotkb/P04062",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "accessions": [
+  "urn:mavedb:00001327-a-1",
+  "GSE346421"
+ ],
+ "license": "CC0",
+ "protocol_sha256": "1eee9ab94bea4e05a91a5f41fed6c54883dab1178031425de01f95200c0c0615",
+ "urls": [
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001327-a-1/scores?limit=100000&drop_unused_hgvs_columns=false&drop_na_columns=false",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 730073,
+   "content_type": "text/csv; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "gba1_mavedb_scores.csv",
+   "expected_size": 730073,
+   "size_match": true
+  },
+  {
+   "url": "https://rest.uniprot.org/uniprotkb/P04062.fasta",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 643,
+   "content_type": "text/plain;format=fasta",
+   "last_modified": null,
+   "etag": null,
+   "error": null,
+   "name": "P04062.fasta",
+   "expected_size": 643,
+   "size_match": true
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001327-a-1",
+   "reachable": true,
+   "status": 200,
+   "method": "GET",
+   "content_length": 18848,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE346421",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 0,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  },
+  {
+   "url": "https://rest.uniprot.org/uniprotkb/P04062",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 262130,
+   "content_type": "application/json",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  }
+ ],
+ "notes": [
+  "dry-run: URL reachability + metadata only; no RAW download",
+  "raw SHA-256 assertions run in --mode download / audit-local"
+ ],
+ "surface": "gba1",
+ "mode": "dry-run",
+ "timestamp_utc": "2026-12-01T01:23:07Z"
+}

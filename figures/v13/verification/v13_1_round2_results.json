@@ -1,0 +1,378 @@
+{
+ "round": 2,
+ "n_checks": 74,
+ "n_failed": 0,
+ "passed": true,
+ "checks": [
+  {
+   "check": "r2.armmean.defined_tcell_r1",
+   "passed": true,
+   "detail": "rel 22.761337945922506 vs 22.761337945922513"
+  },
+  {
+   "check": "r2.armmean.defined_tcell_r2",
+   "passed": true,
+   "detail": "rel 6.820891403781516 vs 6.820891403781509"
+  },
+  {
+   "check": "r2.armmean.defined_hepg2_r1",
+   "passed": true,
+   "detail": "rel 20.53037453046852 vs 20.53037453046852"
+  },
+  {
+   "check": "r2.armmean.ogden",
+   "passed": true,
+   "detail": "rel 47.43136396807142 vs 47.43136396807143"
+  },
+  {
+   "check": "r2.armmean.n50_hek293t_r1",
+   "passed": true,
+   "detail": "rel 2.6028767123209917 vs 2.6028767123209917"
+  },
+  {
+   "check": "r2.armmean.cao_pc3",
+   "passed": true,
+   "detail": "rel 0.3187505965548212 vs 0.31875059655481897"
+  },
+  {
+   "check": "r2.armmean.gse349290",
+   "passed": true,
+   "detail": "rel -0.49239176697653875 vs -0.49239176697652637"
+  },
+  {
+   "check": "r2.armmean.gse304851_gck",
+   "passed": true,
+   "detail": "rel 4.198278975556363 vs 4.198278975556361"
+  },
+  {
+   "check": "r2.armmean.scenario_gb1",
+   "passed": true,
+   "detail": "rel 3.422831302452721 vs 3.422831302452723"
+  },
+  {
+   "check": "r2.armmean.scenario_gfp",
+   "passed": true,
+   "detail": "rel 58.86923042260469 vs 58.86923042260469"
+  },
+  {
+   "check": "r2.armmean.scenario_aav9",
+   "passed": true,
+   "detail": "rel 0.8067868437364751 vs 0.806786843736473"
+  },
+  {
+   "check": "r2.armmean.cao_pc3_upgrade",
+   "passed": true,
+   "detail": "rel 2.2006307863303363 vs 2.2006307863303407"
+  },
+  {
+   "check": "r2.armmean.gba1_esm",
+   "passed": true,
+   "detail": "rel 29.776134238199433 vs 29.776134238199425"
+  },
+  {
+   "check": "r2.armmean.rad51d_esm",
+   "passed": true,
+   "detail": "rel 24.67379361742246 vs 24.67379361742245"
+  },
+  {
+   "check": "r2.armmean.gck_missense_esm",
+   "passed": true,
+   "detail": "rel 9.785936960837049 vs 9.78593696083704"
+  },
+  {
+   "check": "r2.armmean.rbm20_splice_esm",
+   "passed": true,
+   "detail": "rel 8.359008638801853 vs 8.359008638801855"
+  },
+  {
+   "check": "r2.armmean.etis",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.etis.better_arm",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.etis.gate_rule",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.etis.ctc_q.cnn",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.etis.ctc_q.ridge",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.etis.ctc_trust",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.armmean35.gba1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.anchor8m.gba1",
+   "passed": true,
+   "detail": "max anchor deviation 0.0"
+  },
+  {
+   "check": "r2.armmean35.rad51d",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.anchor8m.rad51d",
+   "passed": true,
+   "detail": "max anchor deviation 0.0"
+  },
+  {
+   "check": "r2.armmean35.gck_missense",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.anchor8m.gck_missense",
+   "passed": true,
+   "detail": "max anchor deviation 0.0"
+  },
+  {
+   "check": "r2.counts17",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts13",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.svg_font_ge7",
+   "passed": true,
+   "detail": "min base 7.0, scripts [4.9]"
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes [4.900000095367432]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.scripts_are_subscripts",
+   "passed": true,
+   "detail": "['f', '\u03c0', 'f', '\u03c0', 'f']"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+Arial-BoldMT', 'GOFYPY+ArialMT'}"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.style.Figure2_ablations_degeneracy.svg_font_ge7",
+   "passed": true,
+   "detail": "min base 7.0, scripts []"
+  },
+  {
+   "check": "r2.style.Figure2_ablations_degeneracy.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure2_ablations_degeneracy.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure2_ablations_degeneracy.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes []"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.scripts_are_subscripts",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+Arial-BoldMT', 'GOFYPY+ArialMT'}"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure2_ablations_degeneracy.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.style.Figure3_external.svg_font_ge7",
+   "passed": true,
+   "detail": "min base 7.0, scripts [4.9]"
+  },
+  {
+   "check": "r2.style.Figure3_external.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure3_external.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure3_external.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure3_external.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure3_external.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes [4.900000095367432]"
+  },
+  {
+   "check": "r2.render.Figure3_external.scripts_are_subscripts",
+   "passed": true,
+   "detail": "['\u03c0', 'f', '2', 'p', 'f']"
+  },
+  {
+   "check": "r2.render.Figure3_external.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure3_external.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+Arial-BoldMT', 'GOFYPY+ArialMT'}"
+  },
+  {
+   "check": "r2.render.Figure3_external.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure3_external.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.style.Figure4_ctc_certificates.svg_font_ge7",
+   "passed": true,
+   "detail": "min base 7.0, scripts [4.9, 5.25, 5.6]"
+  },
+  {
+   "check": "r2.style.Figure4_ctc_certificates.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure4_ctc_certificates.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure4_ctc_certificates.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes [4.900000095367432, 5.25, 5.599999904632568]"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.scripts_are_subscripts",
+   "passed": true,
+   "detail": "['3', 'primary', '3', 'fallback', 'p', 'f', 'm + 1', 'opp', 'max', 'max']"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.pdf_type42",
+   "passed": true,
+   "detail": "{'CZRBLR+STIXGeneral-Regular', 'GOFYPY+Arial-BoldMT', 'GOFYPY+ArialMT'}"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure4_ctc_certificates.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  }
+ ]
+}

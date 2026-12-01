@@ -1,0 +1,107 @@
+{
+ "n_checks": 9,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "url_size_match:GSE304851_select_t1_simple_aa.csv.gz",
+   "ok": true,
+   "detail": "advertised=174426 frozen=174426"
+  },
+  {
+   "name": "url_reachable:GSE304851_select_t1_simple_aa.csv.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE304851_sequence.txt.gz",
+   "ok": true,
+   "detail": "advertised=555 frozen=555"
+  },
+  {
+   "name": "url_reachable:GSE304851_sequence.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "geo_suppl_index_reachable:GSE304851",
+   "ok": true,
+   "detail": "index entries=2; filelist.txt absent"
+  },
+  {
+   "name": "geo_metadata_reachable:GSE304851",
+   "ok": true,
+   "detail": "filelist=HTTPError: HTTP Error 404: Not Found index=ok"
+  },
+  {
+   "name": "filelist_lists:GSE304851_select_t1_simple_aa.csv.gz",
+   "ok": true,
+   "detail": "entries=2"
+  },
+  {
+   "name": "filelist_lists:GSE304851_sequence.txt.gz",
+   "ok": true,
+   "detail": "entries=2"
+  },
+  {
+   "name": "metadata_reachable:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE304851",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "accessions": [
+  "GSE304851"
+ ],
+ "license": "GEO public supplementary (no explicit data license stated)",
+ "protocol_sha256": "4025e31ac7d0bf1fee9e47cacbe9d44c5495564c034e15a7d69e12dbb582a15f",
+ "urls": [
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE304nnn/GSE304851/suppl/GSE304851_select_t1_simple_aa.csv.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 174426,
+   "content_type": "application/x-gzip",
+   "last_modified": "Thu, 07 Aug 2025 13:11:58 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE304851_select_t1_simple_aa.csv.gz",
+   "expected_size": 174426,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE304nnn/GSE304851/suppl/GSE304851_sequence.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 555,
+   "content_type": "application/x-gzip",
+   "last_modified": "Thu, 07 Aug 2025 13:11:58 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE304851_sequence.txt.gz",
+   "expected_size": 555,
+   "size_match": true
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE304851",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 0,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  }
+ ],
+ "notes": [
+  "dry-run: URL reachability + metadata only; no RAW download",
+  "full-pool v1 benefit is reference/synonymous detection; the missense-only surface carries the benefit claim (frozen protocol)"
+ ],
+ "surface": "gse304851",
+ "mode": "dry-run",
+ "timestamp_utc": "2026-12-01T01:25:33Z"
+}

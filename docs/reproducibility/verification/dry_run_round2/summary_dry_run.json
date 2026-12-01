@@ -1,0 +1,47 @@
+{
+ "mode": "dry-run",
+ "surfaces": {
+  "gba1": {
+   "pass": true,
+   "n_checks": 7,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/dry_run_round2/gba1_dry_run.json"
+  },
+  "rad51d": {
+   "pass": true,
+   "n_checks": 12,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/dry_run_round2/rad51d_dry_run.json"
+  },
+  "rbm20": {
+   "pass": true,
+   "n_checks": 15,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/dry_run_round2/rbm20_dry_run.json"
+  },
+  "etis": {
+   "pass": true,
+   "n_checks": 43,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/dry_run_round2/etis_dry_run.json"
+  },
+  "gse349290": {
+   "pass": true,
+   "n_checks": 6,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/dry_run_round2/gse349290_dry_run.json"
+  },
+  "gse304851": {
+   "pass": true,
+   "n_checks": 9,
+   "n_failed": 0,
+   "result_json": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/reports/docs/reproducibility/verification/dry_run_round2/gse304851_dry_run.json"
+  }
+ },
+ "timestamp_utc": "2026-12-01T01:42:36Z",
+ "n_surfaces_run": 6,
+ "n_surfaces_pass": 6,
+ "total_checks": 92,
+ "total_failed": 0,
+ "pass": true
+}

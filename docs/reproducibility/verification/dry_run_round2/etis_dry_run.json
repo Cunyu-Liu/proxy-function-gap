@@ -1,0 +1,434 @@
+{
+ "n_checks": 43,
+ "n_failed": 0,
+ "pass": true,
+ "checks": [
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=239860 frozen=239860"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=16984 frozen=16984"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=17312 frozen=17312"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=15254 frozen=15254"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=111343 frozen=111343"
+  },
+  {
+   "name": "url_reachable:GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=21630 frozen=21630"
+  },
+  {
+   "name": "url_reachable:GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=114437 frozen=114437"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=51703 frozen=51703"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=110469 frozen=110469"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=213513 frozen=213513"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=109604 frozen=109604"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=90427 frozen=90427"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "url_size_match:GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "advertised=191447 frozen=191447"
+  },
+  {
+   "name": "url_reachable:GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "status=200 method=HEAD"
+  },
+  {
+   "name": "geo_suppl_index_reachable:GSE324577",
+   "ok": true,
+   "detail": "index entries=29"
+  },
+  {
+   "name": "geo_metadata_reachable:GSE324577",
+   "ok": true,
+   "detail": "filelist=ok index=ok"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "filelist_lists:GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "ok": true,
+   "detail": "entries=16"
+  },
+  {
+   "name": "metadata_reachable:https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324577",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metadata_reachable_advisory:https://doi.org/10.64898/2026.05.12.723742",
+   "ok": true,
+   "advisory": true,
+   "matches": false,
+   "detail": "HTTP 429 (doi.org/biorxiv rate-limiting is environmental)"
+  }
+ ],
+ "accessions": [
+  "GSE324577",
+  "10.64898/2026.05.12.723742"
+ ],
+ "license": "GEO public supplementary (no explicit data license stated); bioRxiv 10.64898/2026.05.12.723742",
+ "protocol_sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+ "urls": [
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 239860,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library1_processed_data.txt.gz",
+   "expected_size": 239860,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 16984,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:18 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "expected_size": 16984,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 17312,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_CHO_library4-sublibrary6_processed_data.txt.gz",
+   "expected_size": 17312,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 15254,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_COS7_library4-sublibrary6_processed_data.txt.gz",
+   "expected_size": 15254,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 111343,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_Main_Frame_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "expected_size": 111343,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 21630,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_Main_Frame_HEK_library4-sublibrary6_processed_data.txt.gz",
+   "expected_size": 21630,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 114437,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+   "expected_size": 114437,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 51703,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library1-30+stop_processed_data.txt.gz",
+   "expected_size": 51703,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 110469,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:17 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library2-30_processed_data.txt.gz",
+   "expected_size": 110469,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 213513,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:18 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library2-30x300_processed_data.txt.gz",
+   "expected_size": 213513,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 109604,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:18 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library2-70_processed_data.txt.gz",
+   "expected_size": 109604,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 90427,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:18 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library2-90_processed_data.txt.gz",
+   "expected_size": 90427,
+   "size_match": true
+  },
+  {
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324577/suppl/GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 191447,
+   "content_type": "application/x-gzip",
+   "last_modified": "Wed, 11 Mar 2026 15:00:18 GMT",
+   "etag": null,
+   "error": null,
+   "name": "GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+   "expected_size": 191447,
+   "size_match": true
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324577",
+   "reachable": true,
+   "status": 200,
+   "method": "HEAD",
+   "content_length": 0,
+   "content_type": "text/html; charset=utf-8",
+   "last_modified": null,
+   "etag": null,
+   "error": null
+  }
+ ],
+ "notes": [
+  "dry-run: URL reachability + metadata only; no RAW download",
+  "endpoint is TIE/GFP-output, not MRL; same translation-initiation family"
+ ],
+ "surface": "etis",
+ "mode": "dry-run",
+ "timestamp_utc": "2026-12-01T01:44:36Z"
+}
