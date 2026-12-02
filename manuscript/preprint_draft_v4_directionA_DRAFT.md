@@ -116,11 +116,15 @@ The prespecified probe suite confirmed three registered predictions on both enco
 
 **Figure 1 | Composition is decodable but minor for binding discrimination.** (a) Composition probe R² and RBP-identity accuracy versus permutation, cross-encoder. (b) Per-RBP paired binding-probe drop from neg1c to neg2 (reflects negative difficulty; residualization shows composition contributes only ~7%). (c) Cross-RBP transfer AUROC against k-mer spectrum similarity ($\rho$ = 0.440). Data: `p0_report.json`, `p0_report_rinalmo.json`, `p0_kmer_transfer.json`, `p0_residual_v1/`.
 
+![Figure 2](../figures/Fig16_residualization_decomposition_20261202.png)
+
+**Figure 2 | Residualization decomposition (decisive test).** (a) Per-RBP composition fraction of the above-chance binding signal (circle RNA-FM, diamond RiNALMo; color tier); all values cluster near zero, far below the 0.5 "most" reference. (b) Mean composition fraction by tier and encoder: tail (RNA-FM 2.9%, RiNALMo 1.4%) below head (10.9% / 6.9%). Data: `p0_residual_v1/`, `p0_residual_rinalmo_v1/`.
+
 Two boundaries are essential. First, high composition R² is partly a trivial property of mean pooling; the mechanism claim is not "embeddings contain composition" but "binding discrimination *relies* on a composition proxy that does not transfer", which is carried by the neg2 collapse and the transfer structure, not by R² alone. Second, probes establish linear decodability and transfer structure, not interventional causality. The fourth registered prediction — that RBPs relying more on the proxy lose more under whole-RBP holdout — was tested on the twelve E5 holdout RBPs and **not confirmed**: the binding-drop linkage is directionally consistent but underpowered (Spearman $\rho$=0.38, p=0.23, n=12), and the transfer-drop operationalization shows no linkage ($\rho$=$-$ 0.15, p=0.65) (Fig. 2). Proxy reliance is also heterogeneous: 9/12 holdout RBPs show a neg1c$\to$neg2 drop, versus 12/12 in the representative probe subset, so the universal-collapse statement is scoped to that subset. Within these boundaries, the gap explains the benchmark paradox directionally: evaluation protocols differ in how far they permit composition to substitute for function.
 
-![Figure 2](../figures/Fig12_P0_4_linkage_20261129.png)
+![Figure 3](../figures/Fig12_P0_4_linkage_20261129.png)
 
-**Figure 2 | P0-4 linkage tested and not confirmed.** Per-RBP proxy reliance (transfer drop, left; binding neg1c$\to$neg2 drop, right) against whole-RBP-OOD degradation (closed-set AUROC minus holdout AUROC-OOD) on the twelve E5 holdout RBPs. Neither correlation is significant at n=12; the binding-drop direction matches the prediction. Descriptive, no causal claim. Data: `p0_4_e5holdout_v1/p0_4_linkage.tsv`.
+**Figure 3 | P0-4 linkage tested and not confirmed.** Per-RBP proxy reliance (transfer drop, left; binding neg1c$\to$neg2 drop, right) against whole-RBP-OOD degradation (closed-set AUROC minus holdout AUROC-OOD) on the twelve E5 holdout RBPs. Neither correlation is significant at n=12; the binding-drop direction matches the prediction. Descriptive, no causal claim. Data: `p0_4_e5holdout_v1/p0_4_linkage.tsv`.
 
 ### R2. Method candidates derived from the gap: principled fixes do not close it
 
@@ -128,9 +132,9 @@ Three prespecified interventions were tested under the strict contract — two h
 
 **M-A (shared proxy + low-rank residual).** Validation-only selection over rank $\in$ {4,8,16} × shrinkage $\in$ {0.1,1,10} (fold 0, seed 0, neg1c) chose rank 16 / shrinkage 0.1 (val tail AUPRC 0.86028 versus 0.85317 for frozen BCE; higher rank monotonically improved validation, Fig. 3). The selected configuration's isolated test verdict is mechanism-consistent but **fails the prespecified dual-track gate**: neg1c tail $\Delta$AUROC/$\Delta$AUPRC +0.0153/+0.0110 (AUROC bootstrap CI [0.0046, 0.0231] excludes zero; head cost $-$ 0.004 within bounds), yet neg2 loses at every tier (tail $-$ 0.0879/$-$ 0.0968, CI excludes zero; head $-$ 0.086/$-$ 0.096) (Fig. 4). Relative to the first rank-8 configuration, doubling the rank amplified both the proxy-available gain (neg1c tail +0.0153 vs +0.0124) and the proxy-removed loss (neg2 tail $-$ 0.088 vs $-$ 0.037): the residual learns more proxy dependence, not a functional mapping. The identity-shuffle control confirms this: shuffling the RBP-to-coefficient assignment erases the neg1c tail gain (+0.015 $\to$ $-$ 0.047). **Archived as a negative result.**
 
-![Figure 3](../figures/Fig13_M_A_selection_landscape_20261129.png)
+![Figure 4](../figures/Fig13_M_A_selection_landscape_20261129.png)
 
-**Figure 3 | M-A validation selection landscape.** Validation tail AUPRC (neg1c, fold 0, seed 0) over rank × shrinkage; each cell shows the value and its difference from the frozen BCE reference (0.85317). Higher rank monotonically improves validation; the red outline marks the selected configuration (rank 16, shrinkage 0.1). Validation-only selection; test verdict in Fig. 4.
+**Figure 4 | M-A validation selection landscape.** Validation tail AUPRC (neg1c, fold 0, seed 0) over rank × shrinkage; each cell shows the value and its difference from the frozen BCE reference (0.85317). Higher rank monotonically improves validation; the red outline marks the selected configuration (rank 16, shrinkage 0.1). Validation-only selection; test verdict in Fig. 5.
 
 **M-LDAM (frequency-aware within-class margin).** All three margins (0.5/1.0/2.0) completed 292 tasks; validation tail AUPRC is essentially identical across margins (~0.7799), and every test-tier difference against the same-fold baseline is |$\Delta$|$\leq$ 0.004 (Fig. 5). The margin was verified to be applied (frequency-ordered $\Delta$_r), so the near-baseline result is genuine, not an implementation artifact. **Archived as a negative result.**
 
@@ -138,13 +142,13 @@ Three prespecified interventions were tested under the strict contract — two h
 
 The shared root cause is the mechanism of R1: when the frozen representation is proxy-dominated and does not linearly expose the functional mapping, neither a shared residual, nor a moved decision boundary, nor test-time aggregation of expert outputs can recover it. This directional failure — fixes help only where the proxy is available — is itself evidence for the gap account.
 
-![Figure 4](../figures/Fig14_M_A_selected_verdict_20261129.png)
+![Figure 5](../figures/Fig14_M_A_selected_verdict_20261129.png)
 
-**Figure 4 | Selected M-A configuration (rank 16, shrinkage 0.1): mechanism-consistent, gate-failing.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0). Solid bars: main evaluation; hatched bars: RBP-identity-shuffled control. The neg1c tail gain vanishes under shuffling (+0.015 $\to$ $-$ 0.047), while neg2 loses at every tier in both evaluations.
+**Figure 5 | Selected M-A configuration (rank 16, shrinkage 0.1): mechanism-consistent, gate-failing.** Per-tier test differences against the same-fold frozen BCE baseline (fold 0, seed 0). Solid bars: main evaluation; hatched bars: RBP-identity-shuffled control. The neg1c tail gain vanishes under shuffling (+0.015 $\to$ $-$ 0.047), while neg2 loses at every tier in both evaluations.
 
-![Figure 5](../figures/Fig11_LDAM_near_baseline_20261129.png)
+![Figure 6](../figures/Fig11_LDAM_near_baseline_20261129.png)
 
-**Figure 5 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
+**Figure 6 | Frequency-margin intervention is near-baseline.** Tail test differences for LDAM margins 0.5/1.0/2.0 against the same-fold baseline (fold 0, seed 0); the gray band marks ±0.005. Effects are negligible across all three margins.
 
 ### R3. Capacity control [PENDING — results not yet accepted]
 
@@ -154,9 +158,9 @@ The mechanism locates the gap in the representation, so the decisive control ask
 
 Under the repaired contract, all 12 prespecified BCE-minus-kNN effects were positive with 95% CIs excluding zero (10,000 within-experiment paired window resamples; finite-sample-corrected p = 0.00019998, the minimum attainable). Tail pooled $\Delta$AUROC/$\Delta$AUPRC: neg1c +0.031365/+0.043649; neg2 +0.024114/+0.034854 (Table 2). The descriptive low-homology slice (d_hom<0.60) agreed in direction (neg1c $\Delta$AUROC +0.044580; neg2 +0.038785). A post-hoc supplementary three-seed paired window bootstrap (10,000 resamples, scores averaged across seeds before metric computation) confirms the AUROC effect with tight intervals: neg1c +0.0472 [0.0467, 0.0476], neg2 +0.0421 [0.0416, 0.0427], two-sided p=0.0002 (146 experiments); AUPRC is reported as observed only (+0.088/+0.073) because the slice changes the class prior. This supplement does not upgrade the prespecified descriptive label of the slice. Cross-encoder replication on RiNALMo confirmed 12/12 positive effects with smaller tail margins (neg1c +0.0207/+0.0322; neg2 +0.0196/+0.0297; Fig. 6). These comparisons bound the claim to the two specified baselines; they do not rank fine-tuning or other model families, and — per R1 — a closed-set advantage is silent about whether the learned mapping is functional.
 
-![Figure 6](../figures/Fig15_cross_backbone_tail_20261130.png)
+![Figure 7](../figures/Fig15_cross_backbone_tail_20261130.png)
 
-**Figure 6 | Cross-backbone replication of the tail advantage.** Tail BCE-minus-kNN differences with percentile 95% CIs (10,000 within-experiment paired window resamples, three seeds) for RNA-FM and RiNALMo on both negative tracks. The advantage persists across encoders and is smaller for RiNALMo; per R1, a closed-set advantage is silent about whether the mapping is functional.
+**Figure 7 | Cross-backbone replication of the tail advantage.** Tail BCE-minus-kNN differences with percentile 95% CIs (10,000 within-experiment paired window resamples, three seeds) for RNA-FM and RiNALMo on both negative tracks. The advantage persists across encoders and is smaller for RiNALMo; per R1, a closed-set advantage is silent about whether the mapping is functional.
 
 **Table 2. Strict3train main-set paired bootstrap effects (BCE minus cluster-deduplicated cosine kNN).**
 
