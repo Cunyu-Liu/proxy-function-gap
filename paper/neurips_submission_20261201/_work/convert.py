@@ -294,7 +294,7 @@ def conv_table(lines):
     longcols = [j for j in range(ncol) if maxlen[j] > 35]
     size = r'\footnotesize' if ncol >= 8 else r'\small'
     colsep = r'\setlength{\tabcolsep}{3.5pt}' if (ncol >= 7 or longcols) else ''
-    wide = ncol >= 8
+    wide = ncol >= 6
     if len(rows) > 18:
         align = ''.join('p{0.26\\textwidth}' if j == 0 else ('p{0.44\\textwidth}' if j in longcols else ('c' if ncol > 3 else 'p{0.22\\textwidth}')) for j in range(ncol))
         out = ['{\\footnotesize\\setlength{\\tabcolsep}{3pt}', '\\begin{longtable}{' + align + '}', '\\toprule']
@@ -482,15 +482,18 @@ def build_main():
             else:
                 main_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
         elif t.startswith('3.1b'):
-            main_parts.append(('pfig1', 'Figure 1 (Appendix A) visualizes the gate, the per-surface forest and the deployment/abstention partition.'))
+            main_parts.append(('pfig1', 'Figures 1--4 (Appendix A) visualize the gate, per-surface forests, external evidence and certificates.'))
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
-            main_parts.append(('p31b', 'Abstention costs and sensitivity failures (S1--S4): Appendix A, Section 3.1b; all seven pre-registered predictions P1--P7 were confirmed.'))
+            main_parts.append(('p31b', 'Abstention costs and sensitivity failures (S1--S4): Appendix A, Section 3.1b; all seven predictions P1--P7 confirmed.'))
         elif t.startswith('3.1c'):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
-            main_parts.append(('p31c', 'Strong-baseline increment (Appendix A, Section 3.1c): the 12/12 significance is versus RandomN, a weak baseline. Against strong baselines the gate matches the test-knowledge oracle on \\textbf{10/12}, beats always-fallback significantly on \\textbf{5/12} and always-proxy on \\textbf{1/12} (eTIS, harmful proxy), is significantly worse than always-proxy on GB1 (+1.053, p = 0.0008; a 30.77-percentage-point wrong-arm cost), and beats both blind policies at once on \\textbf{0/12} --- structural for a two-arm selector. Four surfaces significant versus RandomN are not significantly better than always-fallback (Appendix A, Section 3.1c).'))
+            main_parts.append(('p31c', 'Strong-baseline increment (Appendix A, Section 3.1c): 12/12 significance is versus RandomN (weak baseline). The gate matches the oracle on \\textbf{10/12}, beats always-fallback on \\textbf{5/12} and always-proxy on \\textbf{1/12} (eTIS), is significantly worse than always-proxy on GB1 (+1.053, p = 0.0008; 30.77-percentage-point cost), and beats both blind policies at once on \\textbf{0/12} (structural). Four surfaces significant versus RandomN are not significantly better than always-fallback.'))
         elif t.startswith('3.2 '):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
-            main_parts.append(('p32', 'Ablations isolating the active ingredients (signal, calibration hygiene, four degeneracy cases, coverage decomposition): Appendix A, Section 3.2.'))
+            main_parts.append(('p32', 'Active-ingredient ablations (signal, calibration hygiene, degeneracy cases, coverage): Appendix A, Section 3.2.'))
+        elif t.startswith('3.2f'):
+            appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
+            main_parts.append(('p32f', 'Repeated-split calibration (Appendix A, Section 3.2f): the GB1 repair hypothesis is \\textbf{falsified} (trust votes 0/20; dev$\\to$test position-composition shift, 4/5 dev positions intrinsically favor the fallback). Not decision-preserving (T-cell r2 7/20, Cao upgrade 0/20, HEK false trust 20/20); a diagnostic, not a deployment repair. Headline counts unchanged.'))
         elif t.startswith('3.3 '):
             i1 = b.find('**Counts and the price of validity.**')
             intro_tbl, rest = b[:i1], b[i1:]
@@ -504,46 +507,53 @@ def build_main():
         elif t.startswith(('3.3d', '3.3e')):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             if t.startswith('3.3d'):
-                main_parts.append(('p33d', 'The RCPS-style risk-control variant (Appendix A, Section 3.3d) is more conservative and flips the Ogden decision through an order-statistic crossing; the two certificates are complements, not substitutes.'))
+                main_parts.append(('p33d', 'RCPS-style risk-control variant (Appendix A, Section 3.3d): more conservative; flips Ogden via an order-statistic crossing; complements, not substitutes.'))
             else:
-                main_parts.append(('p33e', 'The learned-gate LOO ablation (Appendix A, Section 3.3e) does not outperform the certificate gate; rule simplicity plus degeneracy auditing plus certificate semantics remains the more reliable design.'))
+                main_parts.append(('p33e', 'Learned-gate LOO ablation (Appendix A, Section 3.3e): does not outperform the certificate gate; rule simplicity plus degeneracy auditing plus certificate semantics remains the more reliable design.'))
         elif t.startswith('3.4 '):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
-            main_parts.append(('p34', 'Gate-policy baselines (Appendix A, Section 3.4): RGS equals the oracle on 5/7 v1 surfaces and beats always-fallback on 4/7.'))
+            main_parts.append(('p34', 'Gate-policy baselines (Appendix A, Section 3.4): RGS equals the oracle on 5/7 v1 surfaces, beats always-fallback on 4/7.'))
         elif t.startswith('3.5 '):
             idx = b.find('**Boundary surfaces.**')
             benefits, boundaries = b[:idx], b[idx:]
             main_parts.append((t, heading(2, t) + '\n\n' + CONDENSED_35))
-            main_parts.append(('fig3', FIGURE3))
             appx_parts.append(('3.5 Benefit surfaces (full text)', heading(3, '3.5 Benefit surfaces (full text)') + '\n\n' + conv_block(benefits)))
             appx_parts.append(('3.5 Boundary surfaces (full text)', heading(3, '3.5 Boundary surfaces (full text)') + '\n\n' + conv_block(boundaries)))
-            main_parts.append(('p35', 'The four boundary surfaces (GSE349290; the RBM20 three-evaluation intrinsic boundary; HEK v4; Cao cross-endpoint) are reported in full in Appendix A, Section 3.5.'))
-        elif t.startswith(('3.5b', '3.5c', '3.5d')):
+            main_parts.append(('p35', 'Boundary surfaces (GSE349290; RBM20 intrinsic boundary; HEK v4; Cao cross-endpoint): Appendix A, Section 3.5.'))
+        elif t.startswith(('3.5b', '3.5c', '3.5d', '3.5e')):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             if t.startswith('3.5b'):
-                main_parts.append(('p35b', 'ESM2 scale ablation (Appendix A, Section 3.5b): significance preserved 3/3, benefit improved 2/3 (GBA1 31.50\\%, RAD51D 32.72\\%); the GCK decline (9.79\\% $\\to$ 5.82\\%) falsifies strict scale monotonicity, disclosed.'))
+                main_parts.append(('p35b', 'ESM2 scale ablation (Appendix A, Section 3.5b): significance 3/3, benefit improved 2/3 (GBA1 31.50\\%, RAD51D 32.72\\%); GCK decline (9.79\\% $\\to$ 5.82\\%) falsifies strict monotonicity, disclosed.'))
             elif t.startswith('3.5c'):
-                main_parts.append(('p35c', 'eTIS quasi-prospective first evaluation (Appendix A, Section 3.5c): the frozen MRL proxy transfers negatively ($-24.06\\%$); both gates refuse it and the ridge fallback delivers 73.75\\% (p = 0.0004).'))
+                main_parts.append(('p35c', 'eTIS quasi-prospective evaluation (Appendix A, Section 3.5c): MRL proxy transfers negatively ($-24.06\\%$); both gates refuse; ridge fallback 73.75\\% (p = 0.0004).'))
+            elif t.startswith('3.5d'):
+                main_parts.append(('p35d', 'Ogden insertion evaluation (Appendix A, Section 3.5d): k-mer ridge 11.92\\% (p = 0.0044); gate selects padded one-hot (14.83\\%); paired contrast ns.'))
             else:
-                main_parts.append(('p35d', 'Ogden insertion evaluation (Appendix A, Section 3.5d): length-agnostic k-mer ridge 11.92\\% (p = 0.0044); the gate selects padded one-hot (14.83\\%); paired contrast not significant.'))
+                main_parts.append(('p35e', 'Analysis-prospective first evaluation (Appendix A, Section 3.5e): the 18th surface, a never-touched library (protocol frozen before label access; analysis-prospective, not publication-prospective, non-blind). Gated ridge \\textbf{16.88\\%} (p = 0.0004), significant and material; CNN $-5.18\\%$ (p = 0.119 ns) correctly refused (gated$-$CNN $-337.960$, p = 0.0004) --- second independent refusal-plus-fallback replication. No headline count changes; external benefit count remains three.'))
         elif t.startswith('3.6 '):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
-            main_parts.append(('p36', 'COM-style and one-hot-ridge baselines buy no fixed-pool selection value; the tail-recall association is robust but superiority over global correlation is not established (Appendix A, Section 3.6).'))
+            main_parts.append(('p36', 'COM/one-hot baselines buy no fixed-pool selection value; tail association robust, superiority over global correlation not established (Appendix A, Section 3.6).'))
         elif t == '4. Discussion':
             appx_parts.append(('4. Discussion (full text)', heading(2, '4. Discussion (full text)') + '\n\n' + conv_block(b)))
         elif t == '5. Limitations':
-            main_parts.append((t, heading(1, t) + '\n\n' + 'Sixteen of the 17 surfaces are retrospective and no surface is a prospective blind test; eTIS is quasi-prospective but not blind. The complete limitations statement is given verbatim in Appendix A, Section 5.'))
+            main_parts.append((t, heading(1, t) + '\n\n' + 'Sixteen of the 17 surfaces are retrospective; no surface is a prospective blind test (eTIS quasi-prospective, non-blind). Full limitations: Appendix A, Section 5.'))
             appx_parts.append(('5. Limitations (full text)', heading(2, '5. Limitations (full text)') + '\n\n' + conv_block(b)))
         elif t == '6. Reproducibility':
-            main_parts.append((t, heading(1, t) + '\n\n' + 'Every analysis freezes a SHA-256-hashed protocol before computation; independent rounds re-derived the estimands with separate implementations (all check counts in Appendix A, Section 6). Environment pins, six-surface download/audit scripts and the data-availability statement ship with the repository and the supplementary material.'))
+            main_parts.append((t, heading(1, t) + '\n\n' + 'SHA-256-hashed protocols frozen before computation; independent multi-round re-derivation (check counts in Appendix A, Section 6). Environment pins, data scripts and the data-availability statement ship with the repository and supplementary.'))
             appx_parts.append(('6. Reproducibility (full text)', heading(2, '6. Reproducibility (full text)') + '\n\n' + conv_block(b)))
         elif t == '7. Figure captions':
-            appx_parts.append(('7. Figure captions (Figures 1, 2 and 4)', heading(2, '7. Figure captions (Figures 1, 2 and 4)') + '\n\n' + FIGURE1 + '\n\n' + FIGURE2 + '\n\n' + FIGURE4))
+            appx_parts.append(('7. Figure captions (Figures 1-4)', heading(2, '7. Figure captions (Figures 1-4)') + '\n\n' + FIGURE1 + '\n\n' + FIGURE2 + '\n\n' + FIGURE3 + '\n\n' + FIGURE4))
         elif t == 'References':
             pass  # handled by references.tex
         else:
             raise KeyError(t)
-    return main_parts, appx_parts
+    merged = []
+    for name, txt in main_parts:
+        if name.startswith('p') and merged and merged[-1][0].startswith('p'):
+            merged[-1] = (merged[-1][0] + '+' + name, (merged[-1][1] + ' ' + txt).strip())
+        else:
+            merged.append((name, txt))
+    return merged, appx_parts
 
 def build_supp():
     md = open(APPX).read()
@@ -587,7 +597,7 @@ if __name__ == '__main__':
         f.write('\n\n'.join(p[1] for p in main_parts))
     with open(os.path.join(PKG, 'appendix_main.tex'), 'w') as f:
         f.write('\\section*{Appendix A: Extended Results, Protocols and Full Disclosures}\n\n')
-        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5d, 3.6, the full Limitations and Reproducibility statements, and Figures 2 and 4. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
+        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.2f, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5e, 3.6, the full Limitations and Reproducibility statements, and Figures 2 and 4. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
         f.write('\n\n'.join(p[1] for p in appx_parts))
     supp, davail = build_supp()
     with open(os.path.join(PKG, 'body_supp.tex'), 'w') as f:

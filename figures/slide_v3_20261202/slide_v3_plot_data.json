@@ -1,0 +1,254 @@
+{
+ "contract": {
+  "area_fraction": 0.6665516637915948,
+  "figure_inches": [
+   12.23,
+   5.45
+  ],
+  "min_font_pt": 16
+ },
+ "figures": {
+  "s01": {
+   "file": "slide01_cover.png",
+   "min_font_pt": 19.0,
+   "numbers": {
+    "budget_B": 16,
+    "n_abstained": 4,
+    "n_deployed": 12,
+    "n_material": 7,
+    "n_significant": 12
+   }
+  },
+  "s02": {
+   "file": "slide02_problem.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "cao_global_spearman": 0.2481177822149252,
+    "cao_p": 0.0897910208979102,
+    "cao_pc3_rel_pct": 0.3841057263825588,
+    "schematic_seed": 20261202,
+    "tcell_r1_rel_pct": 22.761337945922513
+   }
+  },
+  "s03": {
+   "file": "slide03_data_map.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "dev_n": {
+     "cao_pc3": 3559,
+     "cao_pc3_upgrade": 2141,
+     "ogden": 850,
+     "scenario_aav9": 11165,
+     "scenario_gb1": 3705,
+     "scenario_gfp": 1410
+    },
+    "etis_eligible": 7319,
+    "etis_n_test": 1392,
+    "gba1_positions": 536,
+    "gba1_variants": 9886,
+    "gck_missense": 7251,
+    "gck_positions": 445,
+    "gse_constructs": 1669,
+    "hek_total": 65536,
+    "rad51d_positions": 328,
+    "rad51d_variants": 6205,
+    "rbm20_variants": 1867
+   }
+  },
+  "s04": {
+   "file": "slide04_architecture.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "fallback": "train-only ridge",
+    "gate": "rule, no training loss",
+    "proxy_loss": "MSE"
+   }
+  },
+  "s05": {
+   "file": "slide05_method.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "alpha_arm_two_arm": 0.025,
+    "degeneracy_threshold": 0.5,
+    "fit_floor": 0.05,
+    "recall_test": "exact hypergeometric, dual tie caliber conjunction"
+   }
+  },
+  "s06": {
+   "file": "slide06_main_result.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "baseline": "RandomN (weak)",
+    "n_material": 7,
+    "n_significant": 12,
+    "surfaces": {
+     "AAV9 产量": 0.806786843736473,
+     "Cao EDL": 2.2006307863303407,
+     "GB1 结合": 3.422831302452723,
+     "GBA1 酶活": 29.776134238199425,
+     "GCK 错义": 9.78593696083704,
+     "GFP 荧光": 58.86923042260469,
+     "HepG2": 20.53037453046852,
+     "Ogden AAV2": 47.43136396807143,
+     "RAD51D 耐药": 24.67379361742245,
+     "T-cell r1": 22.761337945922513,
+     "T-cell r2": 6.820891403781509,
+     "eTIS（回退臂）": 73.74744555572714
+    },
+    "threshold_pct": 10
+   }
+  },
+  "s07": {
+   "file": "slide07_strong_baseline.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "beat_both": 0,
+    "beat_fallback": 5,
+    "beat_proxy": 1,
+    "gb1_cost_pp": 30.765580514710017,
+    "gb1_fallback_pct": 3.422831302452723,
+    "gb1_p": 0.0007998400319936012,
+    "gb1_proxy_pct": 34.18841181716274,
+    "oracle_match": 10,
+    "worse_proxy": 1
+   }
+  },
+  "s08": {
+   "file": "slide08_ablation.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "leaky_better_arm": 3,
+    "n_surfaces": 7,
+    "rad51d_fallback_tie_frac": 1.0,
+    "rad51d_p": 0.008798240351929614,
+    "rad51d_pseudo_recall": 0.17204301075268819,
+    "rad51d_repaired_rel_pct": 24.67379361742245,
+    "rad51d_true_recall": 0.15053763440860216,
+    "trainonly_better_arm": 5
+   }
+  },
+  "s09": {
+   "file": "slide09_certificate.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "mc_B": 2000,
+    "mc_max": 0.97,
+    "mc_min": 0.9495,
+    "mc_values": {
+     "cao_pc3": 0.9545,
+     "cao_pc3_upgrade": 0.9555,
+     "defined_hepg2_r1": 0.968,
+     "defined_tcell_r1": 0.9675,
+     "defined_tcell_r2": 0.961,
+     "etis_tie": 0.96,
+     "gba1_esm": 0.961,
+     "gck_missense_A": 0.9515,
+     "gck_missense_B": 0.9625,
+     "gse304851_gck": 0.953,
+     "gse349290": 0.958,
+     "n50_hek293t_r1": 0.9615,
+     "ogden": 0.954,
+     "rad51d_esm": 0.9615,
+     "rbm20_loc": 0.968,
+     "rbm20_splice": 0.97,
+     "scenario_aav9": 0.9535,
+     "scenario_gb1": 0.9495,
+     "scenario_gfp": 0.9575
+    },
+    "n_rows": 19,
+    "nominal_coverage": 0.9,
+    "schematic_seed": 7
+   }
+  },
+  "s10": {
+   "file": "slide10_external.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "esm_35m": {
+     "gba1": 31.501963006543402,
+     "gck_missense": 5.815442065771984,
+     "rad51d": 32.72447304591376
+    },
+    "esm_8m": {
+     "gba1": 29.776134238199425,
+     "gck_missense": 9.78593696083704,
+     "rad51d": 24.67379361742245
+    },
+    "etis_gated_pct": 73.74744555572714,
+    "etis_proxy_p": 0.0639872025594881,
+    "etis_proxy_pct": -24.062474065247283,
+    "paired_p": {
+     "gba1": 0.33473305338932213,
+     "gck_missense": 0.07558488302339532,
+     "rad51d": 0.3859228154369126
+    }
+   }
+  },
+  "s11": {
+   "file": "slide11_boundary.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "abstain_p": {
+     "GCK 全池": 0.003199360127974405,
+     "GSE349290": 0.6786642671465707,
+     "HEK N50 v4": 0.0003999200159968006,
+     "RBM20 剪接": 0.17076584683063387
+    },
+    "abstain_rel_pct": {
+     "GCK 全池": 4.198278975556361,
+     "GSE349290": -0.49239176697652637,
+     "HEK N50 v4": 8.654777130545927,
+     "RBM20 剪接": 8.359008638801855
+    },
+    "cao_arch_pct": {
+     "frozen_incumbent": 0.21433696031541422,
+     "transformer_edl": 2.2006307863303407,
+     "transformer_mse": 1.5950390588444616
+    },
+    "rbm20_v2_rel_pct": -2.77,
+    "s1_count_if_legacy": "13/14"
+   }
+  },
+  "s12": {
+   "file": "slide12_predictability.png",
+   "min_font_pt": 16.0,
+   "numbers": {
+    "gba1": {
+     "confirmed": true,
+     "n_positions": 81,
+     "p": 0.0007999200079992001,
+     "rho": 0.380011295477972
+    },
+    "gck_missense": {
+     "confirmed": false,
+     "n_positions": 66,
+     "p": 0.824017598240176,
+     "rho": -0.02707470070808896
+    },
+    "rad51d": {
+     "confirmed": true,
+     "n_positions": 49,
+     "p": 0.028097190280971903,
+     "rho": 0.313469387755102
+    }
+   }
+  },
+  "s13": {
+   "file": "slide13_logic_chain.png",
+   "min_font_pt": 17.0,
+   "numbers": {
+    "order": [
+     "问题",
+     "方法",
+     "证书",
+     "主结果",
+     "强基线",
+     "外部",
+     "可预测性",
+     "边界局限"
+    ],
+    "venue": "NeurIPS/ICML methods track"
+   }
+  }
+ }
+}

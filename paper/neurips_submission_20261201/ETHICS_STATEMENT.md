@@ -1,6 +1,6 @@
 # Ethics Statement
 
-**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies (V2.5 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`).
+**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies (V2.6 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`).
 
 ## 1. Data provenance: retrospective, public, no new experiments
 
@@ -29,18 +29,19 @@ We disclose the evaluation status of every surface rather than presenting retros
 - **16 of 17 surfaces are retrospective**: every test half was previously evaluated under an earlier frozen protocol; the external ESM2 surfaces are new model families on previously seen splits (disclosed per surface); the ESM2 scale ablation (35M vs 8M) is non-blind on seen splits; the Ogden insertion v2 evaluation is non-blind on a 2019-public library.
 - **eTIS (GSE324577) is a quasi-prospective first evaluation** — protocol frozen before any arm scoring, test evaluated exactly once — **but not a blind test**: the data were public before freeze, and the surface lies within the same translation-initiation endpoint family as the proxy's training data.
 - **RGS v3.2, CTC v2.1, RCPS, learned-gate and exchangeability analyses are retrospective gate-design ablations with zero new test evaluation.**
-- **No surface is a prospective blind test.** This structural gap is stated in the paper's draft-status note and §5; closing it requires a new data channel with protocol frozen first and one-shot test evaluation.
+- **The 18th surface (§3.5e) is analysis-prospective, not publication-prospective**: the protocol was frozen before any label access and test was evaluated exactly once, but the data were public on 2026-05-13 and the label file was downloaded on 2026-12-01 before freeze (never viewed; freeze preceded access, not download — disclosed in the protocol). It is non-blind, within the same translation-initiation endpoint family, and excluded from all headline counts.
+- **No surface is a publication-prospective blind test.** This structural gap is stated in the paper's draft-status note and §5; closing it requires a new data channel with protocol frozen first and one-shot test evaluation.
 
 ## 4. Scientific integrity practices
 
 The NeurIPS Code of Ethics requirements on honesty and rigor are implemented mechanically, not aspirationally:
 
 - **Pre-registration**: SHA-256-hashed protocols frozen before computation; gate audits precede any test computation; success/failure rules honored in both directions; no threshold was changed after seeing any test result.
-- **Falsified predictions disclosed**: CTC P5 strong immunity (MC P = 0.20 / 0.2655 / 0.49 on weak-signal primaries), RCPS P2 (Ogden conservative flip), GCK strict scale monotonicity (9.79% → 5.82%), learned-gate P1/P3, insertion conservation-predictability P1 (honest null), and the strong-baseline increment P1 (≥6/10 strong-proxy surfaces beat fallback; met only 5/10) — all recorded as failed, none tuned away.
+- **Falsified predictions disclosed**: CTC P5 strong immunity (MC P = 0.20 / 0.2655 / 0.49 on weak-signal primaries), RCPS P2 (Ogden conservative flip), GCK strict scale monotonicity (9.79% → 5.82%), learned-gate P1/P3, insertion conservation-predictability P1 (honest null), the strong-baseline increment P1 (≥6/10 strong-proxy surfaces beat fallback; met only 5/10), and the GB1 repeated-split calibration repair P1 (trust votes 0/20; the composition-shift diagnosis falsifies the subsampling-noise hypothesis) — all recorded as failed, none tuned away.
 - **Negative controls retained**: the calibration-leakage run (3/7), the RBM20 id-artifact arm, the raw-rank C0-violation negative control, and the underpowered insertion v1 (test n = 27) are kept and labeled.
 - **Conservative costs disclosed**: the abstention gate's forgone significant benefits (HEK 8.65%, p = 0.0004; GCK full pool 4.20%, p = 0.0032) and both sensitivity failures (S1 legacy Cao: counting it would give 13/14; S3 RBM20 v2 composition shift) are reported, with both calibers frozen — never cherry-picked.
 - **Endpoint semantics strict**: TE is not protein production or MRL; TIE is not MRL, polysome load or protein yield; tropism is not production or clinical efficacy; no clinical claim is made anywhere.
-- **Independent verification**: every result family passed multi-round independent re-derivation (separate implementations, independent random streams, byte-identical deterministic rebuilds); the paper itself passed 3080 retained checks plus 821 V2.5 supplement checks (3901 total) with 0 failures.
+- **Independent verification**: every result family passed multi-round independent re-derivation (separate implementations, independent random streams, byte-identical deterministic rebuilds); the paper itself passed 3080 retained checks plus 821 V2.5 and 424 V2.6 supplement checks (4325 total) with 0 failures.
 
 ## 5. Dual-use and misuse considerations
 

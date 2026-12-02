@@ -19,9 +19,9 @@ PAPER = os.path.join(PKG, '..', 'PAPER1_RGS_METHODS_V2_2_20261201.md')
 APPX = os.path.join(PKG, '..', 'CTC_THEOREM_APPENDIX_20261130.md')
 DATA = os.path.join(PKG, '..', '..', '..', 'DATA_AVAILABILITY.md')
 FIGSRC = os.path.join(PKG, '..', '..', 'figures', 'v13')
-# 2026-12-02 V2.5 narrative-audit revision batch (dual-number headline,
-# Section 3.1c strong-baseline increment, association-only tail claims).
-PAPER_SHA = '66f2846a2ecd27f12540d10e337a370cbff782280dc1f6296889f929210dced7'
+# 2026-12-02 V2.6 batch (analysis-prospective 18th surface Section 3.5e,
+# GB1 repeated-split calibration negative result Section 3.2f).
+PAPER_SHA = '90b622bc88441048ebcc55baebda0b8067eee9e43b9ca8db5ca77dd5cbf72508'
 
 import fitz
 
@@ -84,7 +84,9 @@ def main():
                  '14.83', '0.9495', '0.9700', '19/19', '9/18', '15/18',
                  '13/17', '0.8992', '24.06', '0.171',
                  '7/12', '30.77', '1.053', '0.0008', '5/12', '34.19', '0.075', '0.053',
-                 '0.108', '0.292', '0.00294', '13/19', '0.179', '0.102', '0.142', '17.7', '24.0633']
+                 '0.108', '0.292', '0.00294', '13/19', '0.179', '0.102', '0.142', '17.7', '24.0633',
+                 '16.88', '5.18', '0.119', '258.580', '337.960', '0.729', '0/20', '7/20', '20/20',
+                 '4,226', 'cec621f9', '87aad291', '0.663']
     mt = norm_pdf(main_txt)
     miss_h = [h for h in headlines if h not in mt]
     r1.append({'id': 'r1_headline_strings_in_main', 'missing': miss_h, 'pass': not miss_h})

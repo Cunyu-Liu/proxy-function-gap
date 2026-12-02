@@ -1,7 +1,7 @@
 # Submission Metadata — Placeholder Sheet (authors must fill)
 
 **Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies
-**Draft file:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.5 revision batch; version label 2.2; md SHA-256 `66f2846a2ecd27f12540d10e337a370cbff782280dc1f6296889f929210dced7`; PDF SHA-256 `6f0d6e6350ee3ff40a66c05d412b039a7dd4245a82b7d2a4599724177483c9b8`; 10 pages, main text ≤ 9; status `DRAFT_NOT_SUBMITTED`; 2026-12-02 narrative-audit revision: dual-number headline 12/12 significant vs RandomN + 7/12 material, §3.1c strong-baseline increment, association-only tail claims, five added limitations).
+**Draft file:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.6 revision batch; version label 2.2; md SHA-256 `90b622bc88441048ebcc55baebda0b8067eee9e43b9ca8db5ca77dd5cbf72508`; PDF SHA-256 `d878cc43daf10119cc3e9ef966587ef1e7b7d28bf0fc7fd2cfbe0c718fe6d920`; 10 pages, main text ≤ 9; status `DRAFT_NOT_SUBMITTED`; 2026-12-02 V2.6 batch: new §3.5e analysis-prospective 18th surface (16.88% gated ridge) and §3.2f GB1 repeated-split calibration negative result; headline dual-number counts unchanged).
 
 **Nothing below marked `[TO FILL]` has been invented.** All placeholder fields require the authors' explicit input before submission (per project discipline: author/affiliation placeholders must not be fabricated).
 
@@ -36,8 +36,8 @@
 
 | Component | Path | Status |
 |---|---|---|
-| Main paper (md, authoritative numbers) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` | Frozen (V2.5 batch, 3901 checks = 3080 retained + 821 supplement, 0 failures) |
-| Main paper PDF (preprint layout) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf` | **Not a venue template** (compressed preprint, body 6.2 pt); official NeurIPS typesetting ready in this package: main.pdf (main text 9 pages + References + Appendix A, 29 pp.) and supplementary.pdf (23 pp.), neurips_2025.sty submission mode |
+| Main paper (md, authoritative numbers) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` | Frozen (V2.6 batch, 4325 checks = 3080 retained + 821 V2.5 + 424 V2.6 supplement, 0 failures) |
+| Main paper PDF (preprint layout) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf` | **Not a venue template** (compressed preprint, body 5.7 pt); official NeurIPS typesetting ready in this package: main.pdf (main text 9 pages + References + Appendix A, 32 pp.) and supplementary.pdf (23 pp.), neurips_2025.sty submission mode |
 | Supplementary: theorem appendix (§§1–13 + §11b RCPS + §12b exchangeability) | `deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md` (SHA-256 `299af134576f6711abaa6eaf4a5b88e2fe3578e3d44cab25d0cf20b5b4a7a6bf`) | Ready; submit as supplementary |
 | Data availability statement | `DATA_AVAILABILITY.md` (root) | Ready; integrate per venue template |
 | NeurIPS paper checklist (16 items) | `deliverables/paper/neurips_submission_20261201/NEURIPS_PAPER_CHECKLIST.md` | Ready (this package) |
@@ -45,7 +45,7 @@
 | Reproducibility statement | `deliverables/paper/neurips_submission_20261201/REPRODUCIBILITY_STATEMENT.md` | Ready |
 | Ethics statement | `deliverables/paper/neurips_submission_20261201/ETHICS_STATEMENT.md` | Ready |
 | Figures (v13.3: Figure1 dual-number + Figure5 gate-increment; Figure2/3/4 = v13.2) | `deliverables/figures/v13/Figure{1..4}_*.{pdf,png,svg}` | Frozen (v13.2 540 checks; v13.3 722 checks); do not run legacy build scripts in that directory |
-| Code + frozen protocols + summaries | Repository `paper23-gates-v1`; release index v12.7 (`deliverables/paper/release_index_v12_7.json`, 907 artifacts, 2721 hash checks; lineage v12.3: 751 artifacts, 2253 checks) | Anonymized link **[TO FILL]** |
+| Code + frozen protocols + summaries | Repository `paper23-gates-v1`; release index v12.9 (`deliverables/paper/release_index_v12_9.json`, 1021 artifacts, 3063 hash checks; lineage v12.3: 751 artifacts, 2253 checks) | Anonymized link **[TO FILL]** |
 | Data download/audit scripts | `scripts/data_download/` (8 py + README; dry-run executed 6/6, 92 checks) | Ready |
 
 ## 4. Pre-submission manual items (from HANDOVER_20261201.md §5, unchanged)

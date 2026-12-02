@@ -1,0 +1,486 @@
+{
+ "deck": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/ppt/proxy_function_gap_group_meeting_v3_20261202.pptx",
+ "n_slides": 11,
+ "layout": {
+  "slide_w_in": 13.333,
+  "slide_h_in": 7.5,
+  "image": {
+   "x": 0.55,
+   "y": 1.85,
+   "w": 12.23,
+   "h": 5.4,
+   "area_frac": 0.6604365109127728
+  }
+ },
+ "slides": [
+  {
+   "slide": 1,
+   "title": "RGS：AI打分选候选，什么时候该信它？",
+   "intro": "先在留出数据上量代理的高分区可不可信，再决定部署、回退或不部署。",
+   "title_chars": 20,
+   "intro_chars": 32,
+   "intro_sentences": 1,
+   "figure": "slide01_cover.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 2,
+   "title": "问题：分数高 ≠ 功能好",
+   "intro": "平均预测准 ≠ 选得好。真实案例：按代理分数挑的候选，比随机挑还差 36.9%。",
+   "title_chars": 12,
+   "intro_chars": 37,
+   "intro_sentences": 2,
+   "figure": "slide02_problem.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 3,
+   "title": "意义：三大生物设计场景",
+   "intro": "实验测不过来，AI 打分先筛候选；打分可信，疫苗、蛋白、基因治疗都受益。",
+   "title_chars": 11,
+   "intro_chars": 35,
+   "intro_sentences": 1,
+   "figure": "slide03_impact.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 4,
+   "title": "方法：先量一量，再决定信不信",
+   "intro": "在双方都没见过的数据上校准，三条路：信代理、用简单回退、干脆不部署。",
+   "title_chars": 14,
+   "intro_chars": 34,
+   "intro_sentences": 1,
+   "figure": "slide04_method.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 5,
+   "title": "数据：16 个候选任务全景",
+   "intro": "覆盖翻译、载体、蛋白功能等生物任务，其中 5 个来自 2026 年新数据集。",
+   "title_chars": 13,
+   "intro_chars": 34,
+   "intro_sentences": 1,
+   "figure": "slide05_data.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 6,
+   "title": "主结果：12 个部署任务全部真实收益",
+   "intro": "12/12 显著优于随机挑选，其中 7 个任务遗憾降低 ≥10%。回顾性评价，非盲测。",
+   "title_chars": 18,
+   "intro_chars": 39,
+   "intro_sentences": 2,
+   "figure": "slide06_main.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 7,
+   "title": "强基线：多数选对臂，个别付代价",
+   "intro": "10/12 任务与事后知识上界一致；GB1 选错一次，代价 30.77 个百分点，如实披露。",
+   "title_chars": 15,
+   "intro_chars": 42,
+   "intro_sentences": 1,
+   "figure": "slide07_baseline.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 8,
+   "title": "外部验证：新数据上也真帮上忙",
+   "intro": "三个 2026 年新数据集全部显著收益；均为回顾性评价，前瞻验证是下一步。",
+   "title_chars": 14,
+   "intro_chars": 35,
+   "intro_sentences": 1,
+   "figure": "slide08_external.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 9,
+   "title": "弃权：知道何时不该上",
+   "intro": "两个任务本征无信号，不部署就是正确决策；两个保守放弃小收益，代价如实披露。",
+   "title_chars": 10,
+   "intro_chars": 37,
+   "intro_sentences": 1,
+   "figure": "slide09_abstain.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 10,
+   "title": "机制：能解释，还能预测",
+   "intro": "进化覆盖越好，放大模型收益越大；预测先写后验，两面确认、一面证伪都如实。",
+   "title_chars": 11,
+   "intro_chars": 36,
+   "intro_sentences": 1,
+   "figure": "slide10_mechanism.png",
+   "image_area_frac": 0.6604365109127728
+  },
+  {
+   "slide": 11,
+   "title": "结论：一条完整的证据链",
+   "intro": "问题、方法、结果、边界，每一步都有冻结数据与预注册检验支撑。",
+   "title_chars": 11,
+   "intro_chars": 30,
+   "intro_sentences": 1,
+   "figure": "slide11_conclusion.png",
+   "image_area_frac": 0.6604365109127728
+  }
+ ],
+ "figures": {
+  "slide01_cover.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 11,
+   "texts": [
+    "RGS",
+    "Reliability-Gated Selection",
+    "可靠性门控选择",
+    "Proxy–Function Gap 课题 · 大组会汇报 · 2026-12-02",
+    "回顾性评价 · 非盲测",
+    "AI 代理打分",
+    "先量一量可信度",
+    "信代理",
+    "用回退",
+    "不部署",
+    "可信才部署，不可信及时停"
+   ]
+  },
+  "slide02_problem.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 24,
+   "texts": [
+    "灰虚线 = 随机挑选的平均水平",
+    "红实线 = 按代理挑 16 个的平均水平",
+    "示意散点：分数最高的候选，功能反而差",
+    "代理分数（AI 打分）",
+    "真实功能（实验测量）",
+    "0",
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "-4",
+    "-2",
+    "0",
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "−36.9%",
+    "按代理挑的候选\n比随机挑还差",
+    "真实案例：mRNA 稳定性任务\n代理分数与实测负相关（ρ = −0.766）",
+    "平均预测准 ≠ 选得好",
+    "散点为示意；数字来自冻结实验汇总"
+   ]
+  },
+  "slide03_impact.png": {
+   "min_fontsize_pt": 17.0,
+   "n_texts": 10,
+   "texts": [
+    "mRNA 疫苗",
+    "让蛋白表达更高",
+    "蛋白质工程",
+    "挑结合更强的突变体",
+    "基因治疗",
+    "让载体精准到达器官",
+    "海量候选序列",
+    "AI 打分初筛",
+    "少量湿实验验证",
+    "省钱省时"
+   ]
+  },
+  "slide04_method.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 13,
+   "texts": [
+    "留出数据上量一量",
+    "① 高分区是否可信",
+    "② 是否「装样子」",
+    "（分数几乎全相同）",
+    "门控",
+    "信代理",
+    "用 AI 打分挑候选",
+    "用简单回退",
+    "保底小模型顶上",
+    "不部署",
+    "没有可信信号就停",
+    "双方都没见过的数据",
+    "只评一次，不回头调参"
+   ]
+  },
+  "slide05_data.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 22,
+   "texts": [
+    "mRNA 翻译",
+    "T-cell r1",
+    "T-cell r2",
+    "HepG2",
+    "HEK 扩数据",
+    "Cao 内源",
+    "病毒载体",
+    "AAV2 肝靶向",
+    "AAV9 产量",
+    "蛋白功能",
+    "GB1 结合",
+    "GFP 荧光",
+    "2026 新数据 ×5",
+    "GBA1 酶活",
+    "RAD51D 适应度",
+    "GCK 错义",
+    "RBM20 剪接",
+    "eTIS 起始",
+    "外部边界",
+    "GSE349290",
+    "GCK 全池",
+    "共 16 个候选任务面；橙色为 2026 年新数据集（5 个）"
+   ]
+  },
+  "slide06_main.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 39,
+   "texts": [
+    "0.81%",
+    "2.20%",
+    "3.42%",
+    "6.82%",
+    "9.79%",
+    "20.53%",
+    "22.76%",
+    "24.67%",
+    "29.78%",
+    "47.43%",
+    "58.87%",
+    "73.75%",
+    "实质门槛 10%（项目内部约定）",
+    "相对随机挑选的遗憾降低（%）",
+    "0",
+    "10",
+    "20",
+    "30",
+    "40",
+    "50",
+    "60",
+    "70",
+    "80",
+    "90",
+    "AAV9 产量",
+    "Cao 内源翻译",
+    "GB1 结合",
+    "T-cell 翻译 r2",
+    "GCK 错义互作",
+    "HepG2 翻译",
+    "T-cell 翻译 r1",
+    "RAD51D 适应度",
+    "GBA1 酶活",
+    "AAV2 肝靶向",
+    "GFP 荧光",
+    "eTIS 翻译起始（回退臂）",
+    "12/12 显著优于随机挑选（等预算）",
+    "绿色 = 实质收益 ≥10%（7 个）",
+    "回顾性评价 · 非盲测；显著 = 冻结置信区间排除 0 且 p<0.05"
+   ]
+  },
+  "slide07_baseline.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 35,
+   "texts": [
+    "12 个部署任务：门控选臂 vs 事后最优臂",
+    "√",
+    "T-cell r1",
+    "√",
+    "T-cell r2",
+    "√",
+    "HepG2",
+    "√",
+    "AAV2",
+    "×",
+    "GB1",
+    "√",
+    "GFP",
+    "√",
+    "AAV9",
+    "!",
+    "Cao",
+    "√",
+    "GBA1",
+    "√",
+    "RAD51D",
+    "√",
+    "GCK 错义",
+    "√",
+    "eTIS",
+    "√ 选对臂（10）    × 选错·显著代价（1）    ! 选错·不显著（1）",
+    "10/12",
+    "与事后知识上界一致",
+    "GB1 一次选错臂（真实代价）",
+    "代理 34.19%  vs  回退 3.42%",
+    "代价 30.77 个百分点（p=0.0008）",
+    "eTIS：拒绝有害代理",
+    "−24.06%（不显著）→ +73.75%",
+    "胜「总用回退」5/12 · 胜「总用代理」1/12（eTIS）",
+    "门控是选择器：每次只能选一个臂，不是超级策略"
+   ]
+  },
+  "slide08_external.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 17,
+   "texts": [
+    "29.78%",
+    "p=0.0004 显著",
+    "24.67%",
+    "p=0.0088 显著",
+    "9.79%",
+    "p=0.0004 显著",
+    "相对随机挑选的遗憾降低（%）",
+    "GBA1 酶活\nGSE346421",
+    "RAD51D 适应度\nGSE312720",
+    "GCK 错义互作\nGSE304851",
+    "0",
+    "10",
+    "20",
+    "30",
+    "40",
+    "三个 2026 年新数据集 · 全部显著收益",
+    "回顾性评价 · 非盲测；前瞻性验证是下一步"
+   ]
+  },
+  "slide09_abstain.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 17,
+   "texts": [
+    "4 个弃权任务：2 个正确拒绝 + 2 个保守代价",
+    "√",
+    "GSE349290",
+    "本征无信号",
+    "不部署就是正确决策",
+    "√",
+    "RBM20 剪接",
+    "本征无信号",
+    "不部署就是正确决策",
+    "!",
+    "GCK 全池",
+    "放弃 4.20% 显著收益",
+    "信号不鲁棒，标准从严",
+    "!",
+    "HEK 扩数据",
+    "放弃 8.65% 显著收益",
+    "信号不鲁棒，标准从严"
+   ]
+  },
+  "slide10_mechanism.png": {
+   "min_fontsize_pt": 16.0,
+   "n_texts": 21,
+   "texts": [
+    "GBA1：81 个位置的真实数据",
+    "进化覆盖（低 → 高）",
+    "模型放大的逐位置收益",
+    "-4",
+    "-3",
+    "-2",
+    "-1",
+    "0",
+    "-0.06",
+    "-0.04",
+    "-0.02",
+    "0.00",
+    "0.02",
+    "ρ = 0.380",
+    "p = 0.0008（万次置换检验）",
+    "预测先写后验：覆盖越好，收益越大",
+    "RAD51D 同获确认",
+    "ρ = 0.313，p = 0.028",
+    "GCK 被证伪（如实记录）",
+    "ρ = −0.027：放大确实没帮上忙",
+    "能解释 → 能预测 → 被检验（含证伪）"
+   ]
+  },
+  "slide11_conclusion.png": {
+   "min_fontsize_pt": 17.0,
+   "n_texts": 10,
+   "texts": [
+    "问题",
+    "分数高\n≠ 功能好",
+    "方法",
+    "先量再信\n信 · 回退 · 弃权",
+    "结果",
+    "12/12 显著\n7/12 实质 ≥10%",
+    "边界",
+    "4 弃权 · GB1 代价\n回顾性 · 非盲测",
+    "可信的 AI，知道何时不该上。",
+    "每一步都有冻结数据与预注册检验支撑"
+   ]
+  }
+ },
+ "numbers": {
+  "deployed_rel_pct": {
+   "etis_tie": 73.75,
+   "scenario_gfp": 58.87,
+   "ogden": 47.43,
+   "gba1_esm": 29.78,
+   "rad51d_esm": 24.67,
+   "defined_tcell_r1": 22.76,
+   "defined_hepg2_r1": 20.53,
+   "gck_missense_esm": 9.79,
+   "defined_tcell_r2": 6.82,
+   "scenario_gb1": 3.42,
+   "cao_pc3_upgrade": 2.2,
+   "scenario_aav9": 0.81
+  },
+  "n_deployed": 12,
+  "n_significant": 12,
+  "n_material": 7,
+  "oracle_match": 10,
+  "sig_better_fallback": 5,
+  "sig_better_proxy": 1,
+  "gb1_proxy_pct": 34.19,
+  "gb1_fallback_pct": 3.42,
+  "gb1_cost_pp": 30.77,
+  "gb1_p": 0.0008,
+  "etis_proxy_pct": -24.06,
+  "etis_gated_pct": 73.75,
+  "external": [
+   {
+    "name": "GBA1 酶活",
+    "gse": "GSE346421",
+    "rel_pct": 29.78,
+    "p": 0.0004
+   },
+   {
+    "name": "RAD51D 适应度",
+    "gse": "GSE312720",
+    "rel_pct": 24.67,
+    "p": 0.0088
+   },
+   {
+    "name": "GCK 错义互作",
+    "gse": "GSE304851",
+    "rel_pct": 9.79,
+    "p": 0.0004
+   }
+  ],
+  "abstain_costs": {
+   "gck_full": 4.2,
+   "hek_v4": 8.65
+  },
+  "mrna_stability": {
+   "rho": -0.766,
+   "rel_pct": -36.9
+  },
+  "mechanism": {
+   "gba1": {
+    "rho": 0.38,
+    "p": 0.0008,
+    "n": 81
+   },
+   "rad51d": {
+    "rho": 0.313,
+    "p": 0.028
+   },
+   "gck": {
+    "rho": -0.027,
+    "p": 0.824
+   }
+  }
+ },
+ "nature": "回顾性评价 · 非盲测；零新 test 评价，数字只读自冻结 JSON"
+}
