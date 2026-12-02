@@ -1,0 +1,202 @@
+{
+ "analysis_id": "paper1_prospective_firsteval_v1",
+ "arms": {
+  "fallback": {
+   "alpha_grid": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+   ],
+   "alpha_selection": "train-internal: sort TRAIN cluster keys by sha256('prospective-alpha-20261202:' + key), first 80% of train clusters fit, last 20% validate MSE; pick lowest-MSE alpha; refit on ALL train rows. No dev or test label contact.",
+   "description": "train-only 4-mer ridge on the FULL eligible sequence (259 features: 256 4-mer frequencies normalized by len-3, GC fraction, ATG-present flag, longest A/C/G-free run / 50; identical feature map to the eTIS/GSE349290 precedent).",
+   "fit": "ridge gram solve (X'X + alpha I) w = X'y, float64, raw gram (no centering), same as frozen precedent.",
+   "name": "kmer_ridge"
+  },
+  "gated": "gated = v3.2 deploy -> v3.1-selected arm; v3.2 abstain -> operational default = fallback arm (with per-surface fallback-degeneracy audit disclosure; RBM20 lesson: abstain->fallback default can land on a degenerate arm).",
+  "primary": {
+   "checkpoint_sha256": {
+    "seed_11": "77b0539b72e5dfd5b893749107d9f24b03df04a6353badfd09ec0a313f2a9212",
+    "seed_23": "e92a9cf2815f8023fb9ec6617f1d680b223f47b767c564e71224997edec734b7",
+    "seed_37": "0a6647c4a6661e627555ffd0a055e59ab7b1d1eb7abb81bc2677774173cc55a6"
+   },
+   "description": "fresh_proxy_cnn_v2 FreshSampleCNN zero-shot ensemble mean (seeds 11/23/37 best.pt), READ-ONLY weights, trained on Optimus 5'UTR MRL only; identical frozen checkpoints to the eTIS library1 evaluation.",
+   "gpu": "real CUDA only, torch.use_deterministic_algorithms(True), cudnn.deterministic=True, tf32 off, CUBLAS_WORKSPACE_CONFIG=:4096:8; CPU fallback forbidden; shared-GPU OOM -> wait and retry, never change scientific config.",
+   "input_mapping": "win50 = Sequence[-85:-35] (50 nt upstream of designed ATG at len-35), one-hot (4,50), trainer encode_50nt layout, NO start codon appended.",
+   "name": "blind_frozen_cnn",
+   "trainer_model_py_sha256": "b3c6bc6813a324aa902d92113602537ae9c609806adb9c104a214613b5f9196a",
+   "unnormalization": "score = model(x) * scaler.scale + scaler.mean per checkpoint; ensemble = arithmetic mean of the three unnormalized seed scores.",
+   "weights_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1"
+  },
+  "random": "random_n = first element of each frozen permutation (no scores)."
+ },
+ "boundary_diagnosis_descriptive": {
+  "rule": "post-test DESCRIPTIVE diagnostics only (no protocol/arm/threshold change): CNN/ridge test Spearman; endpoint distribution (quantiles, top-band pileup fraction detected data-adaptively as the modal 10-unit band, disclosed as descriptive); upstream-length-class stratification of endpoint and CNN score (eta-squared of length classes and suffix50 clusters on test); CNN mean by length class; ridge top positive/negative 4-mer weights (scipy OpenBLAS refit, descriptive)."
+ },
+ "compute_environment": {
+  "env": "CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=checks",
+  "gpu": "shared RTX 5090 32GB; OOM -> wait and retry",
+  "local_verification": "macOS /usr/bin/python3, scipy OpenBLAS for heavy BLAS, pandas float_precision=round_trip",
+  "remote_python": "/root/miniconda3/envs/lucaone_cu128/bin/python"
+ },
+ "ctc_v2_1_certificate": {
+  "algorithm": "CTC-Gate v2 with v2.1 fraction-rank semantics: per-arm alpha/2 = 0.05; k = max(3, ceil(0.1*n_dev)); m = min(k, n_dev); elite = top-m dev rows by (-label, id, row); q = ceil((m+1)*0.95); q > m -> t = +inf (JSON null); t = q-th smallest elite score-rank within the dev pool under (-score9, id, row); V = t / n_dev (fraction rank); trust primary iff t_p <= t_f (equivalently V_p <= V_f, exact Fraction comparison; +inf ordering: (inf,inf)->reject, (inf,finite)->reject, (finite,inf)->trust, equal finite->trust).",
+  "deployment_prefix": "ceil(V_selected * n_test) (v2.1 rescaled prefix); raw t/n_test also reported as the un-rescaled prefix share disclosure.",
+  "relation_to_gate": "CTC decision reported alongside the v3.2/v3.1 decision; the deployed arm is the v3.2/v3.1 selection; agreement/disagreement disclosed.",
+  "semantics": "selected-arm MARGINAL top-t elite coverage >= 0.9 (per-arm alpha/2 + union bound); bounds the top-t prefix opportunity-loss component (t >> B=16), NOT the deployed BoN-16 regret; exchangeability is a modeling assumption for the cluster-hash split; C1 cluster-level cap / C2 composition-shift limitations inherited."
+ },
+ "date_frozen": "2026-12-02",
+ "four_question_audit": {
+  "q1_failure_point": "Does the frozen MRL proxy transfer zero-shot to a NEVER-EVALUATED library with a DIFFERENT design (ATG + 32 nt downstream vs training/lib1 + 17 nt)? Candidate failure mechanisms (label-free audit): CNN sees only the 50 nt upstream window, while the design carries 32 nt downstream outside the window; upstream-length classes span 50-95 nt (potential stratification outside the window); endpoint ceiling/censoring structure unknown pre-freeze (no label values viewed).",
+  "q2_independence": "First evaluation with protocol frozen before any label access (analysis-prospective) is the executable form of the project's structural 'true prospective' gap; independent of RGS naming and of any single-surface outcome. A never-touched library removes the 'seen splits' limitation of the 16 retrospective surfaces.",
+  "q3_mechanism": "Sequence-encoded initiation signals (uAUG, Kozak, structure, downstream entry-channel residues) may share across libraries; the frozen CNN can capture the upstream component; full-sequence 4-mer ridge can capture downstream/core composition outside the CNN window; the dev-only v3.2 gate decides deploy/abstain and arm.",
+  "q4_predictability": "P1-P6 pre-registered below, bidirectional execution, falsification retained."
+ },
+ "freeze_history": [
+  {
+   "date": "2026-12-02",
+   "note": "Initial freeze BEFORE any label VALUE access, arm-score derivation, gate statistic, or test evaluation on this surface. Pre-freeze work was limited to a label-free structural audit reading ONLY the Sequence column (lengths, designed-start codon at len-35, ATG occurrence structure, duplicate-sequence counts, suffix50 cluster structure, exact-sequence and suffix50 overlap with previously touched libraries) plus a missingness COUNT of the mean endpoint column (NaN counts only; no endpoint value, quantile, or distribution was inspected), consistent with the eTIS v1 precedent that classifies missingness as structural. The split rule (salt, ratios, cluster key) and all eligibility rules were fixed before the missingness count; the count only pins expected anchors and conditioned no design choice. NO arm scores, NO dev gate statistics, NO test regrets were computed before this freeze.",
+   "version": "v1.0"
+  }
+ ],
+ "gate_v3_2_abstain": {
+  "abstain_operational_default": "fallback arm, WITH mandatory fallback-degeneracy disclosure; if fallback is degenerate the default is flagged unsafe and the primary arm is reported as sensitivity (no silent deployment).",
+  "alpha_discipline": "surface family delta=0.05, Bonferroni over TESTED NON-DEGENERATE arms: both non-degenerate -> alpha_arm=0.025 each; exactly one non-degenerate -> alpha_arm=0.05; degenerate arms are judged no-signal BEFORE any test.",
+  "arm_selection_on_deploy": "frozen v3.1 zero-change: both non-degenerate -> trust primary iff dev tail_recall(primary) > dev tail_recall(fallback) AND dev BoN-16 mean regret(primary) < dev regret(fallback) (guard caliber (-score9,id,row), 200 seeds); exactly one degenerate -> trust the non-degenerate arm; both degenerate -> reject (fallback).",
+  "audit_order": "degeneracy + per-arm dev statistics + abstain/deploy decision + v3.1 selection + CTC certificate written to results/gate_audit.json BEFORE any test-half score derivation or evaluation.",
+  "decision": "any non-degenerate arm with (signal_recall OR signal_fit) -> deploy; NO arm with signal -> abstain (correct deployment decision if the surface is intrinsic null; conservative cost if a significant arm is abandoned - both disclosed).",
+  "degeneracy_detection": "dev scores only, per arm: np.round(scores,9); DEGENERATE iff max_tie_frac9 >= 0.5 (frozen v3.1 heuristic threshold; report n_unique_raw, n_unique9, max_tie_group9, max_tie_frac9, span).",
+  "exchangeability_disclosure": "variant-level exchangeability of the hypergeometric null under cluster dependence is a modeling approximation (same disclosure as frozen v3.2/CTC/RCPS); no cluster-level permutation test is claimed.",
+  "feasibility_cap": "C(n_dev, k) >= 1/alpha_arm required for the recall channel to be testable; power-at-2x-chance reported descriptively.",
+  "fit_channel": "raw dev R^2 >= 0.05 OR rank R^2 (Spearman rho^2) >= 0.05 (frozen fit floor, provenance: GSE349290 v2 pre-registered diagnostic band D2 boundary).",
+  "k_caliber": "k = max(3, ceil(0.1 * n_dev)).",
+  "recall_channel": "top-k dev tail recall vs true top-k; EXACT hypergeometric one-sided sf: hits ~ Hypergeom(N=n_dev, K=k, n=k); DUAL-TIE CONJUNCTION: canonical = raw stable argsort (-score, row); guard = round9 + (-score9, id, row); signal requires BOTH p < alpha_arm (tie-sensitive recall is not signal).",
+  "reference_protocol_sha256": "258ce3154864dba94b92c701e1b439fd709a2a75b5a43f74fd817ee33e4581c2"
+ },
+ "inputs_sha256": {
+  "/home/proxy-function-gap/checks/v11_methods/etis_frozen_protocol.json": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+  "/home/proxy-function-gap/checks/v11_methods/rgs_v3_2_abstain_frozen_protocol.json": "258ce3154864dba94b92c701e1b439fd709a2a75b5a43f74fd817ee33e4581c2",
+  "/home/proxy-function-gap/src/proxy_function_gap/trainer/model.py": "b3c6bc6813a324aa902d92113602537ae9c609806adb9c104a214613b5f9196a",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_11/best.pt": "77b0539b72e5dfd5b893749107d9f24b03df04a6353badfd09ec0a313f2a9212",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_23/best.pt": "e92a9cf2815f8023fb9ec6617f1d680b223f47b767c564e71224997edec734b7",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_37/best.pt": "0a6647c4a6661e627555ffd0a055e59ab7b1d1eb7abb81bc2677774173cc55a6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/data/GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz": "9d1dc5ead61291ebeb2536b43ffc73ce4b9c6007769bd9ed76c93e02c769bdc4",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/data/GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz": "738160617054b3e639d480feef4e11a1865d843d514fd763939ed6bc97de3d31"
+ },
+ "outputs": {
+  "protocol": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_prospective_firsteval_v1/protocol/prospective_firsteval_frozen_protocol.json",
+  "protocol_sha_record": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_prospective_firsteval_v1/protocol/protocol_sha256.txt",
+  "results": [
+   "input_manifest.json",
+   "input_manifest_after.json",
+   "cuda_inference.json",
+   "ridge_audit.json",
+   "gate_audit.json",
+   "ctc_audit.json",
+   "summary.json",
+   "secondary_cho.json",
+   "boundary_diagnosis.json",
+   "scores_all.npz",
+   "boot/prospective.npz"
+  ],
+  "root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_prospective_firsteval_v1"
+ },
+ "perturbation_sensitivity": {
+  "diagnostic_table": "both arms: raw/round9 unique counts, max tie fraction (dev and test), point-estimate rel% under keyed jitter 1e-10 and 1e-12 (u = int(sha256('prospective-jitter-20261202:' + id)[:16],16)/2**64; scores + u*eps, no rounding after jitter). Point-estimate sensitivity only; true signal must be stable, id-artifacts collapse.",
+  "guard": "for the gated-selected arm: min nonzero raw TEST score gap > 2e-10 -> selection-invariance certificate; else full paired 5000-replicate bootstrap with sha256('prospective-perturb-20261202:' + id)-keyed 1e-10 jitter carried through resampling (no rounding after jitter)."
+ },
+ "predictions": {
+  "P1_cnn_direction": "CNN zero-shot TEST Spearman <= 0 (point-estimate directional prediction; basis: library1 -0.171 and sub6 three-cell-line negative rho, same assay family; DESCRIPTIVE prediction, not a significance claim).",
+  "P2_gate_rejects_cnn": "dev gate does NOT select CNN: either v3.2 abstains, or v3.1 rejects CNN in favor of ridge (basis: downstream 32 nt + length-class signal outside the CNN window, library1 mechanism).",
+  "P3_deployed_significant": "IF v3.2 deploys: gated-minus-random significant (CI upper < 0 AND p < 0.05).",
+  "P4_cho_sign_consistency": "CHO CNN zero-shot Spearman has the SAME SIGN as HEK test CNN Spearman (cross-cell-line consistency).",
+  "P5_falsification_transfer": "IF CNN test rel >= 10% AND significant: S1 transfer TRUE - report as a new frozen-proxy benefit surface with same-family disclosure; do NOT suppress.",
+  "P6_abstain_correctness": "IF v3.2 abstains: primary (CNN) test contrast ns or negative point estimate -> correct abstain; primary significant positive -> conservative cost, disclosed (no threshold relaxation)."
+ },
+ "prospective_disclosure": {
+  "analysis_prospective_definition": "Protocol frozen (SHA-256 recorded) before ANY label value of this surface was viewed; first evaluation of this surface by any arm; test evaluated exactly once; no tuning after test. This is the executable form of 'true prospectiveness' available without new wet-lab data: analysis-prospective.",
+  "cho_secondary_non_independence": "RiboScan_CHO_library4-sublibrary1 shares 2,986 raw sequences (2,782 eligible) with the HEK surface; the CHO secondary caliber is therefore NOT independent of the HEK test half and is descriptive only.",
+  "family_disclosure": "Same translation-initiation endpoint family as the frozen proxy training data (TIE/RiboScan GFP output, NOT MRL, NOT polysome load, NOT protein yield). 'New surface' means a never-evaluated library with a DIFFERENT design (designed ATG at len-35 with 32 nt downstream, vs library1 ATG at len-20 with 17 nt downstream), not a new endpoint family.",
+  "fwer_disclosure": "This surface is independently pre-registered (single surface, two-arm family delta=0.05 Bonferroni alpha_arm=0.025); no cross-surface FWER correction is claimed.",
+  "material_threshold_anchor": "10% material threshold is the project-internal prior anchor (below the weakest historical positive scenario 17.7% in the frozen Cao protocol), NOT an external/field standard. Significance = frozen CI excludes 0 AND p<0.05; material is a separate magnitude screen.",
+  "not_publication_prospective": "This is NOT publication-prospective and NOT a blind test in the publication sense: (a) the data were public since 2026-05-13 (GEO GSE324577); (b) the processed label files were DOWNLOADED on 2026-12-01 as part of the eTIS full-series download, BEFORE this freeze - the freeze precedes label ACCESS, not label download; (c) the endpoint belongs to the SAME translation-initiation family as the frozen proxy's Optimus 5'UTR MRL training data. Evidence that labels of this library were never viewed before this freeze: the 2026-12-01 structural audit TSV records label statistics (nan_mean/mean_med) ONLY for library1; no script in the project references library4-sublibrary1 or library2; the eTIS secondary descriptive analysis touched only library4-sublibrary6 (three cell lines).",
+  "prior_touched_data_boundary": "Previously touched eTIS data: library1 (full frozen evaluation 2026-12-01) and library4-sublibrary6 HEK/CHO/COS7 (descriptive secondary). This surface (library4-sublibrary1) has ZERO exact-sequence overlap and ZERO suffix50-family overlap with all touched tables (verified label-free pre-freeze: 0/5215 suffix50 clusters shared). It is a disjoint design subset of the same library4 design family; sub6 labels were previously viewed descriptively, which is disclosed. library2-* tables were rejected as candidates because 8-12% of their exact sequences overlap evaluated library1 (labels already known)."
+ },
+ "secondary_descriptive_caliber": {
+  "file": "GSE324577_RiboScan_CHO_library4-sublibrary1_processed_data.txt.gz",
+  "file_sha256": "9d1dc5ead61291ebeb2536b43ffc73ce4b9c6007769bd9ed76c93e02c769bdc4",
+  "name": "cho_cross_cell_line_sub1",
+  "purpose": "tests P4 (cross-cell-line sign consistency of frozen-proxy transfer, powered upgrade of the sub6 n=154 descriptive).",
+  "rule": "same eligibility cascade (ATG@len-35, upstream>=50, non-NaN mean; no duplicates present); same frozen CNN zero-shot (win50 = Sequence[-85:-35]); HEK-train-only ridge weights applied zero-shot to CHO features (cross-cell-line fallback transfer). Report n, Spearman(score, endpoint) for CNN and ridge, tail recall decile, endpoint distribution quantiles, and the shared-eligible subset with HEK (2,782 sequences). DESCRIPTIVE ONLY: no gate, no BoN significance claim, no benefit surface; shares sequences with the HEK surface (non-independent)."
+ },
+ "success_failure_rules": {
+  "S1_new_benefit_surface": "gated-minus-random significant (CI upper < 0 AND p < 0.05) AND gated rel >= 10% -> new benefit surface (analysis-prospective, carrying same-family + non-blind + prior-download disclosures). If gated == CNN, additionally a candidate FOURTH frozen-proxy external benefit surface (same translation family).",
+  "S2_null_boundary": "if not S1: report gate correctness (abstain correct / rejection correct vs mechanical better arm), dev recall/regret/fit evidence, and boundary diagnosis. A correct abstention/rejection is a valid boundary result, never a headline benefit.",
+  "S3_bidirectional": "every arm's significant/negative/null result retained; no protocol/threshold change after test; implementation-bug fixes logged in freeze_history and must not alter the frozen estimator caliber.",
+  "S4_certificate": "CTC v2.1 certificate reported for the selected arm regardless of significance; cap-to-inf and degenerate-arm semantics enforced; near-trivial prefix (t/n_test > 0.8) disclosed."
+ },
+ "surface": {
+  "dataset": "GSE324577 (Verhagen & Tanenbaum, bioRxiv 10.64898/2026.05.12.723742; GEO public 2026-05-13)",
+  "design_audit_label_free": {
+   "designed_start": "ATG at position len-35 (5,378/5,741 rows), followed by 32 nt downstream; verified by last-ATG distance-from-3prime mode 35 (5,040/5,665 unique). Near-cognate designed starts: CTG 171, GTG 159, other 9.",
+   "duplicate_sequences": 76,
+   "n_raw": 5741,
+   "n_unique_sequences": 5665,
+   "nan_mean_total": 466,
+   "overlap_with_touched_exact": 0,
+   "overlap_with_touched_suffix50": 0
+  },
+  "eligibility": {
+   "cluster_key": "last 50 nt of the full sequence (suffix50 = 15 nt proximal upstream + ATG + 32 nt downstream + 0-2 extra). Rationale: identical convention to the frozen eTIS library1 protocol (3'-terminal shared-core families cannot span train/test). NOTE: sub1 suffix50 clusters are near-row-level (3,939 clusters / 4,226 eligible rows), i.e. weaker family structure than library1 (3,774/7,319); disclosed.",
+   "id": "Sequence (unique after duplicate exclusion)",
+   "n_eligible_expected": 4226,
+   "rule": "Cascade (fixed order): (i) designed start codon ATG at position len-35 (exclude 363 non-ATG rows incl. 171 CTG + 159 GTG near-cognates); (ii) upstream length len-35 >= 50 nt (frozen CNN 50-nt input constraint; exclude 253 rows); (iii) exclude EVERY sequence appearing in >1 raw row (76 duplicate sequences / 152 rows; label-free conservative rule - no arbitrary replicate-label choice; 148 of these rows are in the ATG+long class); (iv) non-NaN mean endpoint (exclude 396 remaining NaN-mean rows; missingness count audited pre-freeze, values never viewed).",
+   "win50_mapping": "win50 = Sequence[-85:-35] = the 50 nt immediately upstream of the designed ATG (positions len-85..len-35), one-hot (4,50) A/C/G/T, trainer encode_50nt layout, NO start codon appended."
+  },
+  "endpoint_column": "mean GFP intensity",
+  "endpoint_semantics": "Translation initiation efficiency (TIE) measured as mean GFP intensity of the RiboScan FACS-seq reporter (average of two replicates). NOT MRL, NOT polysome load, NOT protein yield. Frozen-proxy scores remain MRL-unit predictions used ONLY for ranking transfer.",
+  "file": "GSE324577_RiboScan_HEK_library4-sublibrary1_processed_data.txt.gz",
+  "file_sha256": "738160617054b3e639d480feef4e11a1865d843d514fd763939ed6bc97de3d31",
+  "name": "etis_hek_library4_sub1",
+  "split": {
+   "expected": {
+    "clusters_total": 3939,
+    "dev_clusters": 787,
+    "dev_rows": 860,
+    "test_clusters": 789,
+    "test_rows": 822,
+    "train_clusters": 2363,
+    "train_rows": 2544
+   },
+   "ratios": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "rule": "sort suffix50 cluster keys by sha256('prospective-firsteval-20261202:' + key) hex; first 60% of clusters -> train, next 20% -> dev, last 20% -> test (by cluster count, label-free).",
+   "salt": "prospective-firsteval-20261202:"
+  }
+ },
+ "test_evaluation": {
+  "bootstrap": "5000 paired suffix50-cluster replicates (resample test clusters with replacement, rng seed 20261262); bootstrap ids suffixed '#rank'; percentile CI95; two-sided sign p = min(1, 2*min((#{>=0}+1)/5001, (#{<=0}+1)/5001)); significant benefit = CI upper < 0 AND p < 0.05; relative reduction 100*(random-arm)/random; material >= 10% (internal anchor).",
+  "caliber": "tie-robust: arm scores np.round(raw, 9); BoN-16 choose by (-score9, id, row); oracle by (-label, id, row); random = first element of each frozen permutation; id = Sequence.",
+  "contrasts": [
+   "cnn_minus_random",
+   "ridge_minus_random",
+   "gated_minus_random",
+   "gated_minus_cnn",
+   "cnn_minus_ridge"
+  ],
+  "estimator": "vectorized lexsort estimator identical to frozen run_rgs_v3.py V30 / eTIS helpers, with a 200-case random tied self-test against the pure sorted-key implementation BEFORE any test computation; per-seed regrets and per-replicate boot arrays saved to results/boot/prospective.npz.",
+  "one_shot": "test evaluated exactly once under this frozen protocol; summary.json existence refuses re-evaluation; no tuning after test; implementation-bug fixes must preserve the frozen estimator caliber and be logged in freeze_history.",
+  "seeds": "200 seeds range(20261202, 20261402)"
+ },
+ "title": "Analysis-prospective first evaluation: frozen MRL proxy zero-shot transfer to eTIS GSE324577 RiboScan_HEK_library4-sublibrary1 (never label-viewed), RGS v3.2 abstain gate + CTC v2.1 certificate + train-only 4-mer ridge fallback",
+ "verification": {
+  "R1": "runner built-in: protocol SHA + input hashes before/after, eligibility/split anchors, checkpoint/scaler/model-state hashes, 200-case tied self-test, gate/CTC written before test, one-shot guard.",
+  "R2": "remote independent implementation: pandas eligibility/split rebuild, GPU re-inference maxdiff, scipy cho_factor ridge refit, pure-Python sorted-key gate + integer-comb exact hypergeom sf + Fraction CTC quantile, manual percentile CI/sign-p.",
+  "R3": "local macOS third path: pure-Python eligibility/split, scipy OpenBLAS ridge refit, log-recurrence hypergeom sf (no scipy.stats, no comb summation), itertools.groupby average-rank Spearman, searchsorted percentile, keyed jitter recompute, frozen hash chain, disclosure semantic guards."
+ },
+ "version": "v1.0-prospective-firsteval"
+}
