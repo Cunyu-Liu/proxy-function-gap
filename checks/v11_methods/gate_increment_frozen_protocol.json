@@ -1,0 +1,807 @@
+{
+ "aggregates_required": [
+  "n_deployed_gated_sig_better_always_fallback",
+  "n_deployed_gated_sig_better_always_proxy",
+  "n_deployed_gated_sig_worse_always_proxy",
+  "n_deployed_gated_sig_worse_always_fallback",
+  "n_deployed_gated_equals_oracle",
+  "n_deployed_oracle_gap_sig",
+  "oracle_gap_magnitudes",
+  "n_uncertainty_defined",
+  "n_gated_sig_better_uncertainty"
+ ],
+ "analysis_id": "paper1_gate_increment_v1",
+ "anchors": {
+  "abstained_gated_minus_random": "gated=fallback; must equal frozen fallback_minus_random contrast.",
+  "always_fallback_minus_random": "must equal frozen fallback_minus_random (HEK ensemble_fallback; eTIS ridge).",
+  "always_proxy_minus_random": "must equal frozen blind_proxy_minus_random (HEK blind_proxy; eTIS blind_frozen).",
+  "arm_means": "primary/fallback/random point means must equal frozen per-surface json arm mean_regret (<1e-9; HEK/eTIS per their frozen summaries).",
+  "deployed_gated_minus_random": "must equal frozen v3.2 row test_delta/test_ci95/test_p AND frozen v3.1 rgs_v31_minus_random (delta<1e-9, CI<1e-9, p exact)."
+ },
+ "compute": "CPU only; frozen read-only arrays; pandas round_trip; no GPU needed.",
+ "contrasts_required": [
+  "gated_minus_always_proxy",
+  "gated_minus_always_fallback",
+  "gated_minus_oracle",
+  "gated_minus_uncertainty (where defined)",
+  "gated_minus_random",
+  "always_proxy_minus_random",
+  "always_fallback_minus_random",
+  "oracle_minus_random"
+ ],
+ "disclosures_mandatory": [
+  "Retrospective, NOT blind; zero new test evaluation; frozen read-only arrays.",
+  "oracle-gate is a test-knowledge upper bound, not deployable.",
+  "Abstain->fallback is an operational default; abstained published forgone-cost numbers are the frozen SELECTED arm, not fallback (rbm20/hek differ).",
+  "GB1 gated worse than always-proxy (negative).",
+  "GCK-full always-proxy is a degenerate arm (tie frac 0.950); its lower test mean is partly id artifact.",
+  "RBM20 one-hot fallback / oracle is an id artifact (jitter collapses).",
+  "uncertainty-threshold baseline undefined on surfaces lacking frozen ensemble disagreement (denominator disclosed).",
+  "HEK only 4 test clusters -> wide cluster-bootstrap CI; primary inference per frozen v4."
+ ],
+ "estimator": {
+  "bootstrap": "frozen cluster-bootstrap arrays (5000 replicates; HEK primary cluster bootstrap 5000). Paired diffs use the identical frozen resample stream.",
+  "contrast_convention": "a_minus_b: delta = mean(reg_a) - mean(reg_b); dist = boot_a - boot_b; CI95 = percentile(dist,[2.5,97.5]); p = sign_p(dist,5000).",
+  "point_mean": "mean of frozen per-seed regret array (reg_keys).",
+  "regret": "BoN-16 measured regret = oracle_value(label) - label[selected], averaged over frozen algorithm seeds; tie-robust round9+id+permutation caliber (frozen arrays).",
+  "relative_regret_reduction_pct": "100*(random_mean - arm_mean)/random_mean.",
+  "replicates": 5000,
+  "sign_p": "min(1, 2*min((#{dist>=0}+1)/(B+1), (#{dist<=0}+1)/(B+1))), B=5000.",
+  "significant_improvement_of_a_over_b": "CI95[1] < 0 and p < 0.05 (a lower regret).",
+  "significant_worse_of_a_vs_b": "CI95[0] > 0 and p < 0.05 (a higher regret)."
+ },
+ "inputs_sha256": {
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/boot/etis.npz": "135e80c6d57efcd44d42732c65d14bc710a01107111cb9feae56abb25e182de7",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/scores_all.npz": "8b201012cd00f993c5414dfe7dc43c30067ab231de15a975d2d0711870a46b6f",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/summary.json": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_gate_policy_baselines_v1/results/summary.json": "ba935cccb3e73f586c92c8ce70d44ae094558cc6d0f1e534e65c00639a8c2558",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v3/results/all_scores.tsv.gz": "5a3eddb76ea8ada7a350021308b17a7ac782dde386c16ba7a3f3c1a968e5f496",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/bootstrap_cluster.npz": "0c9ef169de12ca23472d9087f52a03642d1beddeb4fd53196e647523d4c21d18",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/summary.json": "083fc7ea3e7107e711fb780c9e572883a3b590758cd8d606e31fbab8f044526d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/test_arm_regrets_k1000.npz": "ab3857a7ead159bcecb38ddeb89db0103f8613646d5f02290da5002328b53ad9",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_multisurface_v2/audit/gate_audit.json": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/cao_pc3_upgrade.npz": "cacf8df8c4fe3f92fd3d17ce7a0c1a2e6f79e03a2b600c221c5beff746849ed2",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/defined_hepg2_r1.npz": "ca4a4cc15d24160874ae7adfd69e113357ac73f7f914ee3c54971c76d2d20ed9",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/defined_tcell_r1.npz": "ff847c29f8132a165a820c32ba871e3d334c4cdab2e542d292139d3f041c647a",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/defined_tcell_r2.npz": "ec1a3456825ba014ac1c3b5db58e1313c7c8be9c75533c060f3d7ddead214320",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/gba1_esm.npz": "699395bb8589ec1e5ebe02f2cab7e1a1053f1c5052d6cb113b5d17deec83d054",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/gse304851_gck.npz": "0a3e2941f9bf6089d5841f5c6c5bd2fce8397af762987a4610b324bf9f304abf",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/gse349290.npz": "8785a077e30b6848b2672082f0d1c1dbc95083efd93dc32bb6abbc319a1f56de",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/ogden.npz": "aa5889e1f0e5d6371b3335b6e299914a13cf8fd0794f5e7d5163c7c6f3163055",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/rad51d_esm.npz": "d0e3e94d9edc96daa33756db60c37a2ae4eb6475a0bacc868e7827ee791f35dd",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/scenario_aav9.npz": "a778878c9555b48539c72df7dfbb56a2663a9ef5ee2a0e4b000581d24b6ad686",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/scenario_gb1.npz": "02f8fe3ed993cc07305decacd9dbe254a08c61d601375bd2da175f3255e933df",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/scenario_gfp.npz": "dbdd4b8f3e06cf1f150720bbba1cb5ff125cfce79cf1365e0f0b9a11fa4d634a",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/cao_pc3_upgrade.npz": "39a8ec6b7f0d1a0d9b80c1a5a4d61cb057908c15e0df9e5f0e453534f936107d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_hepg2_r1.npz": "308a7d4536e68fd0e5ab4b970f10d285f6b0f9307d8b974c6b2efba0b06e6cbe",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_tcell_r1.npz": "1a3dc5d250077c1d1d972d2a3c06ec193e7a972cef3ceb19f6b9e5000196a5a1",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_tcell_r2.npz": "b18d5ae7b71247e6825f00c95919fde13741ff0ace23c05ff1956ffe4c47e88d",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gba1_esm.npz": "412f6f0c75924304973ae3366cc1fcd8f53985381ffcaa257409b2d3c3783050",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gse304851_gck.npz": "6e589083f86769d28cc60813532cd185840b2d43285cd6dbc8b30330553680e6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gse349290.npz": "467dd5aee518051a9452002ea091e79e3098a74fbcdcfcbd422b6064c578d980",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/ogden.npz": "9a8405ae8e70f6601e623b4b30e9caec329e2ce125679827bbad0fc7abd86fb9",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/rad51d_esm.npz": "8e8867faa92c48fb5a55da62f4d42e0cecd71e65dc53925b8624fe2865649200",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_aav9.npz": "4e7bb0689c50d42d7a39f3640798be7faa51143964140ca2eca1c922c778cab6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_gb1.npz": "ebfba23cdb2c832a786f69d6245d7fd1a8e27e07ae2fccfaf6a3928e61cd8176",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_gfp.npz": "fd9c34fcea47a1f9a635b6927fea978fe03c183e566f154e285b889f3b0a5e99",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/boot/gck_missense_esm.npz": "1728affeef909968e0a9790e6c67e376f4579ce68951290fc643984907998aec",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/boot/rbm20_splice_esm.npz": "5e98a01d2b84e024f06d74f731588b7dfe911111552a3c60e5d63e9699c8c2f1",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/cao_pc3_upgrade.json": "9ab7749be431a7323a4ec3cf48ce80da66ca2b0007c6a2f0573405b5ed04e7bb",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_hepg2_r1.json": "42582f031a75b5d044e30724b2f3df08207909e067cfea4750cffc453b333a48",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_tcell_r1.json": "bbb45b9deadaa106dcfa33f143dd63537cf5177fa5c930bd537e5351c8e089b6",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_tcell_r2.json": "381fdc7fc30bf376ef1faea581567752153f78d130383cc8f43724c23323f118",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/frames/gck_missense_esm.npz": "770347b6aa8f6406ba598278b470f9755d007f6200db9a7a1b0a619193400266",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/frames/rbm20_splice_esm.npz": "e052b6f3f4d5c00c5e38c0d32111a43c1cb7339234fc8cde70953346dacc569a",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gba1_esm.json": "9268676b57461afc8f77b307a7d5f5ae4d6081bc6979c447749212a9d18c0582",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gck_missense_esm.json": "110a06a4b2c490944279ac2d5d714b99e9b6e43150e46d836fdfd780eeaa1db7",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gse304851_gck.json": "851bb36d7165a6d7b410c5a4d7635a27f62f003b745c1aed14880177817ce585",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gse349290.json": "0c91a4d5e68a7000fc07a873fa22752d6ef310065b6df8179f0637850f5d10b2",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/ogden.json": "c066c09205fb1c062c2623f79a21929799add1c67e2f928b39e8916dee1c6524",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/rad51d_esm.json": "cd54da4753ee939ef5a432edbd97a89b0075e78c11d26fc6b2b6fc6ba91a27a1",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/rbm20_splice_esm.json": "9795acc7ee83382789228b2f689efc5752aedfc54919732e781b2a05bab6b9dd",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_aav9.json": "bc434fae8e22d8dbd5e8dd5a678ab734ae402a294ae8f8759b8ac868f48833f5",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_gb1.json": "9e285751f7411abaf7840b1a4ddff4175103d27a766bac17ac6393ecf1e41771",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_gfp.json": "c5f17f5e1921f48aed7f07c934d00358a6047264214c1d9f670c3d52f8554e67",
+  "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3_2_abstain/results/summary.json": "19e7ab973010b964da2316527fe5dd74ad8ee5c758c8f293459995f5ac384eb7"
+ },
+ "nature": "Retrospective strong-baseline audit of gate decision quality. NOT a blind test. Zero new test evaluation, zero retraining, zero re-scoring, zero new bootstrap randomness: every cluster-bootstrap array and per-seed regret array is read read-only from frozen artifacts. oracle-gate uses test knowledge to pick the better arm and is an UPPER BOUND, not a deployable policy.",
+ "predictions": {
+  "P1_gate_beats_fallback_strong": "gated significantly better than always-fallback on >=6 of the 10 strong-proxy deployed surfaces (tcell_r1,tcell_r2,hepg2,ogden,gfp,aav9,cao_upgrade,gba1,rad51d,gck_missense).",
+  "P2_gb1_negative": "gated significantly WORSE than always-proxy on scenario_gb1 (frozen selected_better_arm=False; dev-representativeness failure).",
+  "P3_gated_equals_oracle_when_correct": "gated_minus_oracle delta==0 (|delta|<1e-9) on every deployed surface whose frozen selected arm is the test-better arm.",
+  "P4_uncertainty_collapses_to_fallback": "uncertainty_gate arm == fallback on all surfaces where it is defined (frozen mean>median everywhere).",
+  "P5_rbm20_oracle_artifact": "RBM20 oracle-gate selects the one-hot id-artifact fallback; jitter guard exposes it; not counted as a real gate gain.",
+  "P6_falsification_of_only_beats_random": "If gated fails to significantly beat BOTH always-proxy and always-fallback on a majority of the 12 deployed surfaces, the 'gate decision quality beyond weak baseline' claim is weakened; report honestly either way."
+ },
+ "question": "Is the gate's benefit merely 'better than weak RandomN'? Quantify gated increment over always-proxy / always-fallback and gap to the oracle-gate upper bound, plus the uncertainty-threshold gate, on all 16 v3.2 candidate surfaces. Report negatives honestly.",
+ "strategies": {
+  "always_fallback": "fallback arm on every surface (HEK: ensemble_fallback).",
+  "always_proxy": "primary arm on every surface (HEK: blind_proxy incumbent).",
+  "gated": "v3.2 deployment policy: deploy -> frozen selected arm (v3.1 degeneracy-aware choice; eTIS ridge); abstain -> fallback arm (operational default: revert to safe non-proxy scorer). Abstain->fallback coincides with always-fallback on gse349290/gse304851_gck/hek_n50_v4; on rbm20_splice_esm it switches from the frozen ESM choice to the one-hot fallback.",
+  "gated_arm_per_surface": {
+   "cao_pc3_upgrade": "primary",
+   "defined_hepg2_r1": "primary",
+   "defined_tcell_r1": "primary",
+   "defined_tcell_r2": "primary",
+   "etis_tie": "fallback",
+   "gba1_esm": "primary",
+   "gck_missense_esm": "primary",
+   "gse304851_gck": "fallback",
+   "gse349290": "fallback",
+   "hek_n50_v4": "fallback",
+   "ogden": "primary",
+   "rad51d_esm": "primary",
+   "rbm20_splice_esm": "fallback",
+   "scenario_aav9": "primary",
+   "scenario_gb1": "fallback",
+   "scenario_gfp": "primary"
+  },
+  "hek_sensitivity": "S4: if HEK were deployed at alpha_arm=0.025 the frozen selected arm is cnn_trainonly; reported as gated_deployed sensitivity, main caliber remains abstain->ensemble_fallback.",
+  "oracle_gate": "argmin of FULL-TEST mean regret over oracle_arm_set (two-arm: primary/fallback; HEK: 5 deployable arms). Test-knowledge upper bound on any gate's achievable regret; NOT deployable. RBM20 oracle selects the one-hot id-artifact arm (disclosed).",
+  "uncertainty_decisions": {
+   "cao_pc3_upgrade": {
+    "dev_mean_std": 0.1386469006538391,
+    "dev_median_std": 0.13004012405872345,
+    "source": "rgs_multisurface_v2_gate_audit",
+    "trusts_primary": false
+   },
+   "defined_hepg2_r1": {
+    "dev_mean_std_le_median": false,
+    "source": "gate_policy_baselines_v1",
+    "trusts_primary": false
+   },
+   "defined_tcell_r1": {
+    "dev_mean_std_le_median": false,
+    "source": "gate_policy_baselines_v1",
+    "trusts_primary": false
+   },
+   "defined_tcell_r2": {
+    "dev_mean_std_le_median": false,
+    "source": "gate_policy_baselines_v1",
+    "trusts_primary": false
+   },
+   "etis_tie": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "gba1_esm": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "gck_missense_esm": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "gse304851_gck": {
+    "dev_mean_std": 0.009087215430075183,
+    "dev_median_std": 0.009085205134248063,
+    "source": "rgs_multisurface_v2_gate_audit",
+    "trusts_primary": false
+   },
+   "gse349290": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "hek_n50_v4": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "ogden": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "rad51d_esm": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "rbm20_splice_esm": {
+    "note": "uncertainty-threshold baseline undefined here; excluded from that contrast denominator",
+    "source": "no_frozen_ensemble_disagreement",
+    "trusts_primary": null
+   },
+   "scenario_aav9": {
+    "dev_mean_std": 0.19839417934417725,
+    "dev_median_std": 0.12143131345510483,
+    "source": "rgs_multisurface_v2_gate_audit",
+    "trusts_primary": false
+   },
+   "scenario_gb1": {
+    "dev_mean_std": 1.279286621264899e-15,
+    "dev_median_std": 1.2039650797857923e-15,
+    "source": "rgs_multisurface_v2_gate_audit",
+    "trusts_primary": false
+   },
+   "scenario_gfp": {
+    "dev_mean_std": 0.10995845954917312,
+    "dev_median_std": 0.06843127392302198,
+    "source": "rgs_multisurface_v2_gate_audit",
+    "trusts_primary": false
+   }
+  },
+  "uncertainty_gate": "Frozen project ensemble-disagreement rule: trust primary iff dev mean ensemble std <= dev median std. Reused verbatim from frozen v1/v2 artifacts where available; N/A (undefined) on surfaces with no frozen ensemble disagreement."
+ },
+ "surface_set": {
+  "abstained": [
+   "hek_n50_v4",
+   "gse349290",
+   "gse304851_gck",
+   "rbm20_splice_esm"
+  ],
+  "candidates": [
+   "defined_tcell_r1",
+   "defined_tcell_r2",
+   "defined_hepg2_r1",
+   "ogden",
+   "scenario_gb1",
+   "scenario_gfp",
+   "scenario_aav9",
+   "cao_pc3_upgrade",
+   "gba1_esm",
+   "rad51d_esm",
+   "gck_missense_esm",
+   "etis_tie",
+   "hek_n50_v4",
+   "gse349290",
+   "gse304851_gck",
+   "rbm20_splice_esm"
+  ],
+  "deployed": [
+   "defined_tcell_r1",
+   "defined_tcell_r2",
+   "defined_hepg2_r1",
+   "ogden",
+   "scenario_gb1",
+   "scenario_gfp",
+   "scenario_aav9",
+   "cao_pc3_upgrade",
+   "gba1_esm",
+   "rad51d_esm",
+   "gck_missense_esm",
+   "etis_tie"
+  ],
+  "legacy_excluded": "cao_pc3 (full-pool old proxy) is NOT a candidate; HEK v1 replaced by frozen v4.",
+  "n_candidates": 16,
+  "surfaces": {
+   "cao_pc3_upgrade": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/cao_pc3_upgrade.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/cao_pc3_upgrade.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/cao_pc3_upgrade.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v2",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "defined_hepg2_r1": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/defined_hepg2_r1.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_hepg2_r1.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_hepg2_r1.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v1",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "defined_tcell_r1": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/defined_tcell_r1.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_tcell_r1.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_tcell_r1.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v1",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "defined_tcell_r2": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/defined_tcell_r2.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/defined_tcell_r2.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/defined_tcell_r2.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v1",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "etis_tie": {
+    "algorithm_seeds": [
+     20261201,
+     20261401
+    ],
+    "boot_keys": {
+     "fallback": "boot_ridge",
+     "primary": "boot_cnn",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/boot/etis.npz",
+    "fallback": "ridge",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/scores_all.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "ridge_minus_random",
+     "primary_minus_random": "blind_frozen_minus_random",
+     "selected_minus_random": "rgs_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_etis_quasiprospective_v1/results/summary.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "etis",
+    "primary": "cnn",
+    "reg_keys": {
+     "fallback": "reg_ridge",
+     "primary": "reg_cnn",
+     "random": "reg_random"
+    }
+   },
+   "gba1_esm": {
+    "algorithm_seeds": [
+     20261130,
+     20261330
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/gba1_esm.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gba1_esm.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gba1_esm.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "esm",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "gck_missense_esm": {
+    "algorithm_seeds": [
+     20261130,
+     20261330
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/boot/gck_missense_esm.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/frames/gck_missense_esm.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gck_missense_esm.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "esm",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "gse304851_gck": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/gse304851_gck.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gse304851_gck.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gse304851_gck.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v2",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "gse349290": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/gse349290.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/gse349290.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/gse349290.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v1",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "hek_n50_v4": {
+    "algorithm_seeds": [
+     20261129,
+     20262129
+    ],
+    "boot_keys": {
+     "blind_proxy": "blind_proxy",
+     "cnn_trainonly": "cnn_trainonly",
+     "ensemble_fallback": "ensemble_fallback",
+     "kmer_ridge": "kmer_ridge",
+     "onehot_ridge": "onehot_ridge",
+     "random": "random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/bootstrap_cluster.npz",
+    "fallback": "ensemble_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v3/results/all_scores.tsv.gz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "ensemble_fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v3_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/summary.json",
+    "gated_deployed_sensitivity_arm": "cnn_trainonly",
+    "jitter_guard_source": "frozen tie_robust_guards (HEK v4 already froze 1e-10/round9 per-arm guards)",
+    "kind": "multi_arm",
+    "oracle_arm_set": [
+     "blind_proxy",
+     "onehot_ridge",
+     "kmer_ridge",
+     "cnn_trainonly",
+     "ensemble_fallback"
+    ],
+    "origin": "hek_v4",
+    "primary": "blind_proxy",
+    "reg_keys": {
+     "blind_proxy": "blind_proxy",
+     "cnn_trainonly": "cnn_trainonly",
+     "ensemble_fallback": "ensemble_fallback",
+     "kmer_ridge": "kmer_ridge",
+     "onehot_ridge": "onehot_ridge",
+     "random": "random"
+    },
+    "reg_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_hek_n50_v4/results/test_arm_regrets_k1000.npz"
+   },
+   "ogden": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/ogden.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/ogden.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/ogden.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v1",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "rad51d_esm": {
+    "algorithm_seeds": [
+     20261130,
+     20261330
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/rad51d_esm.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/rad51d_esm.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/rad51d_esm.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "esm",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "rbm20_splice_esm": {
+    "algorithm_seeds": [
+     20261130,
+     20261330
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/boot/rbm20_splice_esm.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/frames/rbm20_splice_esm.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/rbm20_splice_esm.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "esm",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "scenario_aav9": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/scenario_aav9.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_aav9.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_aav9.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v2",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "scenario_gb1": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/scenario_gb1.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_gb1.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_gb1.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v2",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   },
+   "scenario_gfp": {
+    "algorithm_seeds": [
+     20261129,
+     20261329
+    ],
+    "boot_keys": {
+     "fallback": "boot_fallback",
+     "primary": "boot_proxy",
+     "random": "boot_random"
+    },
+    "boot_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/boot/scenario_gfp.npz",
+    "fallback": "test_fallback",
+    "frame_npz": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/results/frames/scenario_gfp.npz",
+    "frozen_contrast_keys": {
+     "fallback_minus_random": "fallback_minus_random",
+     "primary_minus_random": "blind_proxy_minus_random",
+     "selected_minus_random": "rgs_v31_minus_random"
+    },
+    "frozen_json": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_rgs_v3/v3_1/results/scenario_gfp.json",
+    "kind": "two_arm",
+    "oracle_arm_set": [
+     "primary",
+     "fallback"
+    ],
+    "origin": "v2",
+    "primary": "test_primary",
+    "reg_keys": {
+     "fallback": "reg_fallback",
+     "primary": "reg_proxy",
+     "random": "reg_random"
+    }
+   }
+  }
+ },
+ "tie_robust": {
+  "caliber": "frozen round9+id+permutation arrays are the tie-robust caliber.",
+  "jitter_guard": "recompute point regrets of primary/fallback under sha256-id-keyed jitter 1e-10 and 1e-12 on raw test scores (sorted-key selection, origin seeds); report arm-ranking and oracle flips. HEK uses its frozen tie_robust_guards. RBM20 one-hot fallback lower mean is an id artifact (frozen disclosure: 1e-12 collapses to -2.41%); oracle-gate there is NOT a real achievement.",
+  "perturbation_amplitudes": [
+   1e-10,
+   1e-12
+  ]
+ },
+ "version": "gate-increment-v1"
+}
