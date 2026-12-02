@@ -158,3 +158,9 @@ RUNS="${PROBE_RUNS#,},${EXP_RUNS#,}"
 "$PY" e1_finetune_summary.py --root "$ROOT" --log "$LOG" >"$LOGDIR/e1_finetune_continuation_summary.log" 2>&1 || {
   echo "CONTINUATION_SUMMARY_FAILED" > "$STATUS"; exit 1; }
 echo "ALL_DONE $(date -Is)" > "$STATUS"
+
+# CAFA v2 secondary bed: launch after the LoRA matrix completes (GPU free, no contention).
+# Avoids the lock-starvation seen when CAFA competed with the LoRA critical path.
+nohup bash /home/ProxyFunctionGap/code_rareseq/run_cafa3_esmc_baselines_v2.sh \
+  >"$LOGDIR/cafa3_v2_post_lora.log" 2>&1 &
+echo "CAFA_V2_LAUNCHED $(date -Is)" >> "$STATUS"
