@@ -11,6 +11,7 @@ SMOKE=$BASE/smoke
 RUNS=$BASE/runs
 LOGDIR=$ROOT/logs/cafa3_esmc300m_p20_v2
 STATUS=$LOGDIR/driver.status
+CUDA_LOCK=$ROOT/logs/e1_finetune_cuda_train.lock
 export PYTHONPATH=/root/rareseq/pydeps
 export HF_HOME=/root/hf_home
 export HF_HUB_OFFLINE=1
@@ -101,11 +102,17 @@ for fold in 0 1 2; do
         continue
       fi
       set_status "RUNNING fold=$fold track=$track ontology=$ontology"
+      # serialize with the LoRA pipeline via the shared CUDA lock to avoid OOM
+      while ! mkdir "$CUDA_LOCK" 2>/dev/null; do sleep 60; done
+      echo "cafa_v2 fold$fold $track $ontology $$" > "$CUDA_LOCK/owner"
       gpu_wait 6000 12
       "$PY" cafa3_esmc_baselines.py --data-dir "$DATA" --emb-dir "$EMB" --out "$out" \
         --fold "$fold" --track "$track" --ontology "$ontology" --seeds 0,1,2 \
         --epochs 1000 --patience 20 --min-delta 0.0001 --batch 512 \
         > "$log" 2>&1
+      rc=$?
+      rm -f "$CUDA_LOCK/owner"; rmdir "$CUDA_LOCK" 2>/dev/null
+      if [ "$rc" -ne 0 ]; then set_status "FAILED rc=$rc fold=$fold track=$track ontology=$ontology"; exit "$rc"; fi
       test -s "$out/summary.json"
       date -Is > "$out/.complete"
     done
