@@ -1,6 +1,6 @@
 # Frozen RNA language models encode binding specificity beyond composition: apparent instability is largely a measurement artifact
 
-> **DRAFT — direction A revision, pending user confirmation.** This draft reframes the central claim after the residualization intervention (`p0_residual_probe.py`) showed composition accounts for only ~7% (RNA-FM) / ~4% (RiNALMo) of above-chance binding discrimination (12/12 RBPs each; tail < head on both), refuting the v3 "most binding is composition" thesis. v3 preserved as `preprint_draft_v3_method.md`. See the central-claim revision proposal (2026-12-02) in the repository evidence directory for directions A/B/C. R3 capacity verdict pending; non-composition signal (functional vs other proxies) unresolved.
+> **Direction A confirmed (user, 2026-12-02).** This manuscript reframes the central claim after the residualization intervention (`p0_residual_probe.py`) showed composition accounts for only ~7% (RNA-FM) / ~4% (RiNALMo) of above-chance binding discrimination (12/12 RBPs each; tail < head on both), refuting the v3 "most binding is composition" thesis. v3 preserved as `preprint_draft_v3_method.md` (legacy). R3 capacity verdict pending; whether the non-composition signal is functional specificity or other proxies (transcript region, gene identity, batch) is unresolved and requires cross-cell-line and fine-tuning tests.
 
 **Authors:** [Author list to be finalized — e.g., Cunyu Liu¹, …, corresponding author¹]
 **Affiliations:** [¹ Zhejiang University; … to be finalized]
