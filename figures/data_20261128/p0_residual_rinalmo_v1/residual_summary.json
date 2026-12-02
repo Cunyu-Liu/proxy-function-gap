@@ -1,0 +1,21 @@
+{
+  "model": "rinalmo-giga",
+  "n_exps": 12,
+  "orig_neg1c_mean": 0.9197830923370205,
+  "resid_neg1c_mean": 0.904366986503284,
+  "orig_neg2_mean": 0.8489351907953684,
+  "resid_neg2_mean": 0.8294806648807106,
+  "comp_frac_neg1c_mean": 0.041210525206820094,
+  "by_tier": {
+    "head": {
+      "orig_neg1c": 0.9089366025520919,
+      "resid_neg1c": 0.8831503546897196,
+      "comp_frac": 0.06860141463184428
+    },
+    "tail": {
+      "orig_neg1c": 0.9306295821219491,
+      "resid_neg1c": 0.9255836183168483,
+      "comp_frac": 0.013819635781795903
+    }
+  }
+}
