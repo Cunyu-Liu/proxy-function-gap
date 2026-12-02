@@ -1,0 +1,80 @@
+{
+ "aggregates": {
+  "gated_sig_worse_always_fallback_surfaces": [],
+  "gated_sig_worse_always_proxy_surfaces": [
+   "scenario_gb1"
+  ],
+  "n_abstained": 4,
+  "n_candidates": 16,
+  "n_deployed": 12,
+  "n_deployed_gated_equals_oracle": 10,
+  "n_deployed_gated_sig_better_always_fallback": 5,
+  "n_deployed_gated_sig_better_always_proxy": 1,
+  "n_deployed_gated_sig_better_both_blind": 0,
+  "n_deployed_gated_sig_worse_always_fallback": 0,
+  "n_deployed_gated_sig_worse_always_proxy": 1,
+  "n_deployed_oracle_gap_sig": 1,
+  "n_gated_sig_better_uncertainty": 3,
+  "n_uncertainty_defined": 8,
+  "oracle_gap_magnitudes_deployed": {
+   "cao_pc3_upgrade": 0.12280933211594913,
+   "defined_hepg2_r1": 0.0,
+   "defined_tcell_r1": 0.0,
+   "defined_tcell_r2": 0.0,
+   "etis_tie": 0.0,
+   "gba1_esm": 0.0,
+   "gck_missense_esm": 0.0,
+   "ogden": 0.0,
+   "rad51d_esm": 0.0,
+   "scenario_aav9": 0.0,
+   "scenario_gb1": 1.0527121482036903,
+   "scenario_gfp": 0.0
+  },
+  "oracle_gap_sig_surfaces": [
+   "scenario_gb1"
+  ]
+ },
+ "analysis_id": "paper1_gate_increment_v1",
+ "compute": "CPU only; frozen read-only arrays; pandas round_trip; no GPU needed.",
+ "disclosures": [
+  "Retrospective, NOT blind; zero new test evaluation; frozen read-only arrays.",
+  "oracle-gate is a test-knowledge upper bound, not deployable.",
+  "Abstain->fallback is an operational default; abstained published forgone-cost numbers are the frozen SELECTED arm, not fallback (rbm20/hek differ).",
+  "GB1 gated worse than always-proxy (negative).",
+  "GCK-full always-proxy is a degenerate arm (tie frac 0.950); its lower test mean is partly id artifact.",
+  "RBM20 one-hot fallback / oracle is an id artifact (jitter collapses).",
+  "uncertainty-threshold baseline undefined on surfaces lacking frozen ensemble disagreement (denominator disclosed).",
+  "HEK only 4 test clusters -> wide cluster-bootstrap CI; primary inference per frozen v4."
+ ],
+ "elapsed_seconds": null,
+ "inputs_verified": 52,
+ "nature": "Retrospective strong-baseline audit of gate decision quality. NOT a blind test. Zero new test evaluation, zero retraining, zero re-scoring, zero new bootstrap randomness: every cluster-bootstrap array and per-seed regret array is read read-only from frozen artifacts. oracle-gate uses test knowledge to pick the better arm and is an UPPER BOUND, not a deployable policy.",
+ "predictions": {
+  "P1_gate_beats_fallback_strong": {
+   "count": 5,
+   "met": false,
+   "of": 10
+  },
+  "P2_gb1_negative": {
+   "met": true
+  },
+  "P3_gated_equals_oracle_when_correct": {
+   "met": true
+  },
+  "P4_uncertainty_collapses_to_fallback": {
+   "met": true
+  },
+  "P5_rbm20_oracle_artifact": {
+   "jitter_1e-12_oracle_flip": true,
+   "met": true,
+   "oracle_arm": "fallback"
+  },
+  "P6_falsification_of_only_beats_random": {
+   "gate_beats_both_blind_majority": false,
+   "n_beats_both": 0,
+   "n_deployed": 12
+  }
+ },
+ "protocol_sha256": "0393ae21893c942866807afa12d1f7ceb996717fb2e93c14cd21c04a075d4d57",
+ "version": "gate-increment-v1"
+}

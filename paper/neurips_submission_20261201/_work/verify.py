@@ -19,9 +19,9 @@ PAPER = os.path.join(PKG, '..', 'PAPER1_RGS_METHODS_V2_2_20261201.md')
 APPX = os.path.join(PKG, '..', 'CTC_THEOREM_APPENDIX_20261130.md')
 DATA = os.path.join(PKG, '..', '..', '..', 'DATA_AVAILABILITY.md')
 FIGSRC = os.path.join(PKG, '..', '..', 'figures', 'v13')
-# 2026-12-01 RAD51D license alignment (CC-BY -> CC BY-NC-ND 4.0 per
-# DATA_AVAILABILITY.md) changed the manuscript md; sha updated accordingly.
-PAPER_SHA = '071f05d73fe0f2b2c2012fef0b3e1528311b6ed319e7382285b27f41d1fedb3e'
+# 2026-12-02 V2.5 narrative-audit revision batch (dual-number headline,
+# Section 3.1c strong-baseline increment, association-only tail claims).
+PAPER_SHA = '66f2846a2ecd27f12540d10e337a370cbff782280dc1f6296889f929210dced7'
 
 import fitz
 
@@ -82,7 +82,9 @@ def main():
                  '29.78', '24.67', '9.79', '73.75', '58.87', '47.43', '22.76',
                  '20.53', '8.65', '4.20', '31.50', '32.72', '5.82', '11.92',
                  '14.83', '0.9495', '0.9700', '19/19', '9/18', '15/18',
-                 '13/17', '0.8992', '24.06', '0.171']
+                 '13/17', '0.8992', '24.06', '0.171',
+                 '7/12', '30.77', '1.053', '0.0008', '5/12', '34.19', '0.075', '0.053',
+                 '0.108', '0.292', '0.00294', '13/19', '0.179', '0.102', '0.142', '17.7', '24.0633']
     mt = norm_pdf(main_txt)
     miss_h = [h for h in headlines if h not in mt]
     r1.append({'id': 'r1_headline_strings_in_main', 'missing': miss_h, 'pass': not miss_h})
@@ -159,7 +161,7 @@ def main():
     sty_ok = sha(os.path.join(PKG, 'neurips_2025.sty')) == sha(os.path.join(ROOT, 'neurips_styles', 'Styles', 'neurips_2025.sty'))
     r3.append({'id': 'r3_sty_official_byte_identical', 'pass': sty_ok})
     paper_ok = sha(PAPER) == PAPER_SHA
-    r3.append({'id': 'r3_v24_manuscript_sha_unchanged', 'sha256': sha(PAPER), 'pass': paper_ok})
+    r3.append({'id': 'r3_v25_manuscript_sha_unchanged', 'sha256': sha(PAPER), 'pass': paper_ok})
     rounds['round3'] = r3
 
     ok = all(c['pass'] for rr in rounds.values() for c in rr)

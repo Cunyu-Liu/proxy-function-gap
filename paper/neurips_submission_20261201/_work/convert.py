@@ -46,7 +46,7 @@ UNI_MATH = {
     'ℓ': r'\ell ', 'θ': r'\theta ', 'φ': r'\varphi ', 'ψ': r'\psi ',
     'ω': r'\omega ', 'ζ': r'\zeta ', 'ν': r'\nu ', 'ξ': r'\xi ',
     'â': r'\hat{a}', 'ê': r'\hat{e}', '…': r'\ldots ',
-    '⇔': r'\Leftrightarrow ', '√': r'\surd ', 'è': r'\`e',
+    '⇔': r'\Leftrightarrow ', '√': r'\surd ', 'è': r'\`e', '≡': r'\equiv ',
 }
 UNI_TEXT = {
     '−': '$-$', '≥': '$\\geq$', '≤': '$\\leq$', '≈': '$\\approx$',
@@ -64,7 +64,7 @@ UNI_TEXT = {
     '⊆': '$\\subseteq$', '∩': '$\\cap$', '∪': '$\\cup$', '∝': '$\\propto$',
     '—': '---', '–': '--', '“': '``', '”': "''", '‘': '`', '’': "'",
     '<': '$<$', '>': '$>$', '…': '...', '\u00a0': ' ',
-    'â': '$\\hat{a}$', 'è': '\\`e', '⇔': '$\\Leftrightarrow$', '√': '$\\surd$',
+    'â': '$\\hat{a}$', 'è': '\\`e', '⇔': '$\\Leftrightarrow$', '√': '$\\surd$', '≡': '$\\equiv$',
 }
 MATH_WORDS = {
     'rank': r'\mathrm{rank}', 'min': r'\min', 'max': r'\max',
@@ -265,6 +265,7 @@ def inline(s, cite=True):
     s = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', lambda m: hold(r'\emph{' + inline(m.group(1), cite=False) + '}'), s)
     s = escape_text(s)
     s = map_uni(s, UNI_TEXT)
+    s = re.sub(r'(?<=[A-Za-z])\$-\$(?=[A-Za-z])', r'-\\allowbreak ', s)
     s = break_hex(s)
     for _ in range(8):
         new = re.sub('\x00(\\d+)\x00', lambda m: HOLDS[int(m.group(1))], s)
@@ -292,7 +293,7 @@ def conv_table(lines):
     maxlen = [max(len(r[j]) for r in rows) for j in range(ncol)]
     longcols = [j for j in range(ncol) if maxlen[j] > 35]
     size = r'\footnotesize' if ncol >= 8 else r'\small'
-    colsep = r'\setlength{\tabcolsep}{3.5pt}' if ncol >= 7 else ''
+    colsep = r'\setlength{\tabcolsep}{3.5pt}' if (ncol >= 7 or longcols) else ''
     wide = ncol >= 8
     if len(rows) > 18:
         align = ''.join('p{0.26\\textwidth}' if j == 0 else ('p{0.44\\textwidth}' if j in longcols else ('c' if ncol > 3 else 'p{0.22\\textwidth}')) for j in range(ncol))
@@ -307,7 +308,7 @@ def conv_table(lines):
         out += ['\\bottomrule', '\\end{longtable}', '}']
         return '\n'.join(out)
     if longcols and not wide:
-        align = ''.join('X' if (j in longcols or (j == 0 and maxlen[0] > 25)) else ('l' if j == 0 else 'c') for j in range(ncol))
+        align = ''.join('X' if (j in longcols or j == 0) else 'c' for j in range(ncol))
         out = ['\\begin{center}' + size + colsep, '\\begin{tabularx}{\\textwidth}{' + align + '}', '\\toprule']
     else:
         align = 'l' + 'c' * (ncol - 1)
@@ -408,7 +409,7 @@ FIGURE2 = '''\\begin{figure}[t]
 \\end{figure}'''
 FIGURE3 = '''\\begin{figure}[t]
 \\centering
-\\includegraphics[width=0.62\\textwidth]{figures/Figure3_external.pdf}
+\\includegraphics[width=0.56\\textwidth]{figures/Figure3_external.pdf}
 \\caption{\\textbf{Figure 3 | External evidence.} (a) three ESM2 benefit surfaces (GBA1 29.78\\%, RAD51D 24.67\\%, GCK missense 9.79\\%) with perturbation-invariance certificates and the 35M-vs-8M scale-ablation overlay (31.50\\% / 32.72\\% / 5.82\\%); (b) boundaries: GSE349290 correct refusal, RBM20 underpowered null and endpoint decoupling, HEK v3 seed-noise ceiling, Cao architecture ladder; (c) study-level association $\\rho$ = 0.927; (d) eTIS quasi-prospective first evaluation: negative transfer ($-24.06\\%$), correct refusal by both gates, fallback benefit 73.75\\%. Source: \\texttt{deliverables/figures/v13/Figure3\\_external.pdf} (v13.1 update, same-name delivery).}
 \\label{fig:external}
 \\end{figure}'''
@@ -420,11 +421,13 @@ FIGURE4 = '''\\begin{figure}[t]
 \\end{figure}'''
 
 
+THEOREM_INFORMAL = """\\textbf{Theorem 1 (CTC opportunity-loss certificate, corrected; informal statement).} Calibrating each arm at level $\\alpha/2$ with the finite-sample quantile $q = \\lceil (m+1)(1-\\alpha/2) \\rceil$ and the cap-to-$+\\infty$ fix certifies the \\emph{selected} arm's marginal top-$t$ elite coverage at $1-\\alpha$ (0.9 here), with $P(L_{opp}=0) \\geq 1-\\alpha$ and $E[L_{opp}] \\leq \\alpha\\Delta_{max}$; the deployed prefix is $t = \\lceil V_{(q)} \\cdot n_{test} \\rceil$ under fractional ranks $V = \\mathrm{rank}/n$. The full formal statement, the three quantifier disciplines (non-empty intersection, top-$t$ prefix and marginal quantifiers, exchangeability as a modeling assumption) and the proofs are in Appendix A, Section 2.5, and the CTC Theorem Appendix (supplementary). With per-arm level $\\alpha$ the valid claim is only $1-2\\alpha$ (0.8 for the frozen v1 run)."""
+
 CONDENSED_33 = """On the 12 surfaces shared with the RGS v1/v2 program, CTC v2 mechanically selects the better arm on \\textbf{10/12}; including the quasi-prospective eTIS surface, \\textbf{11/13}. On the six ESM-family rows, CTC v2 trusts the non-degenerate ESM arm on \\textbf{6/6}. The correction has a real cost: versus the uncorrected v1 (honest certificate only 0.8), v2's Cao decision flips to the wrong arm, certificates weaken (Ogden 0.250$\\to$0.552), and gate margins narrow (T-cell r1: $\\Delta t = 1$; Ogden: $\\Delta t = 3$). The pre-registered strong degenerate-arm-immunity prediction P5 was \\textbf{falsified} on weak-signal primaries (RAD51D P = 0.20; RBM20 splice P = 0.2655; localization P = 0.49) and is disclosed; immunity is near-absolute only where the primary has real tail signal (P $\\leq$ 0.0005). Full counts and the quantified boundary: Appendix A, Section 3.3.
 
 \\textbf{Fractional-rank semantics (v2.1).} A frozen read-only rerun recomputes all 19 rows with $V = \\mathrm{rank}/n$: \\textbf{19/19 decisions agree} with frozen v2 (15/19 trust), raw-rank anchors bit-identical, so Table 2 stands unchanged. The selected-arm 0.9 certificate now holds without the equal-pool-size idealization (C0); independent-stream null MC gives fractional-rank coverage \\textbf{0.9495--0.9700} on all 19 surfaces, while raw-rank coverage collapses to 0.237/0.0795/0.167/0.768 on the four C0-violating surfaces (GB1/GFP/AAV9/RBM20-splice), retained as a negative control (Appendix A, Section 3.3)."""
 
-CONDENSED_35 = """Three external benefit surfaces are established with ESM2 t6\\_8M frozen embeddings + ridge head (all non-blind, disclosed). \\textbf{GBA1} (GSE346421 / MaveDB, 9,886 variants / 536 positions) delivers \\textbf{29.78\\%} (CI [$-$0.246, $-$0.121], p = 0.0004), bit-identical under 1e-12/1e-10 perturbation. \\textbf{RAD51D} (GSE312720, 6,205 variants / 328 positions) delivers \\textbf{24.67\\%} (p = 0.0088) after the v3.1 degeneracy repair. \\textbf{GCK missense-only} (GSE304851, 7,251 missense variants / 445 positions) delivers \\textbf{9.79\\%} (p = 0.0004) on caliber A, confirmed at 8.43\\% (p = 0.0012) on caliber B. The full-pool GCK v1 headline (6.30\\%, tie-robust 4.0--5.5\\%) is reference/synonymous detection, not missense tail discrimination; the missense-only surface carries the GCK benefit claim. Full surface details: Appendix A, Section 3.5."""
+CONDENSED_35 = """Three external benefit surfaces are established with ESM2 t6\\_8M frozen embeddings + ridge head (all non-blind, disclosed): \\textbf{GBA1 29.78\\%} (p = 0.0004), \\textbf{RAD51D 24.67\\%} (p = 0.0088), and \\textbf{GCK missense-only 9.79\\%} (p = 0.0004; re-split caliber B 8.43\\%, p = 0.0012). The full-pool GCK v1 headline (6.30\\%, tie-robust 4.0--5.5\\%) is reference/synonymous detection, not missense tail discrimination; the missense-only surface carries the GCK benefit claim. Full surface details: Appendix A, Section 3.5."""
 
 CONDENSED_DISCUSSION = """RGS turns ``measure functional regret under equal-budget controls'' into a deployable policy: calibrate on held-out data, trust the proxy only where its tail is trustworthy, fall back otherwise, and never calibrate against an arm whose scores carry no ranking information. The abstention gate completes the deployment semantics: every deployed surface delivers significant benefit (12/12), intrinsic-null surfaces are correctly abstained, and the two conservative costs and two sensitivity failures are disclosed rather than tuned away. The pre-registration discipline --- hashed protocols, bidirectional success rules, retained negative controls, disclosed falsified predictions --- makes these claims auditable; we release it with the gate and the equal-budget harness. The full discussion is in Appendix A, Section 4."""
 
@@ -439,7 +442,11 @@ def build_main():
             continue
         t = h.lstrip('#').strip()
         if t == 'Abstract':
-            main_parts.append(('Abstract', '\\begin{abstract}\n' + conv_block(b) + '\n\\end{abstract}'))
+            ki = b.find('**Keywords:**')
+            abst, kw = (b[:ki], b[ki:]) if ki >= 0 else (b, '')
+            main_parts.append(('Abstract', '\\begin{abstract}\n' + conv_block(abst) + '\n\\end{abstract}'))
+            if kw:
+                appx_parts.append(('Keywords', heading(3, 'Keywords') + '\n\n' + conv_block(kw)))
         elif t == '1. Introduction':
             paras = [p for p in b.split('\n\n') if p.strip()]
             keep = [p for p in paras if not p.startswith('These failures define four questions')]
@@ -459,7 +466,8 @@ def build_main():
         elif t.startswith('2.5'):
             i = b.find('Three quantifier disciplines accompany')
             thm, quant = b[:i], b[i:]
-            main_parts.append((t, heading(2, t) + '\n\n' + conv_block(thm) + '\n\nThe three quantifier disciplines accompanying every use of this theorem (non-empty intersection, top-$t$ prefix and marginal quantifiers, exchangeability as a modeling assumption) are stated in full in Appendix A, Section 2.5.'))
+            main_parts.append((t, heading(2, t) + '\n\n' + THEOREM_INFORMAL))
+            appx_parts.append(('2.5 Theorem statement (full text)', heading(3, '2.5 Theorem statement (full text)') + '\n\n' + conv_block(thm)))
             appx_parts.append(('2.5 Quantifier disciplines (full text)', heading(3, '2.5 Quantifier disciplines (full text)') + '\n\n' + conv_block(quant)))
         elif t.startswith('2.'):
             main_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
@@ -477,6 +485,9 @@ def build_main():
             main_parts.append(('pfig1', 'Figure 1 (Appendix A) visualizes the gate, the per-surface forest and the deployment/abstention partition.'))
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             main_parts.append(('p31b', 'Abstention costs and sensitivity failures (S1--S4): Appendix A, Section 3.1b; all seven pre-registered predictions P1--P7 were confirmed.'))
+        elif t.startswith('3.1c'):
+            appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
+            main_parts.append(('p31c', 'Strong-baseline increment (Appendix A, Section 3.1c): the 12/12 significance is versus RandomN, a weak baseline. Against strong baselines the gate matches the test-knowledge oracle on \\textbf{10/12}, beats always-fallback significantly on \\textbf{5/12} and always-proxy on \\textbf{1/12} (eTIS, harmful proxy), is significantly worse than always-proxy on GB1 (+1.053, p = 0.0008; a 30.77-percentage-point wrong-arm cost), and beats both blind policies at once on \\textbf{0/12} --- structural for a two-arm selector. Four surfaces significant versus RandomN are not significantly better than always-fallback (Appendix A, Section 3.1c).'))
         elif t.startswith('3.2 '):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             main_parts.append(('p32', 'Ablations isolating the active ingredients (signal, calibration hygiene, four degeneracy cases, coverage decomposition): Appendix A, Section 3.2.'))
@@ -510,21 +521,21 @@ def build_main():
         elif t.startswith(('3.5b', '3.5c', '3.5d')):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             if t.startswith('3.5b'):
-                main_parts.append(('p35b', 'The pre-registered ESM2 scale ablation (35M vs 8M; Appendix A, Section 3.5b) preserves significance on 3/3 surfaces and improves benefit on 2/3 (GBA1 31.50\\%, RAD51D 32.72\\%); the GCK decline (9.79\\% $\\to$ 5.82\\%, still significant) falsifies strict scale monotonicity and is disclosed.'))
+                main_parts.append(('p35b', 'ESM2 scale ablation (Appendix A, Section 3.5b): significance preserved 3/3, benefit improved 2/3 (GBA1 31.50\\%, RAD51D 32.72\\%); the GCK decline (9.79\\% $\\to$ 5.82\\%) falsifies strict scale monotonicity, disclosed.'))
             elif t.startswith('3.5c'):
-                main_parts.append(('p35c', 'On the quasi-prospective eTIS first evaluation (Appendix A, Section 3.5c) the frozen MRL proxy transfers negatively ($-24.06\\%$, Spearman $-0.171$); both gates correctly refuse it and the train-only 4-mer ridge fallback delivers 73.75\\% (p = 0.0004).'))
+                main_parts.append(('p35c', 'eTIS quasi-prospective first evaluation (Appendix A, Section 3.5c): the frozen MRL proxy transfers negatively ($-24.06\\%$); both gates refuse it and the ridge fallback delivers 73.75\\% (p = 0.0004).'))
             else:
-                main_parts.append(('p35d', 'The powered Ogden insertion-variant evaluation (Appendix A, Section 3.5d) shows the length-agnostic k-mer ridge delivers 11.92\\% (p = 0.0044); the gate selects the padded one-hot arm (14.83\\%) and the paired contrast is not significant.'))
+                main_parts.append(('p35d', 'Ogden insertion evaluation (Appendix A, Section 3.5d): length-agnostic k-mer ridge 11.92\\% (p = 0.0044); the gate selects padded one-hot (14.83\\%); paired contrast not significant.'))
         elif t.startswith('3.6 '):
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             main_parts.append(('p36', 'COM-style and one-hot-ridge baselines buy no fixed-pool selection value; the tail-recall association is robust but superiority over global correlation is not established (Appendix A, Section 3.6).'))
         elif t == '4. Discussion':
             appx_parts.append(('4. Discussion (full text)', heading(2, '4. Discussion (full text)') + '\n\n' + conv_block(b)))
         elif t == '5. Limitations':
-            main_parts.append((t, heading(1, t) + '\n\n' + 'Sixteen of the 17 surfaces are retrospective and no surface is a prospective blind test; eTIS is quasi-prospective but not blind. The complete limitations statement --- surface status, abstention-gate boundaries, exchangeability approximations, endpoint semantics and the MBO incomparability audit --- is given verbatim in Appendix A, Section 5.'))
+            main_parts.append((t, heading(1, t) + '\n\n' + 'Sixteen of the 17 surfaces are retrospective and no surface is a prospective blind test; eTIS is quasi-prospective but not blind. The complete limitations statement is given verbatim in Appendix A, Section 5.'))
             appx_parts.append(('5. Limitations (full text)', heading(2, '5. Limitations (full text)') + '\n\n' + conv_block(b)))
         elif t == '6. Reproducibility':
-            main_parts.append((t, heading(1, t) + '\n\n' + 'Every analysis freezes a SHA-256-hashed protocol before computation, and independent rounds re-derived the estimands with separate implementations (details and all check counts in Appendix A, Section 6). Environment pins, six-surface download/audit scripts and the data-availability statement ship with the repository; the data-availability statement is also included in the supplementary material.'))
+            main_parts.append((t, heading(1, t) + '\n\n' + 'Every analysis freezes a SHA-256-hashed protocol before computation; independent rounds re-derived the estimands with separate implementations (all check counts in Appendix A, Section 6). Environment pins, six-surface download/audit scripts and the data-availability statement ship with the repository and the supplementary material.'))
             appx_parts.append(('6. Reproducibility (full text)', heading(2, '6. Reproducibility (full text)') + '\n\n' + conv_block(b)))
         elif t == '7. Figure captions':
             appx_parts.append(('7. Figure captions (Figures 1, 2 and 4)', heading(2, '7. Figure captions (Figures 1, 2 and 4)') + '\n\n' + FIGURE1 + '\n\n' + FIGURE2 + '\n\n' + FIGURE4))
@@ -576,7 +587,7 @@ if __name__ == '__main__':
         f.write('\n\n'.join(p[1] for p in main_parts))
     with open(os.path.join(PKG, 'appendix_main.tex'), 'w') as f:
         f.write('\\section*{Appendix A: Extended Results, Protocols and Full Disclosures}\n\n')
-        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.2, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5d, 3.6, the full Limitations and Reproducibility statements, and Figures 2 and 4. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
+        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5d, 3.6, the full Limitations and Reproducibility statements, and Figures 2 and 4. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
         f.write('\n\n'.join(p[1] for p in appx_parts))
     supp, davail = build_supp()
     with open(os.path.join(PKG, 'body_supp.tex'), 'w') as f:

@@ -1,0 +1,56 @@
+{
+ "created": "2026-12-02",
+ "figure1_pre_v13_3": {
+  "Figure1_rgs_v3_multisurface.pdf": {
+   "bytes": 61150,
+   "sha256": "9611f665b46814a43dc7032c52607cb408bebe9c864ada0876c6a4e28a9b1d46"
+  },
+  "Figure1_rgs_v3_multisurface.png": {
+   "bytes": 690412,
+   "sha256": "396bac1fb87f8e8c9f7f7503fdc2e185e809ceaf4a22c74371f0ad92c973f10f"
+  },
+  "Figure1_rgs_v3_multisurface.svg": {
+   "bytes": 115928,
+   "sha256": "4e1d1c3c53c0dfd5991b4ed6aa82a2d3a33c83fae8a6ecc6dc37224fadebc617"
+  }
+ },
+ "files": {
+  "Figure2_ablations_degeneracy.pdf": {
+   "bytes": 51691,
+   "sha256": "f53521fb460d04da63eaeaed114292da522da346df99ae366b88b5109c4b2f25"
+  },
+  "Figure2_ablations_degeneracy.png": {
+   "bytes": 230180,
+   "sha256": "0129f4441bd618fa8d6fbc6cc860abf07268e4b636683d34ef711770001262a4"
+  },
+  "Figure2_ablations_degeneracy.svg": {
+   "bytes": 78708,
+   "sha256": "eb9daf7a8384ed63efb81f9d7cd5f84f9a1125294aa20c8dd1ecccb531e6552e"
+  },
+  "Figure3_external.pdf": {
+   "bytes": 50308,
+   "sha256": "b220c42e20be4669a9eb70866b24c84540d623cf510aca796bb997f2b614b509"
+  },
+  "Figure3_external.png": {
+   "bytes": 550808,
+   "sha256": "06a8cb108da7207b95146d06b94bb3a372cec1acff645086237550b746503157"
+  },
+  "Figure3_external.svg": {
+   "bytes": 72064,
+   "sha256": "39be38b0e31becf73680d200914705c1d27540201031e703334a00ba7ba97129"
+  },
+  "Figure4_ctc_certificates.pdf": {
+   "bytes": 63085,
+   "sha256": "9ec4216a5725a0b133b61f74501b35fa3bbb1993125dc28febf3033cb6479882"
+  },
+  "Figure4_ctc_certificates.png": {
+   "bytes": 359887,
+   "sha256": "4ee0a67929f30448c6457756eca8e6da27a354834724149ba850726db2056694"
+  },
+  "Figure4_ctc_certificates.svg": {
+   "bytes": 73791,
+   "sha256": "81bcf206e5af2b4c2b063c8d404f32f23b4f0f8c006aef658ec911c59c0dad81"
+  }
+ },
+ "note": "Pre-build baseline for v13.3: Figure2/3/4 must stay byte-identical (v13.3 rebuilds Figure1 and adds Figure5 only). figure1_pre_v13_3 records the v13.2 bytes for the report (Figure1 is intentionally changed)."
+}

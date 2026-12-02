@@ -1,0 +1,778 @@
+{
+ "round": 2,
+ "n_checks": 154,
+ "n_failed": 0,
+ "passed": true,
+ "checks": [
+  {
+   "check": "r2.fig5.cao_pc3_upgrade.fb.sig_rederived",
+   "passed": true,
+   "detail": "ns vs ns"
+  },
+  {
+   "check": "r2.fig5.cao_pc3_upgrade.oracle.sig_rederived",
+   "passed": true,
+   "detail": "ns vs ns"
+  },
+  {
+   "check": "r2.fig5.cao_pc3_upgrade.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.cao_pc3_upgrade.oracle_from_means",
+   "passed": true,
+   "detail": "fallback vs fallback"
+  },
+  {
+   "check": "r2.fig5.cao_pc3_upgrade.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.defined_hepg2_r1.fb.sig_rederived",
+   "passed": true,
+   "detail": "ns vs ns"
+  },
+  {
+   "check": "r2.fig5.defined_hepg2_r1.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.defined_hepg2_r1.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.defined_hepg2_r1.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.defined_hepg2_r1.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r1.fb.sig_rederived",
+   "passed": true,
+   "detail": "better vs better"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r1.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r1.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r1.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r1.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r2.fb.sig_rederived",
+   "passed": true,
+   "detail": "ns vs ns"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r2.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r2.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r2.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.defined_tcell_r2.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.etis_tie.fb.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.etis_tie.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.etis_tie.proxy.sig_rederived",
+   "passed": true,
+   "detail": "better vs better"
+  },
+  {
+   "check": "r2.fig5.etis_tie.oracle_from_means",
+   "passed": true,
+   "detail": "fallback vs fallback"
+  },
+  {
+   "check": "r2.fig5.etis_tie.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.gba1_esm.fb.sig_rederived",
+   "passed": true,
+   "detail": "better vs better"
+  },
+  {
+   "check": "r2.fig5.gba1_esm.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.gba1_esm.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.gba1_esm.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.gba1_esm.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.gck_missense_esm.fb.sig_rederived",
+   "passed": true,
+   "detail": "ns vs ns"
+  },
+  {
+   "check": "r2.fig5.gck_missense_esm.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.gck_missense_esm.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.gck_missense_esm.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.gck_missense_esm.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.ogden.fb.sig_rederived",
+   "passed": true,
+   "detail": "better vs better"
+  },
+  {
+   "check": "r2.fig5.ogden.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.ogden.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.ogden.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.ogden.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.rad51d_esm.fb.sig_rederived",
+   "passed": true,
+   "detail": "ns vs ns"
+  },
+  {
+   "check": "r2.fig5.rad51d_esm.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.rad51d_esm.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.rad51d_esm.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.rad51d_esm.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.scenario_aav9.fb.sig_rederived",
+   "passed": true,
+   "detail": "better vs better"
+  },
+  {
+   "check": "r2.fig5.scenario_aav9.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.scenario_aav9.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.scenario_aav9.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.scenario_aav9.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.scenario_gb1.fb.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.scenario_gb1.oracle.sig_rederived",
+   "passed": true,
+   "detail": "worse vs worse"
+  },
+  {
+   "check": "r2.fig5.scenario_gb1.proxy.sig_rederived",
+   "passed": true,
+   "detail": "worse vs worse"
+  },
+  {
+   "check": "r2.fig5.scenario_gb1.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.scenario_gb1.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.fig5.scenario_gfp.fb.sig_rederived",
+   "passed": true,
+   "detail": "better vs better"
+  },
+  {
+   "check": "r2.fig5.scenario_gfp.oracle.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.scenario_gfp.proxy.sig_rederived",
+   "passed": true,
+   "detail": "coincident vs coincident"
+  },
+  {
+   "check": "r2.fig5.scenario_gfp.oracle_from_means",
+   "passed": true,
+   "detail": "primary vs primary"
+  },
+  {
+   "check": "r2.fig5.scenario_gfp.match_rederived",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.fb_better",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.fb_worse",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.px_better",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.px_worse",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.match",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.gap_sig",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.both_blind_structural",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.counts.ns4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.gb1.cost_from_means",
+   "passed": true,
+   "detail": "30.765580514710013"
+  },
+  {
+   "check": "r2.gb1.cost_equals_rel_diff",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.etis.delta_from_means",
+   "passed": true,
+   "detail": "-559.6782127660599"
+  },
+  {
+   "check": "r2.material.cao_pc3_upgrade.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.defined_hepg2_r1.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.defined_tcell_r1.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.defined_tcell_r2.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.etis_tie.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.gba1_esm.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.gck_missense_esm.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.ogden.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.rad51d_esm.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.scenario_aav9.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.scenario_gb1.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.scenario_gfp.rel_from_means",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.material.count",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.ns4.p_rounding",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure1_rgs_v3_multisurface.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes [4.900000095367432]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.scripts_are_subscripts",
+   "passed": true,
+   "detail": "['f', '\u03c0', 'f', '\u03c0', 'f', '2', '2']"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+ArialMT', 'GOFYPY+Arial-BoldMT'}"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure1_rgs_v3_multisurface.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.disclosure.fig1.12/12 significant vs RandomN",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.7/12 material",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.10%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.weak baseline",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.internal anchor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.17.7%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.Fig. 5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.oracle match 10/12",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.5/12",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.1/12",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.30.77 pp",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.13/14",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.non-blind",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.S1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.S3",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.composition drift",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.conservative cost",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.intrinsic null",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig1.K=1000",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure5_gate_increment.palette",
+   "passed": true,
+   "detail": "extra set()"
+  },
+  {
+   "check": "r2.style.Figure5_gate_increment.svg_text",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.Figure5_gate_increment.png300",
+   "passed": true,
+   "detail": "(299.9994, 299.9994)"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.base_ge7",
+   "passed": true,
+   "detail": "min base 7.0"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.scripts_only_mathtext",
+   "passed": true,
+   "detail": "script sizes []"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.scripts_are_subscripts",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.no_text_overlap",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.pdf_type42",
+   "passed": true,
+   "detail": "{'GOFYPY+ArialMT', 'GOFYPY+Arial-BoldMT'}"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.panels_disjoint",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.render.Figure5_gate_increment.text_in_page",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "r2.disclosure.fig5.gate vs strong baselines",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.+1.053",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.p=0.0008",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.30.77 pp",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.34.19%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.3.42%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.-559.678",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.p=0.0004",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.-24.06%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.p=0.064",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.+73.75%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.0/12",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.upper bound",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.NOT deployable",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.non-blind",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.5/10 < 6",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.10/12",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.5/12",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.T-cell r2 p=0.075",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.HepG2 p=0.053",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.RAD51D p=0.108",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.GCK missense p=0.292",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.jitter-stable",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.coincident",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.disclosure.fig5.n.s. (hollow)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.fig5.filled_green",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.fig5.vermillion",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.fig5.hollow_gray",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.fig5.gb1_label_red",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "r2.style.fig5.no_default_cycle",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

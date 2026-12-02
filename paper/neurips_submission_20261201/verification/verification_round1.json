@@ -4,7 +4,7 @@
   "round1": [
    {
     "id": "r1_paper_v24_numeric_tokens",
-    "n_tokens": 583,
+    "n_tokens": 637,
     "missing": [],
     "pass": true
    },
@@ -35,7 +35,7 @@
    },
    {
     "id": "r2_total_pages",
-    "main": 26,
+    "main": 29,
     "supplementary": 23,
     "pass": true
    },
@@ -91,8 +91,8 @@
     "pass": true
    },
    {
-    "id": "r3_v24_manuscript_sha_unchanged",
-    "sha256": "071f05d73fe0f2b2c2012fef0b3e1528311b6ed319e7382285b27f41d1fedb3e",
+    "id": "r3_v25_manuscript_sha_unchanged",
+    "sha256": "66f2846a2ecd27f12540d10e337a370cbff782280dc1f6296889f929210dced7",
     "pass": true
    }
   ]
