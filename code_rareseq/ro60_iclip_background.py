@@ -69,6 +69,9 @@ def main():
     with pysam.FastaFile(str(args.fasta)) as fasta:
         for row in positive.itertuples():
             chrom, strand, center = row.chrom, row.strand, row.start + 50
+            if strand not in ("+", "-"):
+                counts["unspecified_strand"] += 1
+                continue
             key = (chrom, strand)
             if key not in genes:
                 counts["no_unique_basic_gene"] += 1

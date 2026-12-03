@@ -16,6 +16,9 @@ FILES = {"GM12878": ("GSM1863313", 2445), "K562": ("GSM1863314", 8273)}
 
 
 def count_overlapping(query, reference, stranded):
+    if stranded:
+        query = query[query.strand.isin(["+", "-"])]
+        reference = reference[reference.strand.isin(["+", "-"])]
     keys = ["chrom", "strand"] if stranded else ["chrom"]
     positions = {}
     for key, group in reference.groupby(keys):
@@ -84,6 +87,9 @@ def main():
                     continue
                 if row.strand == "-":
                     seq = seq.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+                elif row.strand != "+":
+                    # Keep the mapped coordinate for assay coverage, without assigning an RNA orientation.
+                    seq = ""
                 windows.append(
                     dict(
                         window_id=f"TROVE2_{cell}_iCLIP|{row.chrom}|{row.start}|{row.strand}",
@@ -120,6 +126,8 @@ def main():
                     absent_assembly_contig=len(unique) - len(represented),
                     unusable_101=len(represented) - len(windows),
                     usable=len(windows),
+                    oriented=sum(bool(w["seq"]) for w in windows),
+                    unspecified_strand=sum(not w["seq"] for w in windows),
                 )
             )
     pd.DataFrame(summaries).to_csv(args.out / "summary.tsv", sep="\t", index=False)
