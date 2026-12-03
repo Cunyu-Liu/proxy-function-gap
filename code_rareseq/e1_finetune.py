@@ -633,7 +633,7 @@ def cmd_evaluate(args):
     try:
         device, device_info = require_cuda()
         loader = SequenceLoader(train_args)
-        tasks = cached_tasks(loader, args)
+        tasks = cached_tasks(loader, train_args)
         pending_test_bytes = sum(len(task["splits"][2][0]) for task in tasks
                                  if not os.path.isfile(os.path.join(
                                      args.out, "test_tasks",

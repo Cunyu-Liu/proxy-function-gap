@@ -5,12 +5,12 @@
 #   (1) full fine-tuning capacity probe on a matched 12-experiment subset, fold0 x 3 seeds (R3);
 #   (2) LoRA selected-rank five-fold coverage: folds 1-4 x seed0 (upgrade to seeds 1,2 if time remains).
 # Full probe and LoRA expansion run SEQUENTIALLY (the original parallel full worker starved on the
-# CUDA lock and was refused by storage preflight). CAFA3 v2 runs lock-free in parallel.
+# CUDA lock and was refused by storage preflight). CAFA3 v2 follows the verified reduced matrix.
 set -uo pipefail
 PY=/root/miniconda3/envs/llr_env/bin/python
 export PYTHONPATH=/root/rareseq/pydeps:/root/rnaft/pypath
 export HF_HOME=/root/hf_home HF_HUB_OFFLINE=1
-W=/root/rareseq/work
+W=/home/ProxyFunctionGap/code_rareseq
 E0=/root/rareseq/data/e0
 ROOT=/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20
 LOGDIR=/home/ProxyFunctionGap/logs
@@ -122,10 +122,15 @@ echo "CONTINUATION_START $(date -Is)" > "$STATUS"
 [ -f "$SELECTION" ] || { echo "SELECTION_MISSING" > "$STATUS"; exit 1; }
 [ -f "$PROBE_EXPS" ] || { echo "PROBE_EXPS_MISSING" > "$STATUS"; exit 1; }
 RANK=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["selected_rank"])' "$SELECTION")
-# Gate: fold0 LoRA three seeds must be evaluated.
+# Rank is frozen from the independent validation pass. Resume missing fold0
+# evaluations and seeds from their checkpoints before the capacity comparison.
+FOLD0_RUNS=""
 for S in 0 1 2; do
   D=$(lora_fold0_dir "$S")
-  [ -f "$D/.eval_complete" ] || { echo "FOLD0_LORA_NOT_READY seed=$S dir=$D" > "$STATUS"; exit 1; }
+  LOGFILE=$LOGDIR/e1_continuation_f0_lora_s${S}.log
+  train_run lora 0 "$S" "$RANK" "$D" "$LOGFILE.train" || { echo "FOLD0_TRAIN_FAILED s=$S" > "$STATUS"; exit 1; }
+  eval_run "$D" "$LOGFILE.eval" || { echo "FOLD0_EVAL_FAILED s=$S" > "$STATUS"; exit 1; }
+  FOLD0_RUNS="$FOLD0_RUNS,$D"
 done
 echo "FOLD0_LORA_READY rank=$RANK $(date -Is)" > "$STATUS"
 
@@ -151,11 +156,11 @@ for FOLD in 1 2 3 4; do
 done
 echo "EXPANSION_DONE $(date -Is)" > "$STATUS"
 
-# Verify probe + expansion (fold0 LoRA already verified by the primary driver's rank/seed gates).
-RUNS="${PROBE_RUNS#,},${EXP_RUNS#,}"
+# Verify every run included in the reduced matrix.
+RUNS="${FOLD0_RUNS#,},${PROBE_RUNS#,},${EXP_RUNS#,}"
 "$PY" e1_finetune_verify.py --runs "$RUNS" --require-eval --out "$ROOT/continuation_verification.json" \
   >"$LOGDIR/e1_finetune_continuation_gate.log" 2>&1 || { echo "CONTINUATION_VERIFY_FAILED" > "$STATUS"; exit 1; }
-"$PY" e1_finetune_summary.py --root "$ROOT" --log "$LOG" >"$LOGDIR/e1_finetune_continuation_summary.log" 2>&1 || {
+"$PY" e1_finetune_summary.py --continuation --root "$ROOT" --log "$LOG" >"$LOGDIR/e1_finetune_continuation_summary.log" 2>&1 || {
   echo "CONTINUATION_SUMMARY_FAILED" > "$STATUS"; exit 1; }
 echo "ALL_DONE $(date -Is)" > "$STATUS"
 

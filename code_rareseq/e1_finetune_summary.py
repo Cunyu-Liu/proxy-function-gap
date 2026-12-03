@@ -17,11 +17,36 @@ def run_dir(root, mode, fold, seed, rank):
     return os.path.join(root, f"f{fold}_{mode}_s{seed}")
 
 
+def summarize_continuation(root):
+    report = json.load(open(os.path.join(root, "continuation_verification.json")))
+    if report["status"] != "passed" or not report["require_eval"]:
+        raise ValueError("Continuation evaluation has not passed verification")
+    expected = {("lora", 0, s) for s in range(3)} | {("lora", f, 0) for f in range(1, 5)}
+    expected.update(("full", 0, s) for s in range(3))
+    runs = report["runs"]
+    if len(runs) != len(expected) or {(r["mode"], int(r["fold"]), r["seed"]) for r in runs} != expected:
+        raise ValueError("Verification does not cover the planned seven LoRA runs and three full probes")
+    frames = []
+    for r in runs:
+        if not r["eval_passed"]:
+            raise ValueError(f"Unverified evaluation: {r['run']}")
+        frame = pd.read_csv(os.path.join(r["run"], "finetune_results.tsv"), sep="\t")
+        frames.append(frame.assign(mode=r["mode"], seed=r["seed"], run_dir=r["run"]))
+    results = pd.concat(frames, ignore_index=True)
+    results.to_csv(os.path.join(root, "continuation_results.tsv"), sep="\t", index=False)
+    results.groupby(["mode", "fold", "seed", "track", "split", "tier"])[["auroc", "auprc"]].mean().to_csv(
+        os.path.join(root, "continuation_fold_seed_summary.tsv"), sep="\t")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True)
     parser.add_argument("--log", required=True)
+    parser.add_argument("--continuation", action="store_true", help="Summarize the verified deadline-feasible matrix")
     args = parser.parse_args()
+    if args.continuation:
+        summarize_continuation(args.root)
+        return
     verification = json.load(open(os.path.join(args.root, "final_matrix_verification.json")))
     if verification.get("status") != "passed":
         raise ValueError("Final matrix has not passed independent verification")
