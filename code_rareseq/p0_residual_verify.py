@@ -21,7 +21,13 @@ def verify(left, right):
         raise ValueError("Expected the same twelve experiments on both encoders")
     if not left_rows.tier.equals(right_rows.tier) or left_rows.tier.value_counts().to_dict() != {"head": 6, "tail": 6}:
         raise ValueError("The selected frequency groups differ from the contracted six head and six tail RBPs")
+    max_gradient = 0.0
     for table, summary in zip(tables, summaries):
+        gradients = table[[f"{tag}_{track}_grad" for tag in ("orig", "resid")
+                           for track in ("neg1c", "neg2")]].to_numpy()
+        if not np.isfinite(gradients).all() or np.max(gradients) > 1e-5:
+            raise ValueError("A reported CUDA probe failed the fixed convergence criterion")
+        max_gradient = max(max_gradient, float(np.max(gradients)))
         if summary["protocol"] != "p0_residual_v2_window_holdout" or summary["seed"] != 20261129:
             raise ValueError("Unexpected split protocol")
         fractions = ((table.orig_neg1c - table.resid_neg1c) / (table.orig_neg1c - .5)).where(table.orig_neg1c > .5)
@@ -48,6 +54,7 @@ def verify(left, right):
             raise ValueError(f"{exp}: physical windows shared across train and test")
     return {"status": "passed", "experiments": len(left_rows), "encoder_track_comparisons": 48,
             "metric_values_replayed": 192, "train_test_locus_overlap": 0,
+            "converged_fits": 96, "max_gradient": max_gradient,
             "models": [s["model"] for s in summaries], "inputs": [str(left), str(right)]}
 
 
