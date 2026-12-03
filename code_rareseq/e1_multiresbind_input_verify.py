@@ -12,6 +12,43 @@ import pyBigWig
 import pysam
 
 
+def verify_sequence_disjointness(out, inputs):
+    # Compare nucleotide bytes directly so that equal sequences at distinct loci count.
+    raw = np.ascontiguousarray(inputs[:, :, 0])
+    _, sequence = np.unique(raw.view("V150").ravel(), return_inverse=True)
+    sequence = sequence.ravel()
+    records = []
+    for cell in ("HepG2", "K562"):
+        for fold in range(5):
+            with np.load(out / f"{cell}.f{fold}.splits.npz") as split:
+                train = np.unique(sequence[split["train"]])
+                val = sequence[split["val"]]
+            source_seen = np.union1d(train, val)
+            val_seen = int(np.isin(val, train).sum())
+            for path in sorted(out.glob(f"*_{cell}.f{fold}.target.npz")):
+                with np.load(path) as target:
+                    test = sequence[target["indices"]]
+                records.append(
+                    dict(
+                        source=path.name.split(".")[0],
+                        source_cell=cell,
+                        fold=fold,
+                        val_rows=len(val),
+                        val_seen=val_seen,
+                        test_rows=len(test),
+                        test_seen=int(np.isin(test, source_seen).sum()),
+                    )
+                )
+    frame = pd.DataFrame(records)
+    frame.to_csv(out / "exact_input_overlap.tsv", sep="\t", index=False)
+    if len(frame) != 90 or frame[["val_seen", "test_seen"]].to_numpy().any():
+        raise ValueError("Incomplete or overlapping source/target sequence panel")
+    return dict(
+        source_validation_rows=int(frame.drop_duplicates(["source_cell", "fold"]).val_rows.sum()),
+        target_test_rows=int(frame.test_rows.sum()),
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "e0", "genome", "annotations"):
@@ -43,9 +80,7 @@ def main():
                     # Input verification uses interval intersection for all 73 labels independently.
                     for row in pts.itertuples():
                         center = row.start + 50
-                        peaks.write(
-                            f"{row.chrom}\t{center}\t{center+1}\t{rbp}_{cell}\t0\t{row.strand}\n"
-                        )
+                        peaks.write(f"{row.chrom}\t{center}\t{center+1}\t{rbp}_{cell}\t0\t{row.strand}\n")
                 sampled[cell] = np.unique(picks)
         indices = np.unique(np.concatenate(list(sampled.values())))
         with (tmp / "tiles.bed").open("w") as beds:
@@ -99,6 +134,7 @@ def main():
     result = dict(
         status="passed",
         sources=counts,
+        exact_sequence_disjointness=verify_sequence_disjointness(out, x),
         paired_bases_per_feature=len(indices) * 150,
         expected_membership_calls=sum(counts.values()) * len(names),
     )
