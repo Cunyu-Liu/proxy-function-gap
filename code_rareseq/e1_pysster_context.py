@@ -14,7 +14,7 @@ from e1_frozen_baselines import require_cuda, stable_seed
 from e1_long_context_overlap import nearest_training_center, read_windows
 from e1_pysster101 import fit, one_hot, save_split
 from e1_pysster_strict import METRICS, paired_rows
-from e1_pysster_verify import check_training, interval, keras_layout_forward
+from e1_pysster_verify import check_training, interval, verify_probabilities
 
 
 def prepare(e0, genome, panels, source, target):
@@ -96,7 +96,7 @@ def estimate(
     with np.load(final) as result:
         for key, values in rows.items():
             np.testing.assert_array_equal(result[key], values)
-        checked = check_training(checkpoint_dir, result, source_seq)
+        checked = check_training(checkpoint_dir, result, source_seq, device)
         if (checked["source"], checked["target"], checked["fold"], checked["seed"]) != (
             task["experiment"],
             target,
@@ -108,10 +108,15 @@ def estimate(
             scores = result[split + "_p"]
             if not np.isfinite(scores).all() or np.any((scores < 0) | (scores > 1)):
                 raise ValueError(f"Invalid {split} probability in {folder}")
-        state = torch.load(checkpoint_dir / "best.pt", map_location="cpu", weights_only=True)
-        selected = np.linspace(0, len(rows["test_id"]) - 1, 12, dtype=int)
-        replay = keras_layout_forward(state, [target_seq[i] for i in rows["test_id"][selected]])
-        np.testing.assert_allclose(replay, result["test_p"][selected], rtol=0, atol=3e-4)
+        verify_probabilities(
+            checkpoint_dir,
+            "test",
+            rows["test_id"],
+            result["test_p"],
+            target_seq,
+            device,
+            masks["test"] if "reused_from" in meta else None,
+        )
         return rank_metrics(rows["test_y"], result["test_p"], device), checked["stopped_epoch"]
 
 
@@ -137,9 +142,7 @@ def main():
             raise ValueError("Previous stage is incomplete")
     device, cuda = require_cuda()
     pilot, full = args.phase == "pilot", args.phase == "full"
-    sources = (
-        ["SSB_K562"] if pilot else sorted(pd.read_csv(strict / "tasks.tsv", sep="\t").source.unique())
-    )
+    sources = ["SSB_K562"] if pilot else sorted(pd.read_csv(strict / "tasks.tsv", sep="\t").source.unique())
     expected = pd.read_csv(audit / "tasks.tsv", sep="\t").set_index(["source", "fold", "split", "label"])
     records = []
     with pysam.FastaFile(str(args.genome)) as genome:

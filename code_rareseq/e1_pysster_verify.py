@@ -10,6 +10,7 @@ import torch
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from e1_cross_cell_checkpoints import sequences
+from e1_pysster101 import Pysster, logits, one_hot
 
 
 def interval(values):
@@ -52,7 +53,60 @@ def accepted_rows(reference, fold):
     return tables
 
 
-def check_training(directory, label_data, lookup):
+def verify_probabilities(directory, split, ids, stored, lookup, device=None, original_mask=None):
+    selected = np.linspace(0, len(ids) - 1, 12, dtype=int)
+    state = torch.load(directory / "best.pt", map_location="cpu", weights_only=True)
+    sequences = [lookup[i] for i in ids[selected]]
+    independent = keras_layout_forward(state, sequences)
+    maximum = float(np.max(np.abs(independent - stored[selected])))
+    if maximum <= 3e-4:
+        return
+    if device is None:
+        np.testing.assert_allclose(
+            independent,
+            stored[selected],
+            rtol=0,
+            atol=3e-4,
+            err_msg=f"channels-last forward {directory} {split}",
+        )
+    if original_mask is None:
+        native_ids, native_scores = ids, stored
+    else:
+        with np.load(directory / "predictions.npz") as original:
+            native_ids, native_scores = original[split + "_id"], original[split + "_p"]
+        np.testing.assert_array_equal(native_ids[original_mask], ids)
+        np.testing.assert_array_equal(native_scores[original_mask], stored)
+    length = len(sequences[0])
+    # Preserve initialization state for any later fits in this process.
+    with torch.random.fork_rng(devices=[]):
+        model = Pysster(length)
+    model.to(device).load_state_dict(state)
+    full = one_hot([lookup[i] for i in native_ids], device, length=length)
+    replay = logits(model, full).softmax(1)[:, 0].cpu().numpy()
+    np.testing.assert_array_equal(replay, native_scores)
+    conv_mode = torch.backends.cudnn.allow_tf32
+    dense_mode = torch.backends.cuda.matmul.allow_tf32
+    try:
+        torch.backends.cudnn.allow_tf32 = False
+        torch.backends.cuda.matmul.allow_tf32 = False
+        x = one_hot(sequences, device, length=length)
+        precise = logits(model, x).softmax(1)[:, 0].cpu().numpy()
+    finally:
+        torch.backends.cudnn.allow_tf32 = conv_mode
+        torch.backends.cuda.matmul.allow_tf32 = dense_mode
+    np.testing.assert_allclose(independent, precise, rtol=0, atol=3e-6)
+    print(
+        "PRECISION_REPLAY",
+        directory,
+        split,
+        len(native_ids),
+        maximum,
+        float(np.max(np.abs(independent - precise))),
+        flush=True,
+    )
+
+
+def check_training(directory, label_data, lookup, device=None):
     meta = json.loads((directory / "metadata.json").read_text())
     hist = pd.read_csv(directory / "history.tsv", sep="\t")
     val = hist.val_loss.to_numpy()
@@ -66,12 +120,7 @@ def check_training(directory, label_data, lookup):
     ):
         raise ValueError(f"{directory}: checkpoint/early stopping/CUDA mismatch")
     np.testing.assert_allclose(val.min(), meta["best_validation_loss"], atol=1e-9, rtol=0)
-    selected = np.linspace(0, len(label_data["val_id"]) - 1, 12, dtype=int)
-    state = torch.load(directory / "best.pt", map_location="cpu", weights_only=True)
-    p = keras_layout_forward(state, [lookup[i] for i in label_data["val_id"][selected]])
-    np.testing.assert_allclose(
-        p, label_data["val_p"][selected], rtol=0, atol=3e-4, err_msg=f"channels-last forward {directory}"
-    )
+    verify_probabilities(directory, "val", label_data["val_id"], label_data["val_p"], lookup, device)
     return meta
 
 
