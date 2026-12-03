@@ -1,4 +1,4 @@
-"""Independently replay external SSB predictions and check site, gene and strand assignments."""
+"""Replay external paired-panel predictions and check the assay-specific control assignments."""
 import argparse
 import gzip
 import json
@@ -11,15 +11,15 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 
-def check_panel(work, downloads, fasta, ref):
-    name = "SSB_HEK293T_ecCLIP"
+def check_panel(work, downloads, fasta, ref, rbp="SSB"):
+    name = {"SSB": "SSB_HEK293T_ecCLIP", "TROVE2": "TROVE2_GM12878_iCLIP"}[rbp]
     pos, neg = [pd.read_csv(work / f"{name}.{suffix}.tsv", sep="\t") for suffix in ("windows", "negatives")]
     np.testing.assert_array_equal(pos[["pair_id", "gene"]], neg[["pair_id", "gene"]])
     r = pd.concat([pos, neg], ignore_index=True)
     if not r.window_id.is_unique or not (r.end - r.start == 101).all():
         raise ValueError("Repeated or non-101 nt external windows")
     gene_for = r.set_index("window_id").gene.to_dict()
-    tx = pd.read_csv(ref / "transcripts.tsv", sep="\t", usecols=["transcript_id","gene_id"])
+    tx = pd.read_csv(ref / "transcripts.tsv", sep="\t", usecols=["transcript_id","gene_id","basic"])
     tx_genes = dict(zip(tx.transcript_id, tx.gene_id))
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         folder = Path(tmp)
@@ -45,6 +45,31 @@ def check_panel(work, downloads, fasta, ref):
                 covered.add(row[3])
             if proc.wait() or covered != set(r.window_id):
                 raise ValueError("Some external centres have no BASIC gene")
+        if rbp == "TROVE2":
+            for field in ("chrom", "strand", "exonic"):
+                np.testing.assert_array_equal(pos[field], neg[field])
+            if not (pos.start - neg.start).abs().isin([500, 750, 1000]).all():
+                raise ValueError("Local control was not drawn from a specified offset")
+            anchors = pd.read_csv(downloads / "peak_centers/GM12878/windows.tsv", sep="\t").set_index("window_id")
+            for field in ("chrom", "strand", "start", "end", "seq"):
+                np.testing.assert_array_equal(pos[field], anchors.loc[pos.window_id, field])
+            basic = set(tx.loc[tx.basic == 1, "transcript_id"])
+            exon_ids = set()
+            with subprocess.Popen(["bedtools", "intersect", "-s", "-wa", "-wb", "-a", str(folder/"centres.bed"),
+                                   "-b", str(ref/"exons.bed")], stdout=subprocess.PIPE, text=True) as proc:
+                for line in proc.stdout:
+                    row = line.split("\t")
+                    if row[9] in basic:
+                        exon_ids.add(row[3])
+                if proc.wait() or exon_ids != set(r.loc[r.exonic, "window_id"]):
+                    raise ValueError("Inconsistent BASIC exon annotation")
+            neg[["chrom","start","end","window_id","pair_id","strand"]].to_csv(
+                folder/"negative_windows.bed",index=False,header=False,sep="\t")
+            near = subprocess.check_output(["bedtools","window","-sm","-w","300","-a",str(folder/"negative_windows.bed"),
+                                            "-b",str(work/"all_peaks.hg38.bed")])
+            if near:
+                raise ValueError("Local control window is too close to a deposited peak")
+            return pos, neg
         bed.iloc[len(pos):].to_csv(folder/"negative.bed", index=False, header=False, sep="\t")
         raw = downloads/"rareseq-ecclip-SSB.bed.gz"
         with gzip.open(raw,"rt") as f:
@@ -73,8 +98,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for field in ("work","downloads","fasta","reference"):
         p.add_argument("--"+field,type=Path,required=True)
+    p.add_argument("--rbp", choices=["SSB","TROVE2"], default="SSB")
     args = p.parse_args()
-    pos, neg = check_panel(args.work,args.downloads,args.fasta,args.reference)
+    pos, neg = check_panel(args.work,args.downloads,args.fasta,args.reference,args.rbp)
     ids = pd.concat([pos,neg]).window_id.to_numpy()
     labels = np.repeat([1,0],len(pos))
     official = []
@@ -82,7 +108,7 @@ def main():
     for enc in ["rnafm","rinalmo"]:
         directory = args.work / ("scores_"+enc)
         scores = pd.read_csv(directory/"scores.tsv",sep="\t").set_index(["source","fold","seed","subset"])
-        for source in ("SSB_HepG2","SSB_K562"):
+        for source in (f"{args.rbp}_HepG2", f"{args.rbp}_K562"):
             for fold in range(5):
                 with np.load(directory/f"{source}.f{fold}.npz") as d:
                     np.testing.assert_array_equal(d["ids"],ids)
@@ -114,7 +140,7 @@ def main():
     table.to_csv(args.work/"source_summary.tsv",sep="\t",index=False)
     (args.work/"verification.json").write_text(json.dumps({
         "status":"passed","genes":int(pos.gene.nunique()),"pairs":len(pos),"stranded_windows_checked":len(ids),
-        "donor_supported_negatives":len(neg),
+        ("donor_supported_negatives" if args.rbp == "SSB" else "local_matched_controls"):len(neg),
         "sequences_observed_in_both_external_classes":len(set(pos.seq) & set(neg.seq)),
         "source_fold_encoder_comparisons":20,"source_seed_slice_metric_values_replayed":4*len(result)
     },indent=2)+"\n")

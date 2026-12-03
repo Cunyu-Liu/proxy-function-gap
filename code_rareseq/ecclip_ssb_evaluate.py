@@ -1,4 +1,4 @@
-"""Transfer archived eCLIP SSB heads and matched-library kNN to HEK293T ecCLIP."""
+"""Transfer archived eCLIP heads and matched-library kNN to a paired external site atlas."""
 import argparse
 import json
 from pathlib import Path
@@ -10,7 +10,6 @@ from e1_cross_cell_checkpoints import score_checkpoint, sequences
 from e1_frozen_baselines import TaskLoader, knn_scores, metrics, require_cuda
 
 EXTERNAL = "SSB_HEK293T_ecCLIP"
-SENTINEL = "SSB_encoder_check"
 
 
 def external_vectors(folder, rows, name, kind, model):
@@ -30,31 +29,36 @@ def main():
         p.add_argument("--" + name, required=True)
     for name in ("external", "external-emb", "checkpoints", "source-choices", "out"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--rbp", default="SSB")
+    p.add_argument("--external-name", default=EXTERNAL)
+    p.add_argument("--track", choices=["neg1c", "neg2"], default="neg2")
     args = p.parse_args()
-    args.folds, args.tracks = "0,1,2,3,4", "neg2"
+    sentinel = f"{args.rbp}_encoder_check"
+    args.folds, args.tracks = "0,1,2,3,4", args.track
     args.out.mkdir(parents=True, exist_ok=True)
     device, cuda = require_cuda()
     loader = TaskLoader(args)
     rows, vectors, sentinels = [], [], {}
     for kind, suffix in [("pos", "windows"), ("neg", "negatives")]:
-        check = pd.read_csv(args.external / f"{SENTINEL}.{suffix}.tsv", sep="\t")
-        known = loader.embeddings("SSB_K562", check.window_id.tolist())
-        replay = external_vectors(args.external_emb, check, SENTINEL, kind, args.model)
+        check = pd.read_csv(args.external / f"{sentinel}.{suffix}.tsv", sep="\t")
+        known = loader.embeddings(f"{args.rbp}_K562", check.window_id.tolist())
+        replay = external_vectors(args.external_emb, check, sentinel, kind, args.model)
         norms = np.linalg.norm(known, axis=1) * np.linalg.norm(replay, axis=1)
         cosines = np.sum(known * replay, axis=1) / norms
         if cosines.min() < .999:
             raise ValueError(f"{kind}: external embedding pipeline differs from source: {cosines.min()}")
         sentinels[kind] = float(cosines.min())
-        part = pd.read_csv(args.external / f"{EXTERNAL}.{suffix}.tsv", sep="\t")
-        vectors.append(external_vectors(args.external_emb, part, EXTERNAL, kind, args.model))
+        part = pd.read_csv(args.external / f"{args.external_name}.{suffix}.tsv", sep="\t")
+        vectors.append(external_vectors(args.external_emb, part, args.external_name, kind, args.model))
         rows.append(part)
     np.testing.assert_array_equal(rows[0][["pair_id", "gene"]], rows[1][["pair_id", "gene"]])
     xext = np.concatenate(vectors)
     joined = pd.concat(rows, ignore_index=True)
     y = np.repeat([1, 0], len(rows[0]))
-    choices = pd.read_csv(args.source_choices, sep="\t").query("track == 'neg2'").set_index(["fold","source_cell"]).k
+    choices = pd.read_csv(args.source_choices, sep="\t")
+    choices = choices[choices.track == args.track].set_index(["fold","source_cell"]).k
     results = []
-    for task in loader.tasks(["SSB_HepG2", "SSB_K562"]):
+    for task in loader.tasks([f"{args.rbp}_HepG2", f"{args.rbp}_K562"]):
         source, fold = task["experiment"], task["fold"]
         (ids, ytr), (val_ids, _), (own_ids, own_y) = task["splits"]
         source_seq = sequences(args.windows_dir, args.neg_dir, source)
@@ -67,10 +71,10 @@ def main():
         heads = []
         for seed in range(3):
             folder = args.checkpoints / f"f{fold}_modern_bce_s{seed}"
-            file = folder / f"checkpoints/{source}.f{fold}.neg2.best.pt"
+            file = folder / f"checkpoints/{source}.f{fold}.{args.track}.best.pt"
             own, external = score_checkpoint(file, task, seed, own_x, xext, device)
             ref = pd.read_csv(folder / "modern_results.tsv", sep="\t")
-            reference = ref[(ref.experiment == source) & (ref.track == "neg2") & (ref.split == "test")].iloc[0]
+            reference = ref[(ref.experiment == source) & (ref.track == args.track) & (ref.split == "test")].iloc[0]
             np.testing.assert_allclose(metrics(own_y, own), [reference.auroc, reference.auprc],
                                        rtol=0, atol=2e-7, err_msg=str(file))
             heads.append(external)
