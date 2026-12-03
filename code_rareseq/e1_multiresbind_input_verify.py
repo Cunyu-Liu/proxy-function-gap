@@ -1,0 +1,110 @@
+"""Cross-check sampled Multi-resBind tiles against bedtools peak overlaps and direct track reads."""
+
+import argparse
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pyBigWig
+import pysam
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("root", "e0", "genome", "annotations"):
+        p.add_argument("--" + k, type=Path, required=True)
+    a = p.parse_args()
+    out = a.root / "e1_multiresbind_cross_cell_20261204"
+    receipt = json.loads((out / "inputs.json").read_text())
+    names = receipt["rbps"]
+    tiles = pd.read_csv(out / "tiles.tsv.gz", sep="\t")
+    x = np.load(out / "inputs.npy", mmap_mode="r")
+    rng = np.random.default_rng(20261204)
+    sampled = {}
+    with tempfile.TemporaryDirectory() as tmp, pysam.FastaFile(str(a.genome)) as genome, pyBigWig.open(
+        str(a.annotations / "rareseq-multi-resbind-plus.bw")
+    ) as plus, pyBigWig.open(str(a.annotations / "rareseq-multi-resbind-minus.bw")) as minus:
+        tmp = Path(tmp)
+        with (tmp / "peaks.bed").open("w") as peaks:
+            for cell in ("HepG2", "K562"):
+                labels = np.load(out / f"{cell}.labels.npy", mmap_mode="r")
+                picks = []
+                for j, rbp in enumerate(names):
+                    idx = np.flatnonzero(labels[:, j] & tiles.valid.to_numpy())
+                    picks.extend(rng.choice(idx, size=2, replace=False))
+                    pts = pd.read_csv(
+                        a.e0 / f"windows/{rbp}_{cell}.windows.tsv",
+                        sep="\t",
+                        usecols=["chrom", "start", "strand"],
+                    )
+                    # Input verification uses interval intersection for all 73 labels independently.
+                    for row in pts.itertuples():
+                        center = row.start + 50
+                        peaks.write(
+                            f"{row.chrom}\t{center}\t{center+1}\t{rbp}_{cell}\t0\t{row.strand}\n"
+                        )
+                sampled[cell] = np.unique(picks)
+        indices = np.unique(np.concatenate(list(sampled.values())))
+        with (tmp / "tiles.bed").open("w") as beds:
+            for i in indices:
+                row = tiles.iloc[i]
+                l = int(row.tile_start)
+                beds.write(f"{row.chrom}\t{l}\t{l+50}\t{i}\t0\t{row.strand}\n")
+                seq = genome.fetch(row.chrom, l - 50, l + 100).upper()
+                if row.strand == "-":
+                    seq = seq.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+                observed = "".join("ACTG"[k] for k in x[i, :, 0])
+                if seq != observed:
+                    raise ValueError(f"Stranded DNA mismatch at tile {i}")
+                track = plus if row.strand == "+" else minus
+                raw = (
+                    track.values(row.chrom, l - 50, l + 100)
+                    if row.chrom in track.chroms()
+                    else np.full(150, np.nan)
+                )
+                reg = np.nan_to_num(raw, nan=4).astype(np.uint8)
+                np.testing.assert_array_equal(x[i, :, 1], reg if row.strand == "+" else reg[::-1])
+        links = subprocess.check_output(
+            [
+                "bedtools",
+                "intersect",
+                "-s",
+                "-wa",
+                "-wb",
+                "-a",
+                str(tmp / "tiles.bed"),
+                "-b",
+                str(tmp / "peaks.bed"),
+            ],
+            text=True,
+        )
+        truth = {}
+        for line in links.splitlines():
+            f = line.split("\t")
+            protein, cell = f[9].rsplit("_", 1)
+            truth.setdefault((int(f[3]), cell), set()).add(protein)
+        counts = {}
+        for cell, ids in sampled.items():
+            labels = np.load(out / f"{cell}.labels.npy", mmap_mode="r")
+            for i in ids:
+                called = {r for r, v in zip(names, labels[i]) if v}
+                if called != truth.get((i, cell), set()):
+                    raise ValueError(
+                        f"Published tile intersection disagrees with the label matrix: {cell} row {i}"
+                    )
+            counts[cell] = len(ids)
+    result = dict(
+        status="passed",
+        sources=counts,
+        paired_bases_per_feature=len(indices) * 150,
+        expected_membership_calls=sum(counts.values()) * len(names),
+    )
+    (out / "input_verification.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(result, flush=True)
+
+
+if __name__ == "__main__":
+    main()
