@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import shutil
+import tempfile
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -359,8 +360,8 @@ class Cafa3Run:
         torch.cuda.empty_cache()
         return model, pd.DataFrame(history), {"seed": seed, "best_epoch": best_epoch, "validation_bce": best_loss}
 
-    def temporary_probabilities(self, logits, tau, name):
-        probability = np.memmap(self.out / name, dtype=np.float32, mode="w+", shape=logits.shape)
+    def temporary_probabilities(self, logits, tau, path):
+        probability = np.memmap(path, dtype=np.float32, mode="w+", shape=logits.shape)
         probability[:] = 0
         active_indices = np.flatnonzero(self.active)
         for start in range(0, logits.shape[0], self.args.batch):
@@ -373,11 +374,6 @@ class Cafa3Run:
         return probability
 
     def evaluate_selected(self, model, seed, val_probability, t1_probability, fmax_threshold, smin_threshold):
-        # Materialize probability memmaps into RAM: macro_auprc reads columns probability[:, j],
-        # which on a /teams network memmap causes one strided network read per label (hours).
-        # In RAM this is minutes. Scientific computation unchanged.
-        val_probability = np.asarray(val_probability)
-        t1_probability = np.asarray(t1_probability)
         rows, label_tables = [], []
         fieldnames = ["model", "seed", "split", "ontology", "role", "slice_type", "slice_value",
                       "frequency_bucket", "n_proteins", "official_role_proteins", "macro_auprc", "n_labels",
@@ -429,6 +425,12 @@ class Cafa3Run:
         return buffer.getvalue(), label_tables, val_metrics
 
     def run(self):
+        with tempfile.TemporaryDirectory(prefix="cafa3-scores-") as tmp:
+            scratch = Path(tmp)
+            wait_for_storage(scratch, self.ontology)
+            self.run_baselines(scratch)
+
+    def run_baselines(self, scratch):
         import torch
         if not torch.cuda.is_available():
             raise RuntimeError("Explicit CUDA required; CPU fallback is forbidden")
@@ -439,13 +441,14 @@ class Cafa3Run:
                                           parent_run_id=self.combo_event["run_id"], seed=seed)
             try:
                 model, history, metadata = self.train_seed(torch, seed)
-                logits = self.predict_logits(model, torch, self.val_index, "t0", self.out / f".val_logits_seed{seed}.mmap")
+                logits = self.predict_logits(model, torch, self.val_index, "t0", scratch / f".val_logits_seed{seed}.mmap")
                 self.tasks.finish(seed_event, "completed", [self.out / f"bce_seed{seed}.pt"])
             except Exception as error:
                 self.tasks.finish(seed_event, "failed", error=error)
                 raise
             fitted.append({"model": model, "metadata": metadata, "logits": logits})
             histories.append(history)
+            del logits
         pd.concat(histories).to_csv(self.out / "validation_history.tsv", sep="\t", index=False)
         tau_rows = []
         for tau in self.args.taus:
@@ -465,30 +468,29 @@ class Cafa3Run:
         all_metrics, all_labels, seed_summaries = [], [], []
         for item in fitted:
             seed = item["metadata"]["seed"]
-            val_probability = self.temporary_probabilities(item["logits"], selected_tau, f".val_probability_seed{seed}.mmap")
+            val_probability = self.temporary_probabilities(item["logits"], selected_tau, scratch / f".val_probability_seed{seed}.mmap")
             fmax_threshold, smin_threshold, grid = validation_thresholds(self.y_val, val_probability, self.information_content)
             grid["seed"] = seed
             grid.to_csv(self.out / f"validation_thresholds_seed{seed}.tsv", sep="\t", index=False)
             t1_logits = self.predict_logits(item["model"], torch, np.arange(len(self.t1_ids)), "t1",
-                                             self.out / f".t1_logits_seed{seed}.mmap")
-            t1_probability = self.temporary_probabilities(t1_logits, selected_tau, f".t1_probability_seed{seed}.mmap")
+                                             scratch / f".t1_logits_seed{seed}.mmap")
+            t1_probability = self.temporary_probabilities(t1_logits, selected_tau, scratch / f".t1_probability_seed{seed}.mmap")
             metrics, labels, _ = self.evaluate_selected("frozen_bce_la", seed, val_probability, t1_probability,
                                                          fmax_threshold, smin_threshold)
             all_metrics.append(metrics)
             all_labels.extend(labels)
             seed_summaries.append({**item["metadata"], "tau": selected_tau, "fmax_threshold": fmax_threshold,
                                    "smin_threshold": smin_threshold})
-            for temporary in (item["logits"], val_probability, t1_logits, t1_probability):
-                del temporary
+            del item["logits"], val_probability, t1_logits, t1_probability
             for name in (f".val_logits_seed{seed}.mmap", f".val_probability_seed{seed}.mmap",
                          f".t1_logits_seed{seed}.mmap", f".t1_probability_seed{seed}.mmap"):
-                os.remove(self.out / name)
+                os.remove(scratch / name)
             del item["model"]
             torch.cuda.empty_cache()
         knn_event = self.tasks.start("knn", self.fold, self.track, self.ontology,
                                      parent_run_id=self.combo_event["run_id"], seed="deterministic")
         try:
-            knn_metrics, knn_labels = self.run_knn(torch)
+            knn_metrics, knn_labels = self.run_knn(torch, scratch)
             self.tasks.finish(knn_event, "completed", [self.out / "validation_thresholds_knn.tsv"])
         except Exception as error:
             self.tasks.finish(knn_event, "failed", error=error)
@@ -534,7 +536,7 @@ class Cafa3Run:
             raise
         print("RUN_DONE", json.dumps(summary), flush=True)
 
-    def run_knn(self, torch):
+    def run_knn(self, torch, scratch):
         active_indices = np.flatnonzero(self.active)
         train_x = torch.nn.functional.normalize(torch.from_numpy(
             np.asarray(self.x["t0"][self.train_index], dtype=np.float32)).cuda(), dim=1)
@@ -559,14 +561,15 @@ class Cafa3Run:
             result.flush()
             return result
 
-        val_probability = predict(self.val_index, "t0", self.out / ".val_probability_knn.mmap")
+        val_probability = predict(self.val_index, "t0", scratch / ".val_probability_knn.mmap")
         fmax_threshold, smin_threshold, grid = validation_thresholds(self.y_val, val_probability, self.information_content)
         grid.to_csv(self.out / "validation_thresholds_knn.tsv", sep="\t", index=False)
-        t1_probability = predict(np.arange(len(self.t1_ids)), "t1", self.out / ".t1_probability_knn.mmap")
+        t1_probability = predict(np.arange(len(self.t1_ids)), "t1", scratch / ".t1_probability_knn.mmap")
         metrics, labels, _ = self.evaluate_selected("deep_knn", "deterministic", val_probability, t1_probability,
                                                     fmax_threshold, smin_threshold)
+        del val_probability, t1_probability
         for name in (".val_probability_knn.mmap", ".t1_probability_knn.mmap"):
-            os.remove(self.out / name)
+            os.remove(scratch / name)
         del train_x, train_y
         torch.cuda.empty_cache()
         return metrics, labels
@@ -605,7 +608,6 @@ def main():
     if args.patience != 20 or args.min_delta != 1e-4 or args.epochs != 1000 or args.seeds != "0,1,2":
         raise ValueError("Formal CAFA3 runs require seeds=0,1,2, patience=20, min_delta=1e-4 and 1000-epoch failsafe")
     out = Path(args.out)
-    wait_for_storage(out, args.ontology)
     task_logger = TaskLogger(out.parents[3] / "tasks.jsonl",
                              {"cafa3_esmc_baselines.py": sha256_file(os.path.abspath(__file__)),
                               "cafa3_tasklog.py": sha256_file(Path(__file__).with_name("cafa3_tasklog.py"))},
