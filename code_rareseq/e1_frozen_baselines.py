@@ -54,6 +54,28 @@ def parse_clstr(path):
     return mapping
 
 
+def embedding_rows(emb_dir, model, name, ids):
+    idx = {}
+    arrays = {}
+    for kind in ("pos", "neg"):
+        stem = os.path.join(emb_dir, f"{name}.{kind}.{model}")
+        arrays[kind] = np.load(stem + ".npy", mmap_mode="r")
+        with open(stem + ".ids") as handle:
+            for i, line in enumerate(handle):
+                idx[line.strip()] = (kind, i)
+    missing = [wid for wid in ids if wid not in idx]
+    if missing:
+        raise KeyError(f"{name}: {len(missing)} windows missing {model} embeddings")
+    dim = arrays["pos"].shape[1]
+    out = np.empty((len(ids), dim), dtype=np.float32)
+    for kind in ("pos", "neg"):
+        positions = [i for i, wid in enumerate(ids) if idx[wid][0] == kind]
+        if positions:
+            source = [idx[ids[i]][1] for i in positions]
+            out[positions] = np.asarray(arrays[kind][source], dtype=np.float32)
+    return out
+
+
 class TaskLoader:
     def __init__(self, args):
         self.args = args
@@ -105,25 +127,7 @@ class TaskLoader:
                            "track": track, "splits": splits, "fold_counts": fold_counts}
 
     def embeddings(self, name, ids):
-        idx = {}
-        arrays = {}
-        for kind in ("pos", "neg"):
-            stem = os.path.join(self.args.emb_dir, f"{name}.{kind}.{self.args.model}")
-            arrays[kind] = np.load(stem + ".npy", mmap_mode="r")
-            with open(stem + ".ids") as handle:
-                for i, line in enumerate(handle):
-                    idx[line.strip()] = (kind, i)
-        missing = [wid for wid in ids if wid not in idx]
-        if missing:
-            raise KeyError(f"{name}: {len(missing)} windows missing {self.args.model} embeddings")
-        dim = arrays["pos"].shape[1]
-        out = np.empty((len(ids), dim), dtype=np.float32)
-        for kind in ("pos", "neg"):
-            positions = [i for i, wid in enumerate(ids) if idx[wid][0] == kind]
-            if positions:
-                source = [idx[ids[i]][1] for i in positions]
-                out[positions] = np.asarray(arrays[kind][source], dtype=np.float32)
-        return out
+        return embedding_rows(self.args.emb_dir, self.args.model, name, ids)
 
     def arrays(self, task):
         result = []

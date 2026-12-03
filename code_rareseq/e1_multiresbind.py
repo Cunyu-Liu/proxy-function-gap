@@ -30,7 +30,7 @@ class ResidualBind(nn.Module):
             nn.init.xavier_uniform_(layer.weight)
         nn.init.zeros_(self.output.bias)
 
-    def forward(self, x):
+    def forward(self, x, backbone_outputs=None):
         first = F.dropout(F.relu(self.norms[0](self.convs[0](x))), 0.1, self.training)
         h = self.norms[1](self.convs[1](first))
         for i in (2, 3, 4):
@@ -38,7 +38,11 @@ class ResidualBind(nn.Module):
         h = F.avg_pool1d(F.relu(h + first), 10)
         h = F.dropout(h, 0.2, self.training).transpose(1, 2).flatten(1)
         h = F.dropout(F.relu(self.hidden_norm(self.hidden(h))), 0.5, self.training)
-        return self.output(h)
+        logits = self.output(h)
+        if backbone_outputs is None:
+            return logits
+        # Auxiliary readouts still learn from every label, but receive detached features.
+        return torch.where(backbone_outputs, logits, self.output(h.detach()))
 
 
 def expand(raw, code):
@@ -99,7 +103,7 @@ def load_inputs(out, order, device):
     return torch.as_tensor(raw, device=device)
 
 
-def fit(out, results, cell, fold, seed, order, device, cuda):
+def fit(out, results, cell, fold, seed, order, device, cuda, *, backbone_targets=None):
     dest = results / "models" / f"{cell}.f{fold}.s{seed}"
     dest.mkdir(parents=True, exist_ok=True)
     if (dest / "verified.json").exists():
@@ -111,6 +115,10 @@ def fit(out, results, cell, fold, seed, order, device, cuda):
     with np.load(out / f"{cell}.f{fold}.splits.npz") as splits:
         train, val = [torch.as_tensor(splits[k], device=device) for k in ("train", "val")]
     codes = torch.cat([torch.eye(4, device=device), torch.full((1, 4), 0.25, device=device)])
+    names = (out / "rbps.txt").read_text().split()
+    backbone_outputs = None
+    if backbone_targets is not None:
+        backbone_outputs = torch.tensor([name in backbone_targets for name in names], device=device)
     model = ResidualBind(y.shape[1]).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=0.001, betas=(0.9, 0.999), eps=1e-8)
     count = torch.bincount(torch.where(y[train])[1], minlength=y.shape[1])
@@ -141,13 +149,15 @@ def fit(out, results, cell, fold, seed, order, device, cuda):
         batch=128,
         patience=15,
         device=cuda,
-        label_order=(out / "rbps.txt").read_text().split(),
+        label_order=names,
         sample_weight_rule="TF1.13 class_weight at first positive label, fixed alphabetic columns",
         input_channels="ACUG,intron,CDS,3UTR,5UTR",
         region_order=order,
         train_label_counts=count.cpu().tolist(),
         class_weights=class_weight.cpu().tolist(),
     )
+    if backbone_targets is not None:
+        config["backbone_targets"] = sorted(backbone_targets)
     (dest / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     print("TRAIN", cell, fold, seed, len(train), len(val), "resume_epoch", len(history), flush=True)
     while len(history) - best_epoch < 15:
@@ -160,7 +170,7 @@ def fit(out, results, cell, fold, seed, order, device, cuda):
         for number, idx in enumerate(shuffled.split(128)):
             opt.param_groups[0]["lr"] = 0.001 / (1 + 1e-6 * step)
             opt.zero_grad(set_to_none=True)
-            z = model(expand(data[idx], codes))
+            z = model(expand(data[idx], codes), backbone_outputs)
             loss = (
                 F.binary_cross_entropy_with_logits(z, y[idx].float(), reduction="none").mean(1)
                 * weights[idx]
