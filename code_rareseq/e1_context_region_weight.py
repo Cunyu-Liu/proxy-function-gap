@@ -61,9 +61,72 @@ def metrics(y, pred, weights, device):
     return ap
 
 
+RN7SK_START, RN7SK_END = 52995619, 52995951
+
+
+def aligned_head(heads, strict, key, r, ids, labels):
+    original = strict / r.encoder / key
+    folder = original if r.original_fit_reused else heads / r.encoder / key
+    with np.load(folder / f"s{r.seed}.npz") as model:
+        head_scores = model["test"]
+    if r.original_fit_reused:
+        with np.load(original / "retrieval.npz") as train:
+            all_ids = train["test_id"]
+            choose = np.isin(all_ids, ids)
+            np.testing.assert_array_equal(all_ids[choose], ids)
+            np.testing.assert_array_equal(train["test_y"][choose], labels)
+        head_scores = head_scores[choose]
+    assert len(head_scores) == len(ids)
+    return head_scores
+
+
+def larp7_locus_exclusion(root, out, device):
+    heads = root / "e1_tail_context_heads_20261204"
+    cnn = root / "e1_tail_pysster_context_20261204"
+    strict = root / "e1_tail_cross_cell_strict_20261204"
+    ref = pd.read_csv(heads / "full_tasks.tsv", sep="\t").query("length==400 and rbp=='LARP7'")
+    rows = []
+    for (source, fold, seed), pair in ref.groupby(["source", "fold", "seed"]):
+        key = f"{source}.f{fold}"
+        with np.load(cnn / key / f"s{seed}/nt400/predictions.npz") as fit:
+            ids, y, prob = fit["test_id"], fit["test_y"].astype(int), fit["test_p"]
+        parsed = pd.Series(ids).str.split("|", regex=False, expand=True)
+        centers = parsed[2].astype(int)
+        remove = (
+            parsed[1].eq("chr6")
+            & parsed[3].eq("+")
+            & (centers - 199 < RN7SK_END)
+            & (centers + 201 > RN7SK_START)
+        ).to_numpy()
+        if remove.any():
+            clean = y[~remove]
+            w = 0.5 / np.bincount(clean)[clean]
+            cnn_ap = metrics(clean, prob[~remove], [w], device)[0]
+        for r in pair.itertuples():
+            delta = r.delta_ap50
+            if remove.any():
+                score = aligned_head(heads, strict, key, r, ids, y)
+                delta = metrics(clean, score[~remove], [w], device)[0] - cnn_ap
+            rows.append(
+                dict(
+                    source=source,
+                    fold=fold,
+                    seed=seed,
+                    encoder=r.encoder,
+                    removed_positive=int(y[remove].sum()),
+                    removed_background=int((1 - y[remove]).sum()),
+                    original_delta=r.delta_ap50,
+                    without_locus_delta=delta,
+                )
+            )
+    result = pd.DataFrame(rows)
+    result.to_csv(out / "larp7_rn7sk_exclusion.tsv", sep="\t", index=False)
+    return result
+
+
 def larp7_locus_coverage(root, out):
     # NCBI Gene 125050, NC_000006.12:52995620..52995951, plus strand; zero-based below.
-    start, end = 52995619, 52995951
+    start, end = RN7SK_START, RN7SK_END
     config = root / "e1_tail_cross_cell_strict_20261204/rnafm_full_config.json"
     windows = Path(json.loads(config.read_text())["windows_dir"])
     cnn = root / "e1_tail_pysster_context_20261204"
@@ -135,18 +198,7 @@ def main(root, regions_file):
                 cnn_scores = pred["test_p"]
             ca = metrics(labels[keep], cnn_scores[keep], [w, wr], device)
             for r in group.itertuples():
-                original = strict / r.encoder / key
-                folder = original if r.original_fit_reused else heads / r.encoder / key
-                with np.load(folder / f"s{seed}.npz") as model:
-                    head_scores = model["test"]
-                if r.original_fit_reused:
-                    with np.load(original / "retrieval.npz") as train:
-                        all_ids = train["test_id"]
-                        choose = np.isin(all_ids, ids)
-                        np.testing.assert_array_equal(all_ids[choose], ids)
-                        np.testing.assert_array_equal(train["test_y"][choose], labels)
-                    head_scores = head_scores[choose]
-                assert len(head_scores) == len(ids)
+                head_scores = aligned_head(heads, strict, key, r, ids, labels)
                 ha = metrics(labels[keep], head_scores[keep], [w, wr], device)
                 if keep.all():
                     np.testing.assert_allclose([ha[0], ca[0]], [r.head_ap50, r.cnn_ap50], atol=1e-10)
@@ -168,6 +220,7 @@ def main(root, regions_file):
                 )
         print("PAIRED", key, len(ids), int(keep.sum()), flush=True)
     larp7_locus_coverage(root, out)
+    larp7_locus_exclusion(root, out, device)
     results = pd.DataFrame(tasks)
     if len(results) != 540 or len(coverage) != 90:
         raise ValueError("Incomplete region-weighted panel")
