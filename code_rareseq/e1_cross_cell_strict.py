@@ -63,45 +63,50 @@ def run_task(folder, loader, source, target, groups, seeds, cfg, device, info):
         )
         tmp.replace(folder / "retrieval.npz")
     for seed in seeds:
-        final = folder / f"s{seed}.npz"
-        if final.exists():
-            continue
-        cfg.seed = seed
-        fit = train_modern(source, arrays, cfg, device)
-        hist = pd.DataFrame(fit["val_history"])
-        hist.to_csv(folder / f"s{seed}.history.tsv", sep="\t", index=False)
-        best = fit["info"]
-        if (
-            best["stopped_epoch"] - best["best_epoch"] != cfg.patience
-            or not np.isfinite(hist[["val_auprc", "val_auroc", "train_loss"]]).all().all()
-        ):
-            raise RuntimeError(f"Incomplete convergence in {folder}, seed {seed}")
-        pt = folder / f"s{seed}.pt"
-        torch.save(
-            dict(
-                model_state=fit["best_state"],
-                mean=torch.from_numpy(fit["mean"]),
-                std=torch.from_numpy(fit["std"]),
-                task={k: source[k] for k in ("experiment", "fold", "val_fold", "train_folds", "track")},
-                seed=stable_seed(seed, source),
-                training_device=info,
-                **best,
-            ),
-            pt,
-        )
-        replay = score_checkpoint(pt, source, seed, x_val, x_test, device)
-        for actual, split in zip(replay, ["val", "test"]):
-            np.testing.assert_array_equal(actual, fit[split + "_score"])
-        tmp = folder / f"s{seed}.partial.npz"
-        np.savez_compressed(
-            tmp,
-            val=fit["val_score"],
-            test=fit["test_score"],
-            best_epoch=best["best_epoch"],
-            stopped_epoch=best["stopped_epoch"],
-        )
-        tmp.replace(final)
-        print("ACCEPTED_FIT", folder.name, seed, best["stopped_epoch"], flush=True)
+        fit_and_verify_head(folder, source, arrays, seed, cfg, device, info)
+
+
+def fit_and_verify_head(folder, source, arrays, seed, cfg, device, info):
+    (_, x_val, _), (_, x_test, _) = arrays[1:]
+    final = folder / f"s{seed}.npz"
+    if final.exists():
+        return
+    cfg.seed = seed
+    fit = train_modern(source, arrays, cfg, device)
+    hist = pd.DataFrame(fit["val_history"])
+    hist.to_csv(folder / f"s{seed}.history.tsv", sep="\t", index=False)
+    best = fit["info"]
+    if (
+        best["stopped_epoch"] - best["best_epoch"] != cfg.patience
+        or not np.isfinite(hist[["val_auprc", "val_auroc", "train_loss"]]).all().all()
+    ):
+        raise RuntimeError(f"Incomplete convergence in {folder}, seed {seed}")
+    pt = folder / f"s{seed}.pt"
+    torch.save(
+        dict(
+            model_state=fit["best_state"],
+            mean=torch.from_numpy(fit["mean"]),
+            std=torch.from_numpy(fit["std"]),
+            task={k: source[k] for k in ("experiment", "fold", "val_fold", "train_folds", "track")},
+            seed=stable_seed(seed, source),
+            training_device=info,
+            **best,
+        ),
+        pt,
+    )
+    replay = score_checkpoint(pt, source, seed, x_val, x_test, device)
+    for actual, split in zip(replay, ["val", "test"]):
+        np.testing.assert_array_equal(actual, fit[split + "_score"])
+    tmp = folder / f"s{seed}.partial.npz"
+    np.savez_compressed(
+        tmp,
+        val=fit["val_score"],
+        test=fit["test_score"],
+        best_epoch=best["best_epoch"],
+        stopped_epoch=best["stopped_epoch"],
+    )
+    tmp.replace(final)
+    print("ACCEPTED_FIT", folder.name, seed, best["stopped_epoch"], flush=True)
 
 
 def aggregate(out, sources, folds, seeds, device):
