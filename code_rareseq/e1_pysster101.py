@@ -16,15 +16,19 @@ from e1_cross_cell_checkpoints import sequences
 from e1_frozen_baselines import require_cuda, stable_seed
 
 
-class Pysster101(nn.Module):
-    """101-nt benchmark configuration, with dropout and constraints from Pysster 1.2.2."""
+class Pysster(nn.Module):
+    """Published sequence CNN, with dropout and constraints from Pysster 1.2.2."""
 
-    def __init__(self):
+    def __init__(self, length=101):
         super().__init__()
+        kernel = {101: 14, 400: 18}[length]
         self.input_dropout = nn.Dropout(0.1)
-        self.convs = nn.ModuleList([nn.Conv1d(channels, 150, 14) for channels in (4, 150, 150)])
+        self.convs = nn.ModuleList([nn.Conv1d(channels, 150, kernel) for channels in (4, 150, 150)])
+        width = length
+        for _ in self.convs:
+            width = (width - kernel + 1) // 2
         self.conv_dropout = nn.Dropout(0.3)
-        self.hidden = nn.Linear(150, 100)
+        self.hidden = nn.Linear(150 * width, 100)
         self.dense_dropout = nn.Dropout(0.6)
         self.output = nn.Linear(100, 2)
         for layer in [*self.convs, self.hidden, self.output]:
@@ -35,7 +39,7 @@ class Pysster101(nn.Module):
         x = self.input_dropout(x)
         for conv in self.convs:
             x = self.conv_dropout(F.max_pool1d(F.relu(conv(x)), 2))
-        return self.output(self.dense_dropout(F.relu(self.hidden(x.flatten(1)))))
+        return self.output(self.dense_dropout(F.relu(self.hidden(x.transpose(1, 2).flatten(1)))))
 
     @torch.no_grad()
     def constrain(self):
@@ -46,14 +50,14 @@ class Pysster101(nn.Module):
             layer.weight.mul_(norms.clamp(max=3) / (norms + 1e-7))
 
 
-def one_hot(seqs, device):
+def one_hot(seqs, device, length=101):
     bases = np.full(256, 4, dtype=np.uint8)
     for n, b in enumerate(b"ACGT"):
         bases[b] = n
     bases[ord("U")] = 3
-    if any(len(s) != 101 for s in seqs):
-        raise ValueError("Expected 101-nt windows")
-    index = bases[np.frombuffer("".join(seqs).encode("ascii"), dtype=np.uint8)].reshape(-1, 101)
+    if any(len(s) != length for s in seqs):
+        raise ValueError(f"Expected {length}-nt windows")
+    index = bases[np.frombuffer("".join(seqs).encode("ascii"), dtype=np.uint8)].reshape(-1, length)
     if index.max() > 3:
         raise ValueError("Non-canonical base in eCLIP sequences")
     return (
@@ -72,7 +76,7 @@ def logits(model, x):
 def fit(x, y, vx, vy, seed, folder):
     torch.manual_seed(seed)
     rng = torch.Generator(device=x.device).manual_seed(seed)
-    model = Pysster101().to(x.device)
+    model = Pysster(x.shape[-1]).to(x.device)
     opt = torch.optim.Adam(model.parameters(), lr=0.0005, eps=1e-7)
     count = torch.bincount(y, minlength=2)
     class_weights = count.max().float() / count

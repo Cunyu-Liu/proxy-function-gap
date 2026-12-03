@@ -27,14 +27,14 @@ def keras_layout_forward(state, seqs):
     x = np.eye(4)[a]
     for i in range(3):
         k = state[f"convs.{i}.weight"].numpy().transpose(2, 1, 0)
-        patches = np.lib.stride_tricks.sliding_window_view(x, 14, axis=1)
+        patches = np.lib.stride_tricks.sliding_window_view(x, k.shape[0], axis=1)
         x = np.maximum(
             0, np.einsum("nlik,kio->nlo", patches, k, optimize=True) + state[f"convs.{i}.bias"].numpy()
         )
         length = x.shape[1] // 2
         x = x[:, : 2 * length].reshape(len(seqs), length, 2, 150).max(axis=2)
     h = np.maximum(
-        0, x.reshape(len(seqs), 150) @ state["hidden.weight"].numpy().T + state["hidden.bias"].numpy()
+        0, x.reshape(len(seqs), -1) @ state["hidden.weight"].numpy().T + state["hidden.bias"].numpy()
     )
     z = h @ state["output.weight"].numpy().T + state["output.bias"].numpy()
     return 1 / (1 + np.exp(z[:, 1] - z[:, 0]))

@@ -24,6 +24,7 @@ def read_windows(e0, name, ids, genome):
         raise ValueError(f"Unresolved 101-nt source windows in {name}")
     frame["center"] = frame.start + 50
     canonical = []
+    expanded = []
     for row in frame.itertuples():
         left, right = row.center - 199, row.center + 201
         seq = genome.fetch(row.chrom, max(0, left), right).upper()
@@ -33,7 +34,9 @@ def read_windows(e0, name, ids, genome):
             offset = 149 if row.strand == "+" else 150
             if seq[offset : offset + 101] != row.seq.replace("U", "T"):
                 raise ValueError(f"400-nt sequence failed stranded core check: {row.Index}")
+        expanded.append(seq)
         canonical.append((len(seq) == 400, len(seq) == 400 and set(seq) <= set("ACGT")))
+    frame["seq400"] = expanded
     frame[["length400", "canonical400"]] = canonical
     return frame
 
