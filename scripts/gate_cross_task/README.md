@@ -45,3 +45,5 @@ The follow-up in `7b85189` replaces the constant one-hot comparator on three kno
 The post-result engineering diagnosis in `4f3dfe8` uses `python complement.py` to compare the pilot and complementary target inventory. The stored `engineering_complement.json` measures the signed gap and ranks for the original 200 seeds.
 
 The archived development scores for the three new GFP models are constant. Run `python feature_support.py` to reconstruct how many exact mutation indicators and pairs are shared with train. Undefined development Spearman coefficients are stored as empty cells in `architecture.csv`. The original technical pools have 1,000 test rows each.
+
+The numeric tables in the report can be regenerated with `python make_tables.py /path/to/results-directory` once both analyses have finished.
