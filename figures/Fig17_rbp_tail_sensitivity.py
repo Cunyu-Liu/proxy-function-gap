@@ -14,12 +14,24 @@ from pubstyle import PALETTE as P, apply_publication_style, finalize
 
 HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--data", type=Path, default=HERE.parent / "E1_强基线/results/e1_rbp_sensitivity_20261203")
+parser.add_argument("--data", type=Path)
 parser.add_argument("--out", type=Path, default=HERE)
+parser.add_argument("--library", choices=["representatives", "all"], default="representatives",
+                    help="Use the original cluster representatives or the same training rows as BCE")
 args = parser.parse_args()
-DATA = args.data
-unit = pd.read_csv(DATA / "per_rbp.tsv", sep="\t").query("tier == 'tail'")
-summary = pd.read_csv(DATA / "summary.tsv", sep="\t").query("tier == 'tail' and metric == 'auprc'")
+equal = args.library == "all"
+result_dir = "e1_tail_same_library_20261204" if equal else "e1_rbp_sensitivity_20261203"
+data = args.data or HERE.parent / "E1_强基线/results" / result_dir
+unit = pd.read_csv(data / "per_rbp.tsv", sep="\t")
+summary = pd.read_csv(data / "summary.tsv", sep="\t").query("metric == 'auprc'")
+if equal:
+    unit = unit.rename(columns={"auprc_difference": "d_auprc"})
+    names = {"rnafm": "RNA-FM", "rinalmo": "RiNALMo"}
+    for table in (unit, summary):
+        table["encoder"] = table.encoder.map(names)
+else:
+    unit = unit.query("tier == 'tail'")
+    summary = summary.query("tier == 'tail'")
 rbps = sorted(unit.rbp.unique())
 apply_publication_style(font_size=11, axes_linewidth=.9)
 fig, axes = plt.subplots(1, 2, figsize=(8.1, 4.7), sharex=True, sharey=True)
@@ -45,8 +57,10 @@ for ax, (track, title) in zip(axes, [("neg1c", "Transcript background"), ("neg2"
 axes[0].set_yticks([*range(len(rbps)), len(rbps)+.5], [*rbps, "Mean"])
 axes[0].set_ylim(len(rbps)+1.03, -.65)
 axes[0].set_xlim(-.25, max(unit.d_auprc.max(), summary.hi.max())*100+.4)
-fig.supxlabel("AUPRC difference, BCE head minus kNN (percentage points)", y=.078, fontsize=11)
+reference = "full-library kNN" if equal else "kNN"
+fig.supxlabel(f"AUPRC difference, BCE head minus {reference} (percentage points)", y=.078, fontsize=11)
 fig.legend([Line2D([], [], ls="", marker=m, color=c, markersize=6) for _, c, m, _ in styles],
            [v[0] for v in styles], loc="upper center", bbox_to_anchor=(.56, .98), ncol=2)
 fig.text(.14, .015, "Mean intervals use 10,000 paired resamples of the nine RBPs.", fontsize=9, color=P["gray"])
-finalize(fig, args.out / "Fig17_rbp_tail_sensitivity", formats=("pdf", "png"), dpi=350)
+stem = "Fig19_rbp_equal_library" if equal else "Fig17_rbp_tail_sensitivity"
+finalize(fig, args.out / stem, formats=("pdf", "png"), dpi=350)

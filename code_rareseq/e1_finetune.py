@@ -2,6 +2,7 @@
 """E1 RNA-FM LoRA/full 微调：validation-only 训练与冻结 checkpoint 的 test 评价。"""
 import argparse
 import gc
+import gzip
 import hashlib
 import json
 import os
@@ -194,16 +195,18 @@ def cached_tasks(loader, args):
 
 class SequenceLoader(TaskLoader):
     def __init__(self, args):
-        super().__init__(args)
+        self.args = args
         self.cache = {}
 
     def tasks(self):
+        # Cached fold payloads already contain all splits used for evaluation.
+        super().__init__(self.args)
         for name in read_exps(self.args.exps_file):
             pos = pd.read_csv(os.path.join(self.args.windows_dir, f"{name}.windows.tsv"), sep="\t",
                               usecols=["window_id"])
             neg = pd.read_csv(os.path.join(self.args.neg_dir, f"{name}.negatives.tsv"), sep="\t",
                               usecols=["window_id", "track", "fold"])
-            pos_fold = pos.window_id.map(self.fold_by_wid)
+            pos_fold = pos.window_id.map(self.fold_by_wid.get)
             if pos_fold.isna().any():
                 raise ValueError(f"{name}: positive windows missing frozen fold assignment")
             for fold in [int(x) for x in self.args.folds.split(",")]:
@@ -218,7 +221,7 @@ class SequenceLoader(TaskLoader):
                     ptr = pos[pos_fold.isin(train_folds)]
                     pva = pos[pos_fold == val_fold]
                     pte = pos[pos_fold == fold]
-                    if (ptr.window_id.map(self.fold_by_wid) == -1).any():
+                    if (ptr.window_id.map(self.fold_by_wid.get) == -1).any():
                         raise AssertionError(f"{name}/fold{fold}: fold=-1 entered train")
                     splits = []
                     fold_counts = []
@@ -227,7 +230,7 @@ class SequenceLoader(TaskLoader):
                                        np.array([1] * len(p) + [0] * len(n), dtype=np.int64)))
                         fold_counts.append({
                             "positive": {str(int(k)): int(v) for k, v in
-                                         p.window_id.map(self.fold_by_wid).value_counts().sort_index().items()},
+                                         p.window_id.map(self.fold_by_wid.get).value_counts().sort_index().items()},
                             "negative": {str(int(k)): int(v) for k, v in
                                          n.fold.value_counts().sort_index().items()},
                         })
@@ -240,6 +243,8 @@ class SequenceLoader(TaskLoader):
     def sequences(self, name):
         if name in self.cache:
             return self.cache[name]
+        # Both tracks for an experiment are adjacent. Prior sequence maps are on disk.
+        self.cache.clear()
         wpath = os.path.join(self.args.windows_dir, f"{name}.windows.tsv")
         npath = os.path.join(self.args.neg_dir, f"{name}.negatives.tsv")
         sw, sn = os.stat(wpath), os.stat(npath)
@@ -634,10 +639,15 @@ def cmd_evaluate(args):
         device, device_info = require_cuda()
         loader = SequenceLoader(train_args)
         tasks = cached_tasks(loader, train_args)
-        pending_test_bytes = sum(len(task["splits"][2][0]) for task in tasks
-                                 if not os.path.isfile(os.path.join(
-                                     args.out, "test_tasks",
-                                     f"{task['experiment']}.f{task['fold']}.{task['track']}", "metadata.json"))) * 80
+        pending_test_rows = 0
+        for task in tasks:
+            stem = f"{task['experiment']}.f{task['fold']}.{task['track']}"
+            splits = task.pop("splits")
+            if not os.path.isfile(os.path.join(args.out, "test_tasks", stem, "metadata.json")):
+                task["eval_splits"] = splits[1:]
+                pending_test_rows += len(splits[2][0])
+        del splits
+        pending_test_bytes = pending_test_rows * 80
         free = shutil.disk_usage(args.out).free
         if free < pending_test_bytes + 5 * 1024**3:
             raise RuntimeError("Insufficient /teams capacity for complete test evaluation")
@@ -655,20 +665,22 @@ def cmd_evaluate(args):
                 checkpoint = load_checkpoint_compressed(task_dir(args.out, task))
                 model, head = build_model(train_args, train_args.model, device)
                 restore_state(model, head, checkpoint)
-                arrays = loader.arrays(task, include_test=True)
-                val_score = evaluate_scores(model, head, tokenizer, fast_encode, arrays[1][1],
-                                            train_args.batch, device)
-                test_score = evaluate_scores(model, head, tokenizer, fast_encode, arrays[2][1],
-                                             train_args.batch, device)
+                (val_ids, val_labels), (test_ids, test_labels) = task.pop("eval_splits")
+                sequences = loader.sequences(task["experiment"])
+                val_score = evaluate_scores(model, head, tokenizer, fast_encode,
+                                            [sequences[wid] for wid in val_ids], train_args.batch, device)
+                test_score = evaluate_scores(model, head, tokenizer, fast_encode,
+                                             [sequences[wid] for wid in test_ids], train_args.batch, device)
+                del sequences
                 train_metadata = json.load(open(os.path.join(task_dir(args.out, task), "metadata.json")))
-                val_auroc, val_auprc = metrics(arrays[1][2], val_score)
+                val_auroc, val_auprc = metrics(val_labels, val_score)
                 if not np.allclose([val_auroc, val_auprc],
                                    [train_metadata["val_auroc"], train_metadata["val_auprc"]], atol=1e-12):
                     raise RuntimeError("Checkpoint validation reproduction failed")
-                test_auroc, test_auprc = metrics(arrays[2][2], test_score)
+                test_auroc, test_auprc = metrics(test_labels, test_score)
                 test_prediction_path = os.path.join(test_dir, "test_predictions.npz")
-                atomic_npz(test_prediction_path, window_id=np.asarray(arrays[2][0]),
-                           label=arrays[2][2], score=test_score)
+                atomic_npz(test_prediction_path, window_id=np.asarray(test_ids),
+                           label=test_labels, score=test_score)
                 checkpoint_manifest = json.load(open(os.path.join(task_dir(args.out, task),
                                                                   "checkpoint_manifest.json")))
                 atomic_json(test_metadata_path, {"auroc": test_auroc, "auprc": test_auprc,
@@ -685,22 +697,25 @@ def cmd_evaluate(args):
                 torch.cuda.empty_cache()
             print(f"EVALUATE {i}/{len(tasks)} {task['experiment']} {task['track']}", flush=True)
         validation = pd.read_csv(os.path.join(args.out, "finetune_validation_results.tsv"), sep="\t")
-        rows, predictions = [], []
-        for task in tasks:
-            stem = f"{task['experiment']}.f{task['fold']}.{task['track']}"
-            metadata = json.load(open(os.path.join(test_root, stem, "metadata.json")))
-            rows.append({**{key: task[key] for key in TASK_KEYS}, **metadata})
-            data = np.load(os.path.join(test_root, stem, "test_predictions.npz"))
-            predictions.append(prediction_rows(task, "test", data["window_id"].tolist(),
-                                               data["label"], data["score"]))
+        rows = []
+        prediction_path = os.path.join(args.out, "finetune_test_predictions.tsv.gz")
+        with gzip.open(prediction_path + ".tmp", "wt") as output:
+            for i, task in enumerate(tasks):
+                stem = f"{task['experiment']}.f{task['fold']}.{task['track']}"
+                directory = os.path.join(test_root, stem)
+                with open(os.path.join(directory, "metadata.json")) as source:
+                    metadata = json.load(source)
+                rows.append({**{key: task[key] for key in TASK_KEYS}, **metadata})
+                with np.load(os.path.join(directory, "test_predictions.npz")) as data:
+                    frame = prediction_rows(task, "test", data["window_id"].tolist(),
+                                            data["label"], data["score"])
+                    frame.to_csv(output, sep="\t", index=False, header=i == 0)
+        os.replace(prediction_path + ".tmp", prediction_path)
         test = pd.DataFrame(rows)
         results = pd.concat([validation, test], ignore_index=True)
         results.to_csv(os.path.join(args.out, "finetune_results.tsv"), sep="\t", index=False)
         results.groupby(["track", "split", "tier"])[["auroc", "auprc"]].mean().round(6).to_csv(
             os.path.join(args.out, "finetune_summary.tsv"), sep="\t")
-        pd.concat(predictions, ignore_index=True).to_csv(
-            os.path.join(args.out, "finetune_test_predictions.tsv.gz"), sep="\t", index=False,
-            compression="gzip")
         atomic_json(os.path.join(args.out, "finetune_eval_config.json"), eval_config)
         atomic_marker(os.path.join(args.out, ".eval_complete"))
         summary = {"n_tasks": len(tasks), "selection_sha256": selection_sha256,

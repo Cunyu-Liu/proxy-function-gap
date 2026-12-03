@@ -68,7 +68,7 @@ class TaskLoader:
         for name in read_exps(self.args.exps_file):
             pos = pd.read_csv(os.path.join(self.args.windows_dir, f"{name}.windows.tsv"), sep="\t")
             neg = pd.read_csv(os.path.join(self.args.neg_dir, f"{name}.negatives.tsv"), sep="\t")
-            pos_fold = pos.window_id.map(self.fold_by_wid)
+            pos_fold = pos.window_id.map(self.fold_by_wid.get)
             if pos_fold.isna().any():
                 raise ValueError(f"{name}: positive windows missing frozen fold assignment")
             for fold in [int(x) for x in self.args.folds.split(",")]:
@@ -83,7 +83,7 @@ class TaskLoader:
                     ptr = pos[pos_fold.isin(train_folds)]
                     pva = pos[pos_fold == val_fold]
                     pte = pos[pos_fold == fold]
-                    if (ptr.window_id.map(self.fold_by_wid) == -1).any():
+                    if (ptr.window_id.map(self.fold_by_wid.get) == -1).any():
                         raise AssertionError(f"{name}/fold{fold}: fold=-1 entered train")
                     splits = []
                     fold_counts = []
@@ -92,7 +92,7 @@ class TaskLoader:
                                        np.array([1] * len(p) + [0] * len(n), dtype=np.int64)))
                         fold_counts.append({
                             "positive": {str(int(k)): int(v) for k, v in
-                                         p.window_id.map(self.fold_by_wid).value_counts().sort_index().items()},
+                                         p.window_id.map(self.fold_by_wid.get).value_counts().sort_index().items()},
                             "negative": {str(int(k)): int(v) for k, v in
                                          n.fold.value_counts().sort_index().items()},
                         })
@@ -381,32 +381,35 @@ def knn_scores(xtr, ytr, xev, ks, device, batch=2048):
     return {k: np.concatenate(v) for k, v in out.items()}
 
 
-def run_knn(loader, args, device_info=None):
+def run_knn(loader, args, device_info=None, *, positive_library="representatives"):
     import torch
     if device_info is None:
         _, device_info = require_cuda()
     device = torch.device("cuda:0")
-    cluster = parse_clstr(args.split_clstr)
+    cluster = parse_clstr(args.split_clstr) if positive_library == "representatives" else None
     ks = [int(x) for x in args.ks.split(",")]
-    rows, cached, audit_rows = [], {}, []
+    rows, cached, audit_rows = [], [], []
     for i, task in enumerate(loader.tasks(), 1):
         arrays = loader.arrays(task)
         audit_rows.append(split_audit_rows(task))
         (train_ids, xtr, ytr), (_, xva, yva), (_, xte, yte) = arrays
-        seen = set()
-        keep = []
-        for j, (wid, y) in enumerate(zip(train_ids, ytr)):
-            if y == 1:
-                cid = cluster.get(wid, f"missing:{wid}")
-                if cid in seen:
-                    continue
-                seen.add(cid)
-            keep.append(j)
-        keep = np.array(keep, dtype=np.int64)
-        xtr, ytr = xtr[keep], ytr[keep]
+        if cluster is not None:
+            seen = set()
+            keep = []
+            for j, (wid, y) in enumerate(zip(train_ids, ytr)):
+                if y == 1:
+                    cid = cluster.get(wid, f"missing:{wid}")
+                    if cid in seen:
+                        continue
+                    seen.add(cid)
+                keep.append(j)
+            keep = np.array(keep, dtype=np.int64)
+            xtr, ytr = xtr[keep], ytr[keep]
         val_scores = knn_scores(xtr, ytr, xva, ks, device)
         test_scores = knn_scores(xtr, ytr, xte, ks, device)
-        cached[(task["experiment"], task["fold"], task["track"])] = (arrays, val_scores, test_scores)
+        evaluation_rows = [(ids, y) for ids, _, y in arrays[1:]]
+        metadata = {k: v for k, v in task.items() if k not in ("splits", "fold_counts")}
+        cached.append((metadata, evaluation_rows, val_scores, test_scores))
         for k in ks:
             va = metrics(yva, val_scores[k])
             rows.append({**{key: task[key] for key in ("experiment", "rbp", "tier", "fold", "track")},
@@ -419,12 +422,10 @@ def run_knn(loader, args, device_info=None):
     best_k = {track: int(k) for track, k in selected}
     print("SELECTED_K", best_k, flush=True)
     final_rows, predictions, val_predictions = [], [], []
-    for task in loader.tasks():
-        key = (task["experiment"], task["fold"], task["track"])
-        arrays, val_scores, test_scores = cached[key]
+    for task, evaluation_rows, val_scores, test_scores in cached:
         k = best_k[task["track"]]
         for split, scores in (("val", val_scores), ("test", test_scores)):
-            ids, _, y = arrays[1 if split == "val" else 2]
+            ids, y = evaluation_rows[0 if split == "val" else 1]
             score = scores[k]
             auroc, auprc = metrics(y, score)
             final_rows.append({**{key2: task[key2] for key2 in ("experiment", "rbp", "tier", "fold", "track")},
@@ -445,7 +446,8 @@ def run_knn(loader, args, device_info=None):
         os.path.join(args.out, "knn_val_predictions.tsv.gz"), sep="\t", index=False, compression="gzip")
     config = vars(args).copy()
     config.update({"selected_k_by_track": best_k, "selection": "tail-RBP mean validation AUPRC",
-                   "dedup": "one training positive per frozen id90 cluster; negatives unchanged",
+                   "dedup": ("one training positive per frozen id90 cluster; negatives unchanged"
+                             if cluster is not None else "all training rows retained"),
                    "cuda": device_info, "strict_train_folds": True})
     with open(os.path.join(args.out, "knn_config.json"), "w") as handle:
         json.dump(config, handle, indent=2)
@@ -486,6 +488,8 @@ def main():
     ap.add_argument("--log", default="/root/rareseq/logs/experiments.jsonl")
     ap.add_argument("--data-version", default="e0-v1-id90-frozen")
     ap.add_argument("--stage", default="E1", choices=["E1", "E2", "E4"])
+    ap.add_argument("--knn-positives", choices=["representatives", "all"], default="representatives",
+                    help="Positive training library for the cosine retrieval comparison")
     args = ap.parse_args()
     if args.epochs < 1 or args.patience < 1 or args.min_delta < 0:
         raise ValueError("epochs/patience must be positive and min_delta nonnegative")
@@ -498,7 +502,10 @@ def main():
     try:
         device, device_info = require_cuda()
         loader = TaskLoader(args)
-        result = run_modern(loader, args, lg, device_info) if args.command == "modern" else run_knn(loader, args, device_info)
+        if args.command == "modern":
+            result = run_modern(loader, args, lg, device_info)
+        else:
+            result = run_knn(loader, args, device_info, positive_library=args.knn_positives)
         lg.finish(metrics=result, outputs=[args.out])
     except Exception as exc:
         lg.finish(status="failed", notes=f"{type(exc).__name__}: {exc}", outputs=[args.out])
