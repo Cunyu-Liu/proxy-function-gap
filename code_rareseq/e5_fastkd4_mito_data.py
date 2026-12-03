@@ -58,9 +58,7 @@ def inputs(root, e0, genome_path, out):
     work = root / "e1_multiresbind_cross_cell_20261204"
     mapper = TileMap(e0 / "splits/region_fold_map.id90.tsv")
     regs = mapper.regions.query("chrom=='chrM' and fold>=0")
-    keys = np.concatenate(
-        [i * STRIDE + np.arange((r.end - r.start - 1) // 50) for i, r in regs.iterrows()]
-    )
+    keys = np.concatenate([i * STRIDE + np.arange((r.end - r.start - 1) // 50) for i, r in regs.iterrows()])
     t = mapper.describe(keys)
     t["center"] = t.tile_start + 24
     np.testing.assert_array_equal(mapper.keys(t), keys)
@@ -102,9 +100,7 @@ def inputs(root, e0, genome_path, out):
     t[LIBRARIES] = data
     cpm = 1e6 * data / totals / 50
     t["ip_minus_ha_cpm_per_base"] = cpm[:, 3:].mean(1) - cpm[:, :3].mean(1)
-    refseq = (
-        np.ascontiguousarray(np.load(work / "inputs.npy", mmap_mode="r")[:, :, 0]).view("V150").ravel()
-    )
+    refseq = np.ascontiguousarray(np.load(work / "inputs.npy", mmap_mode="r")[:, :, 0]).view("V150").ravel()
     testseq = np.ascontiguousarray(raw[:, :, 0]).view("V150").ravel()
     all_tiles = pd.read_csv(
         work / "tiles.tsv.gz", sep="\t", usecols=["chrom", "strand", "tile_start"]
@@ -171,6 +167,55 @@ def inputs(root, e0, genome_path, out):
     print(receipt, summary.to_string(index=False), flush=True)
 
 
+def source_exposure(root):
+    out = root / "e5/fastkd4_hela_20261204"
+    multi = root / "e1_multiresbind_cross_cell_20261204"
+    heads = root / "e1_tail_cross_cell_strict_20261204/rnafm"
+    strata = pd.read_csv(out / "fold_coverage.tsv", sep="\t")
+    sites = pd.read_csv(multi / "tiles.tsv.gz", sep="\t", usecols=["chrom", "strand"])
+    target = (multi / "rbps.txt").read_text().split().index("TBRG4")
+    rows = []
+    for cell in ("HepG2", "K562"):
+        labels = np.load(multi / f"{cell}.labels.npy", mmap_mode="r")
+        for fold in sorted(strata.fold.unique()):
+            with np.load(heads / f"TBRG4_{cell}.f{fold}/retrieval.npz") as head, np.load(
+                multi / f"{cell}.f{fold}.splits.npz"
+            ) as split:
+                for part in ("train", "val"):
+                    ids = pd.Series(head[part + "_id"]).str.split("|", regex=False, expand=True)
+                    y = head[part + "_y"].astype(bool)
+                    indices = split[part]
+                    source_sites = sites.iloc[indices]
+                    for strand in ("+", "-"):
+                        head_mito = (ids[1].eq("chrM") & ids[3].eq(strand)).to_numpy()
+                        multi_mito = (
+                            source_sites.chrom.eq("chrM") & source_sites.strand.eq(strand)
+                        ).to_numpy()
+                        for model, totals, occupied in (
+                            ("frozen_head", int(head_mito.sum()), int(y[head_mito].sum())),
+                            (
+                                "Multi-resBind",
+                                int(multi_mito.sum()),
+                                int(labels[indices[multi_mito], target].sum()),
+                            ),
+                        ):
+                            rows.append(
+                                dict(
+                                    source=cell,
+                                    fold=fold,
+                                    split=part,
+                                    strand=strand,
+                                    model=model,
+                                    mitochondrial_rows=totals,
+                                    tbrg4_positive=occupied,
+                                    other_reference=totals - occupied,
+                                )
+                            )
+    table = pd.DataFrame(rows)
+    table.to_csv(out / "source_mitochondrial_exposure.tsv", sep="\t", index=False)
+    print(table.query("fold==0 and split=='train'").to_string(index=False))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="stage", required=True)
@@ -180,10 +225,14 @@ if __name__ == "__main__":
     init = sub.add_parser("inputs")
     for key in ("root", "e0", "genome"):
         init.add_argument("--" + key, required=True, type=Path)
+    exp = sub.add_parser("source-exposure")
+    exp.add_argument("--root", required=True, type=Path)
     a = p.parse_args()
     if a.stage == "counts":
         a.out.mkdir(parents=True, exist_ok=True)
         counts(a.workbook, a.out)
+    elif a.stage == "source-exposure":
+        source_exposure(a.root)
     else:
         out = a.root / "e5/fastkd4_hela_20261204"
         inputs(a.root, a.e0, a.genome, out)
