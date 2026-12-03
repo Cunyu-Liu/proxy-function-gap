@@ -52,7 +52,12 @@ def cuda_matrix(array):
 def projection(features, embedding, indices):
     # A 3-mer spectrum can have linearly dependent columns.
     c = cuda_matrix(features[indices])
-    return torch.linalg.pinv(c, rtol=1e-7) @ cuda_matrix(embedding[indices])
+    inverse = torch.linalg.pinv(c, rtol=1e-7)
+    beta = c.new_zeros((c.shape[1], embedding.shape[1]))
+    for first in range(0, len(indices), 512):
+        sl = slice(first, first + 512)
+        beta.addmm_(inverse[:, sl], cuda_matrix(embedding[indices[sl]]))
+    return beta
 
 
 def binding_scores(train, labels, test):
@@ -60,9 +65,13 @@ def binding_scores(train, labels, test):
     x = cuda_matrix(train)
     y = cuda_matrix(labels)
     mean = x.mean(dim=0)
-    scale = x.std(dim=0, unbiased=False)
+    x.sub_(mean)
+    sum_squares = torch.zeros_like(mean)
+    for block in x.split(512):
+        sum_squares.add_(block.square().sum(dim=0))
+    scale = (sum_squares / len(y)).sqrt()
     scale[scale == 0] = 1
-    x.sub_(mean).div_(scale)
+    x.div_(scale)
     weights = x.new_zeros(x.shape[1] + 1, requires_grad=True)
     solver = torch.optim.LBFGS([weights], lr=1, max_iter=100, line_search_fn="strong_wolfe",
                                tolerance_grad=1e-6, tolerance_change=1e-13)
@@ -85,8 +94,11 @@ def binding_scores(train, labels, test):
             raise RuntimeError(f"CUDA logistic solver stalled: loss={loss} gradient={gradient}")
         previous = loss
     with torch.no_grad():
-        score = ((cuda_matrix(test) - mean) / scale) @ weights[:-1] + weights[-1]
-    return score.cpu().numpy(), gradient
+        scores = []
+        for first in range(0, len(test), 512):
+            block = cuda_matrix(test[first:first + 512]).sub_(mean).div_(scale)
+            scores.append((block @ weights[:-1] + weights[-1]).cpu().numpy())
+    return np.concatenate(scores), gradient
 
 
 def experiment(emb, win, neg, seed, out, name):
@@ -139,6 +151,8 @@ def main():
     ap.add_argument("--rbps", default="")
     ap.add_argument("--n-per-tier", type=int, default=6)
     ap.add_argument("--seed", type=int, default=20261129)
+    ap.add_argument("--resume-log", action="append", default=[],
+                    help="Earlier stdout log for this same model, split, and output directory")
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("P0 residualization requires CUDA")
@@ -169,8 +183,22 @@ def main():
         sel_exps.append((k562 or cands)[0])
     print("SELECTED", sel_exps, flush=True)
 
+    completed = {}
+    for log in args.resume_log:
+        with open(log) as handle:
+            for line in handle:
+                if line.startswith('{"experiment":'):
+                    rec = json.loads(line)
+                    completed[rec["experiment"]] = rec
     rows = []
     for e in sel_exps:
+        if e in completed:
+            rec = completed[e]
+            files = [os.path.join(args.out, f"{e}.{track}.npz") for track in ("neg1c", "neg2")]
+            if all(os.path.isfile(f) for f in files):
+                rows.append(rec)
+                print("RESUMED", e, flush=True)
+                continue
         emb = load_emb(args.emb_dir, e, args.model)
         columns = ["window_id", "chrom", "start", "end", "strand", "seq"]
         win = pd.read_csv(os.path.join(args.windows_dir, f"{e}.windows.tsv"), sep="\t", usecols=columns)

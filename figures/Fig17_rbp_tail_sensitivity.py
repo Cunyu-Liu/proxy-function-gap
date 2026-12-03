@@ -1,4 +1,5 @@
 """Plot E1 fold-macro paired AUPRC differences for the nine tail RBPs."""
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +13,11 @@ import pandas as pd
 from pubstyle import PALETTE as P, apply_publication_style, finalize
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "E1_强基线/results/e1_rbp_sensitivity_20261203"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--data", type=Path, default=HERE.parent / "E1_强基线/results/e1_rbp_sensitivity_20261203")
+parser.add_argument("--out", type=Path, default=HERE)
+args = parser.parse_args()
+DATA = args.data
 unit = pd.read_csv(DATA / "per_rbp.tsv", sep="\t").query("tier == 'tail'")
 summary = pd.read_csv(DATA / "summary.tsv", sep="\t").query("tier == 'tail' and metric == 'auprc'")
 rbps = sorted(unit.rbp.unique())
@@ -44,4 +49,4 @@ fig.supxlabel("AUPRC difference, BCE head minus kNN (percentage points)", y=.078
 fig.legend([Line2D([], [], ls="", marker=m, color=c, markersize=6) for _, c, m, _ in styles],
            [v[0] for v in styles], loc="upper center", bbox_to_anchor=(.56, .98), ncol=2)
 fig.text(.14, .015, "Mean intervals use 10,000 paired resamples of the nine RBPs.", fontsize=9, color=P["gray"])
-finalize(fig, HERE / "Fig17_rbp_tail_sensitivity", formats=("pdf", "png"), dpi=350)
+finalize(fig, args.out / "Fig17_rbp_tail_sensitivity", formats=("pdf", "png"), dpi=350)
