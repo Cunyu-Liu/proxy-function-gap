@@ -1,0 +1,54 @@
+{
+  "gate": {
+    "draws": 200,
+    "pass_coverage": 169,
+    "median_total_cost": 0.7579342181188691,
+    "cost_p05_p95": [
+      0.557270628967109,
+      0.92300923254472
+    ],
+    "median_coverage": 0.9511400651465798,
+    "coverage_p05_p95": [
+      0.8500000000000001,
+      0.9936482084690553
+    ],
+    "median_random_expected_coverage": 0.7263535551206785,
+    "selected_cnn": 16,
+    "operational_pass": false
+  },
+  "single_cnn": {
+    "draws": 200,
+    "pass_coverage": 107,
+    "median_total_cost": 0.8320830929024813,
+    "cost_p05_p95": [
+      0.7214656664743221,
+      0.9094056549336411
+    ],
+    "median_coverage": 0.9039087947882736,
+    "coverage_p05_p95": [
+      0.8011400651465799,
+      0.9706840390879479
+    ],
+    "median_random_expected_coverage": 0.8101761252446184,
+    "selected_cnn": 200,
+    "operational_pass": false
+  },
+  "single_ridge": {
+    "draws": 200,
+    "pass_coverage": 102,
+    "median_total_cost": 0.6154068090017311,
+    "cost_p05_p95": [
+      0.2967686093479515,
+      0.7813040969417195
+    ],
+    "median_coverage": 0.9022801302931596,
+    "coverage_p05_p95": [
+      0.8013029315960912,
+      0.9708469055374592
+    ],
+    "median_random_expected_coverage": 0.5652315720808871,
+    "selected_cnn": 0,
+    "operational_pass": false
+  },
+  "gate_minus_single_ridge_median_paired_cost": 0.1393537218695903
+}

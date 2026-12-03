@@ -1,0 +1,146 @@
+{
+  "audit": {
+    "source_rows": 35500,
+    "retained": 33511,
+    "dropped": {
+      "nonstandard_substitution": 1989
+    },
+    "duplicates_combined": 0,
+    "source_sequence_overlap": 1,
+    "source_overlap_roles": {
+      "train": 1,
+      "dev": 0,
+      "test": 0
+    },
+    "replicate_range": [
+      1,
+      1084
+    ],
+    "single_replicate_rows": 31448,
+    "order_counts": {
+      "0": 1,
+      "1": 1201,
+      "2": 11260,
+      "3": 11641,
+      "4": 5762,
+      "5": 2324,
+      "6": 857,
+      "7": 277,
+      "8": 98,
+      "9": 27,
+      "10": 20,
+      "11": 10,
+      "12": 4,
+      "13": 2,
+      "14": 6,
+      "16": 2,
+      "17": 3,
+      "18": 4,
+      "19": 1,
+      "20": 1,
+      "21": 4,
+      "22": 1,
+      "24": 1,
+      "41": 1,
+      "42": 2,
+      "43": 1
+    },
+    "train_rows": 1202,
+    "matched_n": 1410,
+    "test_rows": 3646,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_peak_allocated_bytes": 506252800
+  },
+  "panels": {
+    "order2_matched": {
+      "n": 1410,
+      "elite": 141,
+      "q": 135,
+      "t": {
+        "cnn": 1244,
+        "ridge": 625
+      },
+      "selected": "ridge",
+      "unique_scores_round9": {
+        "cnn": 1408,
+        "ridge": 1410
+      },
+      "elite_boundary_ties": 1
+    },
+    "order2_all": {
+      "n": 11260,
+      "elite": 1126,
+      "q": 1071,
+      "t": {
+        "cnn": 10169,
+        "ridge": 4803
+      },
+      "selected": "ridge",
+      "unique_scores_round9": {
+        "cnn": 11163,
+        "ridge": 11250
+      },
+      "elite_boundary_ties": 1
+    },
+    "order3_matched": {
+      "n": 1410,
+      "elite": 141,
+      "q": 135,
+      "t": {
+        "cnn": 1250,
+        "ridge": 638
+      },
+      "selected": "ridge",
+      "unique_scores_round9": {
+        "cnn": 1408,
+        "ridge": 1410
+      },
+      "elite_boundary_ties": 1
+    },
+    "order3_all": {
+      "n": 11641,
+      "elite": 1165,
+      "q": 1108,
+      "t": {
+        "cnn": 10506,
+        "ridge": 4788
+      },
+      "selected": "ridge",
+      "unique_scores_round9": {
+        "cnn": 11543,
+        "ridge": 11641
+      },
+      "elite_boundary_ties": 1
+    },
+    "order4_matched": {
+      "n": 1410,
+      "elite": 141,
+      "q": 135,
+      "t": {
+        "cnn": 1277,
+        "ridge": 592
+      },
+      "selected": "ridge",
+      "unique_scores_round9": {
+        "cnn": 1410,
+        "ridge": 1410
+      },
+      "elite_boundary_ties": 1
+    },
+    "order4_all": {
+      "n": 5762,
+      "elite": 577,
+      "q": 550,
+      "t": {
+        "cnn": 5115,
+        "ridge": 2515
+      },
+      "selected": "ridge",
+      "unique_scores_round9": {
+        "cnn": 5751,
+        "ridge": 5762
+      },
+      "elite_boundary_ties": 1
+    }
+  }
+}

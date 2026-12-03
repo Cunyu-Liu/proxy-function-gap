@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,hyperref}
+\geometry{letterpaper,margin=0.94in}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=black,citecolor=teal,
+ pdftitle={Calibration distance and the measurement cost of fluorescence screening},pdfauthor={}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{6pt}
+\newcommand{\pct}{\%}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Calibration distance and the measurement cost of fluorescence screening\par}
+\vspace{8pt}
+{\small Research preprint \quad December 2026}
+\end{center}
+
+\begin{abstract}
+A fluorescence screen has two operational endpoints: how many candidates must be measured and how many of the brightest variants survive triage. We studied the calibration of a two-model ranking policy across four green fluorescent protein (GFP) landscapes from two published studies. In avGFP, using 1,410 four-substitution variants for calibration reduced the screening prefix from 13,096 to 9,305 of 16,000 held-out variants with at least five substitutions. Recovery of the brightest decile fell from 1,596 to 1,577 of 1,600, exceeding the prespecified 90\% target. Across three external scaffolds, none met the joint criterion of 90\% recovery and a ten-percentage-point saving over low-order calibration. We then evaluated a different resource setting in which 400 randomly drawn target variants could be measured before screening. Including the pilot measurements in the cost, two external scaffolds met the operational criterion in repeated finite-inventory replay. A fixed additive model given the same per-model error allowance reached the same two decisions. These results identify a reproducible saving in one landscape, quantify the cost of target calibration and delimit the evidence for adaptive model selection.
+\end{abstract}
+
+\section{Introduction}
+A laboratory that uses a sequence score to prioritize a measured phenotype needs to know how far down the ranking to screen. A narrower prefix saves assays, but a screen can appear economical by losing the very candidates it was meant to find. We therefore evaluate both the measured fraction of an inventory and the recovery of its upper brightness decile. These quantities also distinguish a useful score from a useful estimate of screening cost.
+
+GFP provides a direct fluorescent readout and publicly measured neighborhoods at several mutational distances. Sarkisyan et al. characterized the avGFP landscape \cite{sarkisyan}. Gonzalez Somermeyer et al. measured three additional scaffolds with different fluorescence landscapes \cite{somermeyer}. The second study also redistributed the avGFP data. We used only its newly measured scaffolds for external replication. The experiment concerns triage of recorded inventories. It does not estimate the brightness of a newly synthesized sequence or its clinical utility.
+
+Fluorescent-protein prioritization has a substantial prior literature. UniRep compared the recovery of bright variants at fixed screening budgets, and METL tested sequence representations for fluorescence under extrapolation \cite{alley,gelman}. Their selection tasks and training information differ from the present paired calibration experiment. Our comparison holds model weights fixed and measures how the location of the calibration labels changes required assay counts.
+
+We examined the Conformal Top-$t$ Certificate (CTC) component of Reliability-Gated Selection (RGS). The legacy avGFP implementation used low-order development labels for checkpoint selection and again to calibrate its screening prefix. The selected prefix covered 81.85\% of a higher-order pool. Could measurements at an intermediate order reduce that burden while preserving recovery? The source analysis and the subsequent external replication had separate, time-ordered specifications. A target-pilot follow-up was designed after observing the external shortfall. The follow-up design used knowledge of the external shortfall. Its sample size and operating thresholds were fixed before drawing the pilots.
+
+\section{Methods}
+\paragraph{Measured inventories.} We used the mean-median brightness field distributed as DMS\_score in the Sarkisyan ProteinGym file \cite{proteinGym} and the authors' mean replicate brightness in the external data \cite{somermeyer}. Higher values indicate greater fluorescence within a scaffold. Each data row denotes one amino-acid genotype. The avGFP analysis used the existing 7,046 training variants, 1,410 development variants and fixed 16,000-variant test inventory. The 12,336 third-order and 9,387 fourth-order variants came from a manifest excluded by the original model pipeline. Their sequences had zero exact matches to the original low-order and test sets.
+
+For the independent study we retained finite-brightness, standard amino-acid substitutions of unchanged sequence length. Table~\ref{tab:data} accounts for all records. Sequences were reconstructed from the original zero-based native coordinates and checked against the authors' reference FASTA. No retained duplicate genotypes required merging. For each external scaffold the wild type and all single substitutions trained the fallback, orders two, three and four provided alternate calibration populations, and order five or above formed the test inventory. The frozen primary model and the fallback had no target calibration labels available during fitting. One high-order amacGFP sequence also appeared in the original avGFP training set. We report the original external analysis and a sequence-disjoint sensitivity; all target-pilot analyses exclude this overlap. One-substitution neighbors of the matched fourth-order calibration panel occurred in 0, 1, 0 and 9 test variants in avGFP, amacGFP, cgreGFP and ppluGFP2, respectively. Three additional amacGFP test variants lay one substitution from the source training set. The three external scaffolds share a study and measurement pipeline.
+
+\begin{table}[ht]
+\centering\small
+\caption{Rows from the external study, counted separately for each scaffold. Eligible counts include training, alternate calibration populations and the test inventory. All excluded rows had nonstandard substitution notation under the fixed rule. Single support counts retained genotypes represented by one underlying synonymous nucleotide sequence.}\label{tab:data}
+\begin{tabular}{lrrrrrr}\toprule
+Scaffold & Raw & Eligible & Excluded & Train & Test & Single support\\\midrule
+amacGFP & 35,500 & 33,511 & 1,989 & 1,202 & 3,646 & 31,448\\
+cgreGFP & 26,165 & 24,516 & 1,649 & 1,170 & 3,466 & 23,370\\
+ppluGFP2 & 32,260 & 31,402 & 858 & 1,142 & 1,931 & 29,801\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Models and calibration.} The primary arm averages five frozen avGFP fluorescence CNNs trained using squared error on standardized labels. Each has two one-dimensional convolutions (32 channels, width nine), mean and maximum pooling and a linear head. External inference used each scaffold's native length and each member's original output transformation. We used the existing avGFP additive model on the source task. External fallback weights solved $\min_w\|Xw-y\|_2^2+0.1\|w\|_2^2$ with position-specific one-hot features and no intercept. Regularization, checkpoints and ensemble membership were fixed throughout. Comparisons of source and external outcomes therefore reflect differences in both inventories and the available low-order training data; the paired calibration-order comparison within each scaffold holds the two scoring functions fixed.
+
+For a calibration inventory of size $n$, define the elite set as its $m=\lceil n/10\rceil$ brightest variants. For each model, rank all $n$ variants from highest to lowest predicted brightness. Sort the resulting ranks of the $m$ elites and take the $q$th, $t$, where $q=\lceil(m+1)(1-\alpha)\rceil$. A rank beyond $m$ gives an uninformative whole-pool prefix. The gate uses $\alpha=0.05$ per arm, selects the smaller $t$ (CNN on an exact tie), and screens the top $\lceil Nt/n\rceil$ among $N$ deployment variants. This is a rank-based calibration rule related to split conformal inference and post-selection risk control \cite{lei,bates,crc}. Calibration and deployment at different mutation orders need not have exchangeable elite ranks. All coverage values below are observed finite-inventory fractions. A realized recall of 90\% in a particular inventory and a marginal coverage statement have different quantifiers.
+
+\paragraph{Comparisons fixed before external evaluation.} We compared equal calibration counts of 1,410 at each order. The low-order reference was the existing one- and two-substitution development set in avGFP and the two-substitution population in the independent study. Samples were drawn without replacement after sorting identifiers (NumPy default generator, seed 20261203). Scores were rounded to nine decimal places; the native identifier broke label and score ties. The primary comparison used fourth-order calibration and required a reduction of at least ten percentage points in the fraction screened and empirical elite recovery of at least 90\%. The third-order comparison tested whether the fourth-order prefix was no longer, with both retaining 90\% recovery. Full-layer sensitivity used every eligible calibration row. The majority replication threshold was two of three external scaffolds. Each threshold is an operational choice of this study. The primary budget counts the screening prefix and assumes the calibration measurements are already available. The pilot experiment below charges for them explicitly.
+
+\section{Results}
+\paragraph{Matched calibration in avGFP.} The CNN was selected in each of the three matched comparisons. The third-order calibration required 10,259 measurements and retained 1,589 elites. Fourth-order calibration saved 3,791 measurements relative to the low-order reference and lost 19 additional elites. The 23.69-percentage-point saving and 98.56\% recovery met the prespecified joint criterion. Recall ranged from 96.36\% to 100\% across the sixteen original random partitions of the inventory; they are technical partitions of one experiment. Using all fourth-order calibration data changed the selected model to ridge, with 9,571 measurements and 1,589 elites recovered. The matched-sample improvement in this study is compatible with more representative calibration. This comparison also changes reuse of development labels, mutation composition and the spread of model scores; it cannot isolate a single cause.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.9\linewidth]{screening.pdf}
+\caption{The same high-order inventory is screened for each calibration condition within a scaffold. Each point uses 1,410 calibration variants. Low denotes orders one and two in avGFP and order two in the external study. The dashed horizontal line marks the 90\% recovery target. Colors and marker shapes identify scaffolds. Lines join observed conditions; they do not estimate an intermediate response.}\label{fig:orders}
+\end{figure}
+
+\paragraph{The external result depended on which constraint bound.}
+The gate selected ridge for every external order and sample-size comparison. On amacGFP and ppluGFP2, recovery exceeded 95\% at order four but savings were smaller than ten percentage points. On cgreGFP, the fourth-order calibration saved 415 measurements and missed 60 of 347 elites. Recovery was below target even at order two. The aggregate result, 0/3, fell short of the external replication criterion. Removing the amacGFP overlap gave 1,531 measurements and 347/365 hits in a 3,645-variant inventory, with a 2.33-point saving relative to the corresponding low-order prefix. Each external test inventory had a unique label at its elite boundary.
+
+\begin{table}[ht]
+\centering\small
+\caption{Matched fourth-order calibration. Measurement counts are exact for the scored inventories. The last column gives the low-order fraction screened minus the fourth-order fraction in percentage points.}\label{tab:matched}
+\begin{tabular}{lrrrrr}\toprule
+Scaffold & Test size & Low prefix & Fourth prefix & Fourth hits/elites & Saving (pp)\\\midrule
+avGFP & 16,000 & 13,096 & 9,305 & 1,577/1,600 & 23.69\\
+amacGFP & 3,646 & 1,617 & 1,531 & 347/365 & 2.36\\
+cgreGFP & 3,466 & 1,185 & 770 & 287/347 & 11.97\\
+ppluGFP2 & 1,931 & 604 & 487 & 185/194 & 6.06\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A fully costed target pilot.}
+After the external test, we specified a separate retrospective replay permitting 400 measurements sampled uniformly without replacement from the target inventory. For each scaffold and each of 200 fixed seeds, we estimated cutoffs on the pilot and evaluated recovery of the brightest decile in the remaining inventory. The three policies were paired within a draw. The primary gate used $\alpha=0.05$ per arm. Each fixed single-arm comparator could use $\alpha=0.10$. Total cost was $(400+\text{screened remainder})/\text{inventory size}$. Operational success required recovery of at least 90\% in at least 180 of 200 draws and median total cost at most 80\%. The criterion and seeds were recorded after the external test and before running the pilot replay.
+
+amacGFP met both requirements in aggregate, with 182 qualifying recovery draws and 52.15\% median total cost. ppluGFP2 had 189 qualifying draws at 46.71\% median cost. cgreGFP had 169 qualifying draws at 75.79\% median cost. Across the 200 draws, the 5th--95th percentiles of gate recovery were 88.3--99.1\%, 85.0--99.4\% and 88.9--100\% in scaffold order. These intervals describe variation in the placement of a pilot inside a fixed inventory. The same experimental observations recur across draws.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.92\linewidth]{pilot.pdf}
+\caption{Paired pilots compared with fixed ridge. Dashed vertical lines mark the maximum median budget and minimum fraction of successful recovery draws. The $0.10$ ridge comparator was prespecified; $0.05$ is the explanatory comparison added after observing the pilot results. A point above the recovery-frequency threshold does not imply that every pilot succeeded.}\label{fig:pilot}
+\end{figure}
+
+\paragraph{What accounts for recovery?} The primary single-ridge comparator at 0.10 reached the recovery threshold in 111, 102 and 137 draws. It used a smaller median budget in all three inventories. For an equal-allowance comparison added after observing the pilot results, we used the gate's own $0.05$ per-model allowance with fixed ridge. It reached the recovery threshold in 183, 175 and 189 draws, with the same median costs as the gate in all three cases. The gate and fixed ridge had identical prefix lengths and hit counts in 193, 184 and 200 paired draws. The gate thus changed some individual decisions. The observed joint successes do not establish incremental benefit from selecting between models. Random screening of the same fraction of the remaining inventory would have expected recovery equal to that fraction; its median across the gate's budgets was 46.26\%, 72.64\% and 32.79\%, respectively.
+
+\section{Discussion}
+The source result gives an assay-level interpretation of calibration quality. On the same measured avGFP inventory, a fourth-order panel could save 3,791 follow-up measurements while foregoing 19 additional members of the brightest decile. The incremental value depends on the cost of obtaining calibration labels and the value of those missed variants. An order closer to the target did not predict joint success across the independent study. Target pilots offered a measurable reliability--cost trade-off on these inventories, largely reproduced by a fixed additive scorer with a conservative cutoff.
+
+The inference is bounded by two studies, a single fluorescence endpoint and existing labels. Across the three external scaffolds, most eligible genotypes were supported by one underlying nucleotide genotype. The endpoint is measured brightness under the original assay conditions; the budget replay assumes equal cost per assay and no batch setup cost. Bootstrap-like replication of a finite inventory cannot estimate variation across laboratories or future assay runs. Prior public availability and sequence similarity across variants also limit prospective interpretation. The distinct source and external training regimes preclude interpreting the difference as an effect of scaffold identity alone. No comparison here establishes a state-of-the-art sequence model or a distribution-free guarantee under order shift. A prospective assessment would have to fix policies, assay costs and the coverage target before new fluorescence outcomes become available.
+
+\section*{Data and code availability}
+Source observations come from the published avGFP landscape and the authors' GFP ortholog dataset (Source Data 3, commit \texttt{4bb2791}); dataset links are given in the references. The external analysis reused the authors' protein-level table and reference FASTA. The source model was frozen before this comparison. All model computation ran on an NVIDIA RTX 5090 with PyTorch 2.7.1+cu128. The CUDA reconstruction agreed with the archived development scores to maximum absolute error $4.77\times10^{-7}$ for the five-CNN ensemble and $1.18\times10^{-9}$ for ridge. The accompanying project records contain the dated analysis specifications in git commits \texttt{1e6e658} and \texttt{7079f0a}, the overlap sensitivity in \texttt{c32a2c1} and the retrospective pilot specification in \texttt{d6ec7ce}. These timestamps refer to the present analyses of already public data. The project repository contains the \href{https://github.com/Cunyu-Liu/proxy-function-gap/tree/paper23-gates-v1/scripts/gfp_calibration_order}{analysis code and replay instructions} and \href{https://github.com/Cunyu-Liu/proxy-function-gap/tree/paper23-gates-v1/docs/gfp_calibration_order_20261203}{component counts and pilot draws}. Archived score caches and CNN weights are held in the team project store.
+
+\begin{thebibliography}{9}
+\bibitem{sarkisyan} K. S. Sarkisyan et al. Local fitness landscape of the green fluorescent protein. \emph{Nature} 533, 397--401 (2016). \href{https://doi.org/10.1038/nature17995}{doi:10.1038/nature17995}.
+\bibitem{somermeyer} L. Gonzalez Somermeyer et al. Heterogeneity of the GFP fitness landscape and data-driven protein design. \emph{eLife} 11, e75842 (2022). \href{https://doi.org/10.7554/eLife.75842}{Article} and \href{https://github.com/aequorea238/Orthologous_GFP_Fitness_Peaks/tree/4bb2791013567442a8ea4d7735ca79311502bdee/data}{authors' data}.
+\bibitem{proteinGym} P. Notin et al. ProteinGym: large-scale benchmarks for protein fitness prediction and design. \emph{Advances in Neural Information Processing Systems} 36 (2023). \href{https://proteingym.org/download}{Benchmark data}.
+\bibitem{alley} E. C. Alley et al. Unified rational protein engineering with sequence-based deep representation learning. \emph{Nature Methods} 16, 1315--1322 (2019). \href{https://doi.org/10.1038/s41592-019-0598-1}{Article}.
+\bibitem{gelman} S. Gelman et al. Biophysics-based protein language models for protein engineering. \emph{Nature Methods} 22, 1868--1879 (2025). \href{https://doi.org/10.1038/s41592-025-02776-2}{Article}.
+\bibitem{lei} J. Lei et al. Distribution-free predictive inference for regression. \emph{Journal of the American Statistical Association} 113, 1094--1111 (2018). \href{https://doi.org/10.1080/01621459.2017.1307116}{Article}.
+\bibitem{bates} S. Bates, A. Angelopoulos, L. Lei, J. Malik and M. Jordan. Distribution-free, risk-controlling prediction sets. \emph{Journal of the ACM} 68, article 43 (2021). \href{https://doi.org/10.1145/3478535}{Article}.
+\bibitem{crc} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei and T. Schuster. Conformal risk control. \emph{ICLR} (2024). \href{https://arxiv.org/abs/2208.02814}{Author manuscript}.
+\end{thebibliography}
+\end{document}

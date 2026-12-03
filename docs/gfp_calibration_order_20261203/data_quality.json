@@ -1,0 +1,40 @@
+{
+  "avGFP": {
+    "n_test": 16000,
+    "one_edit_from_matched_order4": 0,
+    "one_edit_from_full_order4": 0
+  },
+  "amacGFP": {
+    "n_test": 3646,
+    "one_edit_from_matched_order4": 1,
+    "one_edit_from_full_order4": 3,
+    "exact_source_train": 1,
+    "one_edit_from_source_train": 3,
+    "excluded_record_classes": {
+      "stop substitution": 1652,
+      "other nonstandard": 337
+    }
+  },
+  "cgreGFP": {
+    "n_test": 3466,
+    "one_edit_from_matched_order4": 0,
+    "one_edit_from_full_order4": 0,
+    "exact_source_train": 0,
+    "one_edit_from_source_train": 0,
+    "excluded_record_classes": {
+      "stop substitution": 1548,
+      "other nonstandard": 101
+    }
+  },
+  "ppluGFP2": {
+    "n_test": 1931,
+    "one_edit_from_matched_order4": 9,
+    "one_edit_from_full_order4": 27,
+    "exact_source_train": 0,
+    "one_edit_from_source_train": 0,
+    "excluded_record_classes": {
+      "stop substitution": 771,
+      "other nonstandard": 87
+    }
+  }
+}

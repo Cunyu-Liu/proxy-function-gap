@@ -1,0 +1,11 @@
+{
+  "arm": "cnn",
+  "dev_max_abs": 4.76837158203125e-07,
+  "calibration_rows": 21723,
+  "seed_models": 5,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cuda": "12.8",
+  "torch": "2.7.1+cu128",
+  "gpu_peak_allocated_bytes": 113887744,
+  "cross_role_sequence_overlap": 0
+}

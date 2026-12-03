@@ -1,0 +1,16 @@
+{
+  "fixed05_cnn": {
+    "coverage_count": 178,
+    "median_coverage": 0.9609120521172638,
+    "median_cost": 0.9062319676860935,
+    "identical_prefix_and_hits": 16,
+    "median_gate_minus_fixed_cost": -0.14598961338718985
+  },
+  "fixed05_ridge": {
+    "coverage_count": 175,
+    "median_coverage": 0.9560260586319218,
+    "median_cost": 0.7579342181188691,
+    "identical_prefix_and_hits": 184,
+    "median_gate_minus_fixed_cost": 0.0
+  }
+}

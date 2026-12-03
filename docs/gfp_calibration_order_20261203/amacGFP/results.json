@@ -1,0 +1,204 @@
+{
+  "gene": "amacGFP",
+  "n_test": 3646,
+  "elite": 365,
+  "elite_boundary_ties": 1,
+  "unique_labels": 3442,
+  "panels": {
+    "order2_matched": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3217,
+          "hits": 351,
+          "strict_hits": 351
+        },
+        "ridge": {
+          "prefix": 1617,
+          "hits": 348,
+          "strict_hits": 348
+        }
+      }
+    },
+    "order2_all": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3293,
+          "hits": 356,
+          "strict_hits": 356
+        },
+        "ridge": {
+          "prefix": 1556,
+          "hits": 347,
+          "strict_hits": 347
+        }
+      }
+    },
+    "order3_matched": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3233,
+          "hits": 353,
+          "strict_hits": 353
+        },
+        "ridge": {
+          "prefix": 1650,
+          "hits": 350,
+          "strict_hits": 350
+        }
+      }
+    },
+    "order3_all": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3291,
+          "hits": 356,
+          "strict_hits": 356
+        },
+        "ridge": {
+          "prefix": 1500,
+          "hits": 346,
+          "strict_hits": 346
+        }
+      }
+    },
+    "order4_matched": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3303,
+          "hits": 357,
+          "strict_hits": 357
+        },
+        "ridge": {
+          "prefix": 1531,
+          "hits": 347,
+          "strict_hits": 347
+        }
+      }
+    },
+    "order4_all": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3237,
+          "hits": 353,
+          "strict_hits": 353
+        },
+        "ridge": {
+          "prefix": 1592,
+          "hits": 348,
+          "strict_hits": 348
+        }
+      }
+    }
+  },
+  "primary_saving_fraction": 0.023587493143170598,
+  "primary_joint_pass": false,
+  "mechanism_direction_pass": true,
+  "source_disjoint_sensitivity": {
+    "gene": "amacGFP",
+    "n_test": 3645,
+    "elite": 365,
+    "elite_boundary_ties": 1,
+    "unique_labels": 3441,
+    "panels": {
+      "order2_matched": {
+        "selected": "ridge",
+        "arms": {
+          "cnn": {
+            "prefix": 3216,
+            "hits": 351,
+            "strict_hits": 351
+          },
+          "ridge": {
+            "prefix": 1616,
+            "hits": 348,
+            "strict_hits": 348
+          }
+        }
+      },
+      "order2_all": {
+        "selected": "ridge",
+        "arms": {
+          "cnn": {
+            "prefix": 3292,
+            "hits": 356,
+            "strict_hits": 356
+          },
+          "ridge": {
+            "prefix": 1555,
+            "hits": 347,
+            "strict_hits": 347
+          }
+        }
+      },
+      "order3_matched": {
+        "selected": "ridge",
+        "arms": {
+          "cnn": {
+            "prefix": 3232,
+            "hits": 353,
+            "strict_hits": 353
+          },
+          "ridge": {
+            "prefix": 1650,
+            "hits": 350,
+            "strict_hits": 350
+          }
+        }
+      },
+      "order3_all": {
+        "selected": "ridge",
+        "arms": {
+          "cnn": {
+            "prefix": 3290,
+            "hits": 356,
+            "strict_hits": 356
+          },
+          "ridge": {
+            "prefix": 1500,
+            "hits": 346,
+            "strict_hits": 346
+          }
+        }
+      },
+      "order4_matched": {
+        "selected": "ridge",
+        "arms": {
+          "cnn": {
+            "prefix": 3302,
+            "hits": 357,
+            "strict_hits": 357
+          },
+          "ridge": {
+            "prefix": 1531,
+            "hits": 347,
+            "strict_hits": 347
+          }
+        }
+      },
+      "order4_all": {
+        "selected": "ridge",
+        "arms": {
+          "cnn": {
+            "prefix": 3236,
+            "hits": 353,
+            "strict_hits": 353
+          },
+          "ridge": {
+            "prefix": 1591,
+            "hits": 348,
+            "strict_hits": 348
+          }
+        }
+      }
+    },
+    "primary_saving_fraction": 0.023319615912208505,
+    "primary_joint_pass": false,
+    "mechanism_direction_pass": true
+  }
+}

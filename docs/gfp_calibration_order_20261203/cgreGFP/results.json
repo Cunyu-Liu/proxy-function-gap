@@ -1,0 +1,102 @@
+{
+  "gene": "cgreGFP",
+  "n_test": 3466,
+  "elite": 347,
+  "elite_boundary_ties": 1,
+  "unique_labels": 1183,
+  "panels": {
+    "order2_matched": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3243,
+          "hits": 339,
+          "strict_hits": 339
+        },
+        "ridge": {
+          "prefix": 1185,
+          "hits": 298,
+          "strict_hits": 298
+        }
+      }
+    },
+    "order2_all": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3225,
+          "hits": 337,
+          "strict_hits": 337
+        },
+        "ridge": {
+          "prefix": 972,
+          "hits": 294,
+          "strict_hits": 294
+        }
+      }
+    },
+    "order3_matched": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3144,
+          "hits": 335,
+          "strict_hits": 335
+        },
+        "ridge": {
+          "prefix": 1089,
+          "hits": 298,
+          "strict_hits": 298
+        }
+      }
+    },
+    "order3_all": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3140,
+          "hits": 335,
+          "strict_hits": 335
+        },
+        "ridge": {
+          "prefix": 962,
+          "hits": 293,
+          "strict_hits": 293
+        }
+      }
+    },
+    "order4_matched": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3275,
+          "hits": 340,
+          "strict_hits": 339
+        },
+        "ridge": {
+          "prefix": 770,
+          "hits": 287,
+          "strict_hits": 287
+        }
+      }
+    },
+    "order4_all": {
+      "selected": "ridge",
+      "arms": {
+        "cnn": {
+          "prefix": 3234,
+          "hits": 338,
+          "strict_hits": 338
+        },
+        "ridge": {
+          "prefix": 761,
+          "hits": 286,
+          "strict_hits": 286
+        }
+      }
+    }
+  },
+  "primary_saving_fraction": 0.11973456433929602,
+  "primary_joint_pass": false,
+  "mechanism_direction_pass": false
+}
