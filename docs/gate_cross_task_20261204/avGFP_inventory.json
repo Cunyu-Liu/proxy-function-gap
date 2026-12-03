@@ -1,0 +1,10 @@
+{
+  "task": "avGFP",
+  "n_dev": 1410,
+  "n_test": 16000,
+  "status": "evaluated",
+  "primary_dev_max_tie": 0.0007092198581560284,
+  "primary_test_max_tie": 0.000125,
+  "fallback_dev_max_tie": 0.7673758865248227,
+  "fallback_test_max_tie": 0.0008125
+}

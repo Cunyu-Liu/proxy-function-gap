@@ -8,7 +8,7 @@ The program reads archived score tables for fluorescence screening, the human GC
 
 ## Running on the team GPU server
 
-Use Bash in `/home/proxy-function-gap/scripts/gate_cross_task`. Python requires NumPy, pandas, SciPy, PyTorch with CUDA, and CUDA-enabled XGBoost with CuPy. The original XGBoost device path accepts and returns CuPy arrays; the PyTorch kernels allocate on CUDA explicitly. CuPy was installed separately into the recorded run's `runtime/` directory. The engineering model jobs and the three fluorescence scorers are independent; run them concurrently when working memory is available.
+Use Bash in `/home/proxy-function-gap/scripts/gate_cross_task`. Python requires NumPy, pandas, SciPy, PyTorch with CUDA, and CUDA-enabled XGBoost with CuPy. The recorded fits ran on a second RTX 5090 with the shared team mount, Python 3.10, PyTorch 2.11.0+cu128, XGBoost 3.2.0 and CuPy 13.6.0. Its Python executable was `/root/miniconda3/envs/llr_env/bin/python`. The first node used `/root/miniconda3/envs/lucaone_cu128/bin/python` for evaluation. The XGBoost device path accepts and returns CuPy arrays; the PyTorch kernels allocate on CUDA explicitly. CuPy was installed separately into the recorded run's `runtime/` directory. The engineering model jobs and the three fluorescence scorers are independent; run them concurrently when working memory is available.
 
 ```bash
 set -eu
@@ -41,3 +41,7 @@ The two fluorescence kernels fit a squared-error, L2-regularized model. The feat
 The scientific report links the exact counts and normalized regret with the original criteria. The two engineering inventories contain disjoint condition groups across original training, development and target splits; a pilot and remaining rows may share a group within the same target inventory. Technical draws do not estimate between-laboratory uncertainty. For the old multi-surface result, leave-one-surface-out shares related surfaces across folds, so its 13/17 estimate does not establish performance on a new family.
 
 The follow-up in `7b85189` replaces the constant one-hot comparator on three known human tasks with archived ESM-2 8M predictions, against the 35M primary. Run `python run.py panels scale_GCK scale_GBA1 scale_RAD51D` followed by `python run.py scale`. Its three-task mean is stored separately from the nine-inventory factorial.
+
+The post-result engineering diagnosis in `4f3dfe8` uses `python complement.py` to compare the pilot and complementary target inventory. The stored `engineering_complement.json` measures the signed gap and ranks for the original 200 seeds.
+
+The archived development scores for the three new GFP models are constant. Run `python feature_support.py` to reconstruct how many exact mutation indicators and pairs are shared with train. Undefined development Spearman coefficients are stored as empty cells in `architecture.csv`. The original technical pools have 1,000 test rows each.

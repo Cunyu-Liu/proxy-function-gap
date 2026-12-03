@@ -1,0 +1,26 @@
+{
+  "n_training_tokens": 953,
+  "n_training_pairs": 6269,
+  "dev": {
+    "n": 1410,
+    "with_seen_token": 0,
+    "with_seen_pair": 0,
+    "observed_token_fraction": 0.0,
+    "distinct_predictions": {
+      "additive": 1,
+      "interaction": 1,
+      "boost": 1
+    }
+  },
+  "test": {
+    "n": 16000,
+    "with_seen_token": 15980,
+    "with_seen_pair": 7237,
+    "observed_token_fraction": 0.695698935641304,
+    "distinct_predictions": {
+      "additive": 15905,
+      "interaction": 15905,
+      "boost": 13179
+    }
+  }
+}

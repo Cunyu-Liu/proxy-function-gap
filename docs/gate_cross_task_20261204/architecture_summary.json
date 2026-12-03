@@ -1,0 +1,26 @@
+{
+  "additive": {
+    "reference": "cnn",
+    "delta_sd": -0.008904758441644343,
+    "pool_wins": 9,
+    "passes": false
+  },
+  "interaction": {
+    "reference": "cnn",
+    "delta_sd": -0.09298287612873804,
+    "pool_wins": 2,
+    "passes": false
+  },
+  "boost": {
+    "reference": "cnn",
+    "delta_sd": -0.12328908350913831,
+    "pool_wins": 1,
+    "passes": false
+  },
+  "interaction_vs_additive": {
+    "reference": "additive",
+    "delta_sd": -0.0840781176870937,
+    "pool_wins": 0,
+    "passes": false
+  }
+}

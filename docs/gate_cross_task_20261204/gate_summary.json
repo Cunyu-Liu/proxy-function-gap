@@ -1,0 +1,163 @@
+{
+  "inventories": [
+    {
+      "task": "avGFP",
+      "n_dev": 1410,
+      "n_test": 16000,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0007092198581560284,
+      "primary_test_max_tie": 0.000125,
+      "fallback_dev_max_tie": 0.7673758865248227,
+      "fallback_test_max_tie": 0.0008125
+    },
+    {
+      "task": "amacGFP",
+      "n_dev": 11260,
+      "n_test": 3645,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0002664298401420959,
+      "primary_test_max_tie": 0.0005486968449931413,
+      "fallback_dev_max_tie": 0.00017761989342806393,
+      "fallback_test_max_tie": 0.00027434842249657066
+    },
+    {
+      "task": "cgreGFP",
+      "n_dev": 10148,
+      "n_test": 3466,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0002956247536460386,
+      "primary_test_max_tie": 0.0005770340450086555,
+      "fallback_dev_max_tie": 0.00019708316909735908,
+      "fallback_test_max_tie": 0.00028851702250432774
+    },
+    {
+      "task": "ppluGFP2",
+      "n_dev": 15992,
+      "n_test": 1931,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.00018759379689844922,
+      "primary_test_max_tie": 0.0005178663904712584,
+      "fallback_dev_max_tie": 6.25312656328164e-05,
+      "fallback_test_max_tie": 0.0005178663904712584
+    },
+    {
+      "task": "GCK",
+      "n_dev": 1088,
+      "n_test": 1061,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0009191176470588235,
+      "primary_test_max_tie": 0.000942507068803016,
+      "fallback_dev_max_tie": 1.0,
+      "fallback_test_max_tie": 1.0
+    },
+    {
+      "task": "GBA1",
+      "n_dev": 1469,
+      "n_test": 1509,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0006807351940095302,
+      "primary_test_max_tie": 0.0006626905235255136,
+      "fallback_dev_max_tie": 1.0,
+      "fallback_test_max_tie": 1.0
+    },
+    {
+      "task": "RAD51D",
+      "n_dev": 927,
+      "n_test": 928,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0010787486515641855,
+      "primary_test_max_tie": 0.0010775862068965517,
+      "fallback_dev_max_tie": 1.0,
+      "fallback_test_max_tie": 1.0
+    },
+    {
+      "task": "concrete",
+      "n_dev": 248,
+      "n_test": 348,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.004032258064516129,
+      "primary_test_max_tie": 0.0028735632183908046,
+      "fallback_dev_max_tie": 0.004032258064516129,
+      "fallback_test_max_tie": 0.0028735632183908046
+    },
+    {
+      "task": "airfoil",
+      "n_dev": 376,
+      "n_test": 527,
+      "status": "evaluated",
+      "primary_dev_max_tie": 0.0026595744680851063,
+      "primary_test_max_tie": 0.0018975332068311196,
+      "fallback_dev_max_tie": 0.0026595744680851063,
+      "fallback_test_max_tie": 0.0018975332068311196
+    }
+  ],
+  "macro": {
+    "always_fallback": {
+      "accuracy": 0.3383333333333333,
+      "loss_sd": 0.3571501769384365,
+      "pick_primary": 0.0
+    },
+    "always_primary": {
+      "accuracy": 0.6616666666666667,
+      "loss_sd": 0.185450800659844,
+      "pick_primary": 1.0
+    },
+    "source_ctc": {
+      "accuracy": 0.630625,
+      "loss_sd": 0.11849685355955271,
+      "pick_primary": 0.6977083333333334
+    },
+    "source_dual": {
+      "accuracy": 0.7125,
+      "loss_sd": 0.07522695608482663,
+      "pick_primary": 0.7791666666666667
+    },
+    "source_guarded_dual": {
+      "accuracy": 0.7958333333333334,
+      "loss_sd": 0.02153749901287459,
+      "pick_primary": 0.8624999999999999
+    },
+    "source_utility": {
+      "accuracy": 0.7866666666666666,
+      "loss_sd": 0.02252645306228333,
+      "pick_primary": 0.875
+    },
+    "target_ctc": {
+      "accuracy": 0.6516666666666667,
+      "loss_sd": 0.11762363841914703,
+      "pick_primary": 0.7200000000000001
+    },
+    "target_dual": {
+      "accuracy": 0.8058333333333333,
+      "loss_sd": 0.05386872479005489,
+      "pick_primary": 0.5375
+    },
+    "target_guarded_dual": {
+      "accuracy": 0.8691666666666666,
+      "loss_sd": 0.01604087987888711,
+      "pick_primary": 0.6008333333333333
+    },
+    "target_utility": {
+      "accuracy": 0.8866666666666667,
+      "loss_sd": 0.014809226260699351,
+      "pick_primary": 0.6933333333333334
+    }
+  },
+  "source_effect": {
+    "accuracy_gain": 0.10000000000000009,
+    "loss_saved_sd": 0.007717226801583979,
+    "passed": false
+  },
+  "head_effect": {
+    "accuracy_gain": 0.08083333333333342,
+    "loss_saved_sd": 0.03905949852935554,
+    "passed": true
+  },
+  "beats_fixed_and_ctc": true,
+  "engineering_extra_loss_sd": {
+    "airfoil": -0.08330621922987272,
+    "concrete": 0.042936582716821284
+  },
+  "beats_guarded": true,
+  "upgrade": false
+}
