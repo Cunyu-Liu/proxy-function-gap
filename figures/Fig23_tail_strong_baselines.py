@@ -47,12 +47,13 @@ def panel_data(directory, prefix, encoder, comparator):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("first-fold", "full"), default="first-fold")
+    parser.add_argument("--phase", choices=("first-fold", "context-full", "full"), default="first-fold")
     phase = parser.parse_args().phase
-    pilot = phase == "first-fold"
+    context_phase = "first-fold" if phase == "first-fold" else "full"
+    multi_phase = "full" if phase == "full" else "pilot"
     studies = [
-        ("Pysster-400", STUDIES / "e1_tail_context_heads_20261204", phase),
-        ("Multi-resBind", STUDIES / "e1_multiresbind_cross_cell_20261204", "pilot" if pilot else "full"),
+        ("Pysster-400", STUDIES / "e1_tail_context_heads_20261204", context_phase),
+        ("Multi-resBind", STUDIES / "e1_multiresbind_cross_cell_20261204", multi_phase),
     ]
     apply_publication_style(font_size=11, axes_linewidth=0.7)
     fig, axes = plt.subplots(1, 2, figsize=(8, 4.65), sharex=True, sharey=True)
@@ -109,11 +110,11 @@ def main():
     fig.text(
         0.15,
         0.90,
-        (
-            "Fold 0, seed 0 · both transfer directions"
-            if pilot
-            else "Five held-out folds · three seeds · both transfer directions"
-        ),
+        {
+            "first-fold": "Fold 0, seed 0 · both transfer directions",
+            "context-full": "A: five folds, three seeds     B: fold 0, seed 0     Both: two transfer directions",
+            "full": "Five held-out folds · three seeds · both transfer directions",
+        }[phase],
         fontsize=10,
     )
     fig.supxlabel("Frozen head AP50 minus comparator AP50 (percentage points)", y=0.092, fontsize=10)
