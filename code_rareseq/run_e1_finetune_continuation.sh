@@ -60,8 +60,13 @@ storage_gate() {
   return 1
 }
 train_run() {
-  local MODE=$1 FOLD=$2 SEED=$3 RANK=$4 DIR=$5 LR=3e-4 MIN_FREE=14000 LOGFILE=$6 EXPS=${7:-$E0/main_exps.txt}
-  if [ "$MODE" = full ]; then LR=1e-5; MIN_FREE=16000; fi
+  local MODE=$1 FOLD=$2 SEED=$3 RANK=$4 DIR=$5 LR=3e-4 MIN_FREE=6144 LOGFILE=$6 EXPS=${7:-$E0/main_exps.txt}
+  # Measured at batch 256: LoRA reserves 2576 MiB, CAFA3 at most 1084 MiB
+  # on its largest library. Leave room for both CUDA contexts at admission.
+  local CUDA_LOCK=$LOGDIR/e1_lora_cuda.lock
+  if [ "$MODE" = full ]; then
+    LR=1e-5; MIN_FREE=16000; CUDA_LOCK=$LOGDIR/e1_finetune_cuda_train.lock
+  fi
   if [ -f "$DIR/.train_complete" ]; then echo "SKIP train $DIR"; return 0; fi
   storage_gate "$MODE" "$EXPS" || return 1
   resource_gate "train_f${FOLD}_s${SEED}_${MODE}" "$MIN_FREE" || return 1
@@ -82,7 +87,8 @@ train_run() {
 eval_run() {
   local DIR=$1 LOGFILE=$2 RC MIN_FREE=12000
   # Rank-16 LoRA validation at batch 256 on 101-nt windows reserved 1530 MiB.
-  if [[ "$DIR" == *lora* ]]; then MIN_FREE=3072; fi
+  local CUDA_LOCK=$LOGDIR/e1_finetune_cuda_train.lock
+  if [[ "$DIR" == *lora* ]]; then MIN_FREE=5120; CUDA_LOCK=$LOGDIR/e1_lora_cuda.lock; fi
   if [ ! -f "$DIR/.eval_complete" ]; then
     resource_gate "eval_${DIR##*/}" "$MIN_FREE" || return 1
     cuda_lock_acquire "eval_${DIR##*/}" || return 1

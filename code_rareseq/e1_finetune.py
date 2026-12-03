@@ -407,6 +407,13 @@ def task_dir(out, task):
     return os.path.join(out, "tasks", f"{task['experiment']}.f{task['fold']}.{task['track']}")
 
 
+def checkpoint_lora_layers(model):
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    # Non-reentrant recomputation tracks adapter parameters directly. RNA-FM
+    # adds position embeddings in place, so its frozen input must stay detached.
+    model.disable_input_require_grads()
+
+
 def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
     import torch
     import torch.nn.functional as F
@@ -421,6 +428,8 @@ def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
     torch.manual_seed(seed)
     np.random.seed(seed % (2**32))
     model, head = build_model(args, args.model, device)
+    if args.mode == "lora":
+        checkpoint_lora_layers(model)
     encoder_params = [parameter for parameter in model.parameters() if parameter.requires_grad]
     opt = torch.optim.AdamW([{"params": encoder_params, "lr": args.encoder_lr},
                              {"params": head.parameters(), "lr": args.head_lr}],
@@ -484,7 +493,7 @@ def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
                   "task": {key: task[key] for key in
                            ("experiment", "rbp", "tier", "fold", "val_fold", "train_folds", "track")},
                   "seed": seed, "base_seed": args.seed, "mode": args.mode, "lora_r": args.lora_r,
-                  "gradient_checkpointing": args.mode == "full",
+                  "gradient_checkpointing": True,
                   "model": args.model, "hidden": args.hidden, "dropout": args.dropout,
                   "encoder_lr": args.encoder_lr, "head_lr": args.head_lr,
                   "split_audit": split_audit_rows(task), "training_device": device_info,
@@ -592,7 +601,7 @@ def cmd_train(args):
         run_config = {"args": vars(args).copy(), "code_sha256": config["code_sha256"],
                       "cuda": device_info, "fast_tokenizer_verified": fast_ok,
                       "selection": "per-task validation AUPRC; test excluded",
-                      "gradient_checkpointing": args.mode == "full",
+                      "gradient_checkpointing": True,
                       "strict_train_folds": True, "data_version": args.data_version}
         atomic_json(os.path.join(args.out, "finetune_config.json"), run_config)
         for i, task in enumerate(tasks, 1):
