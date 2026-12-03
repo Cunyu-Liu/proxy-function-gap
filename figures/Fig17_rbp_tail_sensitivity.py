@@ -1,0 +1,47 @@
+"""Plot E1 fold-macro paired AUPRC differences for the nine tail RBPs."""
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator
+import numpy as np
+import pandas as pd
+
+from pubstyle import PALETTE as P, apply_publication_style, finalize
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "E1_强基线/results/e1_rbp_sensitivity_20261203"
+unit = pd.read_csv(DATA / "per_rbp.tsv", sep="\t").query("tier == 'tail'")
+summary = pd.read_csv(DATA / "summary.tsv", sep="\t").query("tier == 'tail' and metric == 'auprc'")
+rbps = sorted(unit.rbp.unique())
+apply_publication_style(font_size=11, axes_linewidth=.9)
+fig, axes = plt.subplots(1, 2, figsize=(8.1, 4.7), sharex=True, sharey=True)
+fig.subplots_adjust(left=.14, bottom=.20, top=.79, right=.98, wspace=.15)
+styles = [("RNA-FM", P["blue_main"], "o", .12), ("RiNALMo", P["teal"], "D", -.12)]
+for ax, (track, title) in zip(axes, [("neg1c", "Transcript background"), ("neg2", "Other RBP sites")]):
+    ax.set_title(f"{title} ({track})", loc="left", fontsize=12, pad=10)
+    ax.axvline(0, ls="--", lw=.9, color=P["gray"])
+    ax.axhline(len(rbps)-.28, lw=.7, color=P["grid"])
+    for encoder, color, marker, offset in styles:
+        g = unit[(unit.track == track) & (unit.encoder == encoder)].set_index("rbp").loc[rbps]
+        ax.scatter(100*g.d_auprc, np.arange(len(rbps))+offset, s=28, c=color, marker=marker, zorder=3)
+        row = summary[(summary.track == track) & (summary.encoder == encoder)].iloc[0]
+        assert np.isclose(row.delta, g.d_auprc.mean())
+        ax.errorbar(100*row.delta, len(rbps)+.5+offset,
+                    xerr=[[100*(row.delta-row.lo)], [100*(row.hi-row.delta)]],
+                    fmt=marker, color=color, lw=1.4, markersize=5, capsize=3)
+    ax.grid(axis="x", color=P["grid"], lw=.5)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
+axes[0].set_yticks([*range(len(rbps)), len(rbps)+.5], [*rbps, "Mean"])
+axes[0].set_ylim(len(rbps)+1.03, -.65)
+axes[0].set_xlim(-.25, max(unit.d_auprc.max(), summary.hi.max())*100+.4)
+fig.supxlabel("AUPRC difference, BCE head minus kNN (percentage points)", y=.078, fontsize=11)
+fig.legend([Line2D([], [], ls="", marker=m, color=c, markersize=6) for _, c, m, _ in styles],
+           [v[0] for v in styles], loc="upper center", bbox_to_anchor=(.56, .98), ncol=2)
+fig.text(.14, .015, "Mean intervals use 10,000 paired resamples of the nine RBPs.", fontsize=9, color=P["gray"])
+finalize(fig, HERE / "Fig17_rbp_tail_sensitivity", formats=("pdf", "png"), dpi=350)
