@@ -10,7 +10,7 @@ import pandas as pd
 import torch
 
 from e1_cross_cell_checkpoints import score_checkpoint
-from e1_frozen_baselines import TaskLoader, require_cuda
+from e1_frozen_baselines import embedding_rows, require_cuda
 from e1_multiresbind import ResidualBind, independent_forward
 from e1_multiresbind_evaluate import checked_metrics
 from e1_multiresbind_specificity import predict
@@ -115,7 +115,6 @@ def main():
                 multi[cell, f] = multitask_scores(work, data, idx, cell, f, seeds, names.index(rbp), codes)
         for enc in ("rnafm", "rinalmo"):
             cfg = SimpleNamespace(**json.loads((strict / f"{enc}_full_config.json").read_text()))
-            loader = TaskLoader(cfg)
             emb = [
                 external_vectors(atlas / f"emb_{enc}", rows, external, kind, cfg.model)
                 for kind, rows in zip(("pos", "neg"), source_rows)
@@ -131,7 +130,7 @@ def main():
                     x = np.concatenate([v[idx] for v in emb])
                     src = strict / enc / f"{source}.f{f}"
                     with np.load(src / "retrieval.npz") as old:
-                        vx = loader.embeddings(source, old["val_id"])
+                        vx = embedding_rows(cfg.emb_dir, cfg.model, source, old["val_id"])
                     task = dict(
                         experiment=source,
                         fold=f,
@@ -187,7 +186,7 @@ def main():
                     for i, m in enumerate(("ap", "auroc")):
                         row["delta_" + m + "_lo"], row["delta_" + m + "_hi"] = ci[:, i]
                 summary.append(row)
-            del emb, loader
+            del emb
     if len(tasks) != 8 * len(folds) * len(seeds):
         raise ValueError("Incomplete external assay, source and seed matrix")
     pd.DataFrame(tasks).to_csv(out / f"{a.phase}_tasks.tsv", sep="\t", index=False)
