@@ -103,7 +103,7 @@ def load_inputs(out, order, device):
     return torch.as_tensor(raw, device=device)
 
 
-def fit(out, results, cell, fold, seed, order, device, cuda, *, backbone_targets=None):
+def fit(out, results, cell, fold, seed, order, device, cuda, *, backbone_targets=None, capture_epoch=None):
     dest = results / "models" / f"{cell}.f{fold}.s{seed}"
     dest.mkdir(parents=True, exist_ok=True)
     if (dest / "verified.json").exists():
@@ -186,6 +186,8 @@ def fit(out, results, cell, fold, seed, order, device, cuda, *, backbone_targets
         vloss = validate(model, data, y, val, codes)
         if not math.isfinite(train_loss + vloss):
             raise ValueError(f"Non-finite loss in {dest} at {epoch}")
+        if epoch == capture_epoch:
+            save(dest / f"epoch_{epoch}.pt", model.state_dict())
         if vloss < best:
             best, best_epoch = vloss, epoch
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
