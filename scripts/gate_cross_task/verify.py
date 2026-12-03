@@ -10,7 +10,7 @@ import torch
 
 from models import OUT, gfp_inputs, gpu
 from policy import utility
-from run import NAMES, RESULTS, inputs
+from run import NAMES, SCALE, RESULTS, inputs
 
 
 def independent_value(y,s,b=16):
@@ -34,7 +34,7 @@ def math_check():
     for candidates in combinations(range(20),16):
         idx=np.array(candidates); winners=idx[s[idx]==s[idx].max()];vals.append(y[winners].mean())
     np.testing.assert_allclose([utility(y,s),independent_value(y,s)],np.mean(vals),atol=1e-13)
-    for name in NAMES:
+    for name in (*NAMES,*SCALE):
         if not (RESULTS/f"{name}_draws.csv.gz").exists():
             continue
         dev,target=inputs(name)

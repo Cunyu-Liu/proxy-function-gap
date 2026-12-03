@@ -13,12 +13,17 @@ from policy import decide, utility
 
 GFP_NAMES=("avGFP","amacGFP","cgreGFP","ppluGFP2")
 NAMES=(*GFP_NAMES,"GCK","GBA1","RAD51D","concrete","airfoil")
+SCALE={"scale_GCK":"gck_missense","scale_GBA1":"gba1","scale_RAD51D":"rad51d"}
 CACHE=TEAMS/"paper1_rgs_multisurface_v2/results/cache/scenario_gfp.npz"
 RESULTS=OUT/"results"
 
 
 def inputs(name):
-    if name=="avGFP":
+    if name in SCALE:
+        with np.load(TEAMS/f"paper1_esm_scale_ablation_v1/results/scores_{SCALE[name]}.npz",allow_pickle=True) as z:
+            f=pd.DataFrame(dict(id=z["ids"],label=z["y"],primary=z["s9_esm35"],fallback=z["s9_esm8"],
+                split=np.select([z["dev_mask"],z["test_mask"]],["dev","test"],default="train")))
+    elif name=="avGFP":
         with np.load(CACHE) as z:
             f=pd.DataFrame({k:z[v] for k,v in dict(id="id",label="label",primary="proxy",fallback="ridge",split="split").items()})
     elif name in GFP_NAMES:
@@ -73,7 +78,7 @@ def gate(name):
                 loss=max(p,f)-(p if primary else f)
                 rows.append(dict(task=name,family="GFP" if name in GFP_NAMES else name,seed=seed,policy=policy,
                     chose_primary=primary,oracle_primary=p>f+1e-10,oracle_tie=abs(p-f)<=1e-10,correct=loss<=1e-10,
-                    oracle_loss_sd=loss/sd,primary_utility=p,fallback_utility=f,remaining=len(rest),target_labels=200 if policy.startswith("target") else 0))
+                    oracle_loss_sd=loss/sd,primary_utility=p,fallback_utility=f,remaining=len(rest),gap_sd=abs(p-f)/sd,target_labels=200 if policy.startswith("target") else 0))
         pd.DataFrame(rows).to_csv(RESULTS/f"{name}_draws.csv.gz",index=False)
     (RESULTS/f"{name}_inventory.json").write_text(json.dumps(info,indent=2)+"\n")
     print(info,flush=True)
@@ -111,6 +116,24 @@ def summarize():
     (RESULTS/"gate_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(macro.to_string(),part_a,part_b,extra,flush=True)
 
+
+def scale_summary():
+    rows=pd.concat([pd.read_csv(RESULTS/f"{n}_draws.csv.gz") for n in SCALE],ignore_index=True)
+    bytask=rows.groupby(["task","policy"]).agg(accuracy=("correct","mean"),loss_sd=("oracle_loss_sd","mean"),
+        oracle_35m=("oracle_primary","mean"),mean_gap_sd=("gap_sd","mean"),select_35m=("chose_primary","mean"),
+        ties=("oracle_tie","sum")).reset_index()
+    bytask.to_csv(RESULTS/"scale_tasks.csv",index=False)
+    m=bytask.groupby("policy")[["accuracy","loss_sd","select_35m"]].mean()
+    m.to_csv(RESULTS/"scale_macro.csv")
+    def compare(old):
+        acc=float(m.loc["target_utility","accuracy"]-m.loc[old,"accuracy"])
+        loss=float(m.loc[old,"loss_sd"]-m.loc["target_utility","loss_sd"])
+        return {"accuracy_gain":acc,"loss_saved_sd":loss,"pass":acc>=.05 and loss>=.01}
+    r={"source":compare("source_utility"),"head":compare("target_guarded_dual"),
+       "beats_fixed":bool(m.loc["target_utility","loss_sd"]<min(m.loc["always_primary","loss_sd"],m.loc["always_fallback","loss_sd"])),
+       "macro":m.to_dict("index")}
+    (RESULTS/"scale_summary.json").write_text(json.dumps(r,indent=2)+"\n")
+    print(m.to_string(),r["source"],r["head"],r["beats_fixed"],flush=True)
 
 def evaluate_models():
     with np.load(CACHE) as z:
@@ -153,14 +176,16 @@ def evaluate_models():
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage",choices=["panels","summary","architecture"])
+    parser.add_argument("stage",choices=["panels","summary","architecture","scale"])
     parser.add_argument("tasks",nargs="*")
     args=parser.parse_args()
     RESULTS.mkdir(parents=True,exist_ok=True)
     if args.stage=="panels":
         for task in args.tasks or NAMES:
-            assert task in NAMES
+            assert task in NAMES or task in SCALE
             gate(task)
+    elif args.stage=="scale":
+        scale_summary()
     elif args.stage=="summary":
         summarize()
     else:

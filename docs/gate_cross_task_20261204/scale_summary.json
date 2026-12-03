@@ -1,0 +1,65 @@
+{
+  "source": {
+    "accuracy_gain": 0.18666666666666665,
+    "loss_saved_sd": 0.03274710942400047,
+    "pass": true
+  },
+  "head": {
+    "accuracy_gain": 0.22666666666666668,
+    "loss_saved_sd": 0.03113533301546252,
+    "pass": true
+  },
+  "beats_fixed": true,
+  "macro": {
+    "always_fallback": {
+      "accuracy": 0.3333333333333333,
+      "loss_sd": 0.07745392153116125,
+      "select_35m": 0.0
+    },
+    "always_primary": {
+      "accuracy": 0.6666666666666666,
+      "loss_sd": 0.07349435560580997,
+      "select_35m": 1.0
+    },
+    "source_ctc": {
+      "accuracy": 0.6916666666666668,
+      "loss_sd": 0.055503321175017606,
+      "select_35m": 0.745
+    },
+    "source_dual": {
+      "accuracy": 0.5033333333333333,
+      "loss_sd": 0.06266550595334895,
+      "select_35m": 0.33666666666666667
+    },
+    "source_guarded_dual": {
+      "accuracy": 0.5033333333333333,
+      "loss_sd": 0.06266550595334895,
+      "select_35m": 0.33666666666666667
+    },
+    "source_utility": {
+      "accuracy": 0.6966666666666667,
+      "loss_sd": 0.04777691689998969,
+      "select_35m": 0.6266666666666666
+    },
+    "target_ctc": {
+      "accuracy": 0.5666666666666668,
+      "loss_sd": 0.06524052458674931,
+      "select_35m": 0.5633333333333334
+    },
+    "target_dual": {
+      "accuracy": 0.6566666666666666,
+      "loss_sd": 0.04616514049145174,
+      "select_35m": 0.33
+    },
+    "target_guarded_dual": {
+      "accuracy": 0.6566666666666666,
+      "loss_sd": 0.04616514049145174,
+      "select_35m": 0.33
+    },
+    "target_utility": {
+      "accuracy": 0.8833333333333333,
+      "loss_sd": 0.015029807475989221,
+      "select_35m": 0.5666666666666668
+    }
+  }
+}
