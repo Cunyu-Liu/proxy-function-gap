@@ -167,12 +167,19 @@ def inputs(root, e0, genome_path, out):
     print(receipt, summary.to_string(index=False), flush=True)
 
 
+def overlap_count(coords, starts, width):
+    if not len(starts):
+        return None
+    return int((np.abs(coords[:, None] - starts) < width).any(axis=1).sum())
+
+
 def source_exposure(root):
     out = root / "e5/fastkd4_hela_20261204"
     multi = root / "e1_multiresbind_cross_cell_20261204"
     heads = root / "e1_tail_cross_cell_strict_20261204/rnafm"
     strata = pd.read_csv(out / "fold_coverage.tsv", sep="\t")
-    sites = pd.read_csv(multi / "tiles.tsv.gz", sep="\t", usecols=["chrom", "strand"])
+    sites = pd.read_csv(multi / "tiles.tsv.gz", sep="\t", usecols=["chrom", "strand", "tile_start"])
+    locus = pd.read_csv(out / "tiles.tsv.gz", sep="\t").query("mt_te and retained")
     target = (multi / "rbps.txt").read_text().split().index("TBRG4")
     rows = []
     for cell in ("HepG2", "K562"):
@@ -191,12 +198,23 @@ def source_exposure(root):
                         multi_mito = (
                             source_sites.chrom.eq("chrM") & source_sites.strand.eq(strand)
                         ).to_numpy()
-                        for model, totals, occupied in (
-                            ("frozen_head", int(head_mito.sum()), int(y[head_mito].sum())),
+                        locus_tiles = locus.loc[locus.fold.eq(fold), "tile_start"].to_numpy()
+                        for model, totals, occupied, overlaps in (
+                            (
+                                "frozen_head",
+                                int(head_mito.sum()),
+                                int(y[head_mito].sum()),
+                                overlap_count(
+                                    ids.loc[head_mito, 2].to_numpy(dtype=int), locus_tiles + 24, 101
+                                ),
+                            ),
                             (
                                 "Multi-resBind",
                                 int(multi_mito.sum()),
                                 int(labels[indices[multi_mito], target].sum()),
+                                overlap_count(
+                                    source_sites.loc[multi_mito, "tile_start"].to_numpy(), locus_tiles, 150
+                                ),
                             ),
                         ):
                             rows.append(
@@ -209,6 +227,7 @@ def source_exposure(root):
                                     mitochondrial_rows=totals,
                                     tbrg4_positive=occupied,
                                     other_reference=totals - occupied,
+                                    overlap_with_scored_locus_input=overlaps,
                                 )
                             )
     table = pd.DataFrame(rows)
