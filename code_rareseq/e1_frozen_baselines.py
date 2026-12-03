@@ -64,8 +64,10 @@ class TaskLoader:
         self.fold_map = None
         self.tiers = load_tiers(args.positives_audit)
 
-    def tasks(self):
-        for name in read_exps(self.args.exps_file):
+    def tasks(self, experiments=None):
+        if experiments is None:
+            experiments = read_exps(self.args.exps_file)
+        for name in experiments:
             pos = pd.read_csv(os.path.join(self.args.windows_dir, f"{name}.windows.tsv"), sep="\t")
             neg = pd.read_csv(os.path.join(self.args.neg_dir, f"{name}.negatives.tsv"), sep="\t")
             pos_fold = pos.window_id.map(self.fold_by_wid.get)
