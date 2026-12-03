@@ -1,0 +1,521 @@
+{
+ "contract": {
+  "area_fraction": 0.6665516637915948,
+  "dpi_min": 300,
+  "figure_inches": [
+   12.23,
+   5.45
+  ],
+  "formats": [
+   "png",
+   "pdf",
+   "svg"
+  ],
+  "min_font_pt": 16,
+  "palette": {
+   "blue": "#0F4D92",
+   "blue2": "#3775BA",
+   "g1": "#DDF3DE",
+   "g2": "#AADCA9",
+   "g3": "#8BCF8B",
+   "gold": "#FFD700",
+   "gray": "#767676",
+   "ink": "#4D4D4D",
+   "neu": "#CFCECE",
+   "r1": "#F6CFCB",
+   "r2": "#E9A6A1",
+   "rstrong": "#B64342"
+  }
+ },
+ "figures": {
+  "s01": {
+   "dpi": 300,
+   "file": "slide01_cover.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 19.0,
+   "numbers": {
+    "budget_B": 16,
+    "n_abstained": 4,
+    "n_deployed": 12,
+    "n_material": 7,
+    "n_significant": 12
+   },
+   "reference": "house-style flow (v3 layout, new palette)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s02": {
+   "dpi": 300,
+   "file": "slide02_problem.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "cao_global_spearman": 0.2481177822149252,
+    "cao_p": 0.0897910208979102,
+    "cao_pc3_rel_pct": 0.3841057263825588,
+    "schematic_seed": 20261203,
+    "tcell_r1_rel_pct": 22.761337945922513
+   },
+   "reference": "pred-vs-obs-model-grid",
+   "schematic": true,
+   "text_audit": "pass"
+  },
+  "s03": {
+   "dpi": 600,
+   "file": "slide03_data_map.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "dev_n": {
+     "cao_pc3": 3559,
+     "cao_pc3_upgrade": 2141,
+     "ogden": 850,
+     "scenario_aav9": 11165,
+     "scenario_gb1": 3705,
+     "scenario_gfp": 1410
+    },
+    "etis_eligible": 7319,
+    "etis_n_test": 1392,
+    "gba1_positions": 536,
+    "gba1_variants": 9886,
+    "gck_missense": 7251,
+    "gck_positions": 445,
+    "gse_constructs": 1669,
+    "hek_total": 65536,
+    "rad51d_positions": 328,
+    "rad51d_variants": 6205,
+    "rbm20_variants": 1867
+   },
+   "reference": "house-style chip map (v3 layout, new palette)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s04": {
+   "dpi": 300,
+   "file": "slide04_architecture.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "fallback": "train-only ridge",
+    "gate": "rule, no training loss",
+    "proxy_loss": "MSE"
+   },
+   "reference": "house-style three-lane schematic",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s05": {
+   "dpi": 300,
+   "file": "slide05_method.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "abstain": 4,
+    "conservative_cost": 2,
+    "correct_abstain": 2,
+    "degeneracy_threshold": 0.5,
+    "deploy_fallback": 2,
+    "fit_floor": 0.05,
+    "flows": {
+     "abstain->correct": 2,
+     "abstain->cost": 2,
+     "fallback->material": 1,
+     "fallback->small": 1,
+     "primary->material": 6,
+     "primary->small": 4
+    },
+    "material": 7,
+    "n_candidates": 16,
+    "small_gain": 5,
+    "trust_primary": 10
+   },
+   "reference": "alluvial-stages-outlined",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s06": {
+   "dpi": 600,
+   "file": "slide06_main_result.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "AAV9 产量": {
+     "arm": "primary",
+     "ci95_rel": [
+      0.6863005617024158,
+      1.311234989009802
+     ],
+     "rel_pct": 0.806786843736473
+    },
+    "Cao EDL": {
+     "arm": "primary",
+     "ci95_rel": [
+      0.16652014972624327,
+      5.485923522546791
+     ],
+     "rel_pct": 2.2006307863303407
+    },
+    "GB1 结合": {
+     "arm": "fallback",
+     "ci95_rel": [
+      5.5692213923072105,
+      27.910151301746936
+     ],
+     "rel_pct": 3.422831302452723
+    },
+    "GBA1 酶活": {
+     "arm": "primary",
+     "ci95_rel": [
+      16.04549491844434,
+      32.58719942559186
+     ],
+     "rel_pct": 29.776134238199425
+    },
+    "GCK 错义": {
+     "arm": "primary",
+     "ci95_rel": [
+      4.607446480675321,
+      11.924130888851444
+     ],
+     "rel_pct": 9.78593696083704
+    },
+    "GFP 荧光": {
+     "arm": "primary",
+     "ci95_rel": [
+      53.27598584555285,
+      69.35165724553666
+     ],
+     "rel_pct": 58.86923042260469
+    },
+    "HepG2": {
+     "arm": "primary",
+     "ci95_rel": [
+      9.150553425787384,
+      39.282013556755196
+     ],
+     "rel_pct": 20.53037453046852
+    },
+    "Ogden AAV2": {
+     "arm": "primary",
+     "ci95_rel": [
+      41.828666528379706,
+      55.060930689219184
+     ],
+     "rel_pct": 47.43136396807143
+    },
+    "RAD51D 耐药": {
+     "arm": "primary",
+     "ci95_rel": [
+      6.009208187470061,
+      39.21694562559333
+     ],
+     "rel_pct": 24.67379361742245
+    },
+    "T-cell r1": {
+     "arm": "primary",
+     "ci95_rel": [
+      15.549759571584886,
+      28.25650379477785
+     ],
+     "rel_pct": 22.761337945922513
+    },
+    "T-cell r2": {
+     "arm": "primary",
+     "ci95_rel": [
+      0.7949343465292872,
+      18.47487264815519
+     ],
+     "rel_pct": 6.820891403781509
+    },
+    "baseline": "RandomN (weak)",
+    "ci_outside_point": [
+     "scenario_gb1",
+     "etis_tie"
+    ],
+    "eTIS（回退臂）": {
+     "arm": "fallback",
+     "ci95_rel": [
+      39.03227901698062,
+      72.2060488396378
+     ],
+     "rel_pct": 73.74744555572714
+    },
+    "n_material": 7,
+    "n_significant": 12,
+    "threshold_pct": 10
+   },
+   "reference": "oa-tech-pone-0258309-f05",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s07": {
+   "dpi": 300,
+   "file": "slide07_strong_baseline.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "beat_both": 0,
+    "beat_fallback": 5,
+    "beat_proxy": 1,
+    "gb1_cost_pp": 30.765580514710017,
+    "gb1_fallback_pct": 3.422831302452723,
+    "gb1_p": 0.0007998400319936012,
+    "gb1_proxy_pct": 34.18841181716274,
+    "gb1_repeated_K": 20,
+    "gb1_repeated_reject_votes": 20,
+    "oracle_match": 10,
+    "worse_proxy": 1
+   },
+   "reference": "ranked-bars-rose-ring (dot-matrix variant)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s08": {
+   "dpi": 300,
+   "file": "slide08_ablation.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "leaky_better_arm": 3,
+    "n_surfaces": 7,
+    "rad51d_fallback_tie_frac": 1.0,
+    "rad51d_p": 0.008798240351929614,
+    "rad51d_pseudo_recall": 0.17204301075268819,
+    "rad51d_pseudo_regret": 0.8189058121968472,
+    "rad51d_repaired_rel_pct": 24.67379361742245,
+    "rad51d_true_recall": 0.15053763440860216,
+    "rad51d_true_regret": 0.6583457654281584,
+    "trainonly_better_arm": 5
+   },
+   "reference": "stacked-bars-two-part-rank / violin-median-badges (bar idioms)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s09": {
+   "dpi": 300,
+   "file": "slide09_certificate.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "mc_B": 2000,
+    "mc_max": 0.97,
+    "mc_min": 0.9495,
+    "mc_values": {
+     "cao_pc3": 0.9545,
+     "cao_pc3_upgrade": 0.9555,
+     "defined_hepg2_r1": 0.968,
+     "defined_tcell_r1": 0.9675,
+     "defined_tcell_r2": 0.961,
+     "etis_tie": 0.96,
+     "gba1_esm": 0.961,
+     "gck_missense_A": 0.9515,
+     "gck_missense_B": 0.9625,
+     "gse304851_gck": 0.953,
+     "gse349290": 0.958,
+     "n50_hek293t_r1": 0.9615,
+     "ogden": 0.954,
+     "rad51d_esm": 0.9615,
+     "rbm20_loc": 0.968,
+     "rbm20_splice": 0.97,
+     "scenario_aav9": 0.9535,
+     "scenario_gb1": 0.9495,
+     "scenario_gfp": 0.9575
+    },
+    "n_rows": 19,
+    "nominal_coverage": 0.9,
+    "schematic_seed": 7
+   },
+   "reference": "house-style schematic + dot strip",
+   "schematic": true,
+   "text_audit": "pass"
+  },
+  "s10": {
+   "dpi": 300,
+   "file": "slide10_external.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "esm_35m": {
+     "gba1": 31.501963006543402,
+     "gck_missense": 5.815442065771984,
+     "rad51d": 32.72447304591376
+    },
+    "esm_8m": {
+     "gba1": 29.776134238199425,
+     "gck_missense": 9.78593696083704,
+     "rad51d": 24.67379361742245
+    },
+    "paired_p": {
+     "gba1": 0.33473305338932213,
+     "gck_missense": 0.07558488302339532,
+     "rad51d": 0.3859228154369126
+    },
+    "prospective_cnn_p": 0.1187762447510498,
+    "prospective_cnn_pct": -5.182580208674605,
+    "prospective_gated_p": 0.0003999200159968006,
+    "prospective_gated_pct": 16.88234341324441,
+    "prospective_n_test": 822,
+    "prospective_surface": "etis_hek_library4_sub1"
+   },
+   "reference": "small-multiples grouped bars (house style)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s11": {
+   "dpi": 300,
+   "file": "slide11_etis.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "dev_recall_cnn": 0.04487179487179487,
+    "dev_recall_ridge": 0.1346153846153846,
+    "dev_regret_cnn": 616.5025989044202,
+    "dev_regret_ridge": 251.3814155899251,
+    "etis_gated_p": 0.0003999200159968006,
+    "etis_gated_pct": 73.74744555572714,
+    "etis_proxy_p": 0.0639872025594881,
+    "etis_proxy_pct": -24.062474065247283
+   },
+   "reference": "small-multiples + semantic bars (house style)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s12": {
+   "dpi": 300,
+   "file": "slide12_boundary.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "abstain_p": {
+     "GCK 全池": 0.003199360127974405,
+     "GSE349290": 0.6786642671465707,
+     "HEK N50 v4": 0.0003999200159968006,
+     "RBM20 剪接": 0.17076584683063387
+    },
+    "abstain_rel_pct": {
+     "GCK 全池": 4.198278975556361,
+     "GSE349290": -0.49239176697652637,
+     "HEK N50 v4": 8.654777130545927,
+     "RBM20 剪接": 8.359008638801855
+    },
+    "cao_arch_pct": {
+     "frozen_incumbent": 0.21433696031541422,
+     "transformer_edl": 2.2006307863303407,
+     "transformer_mse": 1.5950390588444616
+    },
+    "rbm20_v2_rel_pct": -2.77,
+    "s1_count_if_legacy": "13/14"
+   },
+   "reference": "ranked horizontal bars (house style)",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s13": {
+   "dpi": 300,
+   "file": "slide13_predictability.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 16.0,
+   "numbers": {
+    "gba1": {
+     "confirmed": true,
+     "n_positions": 81,
+     "p": 0.0007999200079992001,
+     "rho": 0.380011295477972
+    },
+    "gck_missense": {
+     "confirmed": false,
+     "n_positions": 66,
+     "p": 0.824017598240176,
+     "rho": -0.02707470070808896
+    },
+    "rad51d": {
+     "confirmed": true,
+     "n_positions": 49,
+     "p": 0.028097190280971903,
+     "rho": 0.313469387755102
+    }
+   },
+   "reference": "oa-bio-plos-pbio-3000391-f05 + pred-vs-obs metric badges",
+   "schematic": false,
+   "text_audit": "pass"
+  },
+  "s14": {
+   "dpi": 300,
+   "file": "slide14_logic_chain.png",
+   "formats": [
+    "png",
+    "pdf",
+    "svg"
+   ],
+   "min_font_pt": 17.0,
+   "numbers": {
+    "order": [
+     "问题",
+     "方法",
+     "证书",
+     "主结果",
+     "强基线",
+     "外部",
+     "可预测性",
+     "边界局限"
+    ],
+    "venue": "NeurIPS/ICML methods track"
+   },
+   "reference": "house-style logic chain (v3 layout, new palette)",
+   "schematic": false,
+   "text_audit": "pass"
+  }
+ }
+}

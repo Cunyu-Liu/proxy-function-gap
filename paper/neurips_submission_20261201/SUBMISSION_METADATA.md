@@ -1,7 +1,7 @@
 # Submission Metadata — Placeholder Sheet (authors must fill)
 
 **Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies
-**Draft file:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.6 revision batch; version label 2.2; md SHA-256 `90b622bc88441048ebcc55baebda0b8067eee9e43b9ca8db5ca77dd5cbf72508`; PDF SHA-256 `d878cc43daf10119cc3e9ef966587ef1e7b7d28bf0fc7fd2cfbe0c718fe6d920`; 10 pages, main text ≤ 9; status `DRAFT_NOT_SUBMITTED`; 2026-12-02 V2.6 batch: new §3.5e analysis-prospective 18th surface (16.88% gated ridge) and §3.2f GB1 repeated-split calibration negative result; headline dual-number counts unchanged).
+**Draft file:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.7 revision batch; version label 2.2; md SHA-256 `2c8d75aed786a3a5fc674290e15c51c0f729c11323dbef4b42366b76e9a68300`; PDF SHA-256 `4b2371cc8fea069d3df6188f3d84f7a3479fba51b60e3de23b89340dc094c2d4`; 10 pages, main text ≤ 9; status `DRAFT_NOT_SUBMITTED`; 2026-12-03 V2.7 batch: figure unification to the v14 house-style set — captions/pointers v13 → v14, Figure 1 five panels a–e, Figure 3 panel f analysis-prospective, Figure 4a 20 surfaces, Figure 5 caption added; zero numeric changes; headline dual-number counts unchanged).
 
 **Nothing below marked `[TO FILL]` has been invented.** All placeholder fields require the authors' explicit input before submission (per project discipline: author/affiliation placeholders must not be fabricated).
 
@@ -36,16 +36,16 @@
 
 | Component | Path | Status |
 |---|---|---|
-| Main paper (md, authoritative numbers) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` | Frozen (V2.6 batch, 4325 checks = 3080 retained + 821 V2.5 + 424 V2.6 supplement, 0 failures) |
-| Main paper PDF (preprint layout) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf` | **Not a venue template** (compressed preprint, body 5.7 pt); official NeurIPS typesetting ready in this package: main.pdf (main text 9 pages + References + Appendix A, 32 pp.) and supplementary.pdf (23 pp.), neurips_2025.sty submission mode |
+| Main paper (md, authoritative numbers) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` | Frozen (V2.7 batch, 4578 checks = 4325 retained (3080 + 821 V2.5 + 424 V2.6) + 253 V2.7 figure-unification supplement (128 + 69 + 56), 0 failures) |
+| Main paper PDF (preprint layout) | `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.pdf` | **Not a venue template** (compressed preprint, body 5.7 pt); official NeurIPS typesetting ready in this package: main.pdf (main text 9 pages + References + Appendix A, 34 pp.) and supplementary.pdf (23 pp.), neurips_2025.sty submission mode |
 | Supplementary: theorem appendix (§§1–13 + §11b RCPS + §12b exchangeability) | `deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md` (SHA-256 `299af134576f6711abaa6eaf4a5b88e2fe3578e3d44cab25d0cf20b5b4a7a6bf`) | Ready; submit as supplementary |
 | Data availability statement | `DATA_AVAILABILITY.md` (root) | Ready; integrate per venue template |
 | NeurIPS paper checklist (16 items) | `deliverables/paper/neurips_submission_20261201/NEURIPS_PAPER_CHECKLIST.md` | Ready (this package) |
 | Broader impact statement | `deliverables/paper/neurips_submission_20261201/BROADER_IMPACT_STATEMENT.md` | Ready |
 | Reproducibility statement | `deliverables/paper/neurips_submission_20261201/REPRODUCIBILITY_STATEMENT.md` | Ready |
 | Ethics statement | `deliverables/paper/neurips_submission_20261201/ETHICS_STATEMENT.md` | Ready |
-| Figures (v13.3: Figure1 dual-number + Figure5 gate-increment; Figure2/3/4 = v13.2) | `deliverables/figures/v13/Figure{1..4}_*.{pdf,png,svg}` | Frozen (v13.2 540 checks; v13.3 722 checks); do not run legacy build scripts in that directory |
-| Code + frozen protocols + summaries | Repository `paper23-gates-v1`; release index v12.9 (`deliverables/paper/release_index_v12_9.json`, 1021 artifacts, 3063 hash checks; lineage v12.3: 751 artifacts, 2253 checks) | Anonymized link **[TO FILL]** |
+| Figures (v14 house style: Figure1 five panels a–e, Figure3 panel f analysis-prospective, Figure4a 20 surfaces, Figure5 gate-increment forest) | `deliverables/figures/v14/Figure{1..5}_*.{pdf,png,svg}` | Frozen (v14 837 point-wise checks + deterministic rebuild + 488 text-object render audit); v13 history retained read-only: `deliverables/figures/v13/Figure{1..4}_*.{pdf,png,svg}` (v13.2 540 checks, v13.3 722 checks); do not run legacy build scripts in the v13 directory |
+| Code + frozen protocols + summaries | Repository `paper23-gates-v1`; release index v12.10 (`deliverables/paper/release_index_v12_10.json`, 1189 artifacts, 3567 hash checks; lineage v12.3: 751 artifacts, 2253 checks) | Anonymized link **[TO FILL]** |
 | Data download/audit scripts | `scripts/data_download/` (8 py + README; dry-run executed 6/6, 92 checks) | Ready |
 
 ## 4. Pre-submission manual items (from HANDOVER_20261201.md §5, unchanged)
@@ -56,7 +56,7 @@
 4. **License wording alignment (done 2026-12-01):** paper §6 and Reference [15] now write CC BY-NC-ND 4.0 for the RAD51D article, matching the authoritative record `DATA_AVAILABILITY.md` (frozen numbers untouched; license-metadata edit only).
 5. Editorial calibers already frozen in both variants (do not cherry-pick): Cao deployment carried by the EDL upgrade surface (legacy full-pool row counted ⇒ 13/14, disclosed as S1); HEK abstention at five-arm Bonferroni (α_arm = 0.025 sensitivity S4 deploys, FWER ≤ 0.125 disclosed).
 6. Prepare anonymized repository mirror/ZIP for double-blind review.
-7. Optional visual spot-check of Figure 1d / Figure 3e (programmatic audits passed).
+7. Optional visual spot-check of Figure 1d alluvial / Figure 3f analysis-prospective panel / Figure 5 GB1 callout (programmatic audits passed).
 
 ## 5. Known structural gap (not fixable by metadata)
 

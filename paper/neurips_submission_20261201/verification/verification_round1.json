@@ -4,7 +4,7 @@
   "round1": [
    {
     "id": "r1_paper_v24_numeric_tokens",
-    "n_tokens": 692,
+    "n_tokens": 693,
     "missing": [],
     "pass": true
    },
@@ -35,7 +35,7 @@
    },
    {
     "id": "r2_total_pages",
-    "main": 32,
+    "main": 34,
     "supplementary": 23,
     "pass": true
    },
@@ -50,8 +50,8 @@
     "pass": true
    },
    {
-    "id": "r2_four_figures_embedded",
-    "figure_xobjects_in_main_pdf": 4,
+    "id": "r2_five_figures_embedded",
+    "figure_xobjects_in_main_pdf": 5,
     "pass": true
    },
    {
@@ -77,12 +77,13 @@
     "pass": true
    },
    {
-    "id": "r3_figures_byte_identical_v13",
+    "id": "r3_figures_byte_identical_v14",
     "match": {
      "Figure1_rgs_v3_multisurface.pdf": true,
      "Figure2_ablations_degeneracy.pdf": true,
      "Figure3_external.pdf": true,
-     "Figure4_ctc_certificates.pdf": true
+     "Figure4_ctc_certificates.pdf": true,
+     "Figure5_gate_increment.pdf": true
     },
     "pass": true
    },
@@ -91,8 +92,8 @@
     "pass": true
    },
    {
-    "id": "r3_v25_manuscript_sha_unchanged",
-    "sha256": "90b622bc88441048ebcc55baebda0b8067eee9e43b9ca8db5ca77dd5cbf72508",
+    "id": "r3_v27_manuscript_sha_unchanged",
+    "sha256": "2c8d75aed786a3a5fc674290e15c51c0f729c11323dbef4b42366b76e9a68300",
     "pass": true
    }
   ]

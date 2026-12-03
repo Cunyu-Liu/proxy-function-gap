@@ -1,0 +1,2889 @@
+{
+ "fig1": {
+  "_axes": [
+   [
+    0.2,
+    0.8982667332667332,
+    0.9849999999999999,
+    0.965
+   ],
+   [
+    0.2,
+    0.6021378621378621,
+    0.6903245560318432,
+    0.8223576423576423
+   ],
+   [
+    0.7927158603796693,
+    0.6021378621378621,
+    0.9849999999999999,
+    0.8223576423576423
+   ],
+   [
+    0.2,
+    0.3994355644355644,
+    0.9849999999999999,
+    0.5262287712287712
+   ],
+   [
+    0.2,
+    0.1299999999999999,
+    0.9849999999999999,
+    0.32352647352647346
+   ]
+  ],
+  "b": {
+   "_abstain_marks": [
+    "gse304851_gck",
+    "gse349290",
+    "n50_hek293t_r1",
+    "rbm20_splice_esm"
+   ],
+   "_legacy_marks": [
+    "cao_pc3"
+   ],
+   "_order": [
+    "etis",
+    "scenario_gfp",
+    "ogden",
+    "gba1_esm",
+    "rad51d_esm",
+    "defined_tcell_r1",
+    "defined_hepg2_r1",
+    "gck_missense_esm",
+    "rbm20_splice_esm",
+    "defined_tcell_r2",
+    "gse304851_gck",
+    "scenario_gb1",
+    "n50_hek293t_r1",
+    "cao_pc3_upgrade",
+    "scenario_aav9",
+    "cao_pc3",
+    "gse349290"
+   ],
+   "_v32_mapping": {
+    "path": "abstained_surfaces / deployed_surfaces / disclosures / rows.role",
+    "source": "rgs_v3_2_abstain_summary.json",
+    "value": {
+     "abstained_v32": [
+      "hek_n50_v4",
+      "gse349290",
+      "gse304851_gck",
+      "rbm20_splice_esm"
+     ],
+     "cao_caliber": "deployment = cao_pc3_upgrade (EDL); cao_pc3 = legacy",
+     "deployed_v32": [
+      "defined_tcell_r1",
+      "defined_tcell_r2",
+      "defined_hepg2_r1",
+      "ogden",
+      "scenario_gb1",
+      "scenario_gfp",
+      "scenario_aav9",
+      "cao_pc3_upgrade",
+      "gba1_esm",
+      "rad51d_esm",
+      "gck_missense_esm",
+      "etis_tie"
+     ],
+     "hek_caliber": "n50_hek293t_r1 (v1) replaced by hek_n50_v4 (K=1000)",
+     "v31_to_v32": {
+      "cao_pc3_upgrade": "cao_pc3_upgrade",
+      "defined_hepg2_r1": "defined_hepg2_r1",
+      "defined_tcell_r1": "defined_tcell_r1",
+      "defined_tcell_r2": "defined_tcell_r2",
+      "etis_tie": "etis_tie",
+      "gba1_esm": "gba1_esm",
+      "gck_missense_esm": "gck_missense_esm",
+      "gse304851_gck": "gse304851_gck",
+      "gse349290": "gse349290",
+      "hek_n50_v4": "hek_n50_v4",
+      "n50_hek293t_r1": "hek_n50_v4",
+      "ogden": "ogden",
+      "rad51d_esm": "rad51d_esm",
+      "rbm20_splice_esm": "rbm20_splice_esm",
+      "scenario_aav9": "scenario_aav9",
+      "scenario_gb1": "scenario_gb1",
+      "scenario_gfp": "scenario_gfp"
+     }
+    }
+   },
+   "cao_pc3": {
+    "path": "rows[surface=cao_pc3].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_cao_pc3.json",
+    "value": {
+     "ci_pct": [
+      -0.17782950903504005,
+      1.243016624487773
+     ],
+     "degenerate": false,
+     "delta": -0.19582468811176312,
+     "delta_ci95": [
+      -0.7636482737254809,
+      0.10924970343660433
+     ],
+     "p": 0.1219756048790242,
+     "random_regret": 61.43508129186671,
+     "rel_pct": 0.31875059655481897,
+     "selected_better_arm": false,
+     "significant": false,
+     "surface": "cao_pc3",
+     "trusts": true
+    }
+   },
+   "cao_pc3_upgrade": {
+    "path": "rows[surface=cao_pc3_upgrade].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_cao_pc3_upgrade.json",
+    "value": {
+     "ci_pct": [
+      0.1665201497262433,
+      5.485923522546792
+     ],
+     "degenerate": false,
+     "delta": -1.0723048275227072,
+     "delta_ci95": [
+      -2.673134590858284,
+      -0.08114053549573974
+     ],
+     "p": 0.020795840831833633,
+     "random_regret": 48.727157421569466,
+     "rel_pct": 2.2006307863303407,
+     "selected_better_arm": false,
+     "significant": true,
+     "surface": "cao_pc3_upgrade",
+     "trusts": true
+    }
+   },
+   "defined_hepg2_r1": {
+    "path": "rows[surface=defined_hepg2_r1].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_defined_hepg2_r1.json",
+    "value": {
+     "ci_pct": [
+      9.150553425787384,
+      39.282013556755196
+     ],
+     "degenerate": false,
+     "delta": -0.9059038701943516,
+     "delta_ci95": [
+      -1.733320941480137,
+      -0.4037686575341692
+     ],
+     "p": 0.007998400319936013,
+     "random_regret": 4.412505328872235,
+     "rel_pct": 20.53037453046852,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "defined_hepg2_r1",
+     "trusts": true
+    }
+   },
+   "defined_tcell_r1": {
+    "path": "rows[surface=defined_tcell_r1].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_defined_tcell_r1.json",
+    "value": {
+     "ci_pct": [
+      15.549759571584886,
+      28.256503794777846
+     ],
+     "degenerate": false,
+     "delta": -1.2306256737618497,
+     "delta_ci95": [
+      -1.5277300088078545,
+      -0.8407209363122896
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 5.4066491024632635,
+     "rel_pct": 22.761337945922513,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "defined_tcell_r1",
+     "trusts": true
+    }
+   },
+   "defined_tcell_r2": {
+    "path": "rows[surface=defined_tcell_r2].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_defined_tcell_r2.json",
+    "value": {
+     "ci_pct": [
+      0.7949343465292873,
+      18.47487264815519
+     ],
+     "degenerate": false,
+     "delta": -0.44093082558556773,
+     "delta_ci95": [
+      -1.1942927056166095,
+      -0.05138786662211903
+     ],
+     "p": 0.04319136172765447,
+     "random_regret": 6.4644164447643195,
+     "rel_pct": 6.820891403781509,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "defined_tcell_r2",
+     "trusts": true
+    }
+   },
+   "etis": {
+    "path": "arms.rgs / arms.random_n ; contrasts.rgs_minus_random ; gate.gate_trusts_primary ; degeneracy ; selected_better_arm_mechanical",
+    "source": "etis_summary.json + etis_gate_audit.json",
+    "value": {
+     "ci_pct": [
+      39.03227901698062,
+      72.2060488396378
+     ],
+     "degenerate": false,
+     "delta": -421.9903122774949,
+     "delta_ci95": [
+      -413.17028499838693,
+      -223.34663237700207
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 572.210073308395,
+     "rel_pct": 73.74744555572714,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "etis",
+     "trusts": false
+    }
+   },
+   "gba1_esm": {
+    "path": "rows[surface=gba1_esm].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_gba1_esm.json",
+    "value": {
+     "ci_pct": [
+      16.04549491844434,
+      32.58719942559186
+     ],
+     "degenerate": true,
+     "delta": -0.22463416974000006,
+     "delta_ci95": [
+      -0.2458411299653749,
+      -0.12104883730837493
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 0.7544101190000001,
+     "rel_pct": 29.776134238199425,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "gba1_esm",
+     "trusts": true
+    }
+   },
+   "gck_missense_esm": {
+    "path": "rows[surface=gck_missense_esm].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_gck_missense_esm.json",
+    "value": {
+     "ci_pct": [
+      4.60744648067532,
+      11.924130888851444
+     ],
+     "degenerate": true,
+     "delta": -0.27146317209203286,
+     "delta_ci95": [
+      -0.33077695150524766,
+      -0.12781116840358359
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 2.7740130881531173,
+     "rel_pct": 9.78593696083704,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "gck_missense_esm",
+     "trusts": true
+    }
+   },
+   "gse304851_gck": {
+    "path": "rows[surface=gse304851_gck].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_gse304851_gck.json",
+    "value": {
+     "ci_pct": [
+      1.7563035283702266,
+      8.564353291497897
+     ],
+     "degenerate": true,
+     "delta": -0.11569931555524038,
+     "delta_ci95": [
+      -0.23602286074099277,
+      -0.048401527702851194
+     ],
+     "p": 0.003199360127974405,
+     "random_regret": 2.755874877035959,
+     "rel_pct": 4.198278975556361,
+     "selected_better_arm": false,
+     "significant": true,
+     "surface": "gse304851_gck",
+     "trusts": false
+    }
+   },
+   "gse349290": {
+    "path": "rows[surface=gse349290].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_gse349290.json",
+    "value": {
+     "ci_pct": [
+      -8.490628096109203,
+      5.450984838407334
+     ],
+     "degenerate": false,
+     "delta": 0.014112873336082465,
+     "delta_ci95": [
+      -0.15623546887008788,
+      0.24335735668359518
+     ],
+     "p": 0.6786642671465707,
+     "random_regret": 2.8661879183603944,
+     "rel_pct": -0.49239176697652637,
+     "selected_better_arm": false,
+     "significant": false,
+     "surface": "gse349290",
+     "trusts": false
+    }
+   },
+   "n50_hek293t_r1": {
+    "path": "rows[surface=n50_hek293t_r1].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_n50_hek293t_r1.json",
+    "value": {
+     "ci_pct": [
+      -7.599477132764695,
+      27.59807625962395
+     ],
+     "degenerate": false,
+     "delta": -0.16064103907571958,
+     "delta_ci95": [
+      -1.7032630188940763,
+      0.46901487775458683
+     ],
+     "p": 0.4299140171965607,
+     "random_regret": 6.171672992243861,
+     "rel_pct": 2.6028767123209917,
+     "selected_better_arm": true,
+     "significant": false,
+     "surface": "n50_hek293t_r1",
+     "trusts": false
+    }
+   },
+   "ogden": {
+    "path": "rows[surface=ogden].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_ogden.json",
+    "value": {
+     "ci_pct": [
+      41.828666528379706,
+      55.060930689219184
+     ],
+     "degenerate": false,
+     "delta": -4.723694513116631,
+     "delta_ci95": [
+      -5.483523863215084,
+      -4.165721287376387
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 9.959010489971153,
+     "rel_pct": 47.43136396807143,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "ogden",
+     "trusts": true
+    }
+   },
+   "rad51d_esm": {
+    "path": "rows[surface=rad51d_esm].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_rad51d_esm.json",
+    "value": {
+     "ci_pct": [
+      6.009208187470062,
+      39.21694562559334
+     ],
+     "degenerate": true,
+     "delta": -0.1564036093671431,
+     "delta_ci95": [
+      -0.2485905466870216,
+      -0.038091501636588955
+     ],
+     "p": 0.008798240351929614,
+     "random_regret": 0.633885537798714,
+     "rel_pct": 24.67379361742245,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "rad51d_esm",
+     "trusts": true
+    }
+   },
+   "rbm20_splice_esm": {
+    "path": "rows[surface=rbm20_splice_esm].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_rbm20_splice_esm.json",
+    "value": {
+     "ci_pct": [
+      -2.643124274822304,
+      21.863098513628774
+     ],
+     "degenerate": true,
+     "delta": -0.40099277928673516,
+     "delta_ci95": [
+      -1.0488019591347506,
+      0.12679419232101066
+     ],
+     "p": 0.17076584683063387,
+     "random_regret": 4.797133208181632,
+     "rel_pct": 8.359008638801855,
+     "selected_better_arm": false,
+     "significant": false,
+     "surface": "rbm20_splice_esm",
+     "trusts": true
+    }
+   },
+   "scenario_aav9": {
+    "path": "rows[surface=scenario_aav9].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_scenario_aav9.json",
+    "value": {
+     "ci_pct": [
+      0.6863005617024158,
+      1.3112349890098023
+     ],
+     "degenerate": false,
+     "delta": -3.738107832838068,
+     "delta_ci95": [
+      -6.075381398645993,
+      -3.179855404557073
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 463.3327702179381,
+     "rel_pct": 0.806786843736473,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "scenario_aav9",
+     "trusts": true
+    }
+   },
+   "scenario_gb1": {
+    "path": "rows[surface=scenario_gb1].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_scenario_gb1.json",
+    "value": {
+     "ci_pct": [
+      5.569221392307211,
+      27.910151301746936
+     ],
+     "degenerate": false,
+     "delta": -0.11711971732894844,
+     "delta_ci95": [
+      -0.9550073439863703,
+      -0.1905631851449864
+     ],
+     "p": 0.003599280143971206,
+     "random_regret": 3.4217204115500266,
+     "rel_pct": 3.422831302452723,
+     "selected_better_arm": false,
+     "significant": true,
+     "surface": "scenario_gb1",
+     "trusts": false
+    }
+   },
+   "scenario_gfp": {
+    "path": "rows[surface=scenario_gfp].rgs_v31_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_scenario_gfp.json",
+    "value": {
+     "ci_pct": [
+      53.27598584555285,
+      69.35165724553666
+     ],
+     "degenerate": true,
+     "delta": -1.20743806248405,
+     "delta_ci95": [
+      -1.4224380045990026,
+      -1.0927177519477385
+     ],
+     "p": 0.0003999200159968006,
+     "random_regret": 2.051051209292548,
+     "rel_pct": 58.86923042260469,
+     "selected_better_arm": true,
+     "significant": true,
+     "surface": "scenario_gfp",
+     "trusts": true
+    }
+   }
+  },
+  "c": {
+   "counts": {
+    "path": "contrasts.rgs_minus_random + gate_selected_better_arm; all_rgs_significant_benefit_count; rows; S3_*; eTIS contrasts + selected_better_arm_mechanical; v3.2 rows.decision / test_significant / n_deployed / n_abstained / goal_met",
+    "source": "rgs_v1_1_summary.json / rgs_v2_summary.json / rgs_v3_0_summary.json / rgs_v3_1_summary.json / etis_summary.json / etis_gate_audit.json / rgs_v3_2_abstain_summary.json",
+    "value": {
+     "correct_arm": [
+      5,
+      8,
+      9,
+      11
+     ],
+     "correct_arm_17": 11,
+     "s3_target": 7,
+     "significant": [
+      4,
+      9,
+      11,
+      13
+     ],
+     "significant_and_correct": [
+      4,
+      7,
+      8,
+      10
+     ],
+     "v32_abstained": 4,
+     "v32_deployed": 12,
+     "v32_deployed_significant": 12,
+     "v32_goal_met": true,
+     "v32_n_candidates": 16,
+     "versions_n": [
+      7,
+      12,
+      14,
+      17,
+      16
+     ]
+    }
+   }
+  },
+  "d": {
+   "alluvial": {
+    "path": "n_candidates / n_deployed / n_abstained ; rows.decision / test_rel_pct / test_significant ; abstained_significant_costs ; aggregates (material screen >= 10%)",
+    "source": "rgs_v3_2_abstain_summary.json + gate_increment_summary.json",
+    "value": {
+     "flows": [
+      {
+       "from_class": "candidates",
+       "from_stage": 0,
+       "n": 12,
+       "to_class": "deploy"
+      },
+      {
+       "from_class": "candidates",
+       "from_stage": 0,
+       "n": 4,
+       "to_class": "abstain"
+      },
+      {
+       "from_class": "deploy",
+       "from_stage": 1,
+       "n": 7,
+       "to_class": "material ≥10%"
+      },
+      {
+       "from_class": "deploy",
+       "from_stage": 1,
+       "n": 5,
+       "to_class": "significant, <10%"
+      },
+      {
+       "from_class": "abstain",
+       "from_stage": 1,
+       "n": 2,
+       "to_class": "intrinsic null"
+      },
+      {
+       "from_class": "abstain",
+       "from_stage": 1,
+       "n": 2,
+       "to_class": "cost (sig. forgone)"
+      }
+     ],
+     "material_threshold_pct": 10.0,
+     "n_abstained": 4,
+     "n_candidates": 16,
+     "n_deployed": 12,
+     "n_forgone_cost": 2,
+     "n_intrinsic_null": 2,
+     "n_material": 7,
+     "n_sig_below_material": 5,
+     "stages": [
+      [
+       {
+        "class": "candidates",
+        "n": 16
+       }
+      ],
+      [
+       {
+        "class": "deploy",
+        "n": 12
+       },
+       {
+        "class": "abstain",
+        "n": 4
+       }
+      ],
+      [
+       {
+        "class": "material ≥10%",
+        "n": 7
+       },
+       {
+        "class": "significant, <10%",
+        "n": 5
+       },
+       {
+        "class": "intrinsic null",
+        "n": 2
+       },
+       {
+        "class": "cost (sig. forgone)",
+        "n": 2
+       }
+      ]
+     ]
+    }
+   }
+  },
+  "e": {
+   "_dual_headline": {
+    "path": "rows[decision=deploy].test_rel_pct / test_significant ; primary.pre_registered_success_rule (17.7% anchor) ; aggregates",
+    "source": "rgs_v3_2_abstain_summary.json + independent_cao_pc3_summary.json + gate_increment_summary.json",
+    "value": {
+     "baseline_caveat": "12/12 is relative to RandomN only; it does NOT claim superiority over always-proxy/always-fallback",
+     "material_anchor": "internal project anchor: weakest positive V10 scenario 17.7% (NOT an external standard)",
+     "material_surfaces": [
+      "defined_hepg2_r1",
+      "defined_tcell_r1",
+      "etis_tie",
+      "gba1_esm",
+      "ogden",
+      "rad51d_esm",
+      "scenario_gfp"
+     ],
+     "material_threshold_pct": 10.0,
+     "n_deployed": 12,
+     "n_material": 7,
+     "n_significant_vs_randomn": 12,
+     "significance_definition": "frozen delta CI excludes 0 AND p<0.05, vs RandomN (weak baseline)",
+     "title": "12/12 significant vs RandomN · 7/12 material ≥10%"
+    }
+   },
+   "_order": [
+    "etis_tie",
+    "scenario_gfp",
+    "ogden",
+    "gba1_esm",
+    "rad51d_esm",
+    "defined_tcell_r1",
+    "defined_hepg2_r1",
+    "gck_missense_esm",
+    "hek_n50_v4",
+    "rbm20_splice_esm",
+    "defined_tcell_r2",
+    "gse304851_gck",
+    "scenario_gb1",
+    "cao_pc3_upgrade",
+    "scenario_aav9",
+    "gse349290"
+   ],
+   "_strong_baseline_pointer": {
+    "path": "aggregates.n_deployed_* ; contrasts.gated_minus_always_* ; arms.gated/always_proxy.relative_regret_reduction_pct (GB1)",
+    "source": "gate_increment_summary.json + gate_increment_per_surface.json",
+    "value": {
+     "both_blind_sig": 0,
+     "figure": "Figure5_gate_increment",
+     "gb1_cost_pp": 30.765580514710017,
+     "nature": "retrospective strong-baseline audit, non-blind",
+     "oracle_match": "10/12",
+     "sig_better_always_fallback": "5/12",
+     "sig_better_always_proxy": "1/12 (eTIS)",
+     "sig_vs_randomn_yet_ns_vs_fallback": [
+      "defined_hepg2_r1",
+      "defined_tcell_r2",
+      "gck_missense_esm",
+      "rad51d_esm"
+     ],
+     "sig_worse_always_proxy": "1/12 (GB1)"
+    }
+   },
+   "_summary": {
+    "path": "n_* / goal_met / all_deployed_significant / abstained_significant_costs / protocol_sha256 / nature / predictions / sensitivities / rows[cao_pc3] / disclosures",
+    "source": "rgs_v3_2_abstain_summary.json",
+    "value": {
+     "abstained_significant_costs": [
+      {
+       "forgone_p": 0.0003999200159968006,
+       "forgone_rel_pct": 8.654777130545927,
+       "surface": "hek_n50_v4"
+      },
+      {
+       "forgone_p": 0.003199360127974405,
+       "forgone_rel_pct": 4.198278975556361,
+       "surface": "gse304851_gck"
+      }
+     ],
+     "all_deployed_significant": true,
+     "deployed_null_candidates": [],
+     "disclosures": [
+      "HEK row: the v1 1024-construct surface (n50_hek293t_r1, reject 2.60% ns) is REPLACED by the frozen v4 expanded surface (65,536 constructs, 16,384 test, K=1000 seeds, cnn_trainonly 8.65% p=0.0004), per task instruction. v4 is an evaluation-precision amendment, NOT a blind test (v3 already evaluated the same test); all v4 limitations carry over (8.65% < 10% material threshold; gate resolution limited).",
+      "Cao row: per task instruction 'Cao uses the EDL upgrade arm', the Cao DEPLOYMENT surface is cao_pc3_upgrade (gene-isolation split, primary = transformer-EDL, frozen 2.20% p=0.0208). The full-pool frozen-incumbent surface cao_pc3 (different estimator, n_test=14,269 pool) is retained as a LEGACY REFERENCE row, not a deployment candidate: its candidate arm is the pre-upgrade incumbent proxy that the frozen architecture-upgrade experiment (paper1_architecture_upgrade_v1, frozen before this task) superseded with EDL. The two Cao rows are distinct frozen estimators and are never merged or double-counted. Sensitivity S1 below reports what happens if the legacy row IS counted as a deployment candidate.",
+      "GSE349290 and RBM20 splice rows: PRIMARY caliber = the 17-surface main-table v1-origin frozen surfaces (gse349290 n_dev=409; rbm20_splice_esm n_dev=231). Their later re-evaluations (GSE349290 v2 surface-specific CNN; RBM20 splice v2 60/20/20 split) are reported as sensitivities S2/S3 with full disclosure; they do not replace the main-table caliber in the primary counts.",
+      "eTIS row: frozen quasi-prospective evaluation (non-blind, ceiling-censored, short-class excluded, same-family limitations carry over); deployed arm = train-only ridge fallback (73.75% p=0.0004)."
+     ],
+     "goal_met": true,
+     "legacy_row": {
+      "decision": "deploy",
+      "frozen_selected_arm": "primary",
+      "n_arms_tested": 2,
+      "role": "legacy_reference",
+      "surface": "cao_pc3",
+      "test_ci95": [
+       -0.7636482737254809,
+       0.10924970343660433
+      ],
+      "test_delta": -0.19582468811176312,
+      "test_p": 0.1219756048790242,
+      "test_rel_pct": 0.31875059655481897,
+      "test_significant": false,
+      "v31_trusts_primary": true
+     },
+     "n_abstained": 4,
+     "n_candidates": 16,
+     "n_deployed": 12,
+     "nature": "retrospective gate-design ablation; NOT a blind test; no new test evaluation",
+     "predictions": {
+      "P1_gse_rbm20_abstain": true,
+      "P2_strong_deploy": true,
+      "P3_rank_raw_rescues": true,
+      "P4_gck_full_abstain_cost": true,
+      "P5_hek_abstain_cost": true,
+      "P6_all_deployed_significant": true,
+      "P7_sensitivities": {
+       "S1_legacy_deployed_null": true,
+       "S2_gse_v2_abstain": true,
+       "S3_rbm20_v2_deployed_null": true
+      }
+     },
+     "protocol_sha256": "258ce3154864dba94b92c701e1b439fd709a2a75b5a43f74fd817ee33e4581c2",
+     "sensitivities": {
+      "S1_legacy_cao_pc3_as_candidate": {
+       "decision": "deploy",
+       "deployed_null_if_counted": true,
+       "surface": "cao_pc3",
+       "test_p": 0.1219756048790242,
+       "test_rel_pct": 0.31875059655481897,
+       "test_significant": false
+      },
+      "S2_gse349290_v2": {
+       "arms_dev_trained": true,
+       "cnn_inner_val_r2": 0.023559178215440624,
+       "decision": "abstain",
+       "fit_floor": 0.05,
+       "frozen_selected_arm": "cnn",
+       "recall_channel": "unavailable (inner-val predictions not frozen)",
+       "ridge_inner_val_r2": -0.0047047029039448685,
+       "surface": "gse349290_v2",
+       "surface_signal": false,
+       "test_p": 0.44155584441555845,
+       "test_rel_pct": 0.7482898912141381,
+       "test_significant": false,
+       "v31_trusts_primary": true
+      },
+      "S3_rbm20_splice_v2": {
+       "decision": "deploy",
+       "esm_dev": {
+        "alpha_arm": 0.05,
+        "crit_hits": 8,
+        "feasible": true,
+        "hits": 5,
+        "hits_guard": 5,
+        "k": 40,
+        "n": 396,
+        "p_canonical": 0.37846916298835237,
+        "p_guard": 0.37846916298835237,
+        "power_at_2x_chance": 0.5826984703343254,
+        "r2_raw": 0.14930796649966205,
+        "recall": 0.125,
+        "recall_guard": 0.125,
+        "rho": 0.26356186937126264,
+        "rho2": 0.0694648589864745,
+        "signal": true,
+        "signal_fit": true,
+        "signal_recall": false,
+        "tie_sensitive_recall": false
+       },
+       "frozen_selected_arm": "esm",
+       "onehot_degenerate": true,
+       "surface": "rbm20_splice_v2",
+       "surface_signal": true,
+       "test_p": 0.9722055588882224,
+       "test_rel_pct": -2.7677788333864175,
+       "test_significant": false,
+       "v31_trusts_primary": true
+      },
+      "S4_hek_alpha_025": {
+       "arm_signal": {
+        "blind_proxy": false,
+        "cnn_trainonly": false,
+        "ensemble_fallback": false,
+        "kmer_ridge": true,
+        "onehot_ridge": false
+       },
+       "decision": "deploy",
+       "fwer_disclosure": "<=0.125 over 5 arms",
+       "per_arm_alpha": 0.025
+      }
+     }
+    }
+   },
+   "cao_pc3_upgrade": {
+    "path": "rows[surface=cao_pc3_upgrade].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_cao_pc3_upgrade.json",
+    "value": {
+     "ci_pct": [
+      0.1665201497262433,
+      5.485923522546792
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -1.0723048275227072,
+     "delta_ci95": [
+      -2.673134590858284,
+      -0.08114053549573974
+     ],
+     "mechanism": null,
+     "p": 0.020795840831833633,
+     "random_regret": 48.727157421569466,
+     "rel_pct": 2.2006307863303407,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "cao_pc3_upgrade"
+    }
+   },
+   "defined_hepg2_r1": {
+    "path": "rows[surface=defined_hepg2_r1].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_defined_hepg2_r1.json",
+    "value": {
+     "ci_pct": [
+      9.150553425787384,
+      39.282013556755196
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -0.9059038701943516,
+     "delta_ci95": [
+      -1.733320941480137,
+      -0.4037686575341692
+     ],
+     "mechanism": null,
+     "p": 0.007998400319936013,
+     "random_regret": 4.412505328872235,
+     "rel_pct": 20.53037453046852,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "defined_hepg2_r1"
+    }
+   },
+   "defined_tcell_r1": {
+    "path": "rows[surface=defined_tcell_r1].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_defined_tcell_r1.json",
+    "value": {
+     "ci_pct": [
+      15.549759571584886,
+      28.256503794777846
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -1.2306256737618497,
+     "delta_ci95": [
+      -1.5277300088078545,
+      -0.8407209363122896
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 5.4066491024632635,
+     "rel_pct": 22.761337945922513,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "defined_tcell_r1"
+    }
+   },
+   "defined_tcell_r2": {
+    "path": "rows[surface=defined_tcell_r2].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_defined_tcell_r2.json",
+    "value": {
+     "ci_pct": [
+      0.7949343465292873,
+      18.47487264815519
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -0.44093082558556773,
+     "delta_ci95": [
+      -1.1942927056166095,
+      -0.05138786662211903
+     ],
+     "mechanism": null,
+     "p": 0.04319136172765447,
+     "random_regret": 6.4644164447643195,
+     "rel_pct": 6.820891403781509,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "defined_tcell_r2"
+    }
+   },
+   "etis_tie": {
+    "path": "rows[surface=etis_tie].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + etis_summary.json",
+    "value": {
+     "ci_pct": [
+      39.03227901698062,
+      72.2060488396378
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -421.9903122774949,
+     "delta_ci95": [
+      -413.17028499838693,
+      -223.34663237700207
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 572.210073308395,
+     "rel_pct": 73.74744555572714,
+     "selected_arm": "fallback",
+     "significant": true,
+     "surface": "etis_tie"
+    }
+   },
+   "gba1_esm": {
+    "path": "rows[surface=gba1_esm].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_gba1_esm.json",
+    "value": {
+     "ci_pct": [
+      16.04549491844434,
+      32.58719942559186
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -0.22463416974000006,
+     "delta_ci95": [
+      -0.2458411299653749,
+      -0.12104883730837493
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 0.7544101190000001,
+     "rel_pct": 29.776134238199425,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "gba1_esm"
+    }
+   },
+   "gck_missense_esm": {
+    "path": "rows[surface=gck_missense_esm].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_gck_missense_esm.json",
+    "value": {
+     "ci_pct": [
+      4.60744648067532,
+      11.924130888851444
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -0.27146317209203286,
+     "delta_ci95": [
+      -0.33077695150524766,
+      -0.12781116840358359
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 2.7740130881531173,
+     "rel_pct": 9.78593696083704,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "gck_missense_esm"
+    }
+   },
+   "gse304851_gck": {
+    "path": "rows[surface=gse304851_gck].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_gse304851_gck.json",
+    "value": {
+     "ci_pct": [
+      1.7563035283702266,
+      8.564353291497897
+     ],
+     "cost": true,
+     "decision": "abstain",
+     "delta": -0.11569931555524038,
+     "delta_ci95": [
+      -0.23602286074099277,
+      -0.048401527702851194
+     ],
+     "mechanism": "cost · 4.20% (p=0.0032) forgone",
+     "p": 0.003199360127974405,
+     "random_regret": 2.755874877035959,
+     "rel_pct": 4.198278975556361,
+     "selected_arm": "fallback",
+     "significant": true,
+     "surface": "gse304851_gck"
+    }
+   },
+   "gse349290": {
+    "path": "rows[surface=gse349290].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_gse349290.json",
+    "value": {
+     "ci_pct": [
+      -8.490628096109203,
+      5.450984838407334
+     ],
+     "cost": false,
+     "decision": "abstain",
+     "delta": 0.014112873336082465,
+     "delta_ci95": [
+      -0.15623546887008788,
+      0.24335735668359518
+     ],
+     "mechanism": "intrinsic null · correct abstain (dev recall below chance)",
+     "p": 0.6786642671465707,
+     "random_regret": 2.8661879183603944,
+     "rel_pct": -0.49239176697652637,
+     "selected_arm": "fallback",
+     "significant": false,
+     "surface": "gse349290"
+    }
+   },
+   "hek_n50_v4": {
+    "path": "rows[surface=hek_n50_v4].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + hek_n50_v4_summary.json",
+    "value": {
+     "ci_pct": [
+      3.636480724615167,
+      11.925164540356741
+     ],
+     "cost": true,
+     "decision": "abstain",
+     "delta": -0.5582518067958544,
+     "delta_ci95": [
+      -0.7691988540636263,
+      -0.2345608563078807
+     ],
+     "mechanism": "cost · 8.65% (p=0.0004) forgone; S4 α=0.025 deployable",
+     "p": 0.0003999200159968006,
+     "random_regret": 6.4502158562301535,
+     "rel_pct": 8.654777130545927,
+     "selected_arm": "cnn_trainonly",
+     "significant": true,
+     "surface": "hek_n50_v4"
+    }
+   },
+   "ogden": {
+    "path": "rows[surface=ogden].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_ogden.json",
+    "value": {
+     "ci_pct": [
+      41.828666528379706,
+      55.060930689219184
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -4.723694513116631,
+     "delta_ci95": [
+      -5.483523863215084,
+      -4.165721287376387
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 9.959010489971153,
+     "rel_pct": 47.43136396807143,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "ogden"
+    }
+   },
+   "rad51d_esm": {
+    "path": "rows[surface=rad51d_esm].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_rad51d_esm.json",
+    "value": {
+     "ci_pct": [
+      6.009208187470062,
+      39.21694562559334
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -0.1564036093671431,
+     "delta_ci95": [
+      -0.2485905466870216,
+      -0.038091501636588955
+     ],
+     "mechanism": null,
+     "p": 0.008798240351929614,
+     "random_regret": 0.633885537798714,
+     "rel_pct": 24.67379361742245,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "rad51d_esm"
+    }
+   },
+   "rbm20_splice_esm": {
+    "path": "rows[surface=rbm20_splice_esm].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_rbm20_splice_esm.json",
+    "value": {
+     "ci_pct": [
+      -2.643124274822304,
+      21.863098513628774
+     ],
+     "cost": false,
+     "decision": "abstain",
+     "delta": -0.40099277928673516,
+     "delta_ci95": [
+      -1.0488019591347506,
+      0.12679419232101066
+     ],
+     "mechanism": "intrinsic null · 35M dual-split null (final)",
+     "p": 0.17076584683063387,
+     "random_regret": 4.797133208181632,
+     "rel_pct": 8.359008638801855,
+     "selected_arm": "primary",
+     "significant": false,
+     "surface": "rbm20_splice_esm"
+    }
+   },
+   "scenario_aav9": {
+    "path": "rows[surface=scenario_aav9].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_scenario_aav9.json",
+    "value": {
+     "ci_pct": [
+      0.6863005617024158,
+      1.3112349890098023
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -3.738107832838068,
+     "delta_ci95": [
+      -6.075381398645993,
+      -3.179855404557073
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 463.3327702179381,
+     "rel_pct": 0.806786843736473,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "scenario_aav9"
+    }
+   },
+   "scenario_gb1": {
+    "path": "rows[surface=scenario_gb1].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_scenario_gb1.json",
+    "value": {
+     "ci_pct": [
+      5.569221392307211,
+      27.910151301746936
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -0.11711971732894844,
+     "delta_ci95": [
+      -0.9550073439863703,
+      -0.1905631851449864
+     ],
+     "mechanism": null,
+     "p": 0.003599280143971206,
+     "random_regret": 3.4217204115500266,
+     "rel_pct": 3.422831302452723,
+     "selected_arm": "fallback",
+     "significant": true,
+     "surface": "scenario_gb1"
+    }
+   },
+   "scenario_gfp": {
+    "path": "rows[surface=scenario_gfp].test_rel_pct / test_ci95 / test_delta / test_p / test_significant / decision / frozen_selected_arm ; arms.random.mean_regret (arms.random_n for eTIS; primary_cluster_bootstrap.arms.random for HEK v4)",
+    "source": "rgs_v3_2_abstain_summary.json + rgs_v3_1_scenario_gfp.json",
+    "value": {
+     "ci_pct": [
+      53.27598584555285,
+      69.35165724553666
+     ],
+     "cost": false,
+     "decision": "deploy",
+     "delta": -1.20743806248405,
+     "delta_ci95": [
+      -1.4224380045990026,
+      -1.0927177519477385
+     ],
+     "mechanism": null,
+     "p": 0.0003999200159968006,
+     "random_regret": 2.051051209292548,
+     "rel_pct": 58.86923042260469,
+     "selected_arm": "primary",
+     "significant": true,
+     "surface": "scenario_gfp"
+    }
+   }
+  }
+ },
+ "fig2": {
+  "_axes": [
+   [
+    0.085,
+    0.6169230769230769,
+    0.3371929824561403,
+    0.94
+   ],
+   [
+    0.447719298245614,
+    0.6169230769230769,
+    0.5573684210526315,
+    0.94
+   ],
+   [
+    0.5902631578947368,
+    0.6169230769230769,
+    0.6999122807017544,
+    0.94
+   ],
+   [
+    0.7328070175438596,
+    0.6169230769230769,
+    0.842456140350877,
+    0.94
+   ],
+   [
+    0.8753508771929823,
+    0.6169230769230769,
+    0.9849999999999999,
+    0.94
+   ],
+   [
+    0.085,
+    0.10000000000000009,
+    0.3371929824561403,
+    0.42307692307692313
+   ],
+   [
+    0.447719298245614,
+    0.10000000000000009,
+    0.9849999999999999,
+    0.42307692307692313
+   ]
+  ],
+  "a": {
+   "calibration_hygiene": {
+    "path": "gate_selected_better_arm_count",
+    "source": "rgs_v1_flawed_summary.json / rgs_v1_1_summary.json",
+    "value": {
+     "fixed": 5,
+     "flawed": 3
+    }
+   }
+  },
+  "b": {
+   "gck_max_tie": {
+    "path": "rows[gse304851_gck].max_tie_frac_primary",
+    "source": "rgs_v3_1_summary.json",
+    "value": {
+     "primary": 0.9502183406113537
+    }
+   },
+   "gse304851_gck": {
+    "path": "arms.rgs_frozen / rgs_v31 ; rows[surface] ; surfaces[surface].frozen_gate_trusts",
+    "source": "rgs_v3_1_gse304851_gck.json / rgs_v3_1_summary.json / rgs_v3_0_summary.json / rgs_v3_1_gate_audit.json",
+    "value": {
+     "v1": {
+      "artifact": false,
+      "better_arm": true,
+      "rel_pct": 6.212842156919952,
+      "significant": true,
+      "trusts": true
+     },
+     "v30": {
+      "better_arm": true,
+      "rel_pct": 6.212842156919952,
+      "significant": true,
+      "trusts": true
+     },
+     "v31": {
+      "better_arm": false,
+      "rel_pct": 4.198278975556361,
+      "significant": true,
+      "trusts": false
+     }
+    }
+   },
+   "rad51d_dev_recall": {
+    "path": "surfaces.rad51d_esm.frozen_recall_*",
+    "source": "rgs_v3_1_gate_audit.json",
+    "value": {
+     "fallback": 0.17204301075268819,
+     "primary": 0.15053763440860216
+    }
+   },
+   "rad51d_esm": {
+    "path": "arms.rgs_frozen / rgs_v31 ; rows[surface] ; surfaces[surface].frozen_gate_trusts",
+    "source": "rgs_v3_1_rad51d_esm.json / rgs_v3_1_summary.json / rgs_v3_0_summary.json / rgs_v3_1_gate_audit.json",
+    "value": {
+     "v1": {
+      "artifact": false,
+      "better_arm": false,
+      "rel_pct": 3.372887645586728,
+      "significant": false,
+      "trusts": false
+     },
+     "v30": {
+      "better_arm": true,
+      "rel_pct": 24.67379361742245,
+      "significant": true,
+      "trusts": true
+     },
+     "v31": {
+      "better_arm": true,
+      "rel_pct": 24.67379361742245,
+      "significant": true,
+      "trusts": true
+     }
+    }
+   },
+   "rbm20_perturbation": {
+    "path": "diagnostics.perturbation_table_raw_caliber ; arms.rgs ; contrasts.rgs_minus_random",
+    "source": "rbm20_splice_summary.json",
+    "value": {
+     "jitter_0": 11.959066538271893,
+     "jitter_1e-12": -2.4102074054467524,
+     "p": 0.04999000199960008,
+     "tie_robust_rgs": 12.935288953013126
+    }
+   },
+   "rbm20_splice_esm": {
+    "path": "arms.rgs_frozen / rgs_v31 ; rows[surface] ; surfaces[surface].frozen_gate_trusts",
+    "source": "rgs_v3_1_rbm20_splice_esm.json / rgs_v3_1_summary.json / rgs_v3_0_summary.json / rgs_v3_1_gate_audit.json",
+    "value": {
+     "v1": {
+      "artifact": true,
+      "better_arm": true,
+      "rel_pct": 12.935288953013126,
+      "significant": true,
+      "trusts": false
+     },
+     "v30": null,
+     "v31": {
+      "better_arm": false,
+      "rel_pct": 8.359008638801855,
+      "significant": false,
+      "trusts": true
+     }
+    }
+   },
+   "scenario_gfp": {
+    "path": "arms.rgs_frozen / rgs_v31 ; rows[surface] ; surfaces[surface].frozen_gate_trusts",
+    "source": "rgs_v3_1_scenario_gfp.json / rgs_v3_1_summary.json / rgs_v3_0_summary.json / rgs_v3_1_gate_audit.json",
+    "value": {
+     "v1": {
+      "artifact": false,
+      "better_arm": true,
+      "rel_pct": 58.86923042260469,
+      "significant": true,
+      "trusts": true
+     },
+     "v30": {
+      "better_arm": false,
+      "rel_pct": 12.3660249656289,
+      "significant": true,
+      "trusts": false
+     },
+     "v31": {
+      "better_arm": true,
+      "rel_pct": 58.86923042260469,
+      "significant": true,
+      "trusts": true
+     }
+    }
+   }
+  },
+  "c": {
+   "contrasts": {
+    "path": "contexts.*.contrasts.regret_16_to_64 / opportunity_16_to_64",
+    "source": "p2b_coverage_summary.json",
+    "value": {
+     "r1_net_delta": -0.21189221516902262,
+     "r1_net_p": 0.33256674332566744,
+     "r1_opp_delta": -1.4182315123473619,
+     "r1_opp_p": 0.00019998000199980003,
+     "r2_net_delta": -0.9960884320612389,
+     "r2_net_p": 0.00019998000199980003
+    }
+   },
+   "coverage": {
+    "path": "contexts.*.pool_means",
+    "source": "p2b_coverage_summary.json",
+    "value": {
+     "defined_tcell_r1": {
+      "C": [
+       16,
+       32,
+       48,
+       64
+      ],
+      "opportunity": [
+       1.4182315123473619,
+       0.623569685483252,
+       0.21181981319235674,
+       0.0
+      ],
+      "regret": [
+       3.527718664016634,
+       3.453996207102983,
+       3.3910176028620893,
+       3.315826448847611
+      ],
+      "within_tail": [
+       2.1094871516692715,
+       2.8304265216197306,
+       3.179197789669733,
+       3.315826448847611
+      ]
+     },
+     "defined_tcell_r2": {
+      "C": [
+       16,
+       32,
+       48,
+       64
+      ],
+      "opportunity": [
+       1.7378624534135259,
+       0.7082688966999515,
+       0.2491711931022118,
+       0.0
+      ],
+      "regret": [
+       5.066659279528026,
+       4.78471979486703,
+       4.358268179846991,
+       4.0705708474667865
+      ],
+      "within_tail": [
+       3.3287968261145005,
+       4.076450898167078,
+       4.109096986744779,
+       4.0705708474667865
+      ]
+     }
+    }
+   }
+  },
+  "d": {
+   "signal_ablation": {
+    "path": "surfaces.*.gate.gate_trusts / gate_spearman",
+    "source": "rgs_v1_1_summary.json",
+    "value": {
+     "cao_pc3": {
+      "disagrees": false,
+      "spearman_trusts": true,
+      "tail_trusts": true
+     },
+     "defined_hepg2_r1": {
+      "disagrees": false,
+      "spearman_trusts": true,
+      "tail_trusts": true
+     },
+     "defined_tcell_r1": {
+      "disagrees": false,
+      "spearman_trusts": true,
+      "tail_trusts": true
+     },
+     "defined_tcell_r2": {
+      "disagrees": false,
+      "spearman_trusts": true,
+      "tail_trusts": true
+     },
+     "gse349290": {
+      "disagrees": false,
+      "spearman_trusts": false,
+      "tail_trusts": false
+     },
+     "n50_hek293t_r1": {
+      "disagrees": false,
+      "spearman_trusts": false,
+      "tail_trusts": false
+     },
+     "ogden": {
+      "disagrees": false,
+      "spearman_trusts": true,
+      "tail_trusts": true
+     }
+    }
+   },
+   "v2_disagreements": {
+    "path": "surfaces.*.gate_trusts vs gate_spearman_trusts",
+    "source": "rgs_v2_gate_audit.json",
+    "value": [
+     "gse304851_gck",
+     "cao_pc3_upgrade"
+    ]
+   }
+  }
+ },
+ "fig3": {
+  "_axes": [
+   [
+    0.18,
+    0.8053544237332633,
+    0.53,
+    0.955
+   ],
+   [
+    0.635,
+    0.8053544237332633,
+    0.9849999999999999,
+    0.955
+   ],
+   [
+    0.18,
+    0.5652480966132843,
+    0.53,
+    0.714893672880021
+   ],
+   [
+    0.635,
+    0.5652480966132843,
+    0.9849999999999999,
+    0.714893672880021
+   ],
+   [
+    0.18,
+    0.33262404830664216,
+    0.9849999999999999,
+    0.474787345760042
+   ],
+   [
+    0.18,
+    0.09999999999999998,
+    0.9849999999999999,
+    0.24216329745339982
+   ]
+  ],
+  "a": {
+   "gba1_esm": {
+    "path": "rows[surface].rgs_v31_* ; arms.random / arms.fallback ; esm_scale rows[surface].rel_pct_35m / ci95_35m / p_35m / paired_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_gba1_esm.json + esm_scale_summary.json + esm_scale_gba1.json",
+    "value": {
+     "ci_pct": [
+      16.04549491844434,
+      32.58719942559186
+     ],
+     "ci_pct_35m": [
+      19.8894385792133,
+      34.30682403354997
+     ],
+     "delta_ci95": [
+      -0.2458411299653749,
+      -0.12104883730837493
+     ],
+     "delta_ci95_35m": [
+      -0.258814152016625,
+      -0.150047937253875
+     ],
+     "fallback_rel_pct": -1.6181242659074173,
+     "p": 0.0003999200159968006,
+     "p_35m": 0.0003999200159968006,
+     "paired_delta": -0.013019826865000028,
+     "paired_p": 0.33473305338932213,
+     "random_regret": 0.7544101190000001,
+     "random_regret_35m": 0.7544101190000001,
+     "rel_pct": 29.776134238199425,
+     "rel_pct_35m": 31.501963006543402
+    }
+   },
+   "gck_missense_esm": {
+    "path": "rows[surface].rgs_v31_* ; arms.random / arms.fallback ; esm_scale rows[surface].rel_pct_35m / ci95_35m / p_35m / paired_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_gck_missense_esm.json + esm_scale_summary.json + esm_scale_gck_missense.json",
+    "value": {
+     "ci_pct": [
+      4.60744648067532,
+      11.924130888851444
+     ],
+     "ci_pct_35m": [
+      1.2414834823180936,
+      9.107928847264555
+     ],
+     "delta_ci95": [
+      -0.33077695150524766,
+      -0.12781116840358359
+     ],
+     "delta_ci95_35m": [
+      -0.2526551382827921,
+      -0.034438914286763
+     ],
+     "fallback_rel_pct": 5.0050688929371345,
+     "p": 0.0003999200159968006,
+     "p_35m": 0.007598480303939212,
+     "paired_delta": 0.11014204805355599,
+     "paired_p": 0.07558488302339532,
+     "random_regret": 2.7740130881531173,
+     "random_regret_35m": 2.7740130881531173,
+     "rel_pct": 9.78593696083704,
+     "rel_pct_35m": 5.815442065771984
+    }
+   },
+   "rad51d_esm": {
+    "path": "rows[surface].rgs_v31_* ; arms.random / arms.fallback ; esm_scale rows[surface].rel_pct_35m / ci95_35m / p_35m / paired_* ; arms.random.mean_regret",
+    "source": "rgs_v3_1_summary.json + rgs_v3_1_rad51d_esm.json + esm_scale_summary.json + esm_scale_rad51d.json",
+    "value": {
+     "ci_pct": [
+      6.009208187470062,
+      39.21694562559334
+     ],
+     "ci_pct_35m": [
+      18.80659157207505,
+      43.33047924674359
+     ],
+     "delta_ci95": [
+      -0.2485905466870216,
+      -0.038091501636588955
+     ],
+     "delta_ci95_35m": [
+      -0.2746656414039808,
+      -0.11921226412825556
+     ],
+     "fallback_rel_pct": 3.372887645586728,
+     "p": 0.008798240351929614,
+     "p_35m": 0.0003999200159968006,
+     "paired_delta": -0.05103209259174257,
+     "paired_p": 0.3859228154369126,
+     "random_regret": 0.633885537798714,
+     "random_regret_35m": 0.633885537798714,
+     "rel_pct": 24.67379361742245,
+     "rel_pct_35m": 32.72447304591376
+    }
+   }
+  },
+  "b": {
+   "gse349290": {
+    "path": "gate / arms / contrasts",
+    "source": "gse349290_quasiprospective_summary.json",
+    "value": {
+     "blind_p": 0.3675632436756324,
+     "blind_rel_pct": 1.102564350247702,
+     "gate_trusts": false,
+     "proxy_recall": 0.060240963855421686,
+     "rgs_p": 0.5801419858014198,
+     "rgs_rel_pct": 2.4462777159014837,
+     "ridge_recall": 0.21686746987951808
+    }
+   }
+  },
+  "c": {
+   "cao_ladder": {
+    "path": "primary / arms.transformer_* / contrasts.transformer_edl_minus_random",
+    "source": "independent_cao_pc3_summary.json / p1c_architecture_cao_summary.json",
+    "value": {
+     "edl_p": 0.022797720227977204,
+     "edl_rel_pct": 2.2006307863303407,
+     "edl_significant": true,
+     "frozen_p": 0.0897910208979102,
+     "frozen_rel_pct": 0.3841057263825588,
+     "mse_rel_pct": 1.5950390588444616,
+     "threshold": 10.0
+    }
+   }
+  },
+  "d": {
+   "hek_volume": {
+    "path": "primary_cluster_bootstrap.arms / contrasts ; between_pool_rel_reduction_range_pct",
+    "source": "hek_n50_v2_summary.json / hek_n50_v3_summary.json / hek_n50_v3_pool_heterogeneity.json",
+    "value": {
+     "R2": 6.171672992243861,
+     "R3": 6.239452175761479,
+     "ci_width_ratio": 1.4562702052374283,
+     "cnn_delta_ci": [
+      [
+       -2.025594607940657,
+       -0.01373399371699513
+      ],
+      [
+       -1.1812920932111493,
+       0.03162016340860774
+      ]
+     ],
+     "cnn_p": [
+      0.04439112177564487,
+      0.0615876824635073
+     ],
+     "cnn_rel": [
+      10.540545584904262,
+      5.835085862869845
+     ],
+     "cnn_significant": [
+      true,
+      false
+     ],
+     "gated_delta_ci": [
+      [
+       -1.3597115803031006,
+       0.4066164005795452
+      ],
+      [
+       -1.1812920932111493,
+       0.03162016340860774
+      ]
+     ],
+     "gated_p": [
+      0.4803039392121576,
+      0.0615876824635073
+     ],
+     "gated_rel": [
+      0.9255132272440499,
+      5.835085862869845
+     ],
+     "pool_range_cnn": [
+      3.666738311797735,
+      12.214300028266647
+     ],
+     "sizes": [
+      1024,
+      65536
+     ]
+    }
+   }
+  },
+  "e": {
+   "etis": {
+    "path": "arms.blind_frozen_bon / arms.rgs / arms.random_n ; contrasts ; gate.dev_tail_recall ; ctc.cnn.t / ctc.ridge.t ; four_question_audit (eta2 suffix30, 62.3% ceiling) ; jitter_point_sensitivity ; secondary_sub6.shared_n / per_cell.spearman",
+    "source": "etis_summary.json / etis_gate_audit.json / etis_ctc_audit.json / etis_frozen_protocol.json / etis_secondary_sub6.json / etis_boundary_diagnosis.json",
+    "value": {
+     "ceiling_frac": 0.623,
+     "cnn_pointbiserial_ceiling_test": -0.013107276611050574,
+     "ctc_t_cnn": 1500,
+     "ctc_t_ridge": 1348,
+     "dev_recall_cnn": 0.04487179487179487,
+     "dev_recall_ridge": 0.1346153846153846,
+     "eta2_suffix30": 0.972,
+     "fallback_ci_pct": [
+      39.03227901698062,
+      72.2060488396378
+     ],
+     "fallback_delta_ci95": [
+      -413.17028499838693,
+      -223.34663237700207
+     ],
+     "fallback_p": 0.0003999200159968006,
+     "fallback_rel_pct": 73.74744555572714,
+     "fallback_significant": true,
+     "gate_trusts_primary": false,
+     "jitter_ridge_1e-12": 73.74744555572714,
+     "proxy_ci_pct": [
+      -65.29419350835543,
+      2.078887739436284
+     ],
+     "proxy_delta_ci95": [
+      -11.895605057827597,
+      373.6199525402859
+     ],
+     "proxy_p": 0.0639872025594881,
+     "proxy_rel_pct": -24.062474065247283,
+     "proxy_significant": false,
+     "random_regret": 572.210073308395,
+     "selected_arm": "ridge",
+     "selected_better_arm": true,
+     "sub6_shared_n": 154,
+     "sub6_spearman": {
+      "CHO": -0.5692024610430683,
+      "COS7": -0.5400938087845109,
+      "HEK": -0.5519202630809176
+     }
+    }
+   },
+   "rbm20_35m_note": {
+    "path": "splits.split_v1/v2.arms.esm35.relative_regret_reduction_pct ; contrasts.esm35_minus_random.p / significant ; stability.test_r2_esm35 / S1_dual_split_stability_met ; promotion",
+    "source": "rbm20_splice_35m_summary.json",
+    "value": {
+     "promotion": "RBM20 splice remains an INTRINSIC boundary: 8M and 35M both evaluated on both frozen splits; FINAL representation attempt; no further tries on current data",
+     "protocol_sha256": "0cfc1e273b06312f9392d395b15dc97fdc301df911d62de153af1e68d44a6f1e",
+     "s1_met": false,
+     "split_v1_p": 0.2907418516296741,
+     "split_v1_rel_pct": 5.510380414590093,
+     "split_v1_test_r2": 0.030295471205203484,
+     "split_v2_p": 0.4191161767646471,
+     "split_v2_rel_pct": -1.2458842576023956,
+     "split_v2_test_r2": -0.16795117658276393
+    }
+   }
+  },
+  "f": {
+   "prospective_sub1": {
+    "path": "arms.cnn / gated / ridge / random_n ; contrasts.cnn_minus_random / gated_minus_random ; gate.dev_tail_recall_guard_caliber / arm_dev_stats.ridge.rho2 / decision / selected_arm ; ctc.cnn.t / ctc.ridge.t / trusts_primary ; n_test ; gated_material_S1 ; protocol_sha256 ; prospective_disclosure",
+    "source": ".pool_staging/prospective_firsteval_staging/results/summary.json",
+    "value": {
+     "cnn_ci_pct": [
+      -6.404392043000722,
+      0.7859838824352098
+     ],
+     "cnn_delta_ci95": [
+      -12.038604981787516,
+      98.09354578023974
+     ],
+     "cnn_p": 0.1187762447510498,
+     "cnn_rel_pct": -5.182580208674605,
+     "cnn_significant": false,
+     "ctc_t_cnn": 828,
+     "ctc_t_ridge": 545,
+     "ctc_trusts_primary": false,
+     "dev_recall_cnn": 0.03488372093023256,
+     "dev_recall_ridge": 0.3488372093023256,
+     "gate_decision": "deploy",
+     "gated_ci_pct": [
+      13.143212766111985,
+      25.197023694825162
+     ],
+     "gated_delta_ci95": [
+      -385.9328693088627,
+      -201.30940368977843
+     ],
+     "gated_equals_ridge": true,
+     "gated_material_S1": true,
+     "gated_p": 0.0003999200159968006,
+     "gated_rel_pct": 16.88234341324441,
+     "gated_significant": true,
+     "n_test": 822,
+     "prospective_disclosure": {
+      "analysis_prospective_definition": "Protocol frozen (SHA-256 recorded) before ANY label value of this surface was viewed; first evaluation of this surface by any arm; test evaluated exactly once; no tuning after test. This is the executable form of 'true prospectiveness' available without new wet-lab data: analysis-prospective.",
+      "cho_secondary_non_independence": "RiboScan_CHO_library4-sublibrary1 shares 2,986 raw sequences (2,782 eligible) with the HEK surface; the CHO secondary caliber is therefore NOT independent of the HEK test half and is descriptive only.",
+      "family_disclosure": "Same translation-initiation endpoint family as the frozen proxy training data (TIE/RiboScan GFP output, NOT MRL, NOT polysome load, NOT protein yield). 'New surface' means a never-evaluated library with a DIFFERENT design (designed ATG at len-35 with 32 nt downstream, vs library1 ATG at len-20 with 17 nt downstream), not a new endpoint family.",
+      "fwer_disclosure": "This surface is independently pre-registered (single surface, two-arm family delta=0.05 Bonferroni alpha_arm=0.025); no cross-surface FWER correction is claimed.",
+      "material_threshold_anchor": "10% material threshold is the project-internal prior anchor (below the weakest historical positive scenario 17.7% in the frozen Cao protocol), NOT an external/field standard. Significance = frozen CI excludes 0 AND p<0.05; material is a separate magnitude screen.",
+      "not_publication_prospective": "This is NOT publication-prospective and NOT a blind test in the publication sense: (a) the data were public since 2026-05-13 (GEO GSE324577); (b) the processed label files were DOWNLOADED on 2026-12-01 as part of the eTIS full-series download, BEFORE this freeze - the freeze precedes label ACCESS, not label download; (c) the endpoint belongs to the SAME translation-initiation family as the frozen proxy's Optimus 5'UTR MRL training data. Evidence that labels of this library were never viewed before this freeze: the 2026-12-01 structural audit TSV records label statistics (nan_mean/mean_med) ONLY for library1; no script in the project references library4-sublibrary1 or library2; the eTIS secondary descriptive analysis touched only library4-sublibrary6 (three cell lines).",
+      "prior_touched_data_boundary": "Previously touched eTIS data: library1 (full frozen evaluation 2026-12-01) and library4-sublibrary6 HEK/CHO/COS7 (descriptive secondary). This surface (library4-sublibrary1) has ZERO exact-sequence overlap and ZERO suffix50-family overlap with all touched tables (verified label-free pre-freeze: 0/5215 suffix50 clusters shared). It is a disjoint design subset of the same library4 design family; sub6 labels were previously viewed descriptively, which is disclosed. library2-* tables were rejected as candidates because 8-12% of their exact sequences overlap evaluated library1 (labels already known)."
+     },
+     "protocol_sha256": "cec621f94941426aaa30dd577e89e0add4e3392bd97895da1aea8dcdbfb183c0",
+     "random_regret": 1531.660540479325,
+     "ridge_rho2": 0.5087126879539008,
+     "selected_arm": "ridge",
+     "selected_better_arm": true,
+     "surface": "etis_hek_library4_sub1"
+    }
+   }
+  }
+ },
+ "fig4": {
+  "_axes": [
+   [
+    0.09,
+    0.6066666666666666,
+    0.4825438596491227,
+    0.94
+   ],
+   [
+    0.5924561403508771,
+    0.6066666666666666,
+    0.9849999999999999,
+    0.94
+   ],
+   [
+    0.09,
+    0.08999999999999986,
+    0.4825438596491227,
+    0.42333333333333323
+   ],
+   [
+    0.5924561403508771,
+    0.08999999999999986,
+    0.9849999999999999,
+    0.42333333333333323
+   ]
+  ],
+  "a": {
+   "certificates": {
+    "path": "rows.t_primary / t_fallback / trusts / selected_better_arm ; degeneracy ; etis ctc.cnn.t / ctc.ridge.t / trusts_primary ; mechanical_better_arm ; prospective ctc.cnn.t / ctc.ridge.t / trusts_primary / gate.degeneracy / mechanical_better_arm",
+    "source": "ctc_gate_v2_summary.json / ctc_v2_extended_summary.json / rgs_v3_1_summary.json / etis_ctc_audit.json / etis_gate_audit.json / etis_summary.json / prospective_firsteval_staging/results/summary.json",
+    "value": [
+     {
+      "better": true,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "defined_tcell_r1",
+      "tf": 240,
+      "tp": 239,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "defined_tcell_r2",
+      "tf": 252,
+      "tp": 211,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "n50_hek293t_r1",
+      "tf": 249,
+      "tp": 255,
+      "trusts": false
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "defined_hepg2_r1",
+      "tf": 247,
+      "tp": 238,
+      "trusts": true
+     },
+     {
+      "better": false,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "cao_pc3",
+      "tf": 3080,
+      "tp": 2988,
+      "trusts": true
+     },
+     {
+      "better": false,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "gse349290",
+      "tf": 385,
+      "tp": 390,
+      "trusts": false
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v1_seven",
+      "surface": "ogden",
+      "tf": 467,
+      "tp": 464,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": true,
+      "family": "v2_multisurface",
+      "surface": "gse304851_gck",
+      "tf": 1085,
+      "tp": 1050,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v2_multisurface",
+      "surface": "scenario_gb1",
+      "tf": 3447,
+      "tp": 3307,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": true,
+      "family": "v2_multisurface",
+      "surface": "scenario_gfp",
+      "tf": 1331,
+      "tp": 1154,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v2_multisurface",
+      "surface": "scenario_aav9",
+      "tf": 4562,
+      "tp": 2692,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "v2_multisurface",
+      "surface": "cao_pc3_upgrade",
+      "tf": 1925,
+      "tp": 1966,
+      "trusts": false
+     },
+     {
+      "better": true,
+      "deg": true,
+      "family": "esm_tie_robust",
+      "surface": "gba1_esm",
+      "tf": 1342,
+      "tp": 1223,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": true,
+      "family": "esm_tie_robust",
+      "surface": "rad51d_esm",
+      "tf": 900,
+      "tp": 874,
+      "trusts": true
+     },
+     {
+      "better": false,
+      "deg": true,
+      "family": "esm_tie_robust",
+      "surface": "rbm20_splice",
+      "tf": 226,
+      "tp": 219,
+      "trusts": true
+     },
+     {
+      "better": false,
+      "deg": true,
+      "family": "esm_tie_robust",
+      "surface": "rbm20_loc",
+      "tf": 265,
+      "tp": 261,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": true,
+      "family": "gck_missense_stabilized",
+      "surface": "gck_missense_A",
+      "tf": 985,
+      "tp": 939,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": true,
+      "family": "gck_missense_stabilized",
+      "surface": "gck_missense_B",
+      "tf": 945,
+      "tp": 839,
+      "trusts": true
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "etis_quasiprospective",
+      "surface": "etis",
+      "tf": 1348,
+      "tp": 1500,
+      "trusts": false
+     },
+     {
+      "better": true,
+      "deg": false,
+      "family": "analysis_prospective",
+      "surface": "etis_hek_library4_sub1",
+      "tf": 545,
+      "tp": 828,
+      "trusts": false
+     }
+    ]
+   }
+  },
+  "b": {
+   "counts": {
+    "path": "gate_selected_better_arm_count ; v1_selected_better_arm_count ; rows ; predictions.P5 ; etis trusts_primary + mechanical_better_arm",
+    "source": "rgs_v1_1_summary.json / rgs_v2_summary.json / ctc_gate_v2_summary.json / ctc_v2_extended_summary.json / rgs_v3_1_summary.json / etis_ctc_audit.json / etis_summary.json",
+    "value": {
+     "ctcv1_12": 10,
+     "ctcv1_7": 6,
+     "ctcv1_v2five": 4,
+     "ctcv2_13": 11,
+     "ctcv2_7": 5,
+     "ctcv2_v2five": 5,
+     "denominators": [
+      13,
+      12,
+      13
+     ],
+     "esm_sound": 6,
+     "esm_trust_esm": 6,
+     "etis_ctc_better": true,
+     "p5_observed": {
+      "gba1_esm": 0.0,
+      "gck_missense_A": 0.0005,
+      "gck_missense_B": 0.0,
+      "rad51d_esm": 0.2,
+      "rbm20_loc": 0.49,
+      "rbm20_splice": 0.2655
+     },
+     "rgs13": 9,
+     "v31_sig": 13,
+     "v31_sigbetter": 10
+    }
+   }
+  },
+  "c": {
+   "study_association": {
+    "path": "study_rows / rho_tail / p_tail / n_studies",
+    "source": "study_level_summary.json",
+    "value": {
+     "n_studies": 10,
+     "ols_coef": [
+      115.58967422594073,
+      -6.615711629007026
+     ],
+     "p_tail": 0.00012999935000325,
+     "rho_tail": 0.9272727272727272,
+     "rows": [
+      {
+       "global_spearman": 0.560137051967251,
+       "n_scenarios": 2,
+       "relative_regret_reduction_pct": 25.07683615888916,
+       "study": "T-cell",
+       "tail_recall_decile": 0.19902912621359223
+      },
+      {
+       "global_spearman": 0.17948706672449327,
+       "n_scenarios": 7,
+       "relative_regret_reduction_pct": 0.4128442598569933,
+       "study": "Cao endogenous TE",
+       "tail_recall_decile": 0.13438713889722947
+      },
+      {
+       "global_spearman": 0.458042992883034,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": 39.512360407150595,
+       "study": "Ogden AAV2 tropism",
+       "tail_recall_decile": 0.7
+      },
+      {
+       "global_spearman": 0.34228151526326445,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": 30.096283721593775,
+       "study": "GB1",
+       "tail_recall_decile": 0.18684603886397608
+      },
+      {
+       "global_spearman": 0.46044177879949505,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": 88.27095599771282,
+       "study": "GFP",
+       "tail_recall_decile": 0.54625
+      },
+      {
+       "global_spearman": 0.8209084839346245,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": 65.49541532676167,
+       "study": "AAV9 production",
+       "tail_recall_decile": 0.6089132134480063
+      },
+      {
+       "global_spearman": 0.1558926968,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": -2.1297279398115347,
+       "study": "HEK293T N50",
+       "tail_recall_decile": 0.1160714286
+      },
+      {
+       "global_spearman": 0.2140928883,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": 22.26934753205564,
+       "study": "HepG2 defined",
+       "tail_recall_decile": 0.1517857143
+      },
+      {
+       "global_spearman": -0.7655677656,
+       "n_scenarios": 1,
+       "relative_regret_reduction_pct": -36.85242775288236,
+       "study": "mRNA stability",
+       "tail_recall_decile": 0.0
+      },
+      {
+       "global_spearman": 0.14707703778529085,
+       "n_scenarios": 2,
+       "relative_regret_reduction_pct": 22.77346166782447,
+       "study": "TEM-1",
+       "tail_recall_decile": 0.13449543983524564
+      }
+     ]
+    }
+   }
+  },
+  "d": {
+   "semantics": {
+    "path": "alpha_total / alpha_per_arm / theorem",
+    "source": "ctc_gate_v2_summary.json",
+    "value": {
+     "alpha_per_arm": 0.05,
+     "alpha_total": 0.1,
+     "coverage_selected": 0.9,
+     "loss_bound_coeff": 0.1,
+     "n_schematic": 20,
+     "t_schematic": 8
+    }
+   }
+  }
+ },
+ "fig5": {
+  "_axes": [
+   [
+    0.205,
+    0.315,
+    0.985,
+    0.8999999999999999
+   ]
+  ],
+  "a": {
+   "_etis_callout": {
+    "path": "etis_tie.contrasts.gated_minus_always_proxy / always_proxy_minus_random ; arms.always_proxy / gated.relative_regret_reduction_pct",
+    "source": "gate_increment_per_surface.json",
+    "value": {
+     "gated_minus_always_proxy_ci95": [
+      -698.0557312928012,
+      -296.94635518271264
+     ],
+     "gated_minus_always_proxy_delta": -559.6782127660599,
+     "gated_minus_always_proxy_p": 0.0003999200159968006,
+     "gated_rel_pct": 73.74744555572714,
+     "proxy_minus_random_p": 0.0639872025594881,
+     "proxy_rel_pct": -24.062474065247283,
+     "proxy_significant": false,
+     "text": "eTIS: only sig. win vs always-proxy (gated - always-proxy = -559.678 [-698.056, -296.946], p=0.0004);\nharmful CNN proxy -24.06% (n.s., p=0.064) rejected; train-only ridge +73.75% deployed (Fig. 3e)."
+    }
+   },
+   "_footnote": {
+    "path": "aggregates.n_deployed_gated_sig_better_both_blind ; protocol_sha256 ; predictions.P1_gate_beats_fallback_strong ; contrasts (ns4 p)",
+    "source": "gate_increment_summary.json + gate_increment_per_surface.json",
+    "value": {
+     "text": "Two-arm selector: gated equals always-proxy or always-fallback on every face; beating both blind policies at once is structurally\nimpossible (0/12 - a definitional property, not a defect). oracle = test-knowledge upper bound, NOT deployable. Retrospective, non-blind;\nzero new test evaluation; frozen bootstrap arrays read-only (protocol 0393ae21...). P1 not met: sig. beats fallback on strong-proxy faces\n5/10 < 6. Sig. vs RandomN yet n.s. vs always-fallback (4 faces): T-cell r2 p=0.075, HepG2 p=0.053, RAD51D p=0.108, GCK missense p=0.292."
+    }
+   },
+   "_gb1_callout": {
+    "path": "scenario_gb1.contrasts.gated_minus_always_proxy ; arms.always_proxy / gated.relative_regret_reduction_pct ; jitter_guard.jitter_1e-10/1e-12.oracle_flip ; gb1.n_trust_votes / n_reject_votes ; gb1_diagnosis.n_positions_favor_fallback_both_conditions / leave_one_cluster_out_flip_count",
+    "source": "gate_increment_per_surface.json + .pool_staging/gb1_repeated_split_staging/results/summary.json",
+    "value": {
+     "cost_pp": 30.765580514710017,
+     "gated_minus_always_proxy_ci95": [
+      0.4597354316629854,
+      1.457463577538892
+     ],
+     "gated_minus_always_proxy_delta": 1.0527121482036903,
+     "gated_minus_always_proxy_p": 0.0007998400319936012,
+     "gated_rel_pct": 3.422831302452723,
+     "jitter_1e-10_oracle_flip": false,
+     "jitter_1e-12_oracle_flip": false,
+     "proxy_rel_pct": 34.18841181716274,
+     "repeated_loco_flip_count": 0,
+     "repeated_n_reject_votes": 20,
+     "repeated_n_trust_votes": 0,
+     "repeated_positions_favor_fallback": 4,
+     "repeated_protocol_sha256": "87aad2916f91cf4896cdd4451b4ca4689e09c1b905fa2581c609eee58fb25b04",
+     "sig_worse": true,
+     "text": "GB1 (red row): sig. WORSE than always-proxy (gated - always-proxy = +1.053 [+0.460, +1.457], p=0.0008);\nreal wrong-arm cost 30.77 pp (proxy 34.19% vs gated fallback 3.42%); jitter-stable 1e-10/1e-12.\nRepeated 20-split calibration (frozen, non-blind): 0/20 trust votes; 4/5 dev positions favor fallback on both conditions;\nleave-one-cluster-out flips 0/25 → intrinsic dev composition, not split noise."
+    }
+   },
+   "_order": [
+    "etis_tie",
+    "scenario_gfp",
+    "ogden",
+    "gba1_esm",
+    "rad51d_esm",
+    "defined_tcell_r1",
+    "defined_hepg2_r1",
+    "gck_missense_esm",
+    "defined_tcell_r2",
+    "scenario_gb1",
+    "cao_pc3_upgrade",
+    "scenario_aav9"
+   ],
+   "_summary": {
+    "path": "aggregates / predictions / protocol_sha256 / nature / disclosures",
+    "source": "gate_increment_summary.json",
+    "value": {
+     "aggregates": {
+      "gated_sig_worse_always_fallback_surfaces": [],
+      "gated_sig_worse_always_proxy_surfaces": [
+       "scenario_gb1"
+      ],
+      "n_abstained": 4,
+      "n_candidates": 16,
+      "n_deployed": 12,
+      "n_deployed_gated_equals_oracle": 10,
+      "n_deployed_gated_sig_better_always_fallback": 5,
+      "n_deployed_gated_sig_better_always_proxy": 1,
+      "n_deployed_gated_sig_better_both_blind": 0,
+      "n_deployed_gated_sig_worse_always_fallback": 0,
+      "n_deployed_gated_sig_worse_always_proxy": 1,
+      "n_deployed_oracle_gap_sig": 1,
+      "n_gated_sig_better_uncertainty": 3,
+      "n_uncertainty_defined": 8,
+      "oracle_gap_magnitudes_deployed": {
+       "cao_pc3_upgrade": 0.12280933211594913,
+       "defined_hepg2_r1": 0.0,
+       "defined_tcell_r1": 0.0,
+       "defined_tcell_r2": 0.0,
+       "etis_tie": 0.0,
+       "gba1_esm": 0.0,
+       "gck_missense_esm": 0.0,
+       "ogden": 0.0,
+       "rad51d_esm": 0.0,
+       "scenario_aav9": 0.0,
+       "scenario_gb1": 1.0527121482036903,
+       "scenario_gfp": 0.0
+      },
+      "oracle_gap_sig_surfaces": [
+       "scenario_gb1"
+      ]
+     },
+     "counts": {
+      "fb_better": [
+       "defined_tcell_r1",
+       "gba1_esm",
+       "ogden",
+       "scenario_aav9",
+       "scenario_gfp"
+      ],
+      "fb_worse": [],
+      "oracle_gap_sig": [
+       "scenario_gb1"
+      ],
+      "oracle_match": [
+       "defined_hepg2_r1",
+       "defined_tcell_r1",
+       "defined_tcell_r2",
+       "etis_tie",
+       "gba1_esm",
+       "gck_missense_esm",
+       "ogden",
+       "rad51d_esm",
+       "scenario_aav9",
+       "scenario_gfp"
+      ],
+      "px_better": [
+       "etis_tie"
+      ],
+      "px_worse": [
+       "scenario_gb1"
+      ]
+     },
+     "disclosures": [
+      "Retrospective, NOT blind; zero new test evaluation; frozen read-only arrays.",
+      "oracle-gate is a test-knowledge upper bound, not deployable.",
+      "Abstain->fallback is an operational default; abstained published forgone-cost numbers are the frozen SELECTED arm, not fallback (rbm20/hek differ).",
+      "GB1 gated worse than always-proxy (negative).",
+      "GCK-full always-proxy is a degenerate arm (tie frac 0.950); its lower test mean is partly id artifact.",
+      "RBM20 one-hot fallback / oracle is an id artifact (jitter collapses).",
+      "uncertainty-threshold baseline undefined on surfaces lacking frozen ensemble disagreement (denominator disclosed).",
+      "HEK only 4 test clusters -> wide cluster-bootstrap CI; primary inference per frozen v4."
+     ],
+     "material_threshold_pct": 10.0,
+     "n_deployed": 12,
+     "n_material": 7,
+     "nature": "Retrospective strong-baseline audit of gate decision quality. NOT a blind test. Zero new test evaluation, zero retraining, zero re-scoring, zero new bootstrap randomness: every cluster-bootstrap array and per-seed regret array is read read-only from frozen artifacts. oracle-gate uses test knowledge to pick the better arm and is an UPPER BOUND, not a deployable policy.",
+     "ns4_sig_vs_randomn_yet_ns_vs_fallback": [
+      "defined_hepg2_r1",
+      "defined_tcell_r2",
+      "gck_missense_esm",
+      "rad51d_esm"
+     ],
+     "predictions": {
+      "P1_gate_beats_fallback_strong": {
+       "count": 5,
+       "met": false,
+       "of": 10
+      },
+      "P2_gb1_negative": {
+       "met": true
+      },
+      "P3_gated_equals_oracle_when_correct": {
+       "met": true
+      },
+      "P4_uncertainty_collapses_to_fallback": {
+       "met": true
+      },
+      "P5_rbm20_oracle_artifact": {
+       "jitter_1e-12_oracle_flip": true,
+       "met": true,
+       "oracle_arm": "fallback"
+      },
+      "P6_falsification_of_only_beats_random": {
+       "gate_beats_both_blind_majority": false,
+       "n_beats_both": 0,
+       "n_deployed": 12
+      }
+     },
+     "protocol_sha256": "0393ae21893c942866807afa12d1f7ceb996717fb2e93c14cd21c04a075d4d57",
+     "title": "gate vs strong baselines"
+    }
+   },
+   "cao_pc3_upgrade": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -1.1263767237388387,
+       0.7709181523726703
+      ],
+      "class": "ns",
+      "delta": 0.12280933211594913,
+      "p": 0.8738252349530093
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 2.2006307863303407,
+     "label_a": "+0.123 (p=0.874)",
+     "label_b": "+0.123 (p=0.874)",
+     "oracle": {
+      "ci95": [
+       -1.1263767237388387,
+       0.7709181523726703
+      ],
+      "class": "ns",
+      "delta": 0.12280933211594913,
+      "p": 0.8738252349530093
+     },
+     "oracle_arm": "fallback",
+     "oracle_match": false,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "cao_pc3_upgrade"
+    }
+   },
+   "defined_hepg2_r1": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -2.536281570395523,
+       0.006135047173134289
+      ],
+      "class": "ns",
+      "delta": -1.0071510250585334,
+      "p": 0.05318936212757448
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 20.53037453046852,
+     "label_a": "-1.007 (p=0.053)",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "defined_hepg2_r1"
+    }
+   },
+   "defined_tcell_r1": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -1.53126577846675,
+       -0.48582346785346786
+      ],
+      "class": "better",
+      "delta": -0.6423584935146938,
+      "p": 0.0003999200159968006
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 22.761337945922513,
+     "label_a": "-0.642*",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "defined_tcell_r1"
+    }
+   },
+   "defined_tcell_r2": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -1.7024741881593322,
+       0.06278525977034821
+      ],
+      "class": "ns",
+      "delta": -0.6420073656550551,
+      "p": 0.07518496300739852
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 6.820891403781509,
+     "label_a": "-0.642 (p=0.075)",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "defined_tcell_r2"
+    }
+   },
+   "etis_tie": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "fb_coincident": true,
+     "gated_arm": "fallback",
+     "gated_rel_pct": 73.74744555572714,
+     "label_a": "=0",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "fallback",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       -698.0557312928012,
+       -296.94635518271264
+      ],
+      "class": "better",
+      "delta": -559.6782127660599,
+      "p": 0.0003999200159968006
+     },
+     "surface": "etis_tie"
+    }
+   },
+   "gba1_esm": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -0.33393320170250007,
+       -0.10098802099350002
+      ],
+      "class": "better",
+      "delta": -0.23684146294000008,
+      "p": 0.0003999200159968006
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 29.776134238199425,
+     "label_a": "-0.237*",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "gba1_esm"
+    }
+   },
+   "gck_missense_esm": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -0.3514842453413414,
+       0.0637313401512382
+      ],
+      "class": "ns",
+      "delta": -0.13262190593087642,
+      "p": 0.29154169166166766
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 9.78593696083704,
+     "label_a": "-0.133 (p=0.292)",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "gck_missense_esm"
+    }
+   },
+   "ogden": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -1.849143494500765,
+       -0.7946665408685156
+      ],
+      "class": "better",
+      "delta": -1.2823937269618506,
+      "p": 0.0003999200159968006
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 47.43136396807143,
+     "label_a": "-1.282*",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "ogden"
+    }
+   },
+   "rad51d_esm": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -0.28399208655290853,
+       0.02971366593863459
+      ],
+      "class": "ns",
+      "delta": -0.13502336237556928,
+      "p": 0.10837832433513298
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 24.67379361742245,
+     "label_a": "-0.135 (p=0.108)",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "rad51d_esm"
+    }
+   },
+   "scenario_aav9": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -2.642812854002369,
+       -0.7271268748473083
+      ],
+      "class": "better",
+      "delta": -1.131297068261972,
+      "p": 0.0011997600479904018
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 0.806786843736473,
+     "label_a": "-1.131*",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "scenario_aav9"
+    }
+   },
+   "scenario_gb1": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "fb_coincident": true,
+     "gated_arm": "fallback",
+     "gated_rel_pct": 3.422831302452723,
+     "label_a": "=0",
+     "label_b": "+1.053*",
+     "oracle": {
+      "ci95": [
+       0.4597354316629854,
+       1.457463577538892
+      ],
+      "class": "worse",
+      "delta": 1.0527121482036903,
+      "p": 0.0007998400319936012
+     },
+     "oracle_arm": "primary",
+     "oracle_match": false,
+     "proxy": {
+      "ci95": [
+       0.4597354316629854,
+       1.457463577538892
+      ],
+      "class": "worse",
+      "delta": 1.0527121482036903,
+      "p": 0.0007998400319936012
+     },
+     "surface": "scenario_gb1"
+    }
+   },
+   "scenario_gfp": {
+    "path": "deployed ; gated_arm / oracle_arm ; arms.gated / always_fallback.arm / always_proxy ; contrasts.gated_minus_always_fallback / gated_minus_oracle / gated_minus_always_proxy (delta / ci95 / p / sig_improve_a_over_b / sig_worse_a_vs_b)",
+    "source": "gate_increment_per_surface.json (staging byte-identical copy of .pool_staging/gate_increment_staging/results/per_surface.json)",
+    "value": {
+     "fb": {
+      "ci95": [
+       -1.0980447726157962,
+       -0.7468288807477002
+      ],
+      "class": "better",
+      "delta": -0.9538045578851,
+      "p": 0.0003999200159968006
+     },
+     "fb_coincident": false,
+     "gated_arm": "primary",
+     "gated_rel_pct": 58.86923042260469,
+     "label_a": "-0.954*",
+     "label_b": null,
+     "oracle": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "oracle_arm": "primary",
+     "oracle_match": true,
+     "proxy": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "class": "coincident",
+      "delta": 0.0,
+      "p": 1.0
+     },
+     "surface": "scenario_gfp"
+    }
+   }
+  }
+ }
+}

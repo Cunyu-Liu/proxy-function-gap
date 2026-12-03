@@ -4,12 +4,12 @@
 R1: numeric fidelity -- every numeric token of the source markdowns survives
     into the compiled PDFs (main.pdf union supplementary.pdf).
 R2: structure -- main text <= 9 pages before References; no unresolved
-    citations; no overfull hboxes above tolerance; 4 figures embedded;
+    citations; no overfull hboxes above tolerance; 5 figures embedded;
     32 reference labels; supplementary carries 11b/12b/Data Availability.
 R3: reverse direction + provenance -- PDF numeric tokens trace back to the
     sources (line-number gutter and footers excluded); figure copies and
     neurips_2025.sty are byte-identical to their authoritative sources;
-    the V2.4 manuscript sha is unchanged.
+    the V2.7 manuscript sha is unchanged.
 """
 import re, os, sys, json, hashlib, subprocess
 
@@ -18,10 +18,10 @@ PKG = os.path.dirname(ROOT)
 PAPER = os.path.join(PKG, '..', 'PAPER1_RGS_METHODS_V2_2_20261201.md')
 APPX = os.path.join(PKG, '..', 'CTC_THEOREM_APPENDIX_20261130.md')
 DATA = os.path.join(PKG, '..', '..', '..', 'DATA_AVAILABILITY.md')
-FIGSRC = os.path.join(PKG, '..', '..', 'figures', 'v13')
-# 2026-12-02 V2.6 batch (analysis-prospective 18th surface Section 3.5e,
-# GB1 repeated-split calibration negative result Section 3.2f).
-PAPER_SHA = '90b622bc88441048ebcc55baebda0b8067eee9e43b9ca8db5ca77dd5cbf72508'
+FIGSRC = os.path.join(PKG, '..', '..', 'figures', 'v14')
+# 2026-12-03 V2.7 figure-unification batch (captions/pointers v13 -> v14
+# house style, Figure 5 caption added; zero numeric changes).
+PAPER_SHA = '2c8d75aed786a3a5fc674290e15c51c0f729c11323dbef4b42366b76e9a68300'
 
 import fitz
 
@@ -117,10 +117,10 @@ def main():
     r2.append({'id': 'r2_overfull_hboxes_le_2pt', 'overfull_pt': over,
                'pass': all(x <= 2.0 for x in over)})
     nimg = sum(len(p.get_xobjects()) for p in d)  # vector PDF figures embed as Form XObjects
-    r2.append({'id': 'r2_four_figures_embedded', 'figure_xobjects_in_main_pdf': nimg, 'pass': nimg >= 4})
+    r2.append({'id': 'r2_five_figures_embedded', 'figure_xobjects_in_main_pdf': nimg, 'pass': nimg >= 5})
     figok = all(os.path.exists(os.path.join(PKG, 'figures', f)) for f in
                 ['Figure1_rgs_v3_multisurface.pdf', 'Figure2_ablations_degeneracy.pdf',
-                 'Figure3_external.pdf', 'Figure4_ctc_certificates.pdf'])
+                 'Figure3_external.pdf', 'Figure4_ctc_certificates.pdf', 'Figure5_gate_increment.pdf'])
     r2.append({'id': 'r2_figure_files_present', 'pass': figok})
     ref_labels = re.findall(r'\[(\d{1,2})\]', main_txt)
     has32 = '32' in ref_labels and '1' in ref_labels
@@ -138,7 +138,7 @@ def main():
     tex_tokens = md_tokens(open(os.path.join(PKG, 'body_main.tex')).read() +
                            open(os.path.join(PKG, 'appendix_main.tex')).read())
     figs = ['Figure1_rgs_v3_multisurface.pdf', 'Figure2_ablations_degeneracy.pdf',
-            'Figure3_external.pdf', 'Figure4_ctc_certificates.pdf']
+            'Figure3_external.pdf', 'Figure4_ctc_certificates.pdf', 'Figure5_gate_increment.pdf']
     fig_tokens = set()
     for f in figs:
         fd = fitz.open(os.path.join(PKG, 'figures', f))
@@ -158,12 +158,12 @@ def main():
     r3.append({'id': 'r3_pdf_tokens_trace_to_sources', 'unexplained': unexplained,
                'pass': not unexplained})
     figmatch = {f: sha(os.path.join(PKG, 'figures', f)) == sha(os.path.join(FIGSRC, f)) for f in figs}
-    r3.append({'id': 'r3_figures_byte_identical_v13', 'match': figmatch,
+    r3.append({'id': 'r3_figures_byte_identical_v14', 'match': figmatch,
                'pass': all(figmatch.values())})
     sty_ok = sha(os.path.join(PKG, 'neurips_2025.sty')) == sha(os.path.join(ROOT, 'neurips_styles', 'Styles', 'neurips_2025.sty'))
     r3.append({'id': 'r3_sty_official_byte_identical', 'pass': sty_ok})
     paper_ok = sha(PAPER) == PAPER_SHA
-    r3.append({'id': 'r3_v25_manuscript_sha_unchanged', 'sha256': sha(PAPER), 'pass': paper_ok})
+    r3.append({'id': 'r3_v27_manuscript_sha_unchanged', 'sha256': sha(PAPER), 'pass': paper_ok})
     rounds['round3'] = r3
 
     ok = all(c['pass'] for rr in rounds.values() for c in rr)

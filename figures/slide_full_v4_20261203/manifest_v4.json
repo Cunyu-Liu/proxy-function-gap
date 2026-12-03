@@ -1,0 +1,539 @@
+{
+ "deck": "deliverables/ppt/proxy_function_gap_full_v4_20261203.pptx",
+ "build_script": "deliverables/ppt/build_full_deck_v4_20261203.py",
+ "date": "2026-12-03",
+ "contract": {
+  "area_fraction": 0.6665516637915948,
+  "dpi_min": 300,
+  "figure_inches": [
+   12.23,
+   5.45
+  ],
+  "formats": [
+   "png",
+   "pdf",
+   "svg"
+  ],
+  "min_font_pt": 16,
+  "palette": {
+   "blue": "#0F4D92",
+   "blue2": "#3775BA",
+   "g1": "#DDF3DE",
+   "g2": "#AADCA9",
+   "g3": "#8BCF8B",
+   "gold": "#FFD700",
+   "gray": "#767676",
+   "ink": "#4D4D4D",
+   "neu": "#CFCECE",
+   "r1": "#F6CFCB",
+   "r2": "#E9A6A1",
+   "rstrong": "#B64342"
+  }
+ },
+ "n_slides": 14,
+ "verification": {
+  "round1": {
+   "checks": 427,
+   "failures": 0
+  },
+  "round2": {
+   "checks": 272,
+   "failures": 0
+  },
+  "round3_render": {
+   "checks": 131,
+   "failures": 0
+  }
+ },
+ "figures": [
+  {
+   "slide": 1,
+   "key": "s01",
+   "title": "封面",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide01_cover.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide01_cover.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide01_cover.svg",
+   "dpi": 300,
+   "min_font_pt": 19.0,
+   "schematic": false,
+   "gallery_reference": "house-style flow (v3 layout, new palette)",
+   "text_audit": "pass",
+   "numbers": {
+    "budget_B": 16,
+    "n_abstained": 4,
+    "n_deployed": 12,
+    "n_material": 7,
+    "n_significant": 12
+   }
+  },
+  {
+   "slide": 2,
+   "key": "s02",
+   "title": "问题",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide02_problem.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide02_problem.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide02_problem.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": true,
+   "gallery_reference": "pred-vs-obs-model-grid",
+   "text_audit": "pass",
+   "numbers": {
+    "cao_global_spearman": 0.2481177822149252,
+    "cao_p": 0.0897910208979102,
+    "cao_pc3_rel_pct": 0.3841057263825588,
+    "schematic_seed": 20261203,
+    "tcell_r1_rel_pct": 22.761337945922513
+   }
+  },
+  {
+   "slide": 3,
+   "key": "s03",
+   "title": "数据地图",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide03_data_map.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide03_data_map.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide03_data_map.svg",
+   "dpi": 600,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "house-style chip map (v3 layout, new palette)",
+   "text_audit": "pass",
+   "numbers": {
+    "dev_n": {
+     "cao_pc3": 3559,
+     "cao_pc3_upgrade": 2141,
+     "ogden": 850,
+     "scenario_aav9": 11165,
+     "scenario_gb1": 3705,
+     "scenario_gfp": 1410
+    },
+    "etis_eligible": 7319,
+    "etis_n_test": 1392,
+    "gba1_positions": 536,
+    "gba1_variants": 9886,
+    "gck_missense": 7251,
+    "gck_positions": 445,
+    "gse_constructs": 1669,
+    "hek_total": 65536,
+    "rad51d_positions": 328,
+    "rad51d_variants": 6205,
+    "rbm20_variants": 1867
+   }
+  },
+  {
+   "slide": 4,
+   "key": "s04",
+   "title": "架构与损失",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide04_architecture.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide04_architecture.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide04_architecture.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "house-style three-lane schematic",
+   "text_audit": "pass",
+   "numbers": {
+    "fallback": "train-only ridge",
+    "gate": "rule, no training loss",
+    "proxy_loss": "MSE"
+   }
+  },
+  {
+   "slide": 5,
+   "key": "s05",
+   "title": "方法三分支+冲积",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide05_method.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide05_method.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide05_method.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "alluvial-stages-outlined",
+   "text_audit": "pass",
+   "numbers": {
+    "abstain": 4,
+    "conservative_cost": 2,
+    "correct_abstain": 2,
+    "degeneracy_threshold": 0.5,
+    "deploy_fallback": 2,
+    "fit_floor": 0.05,
+    "flows": {
+     "abstain->correct": 2,
+     "abstain->cost": 2,
+     "fallback->material": 1,
+     "fallback->small": 1,
+     "primary->material": 6,
+     "primary->small": 4
+    },
+    "material": 7,
+    "n_candidates": 16,
+    "small_gain": 5,
+    "trust_primary": 10
+   }
+  },
+  {
+   "slide": 6,
+   "key": "s06",
+   "title": "主结果森林",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide06_main_result.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide06_main_result.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide06_main_result.svg",
+   "dpi": 600,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "oa-tech-pone-0258309-f05",
+   "text_audit": "pass",
+   "numbers": {
+    "AAV9 产量": {
+     "arm": "primary",
+     "ci95_rel": [
+      0.6863005617024158,
+      1.311234989009802
+     ],
+     "rel_pct": 0.806786843736473
+    },
+    "Cao EDL": {
+     "arm": "primary",
+     "ci95_rel": [
+      0.16652014972624327,
+      5.485923522546791
+     ],
+     "rel_pct": 2.2006307863303407
+    },
+    "GB1 结合": {
+     "arm": "fallback",
+     "ci95_rel": [
+      5.5692213923072105,
+      27.910151301746936
+     ],
+     "rel_pct": 3.422831302452723
+    },
+    "GBA1 酶活": {
+     "arm": "primary",
+     "ci95_rel": [
+      16.04549491844434,
+      32.58719942559186
+     ],
+     "rel_pct": 29.776134238199425
+    },
+    "GCK 错义": {
+     "arm": "primary",
+     "ci95_rel": [
+      4.607446480675321,
+      11.924130888851444
+     ],
+     "rel_pct": 9.78593696083704
+    },
+    "GFP 荧光": {
+     "arm": "primary",
+     "ci95_rel": [
+      53.27598584555285,
+      69.35165724553666
+     ],
+     "rel_pct": 58.86923042260469
+    },
+    "HepG2": {
+     "arm": "primary",
+     "ci95_rel": [
+      9.150553425787384,
+      39.282013556755196
+     ],
+     "rel_pct": 20.53037453046852
+    },
+    "Ogden AAV2": {
+     "arm": "primary",
+     "ci95_rel": [
+      41.828666528379706,
+      55.060930689219184
+     ],
+     "rel_pct": 47.43136396807143
+    },
+    "RAD51D 耐药": {
+     "arm": "primary",
+     "ci95_rel": [
+      6.009208187470061,
+      39.21694562559333
+     ],
+     "rel_pct": 24.67379361742245
+    },
+    "T-cell r1": {
+     "arm": "primary",
+     "ci95_rel": [
+      15.549759571584886,
+      28.25650379477785
+     ],
+     "rel_pct": 22.761337945922513
+    },
+    "T-cell r2": {
+     "arm": "primary",
+     "ci95_rel": [
+      0.7949343465292872,
+      18.47487264815519
+     ],
+     "rel_pct": 6.820891403781509
+    },
+    "baseline": "RandomN (weak)",
+    "ci_outside_point": [
+     "scenario_gb1",
+     "etis_tie"
+    ],
+    "eTIS（回退臂）": {
+     "arm": "fallback",
+     "ci95_rel": [
+      39.03227901698062,
+      72.2060488396378
+     ],
+     "rel_pct": 73.74744555572714
+    },
+    "n_material": 7,
+    "n_significant": 12,
+    "threshold_pct": 10
+   }
+  },
+  {
+   "slide": 7,
+   "key": "s07",
+   "title": "强基线",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide07_strong_baseline.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide07_strong_baseline.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide07_strong_baseline.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "ranked-bars-rose-ring (dot-matrix variant)",
+   "text_audit": "pass",
+   "numbers": {
+    "beat_both": 0,
+    "beat_fallback": 5,
+    "beat_proxy": 1,
+    "gb1_cost_pp": 30.765580514710017,
+    "gb1_fallback_pct": 3.422831302452723,
+    "gb1_p": 0.0007998400319936012,
+    "gb1_proxy_pct": 34.18841181716274,
+    "gb1_repeated_K": 20,
+    "gb1_repeated_reject_votes": 20,
+    "oracle_match": 10,
+    "worse_proxy": 1
+   }
+  },
+  {
+   "slide": 8,
+   "key": "s08",
+   "title": "消融",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide08_ablation.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide08_ablation.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide08_ablation.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "stacked-bars-two-part-rank / violin-median-badges (bar idioms)",
+   "text_audit": "pass",
+   "numbers": {
+    "leaky_better_arm": 3,
+    "n_surfaces": 7,
+    "rad51d_fallback_tie_frac": 1.0,
+    "rad51d_p": 0.008798240351929614,
+    "rad51d_pseudo_recall": 0.17204301075268819,
+    "rad51d_pseudo_regret": 0.8189058121968472,
+    "rad51d_repaired_rel_pct": 24.67379361742245,
+    "rad51d_true_recall": 0.15053763440860216,
+    "rad51d_true_regret": 0.6583457654281584,
+    "trainonly_better_arm": 5
+   }
+  },
+  {
+   "slide": 9,
+   "key": "s09",
+   "title": "CTC 证书",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide09_certificate.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide09_certificate.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide09_certificate.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": true,
+   "gallery_reference": "house-style schematic + dot strip",
+   "text_audit": "pass",
+   "numbers": {
+    "mc_B": 2000,
+    "mc_max": 0.97,
+    "mc_min": 0.9495,
+    "mc_values": {
+     "cao_pc3": 0.9545,
+     "cao_pc3_upgrade": 0.9555,
+     "defined_hepg2_r1": 0.968,
+     "defined_tcell_r1": 0.9675,
+     "defined_tcell_r2": 0.961,
+     "etis_tie": 0.96,
+     "gba1_esm": 0.961,
+     "gck_missense_A": 0.9515,
+     "gck_missense_B": 0.9625,
+     "gse304851_gck": 0.953,
+     "gse349290": 0.958,
+     "n50_hek293t_r1": 0.9615,
+     "ogden": 0.954,
+     "rad51d_esm": 0.9615,
+     "rbm20_loc": 0.968,
+     "rbm20_splice": 0.97,
+     "scenario_aav9": 0.9535,
+     "scenario_gb1": 0.9495,
+     "scenario_gfp": 0.9575
+    },
+    "n_rows": 19,
+    "nominal_coverage": 0.9,
+    "schematic_seed": 7
+   }
+  },
+  {
+   "slide": 10,
+   "key": "s10",
+   "title": "外部收益+prospective",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide10_external.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide10_external.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide10_external.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "small-multiples grouped bars (house style)",
+   "text_audit": "pass",
+   "numbers": {
+    "esm_35m": {
+     "gba1": 31.501963006543402,
+     "gck_missense": 5.815442065771984,
+     "rad51d": 32.72447304591376
+    },
+    "esm_8m": {
+     "gba1": 29.776134238199425,
+     "gck_missense": 9.78593696083704,
+     "rad51d": 24.67379361742245
+    },
+    "paired_p": {
+     "gba1": 0.33473305338932213,
+     "gck_missense": 0.07558488302339532,
+     "rad51d": 0.3859228154369126
+    },
+    "prospective_cnn_p": 0.1187762447510498,
+    "prospective_cnn_pct": -5.182580208674605,
+    "prospective_gated_p": 0.0003999200159968006,
+    "prospective_gated_pct": 16.88234341324441,
+    "prospective_n_test": 822,
+    "prospective_surface": "etis_hek_library4_sub1"
+   }
+  },
+  {
+   "slide": 11,
+   "key": "s11",
+   "title": "eTIS 拒有害",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide11_etis.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide11_etis.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide11_etis.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "small-multiples + semantic bars (house style)",
+   "text_audit": "pass",
+   "numbers": {
+    "dev_recall_cnn": 0.04487179487179487,
+    "dev_recall_ridge": 0.1346153846153846,
+    "dev_regret_cnn": 616.5025989044202,
+    "dev_regret_ridge": 251.3814155899251,
+    "etis_gated_p": 0.0003999200159968006,
+    "etis_gated_pct": 73.74744555572714,
+    "etis_proxy_p": 0.0639872025594881,
+    "etis_proxy_pct": -24.062474065247283
+   }
+  },
+  {
+   "slide": 12,
+   "key": "s12",
+   "title": "边界",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide12_boundary.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide12_boundary.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide12_boundary.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "ranked horizontal bars (house style)",
+   "text_audit": "pass",
+   "numbers": {
+    "abstain_p": {
+     "GCK 全池": 0.003199360127974405,
+     "GSE349290": 0.6786642671465707,
+     "HEK N50 v4": 0.0003999200159968006,
+     "RBM20 剪接": 0.17076584683063387
+    },
+    "abstain_rel_pct": {
+     "GCK 全池": 4.198278975556361,
+     "GSE349290": -0.49239176697652637,
+     "HEK N50 v4": 8.654777130545927,
+     "RBM20 剪接": 8.359008638801855
+    },
+    "cao_arch_pct": {
+     "frozen_incumbent": 0.21433696031541422,
+     "transformer_edl": 2.2006307863303407,
+     "transformer_mse": 1.5950390588444616
+    },
+    "rbm20_v2_rel_pct": -2.77,
+    "s1_count_if_legacy": "13/14"
+   }
+  },
+  {
+   "slide": 13,
+   "key": "s13",
+   "title": "可预测性",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide13_predictability.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide13_predictability.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide13_predictability.svg",
+   "dpi": 300,
+   "min_font_pt": 16.0,
+   "schematic": false,
+   "gallery_reference": "oa-bio-plos-pbio-3000391-f05 + pred-vs-obs metric badges",
+   "text_audit": "pass",
+   "numbers": {
+    "gba1": {
+     "confirmed": true,
+     "n_positions": 81,
+     "p": 0.0007999200079992001,
+     "rho": 0.380011295477972
+    },
+    "gck_missense": {
+     "confirmed": false,
+     "n_positions": 66,
+     "p": 0.824017598240176,
+     "rho": -0.02707470070808896
+    },
+    "rad51d": {
+     "confirmed": true,
+     "n_positions": 49,
+     "p": 0.028097190280971903,
+     "rho": 0.313469387755102
+    }
+   }
+  },
+  {
+   "slide": 14,
+   "key": "s14",
+   "title": "逻辑链",
+   "png": "deliverables/figures/slide_full_v4_20261203/slide14_logic_chain.png",
+   "pdf": "deliverables/figures/slide_full_v4_20261203/slide14_logic_chain.pdf",
+   "svg": "deliverables/figures/slide_full_v4_20261203/slide14_logic_chain.svg",
+   "dpi": 300,
+   "min_font_pt": 17.0,
+   "schematic": false,
+   "gallery_reference": "house-style logic chain (v3 layout, new palette)",
+   "text_audit": "pass",
+   "numbers": {
+    "order": [
+     "问题",
+     "方法",
+     "证书",
+     "主结果",
+     "强基线",
+     "外部",
+     "可预测性",
+     "边界局限"
+    ],
+    "venue": "NeurIPS/ICML methods track"
+   }
+  }
+ ]
+}

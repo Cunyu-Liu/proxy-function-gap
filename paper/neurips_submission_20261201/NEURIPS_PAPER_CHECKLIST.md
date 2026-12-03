@@ -1,6 +1,6 @@
 # NeurIPS Paper Checklist — Reliability-Gated Selection (RGS)
 
-**Paper:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.6 revision batch, version label 2.2; md SHA-256 `90b622bc88441048ebcc55baebda0b8067eee9e43b9ca8db5ca77dd5cbf72508`; PDF SHA-256 `d878cc43daf10119cc3e9ef966587ef1e7b7d28bf0fc7fd2cfbe0c718fe6d920`, 10 pages, main text ≤ 9; 2026-12-02 V2.6 batch: new §3.5e analysis-prospective 18th evaluation surface (16.88% gated ridge benefit, refusal-plus-fallback second replication) and §3.2f GB1 repeated-split calibration negative result; headline dual-number counts unchanged; V2.5 narrative-audit revisions retained).
+**Paper:** `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md` (V2.7 revision batch, version label 2.2; md SHA-256 `2c8d75aed786a3a5fc674290e15c51c0f729c11323dbef4b42366b76e9a68300`; PDF SHA-256 `4b2371cc8fea069d3df6188f3d84f7a3479fba51b60e3de23b89340dc094c2d4`, 10 pages, main text ≤ 9; 2026-12-03 V2.7 batch: figure unification to the v14 house-style set — captions/source pointers v13 → v14, Figure 1 five panels a–e, Figure 3 panel f analysis-prospective, Figure 4a 20 surfaces, Figure 5 caption added; zero numeric changes; headline dual-number counts unchanged; V2.6 18th-surface/GB1 content and V2.5 narrative-audit revisions retained).
 **Supplementary:** `deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md` (SHA-256 `299af134576f6711abaa6eaf4a5b88e2fe3578e3d44cab25d0cf20b5b4a7a6bf`; §§1–13 + §11b RCPS + §12b exchangeability).
 **Date:** 2026-12-02. **Status:** `DRAFT_NOT_SUBMITTED`; author/affiliation/license/venue metadata are placeholders (see `SUBMISSION_METADATA.md`).
 
@@ -77,7 +77,7 @@ Answers follow the official NeurIPS checklist guidelines (16 questions). Every j
 **Evidence pointers:**
 - `DATA_AVAILABILITY.md` (accessions, licenses, 8 protocol SHAs, artifact hashes, reconstruction script paths, weights-on-request statement).
 - `scripts/data_download/README.md` and the six surface scripts (`download_gba1.py`, `download_rad51d.py`, `download_rbm20.py`, `download_etis.py`, `download_gse349290.py`, `download_gse304851.py` under `scripts/data_download/`).
-- Release index v12.9: `deliverables/paper/release_index_v12_9.json`, verification `deliverables/paper/release_index_v12_9_verification.json` (`all_pass=true`, 1021 artifacts); v12.3 lineage report `deliverables/reports/docs/RELEASE_V12_3_20261201.md`.
+- Release index v12.10: `deliverables/paper/release_index_v12_10.json`, verification `deliverables/paper/release_index_v12_10_verification.json` (`all_pass=true`, 1189 artifacts); v12.3 lineage report `deliverables/reports/docs/RELEASE_V12_3_20261201.md`.
 - Repository/HEAD record: `HANDOVER_20261201.md` (Git/GitHub section).
 
 ## 6. Experimental setting/details
@@ -181,12 +181,12 @@ Answers follow the official NeurIPS checklist guidelines (16 questions). Every j
 
 **Answer:** Yes
 
-**Justification:** New assets are (i) the RGS/CTC gating and tie-robust evaluation code with frozen protocols, (ii) six stdlib-only data download/audit scripts, (iii) frozen result summaries and verification JSONs, (iv) figures v13.3 (Figure1 dual-number panel d + new Figure5 gate-increment forest; Figure2/3/4 byte-identical to v13.2), and (v) the CTC theorem appendix (supplementary). Documentation ships alongside: `DATA_AVAILABILITY.md` (8 frozen protocol SHAs, per-artifact SHA-256 and byte sizes, reconstruction steps), `scripts/data_download/README.md` (three modes, audit assertions, known data pitfalls), and release index v12.9 (1021 artifacts, each with sha256 + bytes + source category; three independent hash paths, 3063 checks, 0 failures; lineage v12.3: 751 artifacts, 2253 checks). Figures are documented in `deliverables/reports/docs/FIGURES_V13_2_20261201.md` (540-item three-round verification; deterministic rebuild byte-identical) and the v13.3 report deliverables/reports/docs/FIGURES_V13_3_20261202.md (722-item three-round verification).
+**Justification:** New assets are (i) the RGS/CTC gating and tie-robust evaluation code with frozen protocols, (ii) six stdlib-only data download/audit scripts, (iii) frozen result summaries and verification JSONs, (iv) figures v14 house style (Figure1 five panels a–e incl. deployment-flow alluvial, Figure3 panel f analysis-prospective, Figure4a 20 surfaces, Figure5 gate-increment forest with GB1 repeated-split evidence; v13.3 retained as history), and (v) the CTC theorem appendix (supplementary). Documentation ships alongside: `DATA_AVAILABILITY.md` (8 frozen protocol SHAs, per-artifact SHA-256 and byte sizes, reconstruction steps), `scripts/data_download/README.md` (three modes, audit assertions, known data pitfalls), and release index v12.10 (1189 artifacts, each with sha256 + bytes + source category; three independent hash paths, 3567 checks, 0 failures; lineage v12.3: 751 artifacts, 2253 checks). Figures are documented in `deliverables/reports/docs/FIGURES_V14_20261203.md` (837-item point-wise round + deterministic rebuild + 488-text-object render audit); v13 history: `deliverables/reports/docs/FIGURES_V13_2_20261201.md` (540-item three-round verification) and the v13.3 report deliverables/reports/docs/FIGURES_V13_3_20261202.md (722-item three-round verification).
 
 **Evidence pointers:**
 - `DATA_AVAILABILITY.md`; `scripts/data_download/README.md`.
-- `deliverables/paper/release_index_v12_9.json`, `deliverables/paper/release_index_v12_9_verification.json`; v12.3 lineage: `deliverables/reports/docs/RELEASE_V12_3_20261201.md`.
-- Figures: `deliverables/figures/v13/Figure1_rgs_v3_multisurface.pdf`, `deliverables/figures/v13/Figure2_ablations_degeneracy.pdf`, `deliverables/figures/v13/Figure3_external.pdf`, `deliverables/figures/v13/Figure4_ctc_certificates.pdf`; verification `deliverables/figures/v13/verification/v13_2_round1_results.json` (and round2/round3); report `deliverables/reports/docs/FIGURES_V13_2_20261201.md`.
+- `deliverables/paper/release_index_v12_10.json`, `deliverables/paper/release_index_v12_10_verification.json`; v12.3 lineage: `deliverables/reports/docs/RELEASE_V12_3_20261201.md`.
+- Figures: `deliverables/figures/v14/Figure{1..5}_*.{pdf,png,svg}`; manifest `deliverables/figures/v14/figure_manifest_v14.json`; report `deliverables/reports/docs/FIGURES_V14_20261203.md`.
 - Supplementary appendix: `deliverables/paper/CTC_THEOREM_APPENDIX_20261130.md`.
 
 ## 14. Crowdsourcing and research with human subjects
@@ -231,8 +231,8 @@ Answers follow the official NeurIPS checklist guidelines (16 questions). Every j
 ## Verification of this checklist
 
 Three independent rounds (script `.pool_staging/neurips_checklist_staging/verify_neurips_checklist.py`):
-- **R1** — evidence-pointer existence (every local path cited above) + curated number strings checked verbatim against the V2.6 paper md and authoritative reports.
+- **R1** — evidence-pointer existence (every local path cited above) + curated number strings checked verbatim against the V2.7 paper md and authoritative reports.
 - **R2** — independent recomputation from frozen JSONs (v3.2 12/12 + 4 abstentions + costs; v3.1+eTIS 13/17, 11/17, 10/17, 7 material; CTC v2.1 19/19 + MC range; RCPS/learned/scale counts; verification-check totals 3080 / 312 / 2253).
-- **R3** — cross-artifact guards (paper md/pdf SHA-256, appendix SHA, release index v12.9 per-file hashes for cited deliverables (v12.3-indexed population), all numeric tokens in this directory traced to the paper or authoritative artifacts).
+- **R3** — cross-artifact guards (paper md/pdf SHA-256, appendix SHA, release index v12.10 per-file hashes for cited deliverables (v12.3-indexed population), all numeric tokens in this directory traced to the paper or authoritative artifacts).
 
 Results: `deliverables/reports/docs/NEURIPS_CHECKLIST_VERIFICATION_20261201_ROUND{1,2,3}.json`. Chinese execution report: `deliverables/reports/docs/NEURIPS_CHECKLIST_20261201.md`.

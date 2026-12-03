@@ -1,0 +1,100 @@
+{
+ "created": "2026-12-03",
+ "dpi": {
+  "png": 300,
+  "png_600dpi": 600
+ },
+ "figures": {
+  "Figure1_rgs_v3_multisurface": {
+   "Figure1_rgs_v3_multisurface.pdf": {
+    "bytes": 70425,
+    "sha256": "f56a5c4bc062e542ca95d9d6e4376c4e23d74c3cebdc4574c0fb9784308f259d"
+   },
+   "Figure1_rgs_v3_multisurface.png": {
+    "bytes": 793227,
+    "sha256": "677c37c5f8a14e220cc56cc508137da9a8dcf456e6cfea16e9d81cfa46f88bf6"
+   },
+   "Figure1_rgs_v3_multisurface.svg": {
+    "bytes": 132648,
+    "sha256": "02455d9f7017645f2c6ac5778e3396c695cd580bd1e88833f3d2cdd49531d9fa"
+   },
+   "Figure1_rgs_v3_multisurface_600dpi.png": {
+    "bytes": 1803575,
+    "sha256": "e1dae1e92ae3df18d705226140277acf7bc5e5da403534fd257ca3894fbc72b8"
+   }
+  },
+  "Figure2_ablations_degeneracy": {
+   "Figure2_ablations_degeneracy.pdf": {
+    "bytes": 51467,
+    "sha256": "3108108e8b3c8a15d7357b0e484807990e00a37a2e1a67bc6a691583b9189220"
+   },
+   "Figure2_ablations_degeneracy.png": {
+    "bytes": 249090,
+    "sha256": "52d9a77fba5497feb2bb70e2041091da6a4cec617bcefee95d3473a63cc4b89a"
+   },
+   "Figure2_ablations_degeneracy.svg": {
+    "bytes": 68680,
+    "sha256": "f256770d87518b435025ca1b2294fe259cbd477c5377481e06edbd120ac0d440"
+   },
+   "Figure2_ablations_degeneracy_600dpi.png": {
+    "bytes": 589590,
+    "sha256": "2ba588c288f0853d5dbbb0db395e704dbd77950565be2c983f748bd93e677d34"
+   }
+  },
+  "Figure3_external": {
+   "Figure3_external.pdf": {
+    "bytes": 58392,
+    "sha256": "d26f10effce6000691fca05069eb28db0ccc448dc3d86ca355c037cbddeaaf9b"
+   },
+   "Figure3_external.png": {
+    "bytes": 694630,
+    "sha256": "fd968cd74c3687bf10a482a98aa638da0a3b9491ef39f79c65188579b88a556c"
+   },
+   "Figure3_external.svg": {
+    "bytes": 72058,
+    "sha256": "cc4f8e902165865cc9092d3aa91458e68102e8acf1c4d9e005e1e44ad998ece4"
+   },
+   "Figure3_external_600dpi.png": {
+    "bytes": 1600788,
+    "sha256": "bf6b48b736117f6d28cc4a5e144c6a3ffaaca9231e7348882423e99806beba50"
+   }
+  },
+  "Figure4_ctc_certificates": {
+   "Figure4_ctc_certificates.pdf": {
+    "bytes": 63243,
+    "sha256": "98ebabed8110269e796bcc3b995276a1ac4faf409012c96f473a7de35b1fd8cb"
+   },
+   "Figure4_ctc_certificates.png": {
+    "bytes": 384779,
+    "sha256": "881ce6dfadf7298e3828c465a9f63a91effe9764b1a239728b1504a5a29594b9"
+   },
+   "Figure4_ctc_certificates.svg": {
+    "bytes": 68243,
+    "sha256": "b6cb7cfd3bc4c79218cd15cb8b9a67bc4c1f578f40cd9f6ff789d7c5ea0b3689"
+   },
+   "Figure4_ctc_certificates_600dpi.png": {
+    "bytes": 865273,
+    "sha256": "cc602530b18129d4c56c1d458283a142229dbe221023c65edb0af9bc73fb888a"
+   }
+  },
+  "Figure5_gate_increment": {
+   "Figure5_gate_increment.pdf": {
+    "bytes": 50018,
+    "sha256": "e6ca8ca7fdcd387803de130421f7418596280c82a250f23f2f24cf998be71f3a"
+   },
+   "Figure5_gate_increment.png": {
+    "bytes": 426660,
+    "sha256": "1b91eea95c88ca5033251cdc7499f500335d33ddb681920c7c34dcc278d33903"
+   },
+   "Figure5_gate_increment.svg": {
+    "bytes": 36991,
+    "sha256": "a83427c61b09a7d097c88a2ce55109432527d8a48e9e8c6713e6326ad4157063"
+   },
+   "Figure5_gate_increment_600dpi.png": {
+    "bytes": 956222,
+    "sha256": "2a0de3a23fbb6748d1c385e8a4c7a805a0e8786dcc5078b89cc47978a35586e4"
+   }
+  }
+ },
+ "style": "figure_style_v14 (house palette, dot-interval forests, black-edged bars, filled=significant, >=7pt, vector text)"
+}

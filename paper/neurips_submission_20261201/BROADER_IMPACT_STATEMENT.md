@@ -1,6 +1,6 @@
 # Broader Impact Statement
 
-**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies (V2.6 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`).
+**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies (V2.7 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`).
 
 This statement discusses potential positive and negative societal impacts of the work, grounded in the paper's own disclosed results and boundaries. The work is a methods contribution about *when to trust a predictive proxy for selecting biological sequence candidates* — it does not introduce a new generative design capability.
 

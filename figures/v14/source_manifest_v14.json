@@ -1,0 +1,306 @@
+{
+ "created": "2026-12-03",
+ "files": {
+  "ctc_gate_v2_summary.json": {
+   "bytes": 7346,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/ctc_gate_v2_summary.json",
+   "sha256": "b27e6e83de7a4c5680a78f8734e025c25e69d66af69beb1b87499ca08990c53d"
+  },
+  "ctc_v2_extended_summary.json": {
+   "bytes": 48143,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/ctc_v2_extended_summary.json",
+   "sha256": "5727bc8da16a7d4803678263431fd43c0feb1ddd21c0e04f08fe0288f36d1647"
+  },
+  "esm_scale_gba1.json": {
+   "bytes": 7453,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/esm_scale_gba1.json",
+   "sha256": "38943a8a1a47e4031fb1be7efdb657be68d8e2155f6ac95b6b8cf20440565169"
+  },
+  "esm_scale_gck_missense.json": {
+   "bytes": 7501,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/esm_scale_gck_missense.json",
+   "sha256": "ca5dac8338c59609dbd75b443bbd0fd08759edc3d5fe8fedf508345e9e0fc41b"
+  },
+  "esm_scale_rad51d.json": {
+   "bytes": 7488,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/esm_scale_rad51d.json",
+   "sha256": "a37e92fb71d4b5340f7f16069090239039253584c8056487089b86da2afa3e3a"
+  },
+  "esm_scale_summary.json": {
+   "bytes": 5346,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/esm_scale_summary.json",
+   "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1"
+  },
+  "etis_boundary_diagnosis.json": {
+   "bytes": 2461,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/etis_boundary_diagnosis.json",
+   "sha256": "b491c02e1440027e696e1c374e4a02d30885b80300632f50ef8ea986277f097e"
+  },
+  "etis_ctc_audit.json": {
+   "bytes": 299,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/etis_ctc_audit.json",
+   "sha256": "76fb4be67a63054340a1c158aa60bc6155e19153496efb169d9597cb515e5d18"
+  },
+  "etis_frozen_protocol.json": {
+   "bytes": 16764,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/etis_frozen_protocol.json",
+   "sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973"
+  },
+  "etis_gate_audit.json": {
+   "bytes": 766,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/etis_gate_audit.json",
+   "sha256": "830a77b0ad07ba6b50382bcdd4bf6a995944d082fe1d93ec4ada6690e07bc81a"
+  },
+  "etis_secondary_sub6.json": {
+   "bytes": 725,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/etis_secondary_sub6.json",
+   "sha256": "24578ebb04f10def2d7011c9315617deca919188cb20c1384fba03a1a69fa88e"
+  },
+  "etis_summary.json": {
+   "bytes": 7177,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/etis_summary.json",
+   "sha256": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00"
+  },
+  "gate_increment_per_surface.json": {
+   "bytes": 67428,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/gate_increment_per_surface.json",
+   "sha256": "41d4ffe51206277028fd086601d28863357aaba849392a090f20f802e6925f11"
+  },
+  "gate_increment_summary.json": {
+   "bytes": 2995,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/gate_increment_summary.json",
+   "sha256": "651a8d026f5ebc3a0534f4dc8bd31709b3f7659e5570381b55959db6f25077c1"
+  },
+  "gse349290_quasiprospective_summary.json": {
+   "bytes": 3630,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/gse349290_quasiprospective_summary.json",
+   "sha256": "c6c6c074da39c8f026f647f3e4ce2f94bdc9434569517a730c458aac565d9b2b"
+  },
+  "hek_n50_v2_summary.json": {
+   "bytes": 9552,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/hek_n50_v2_summary.json",
+   "sha256": "8f97f06ff330dbf95fc76971f155120416343f392760c771014757e3a1ce4a4f"
+  },
+  "hek_n50_v3_pool_heterogeneity.json": {
+   "bytes": 5241,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/hek_n50_v3_pool_heterogeneity.json",
+   "sha256": "fb26de3cff73e38743ff8e95744c77a581782c664f44adb408d21b7280c21da8"
+  },
+  "hek_n50_v3_summary.json": {
+   "bytes": 13273,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/hek_n50_v3_summary.json",
+   "sha256": "6419667c510f8e79564acc6eff959db325ddd5b6c0194c20dd8747a264189633"
+  },
+  "hek_n50_v4_summary.json": {
+   "bytes": 26943,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/hek_n50_v4_summary.json",
+   "sha256": "083fc7ea3e7107e711fb780c9e572883a3b590758cd8d606e31fbab8f044526d"
+  },
+  "independent_cao_pc3_summary.json": {
+   "bytes": 2736,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/independent_cao_pc3_summary.json",
+   "sha256": "0d1d6d1a3494d6187dcc5b08672f202cff51f47863a127f9e1439be667fc1096"
+  },
+  "p1c_architecture_cao_summary.json": {
+   "bytes": 3579,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/p1c_architecture_cao_summary.json",
+   "sha256": "b7b1045578ddc325fe44fd813ccc12dfaa76ef431e8bb42b2b149dd0ceb41d0f"
+  },
+  "p2b_coverage_summary.json": {
+   "bytes": 7387,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/p2b_coverage_summary.json",
+   "sha256": "c94d1cbb130ea1d121308d4dc7f93da06da63b440e4e7dc29c34db30ca850856"
+  },
+  "rbm20_splice_35m_summary.json": {
+   "bytes": 20379,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rbm20_splice_35m_summary.json",
+   "sha256": "187aa5cf96a63307cbae5f7593eaf53d8197356a9cff1856742fd50bdfb01e58"
+  },
+  "rbm20_splice_summary.json": {
+   "bytes": 7794,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rbm20_splice_summary.json",
+   "sha256": "a32e30ee24a3ac6946a723e310fbb16af26e84563ca8a4a579a3a6885c06227b"
+  },
+  "rgs_v1_1_summary.json": {
+   "bytes": 16935,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v1_1_summary.json",
+   "sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5"
+  },
+  "rgs_v1_flawed_summary.json": {
+   "bytes": 14249,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v1_flawed_summary.json",
+   "sha256": "bac8c1ed062c3a67371061e202d162ac8629ea109a3b54336f1f3a1c24ee47b8"
+  },
+  "rgs_v2_gate_audit.json": {
+   "bytes": 3987,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v2_gate_audit.json",
+   "sha256": "1f33a0bcb07df92a160899b5160222d84c1ea8416c0541de572fae48665c203e"
+  },
+  "rgs_v2_summary.json": {
+   "bytes": 5759,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v2_summary.json",
+   "sha256": "e20b92f7f57ee80872dfe872a257bb8f54b684aac2f7fe4e1e2cb13773dae9ff"
+  },
+  "rgs_v3_0_summary.json": {
+   "bytes": 8522,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_0_summary.json",
+   "sha256": "c77820285059b999862456036384ba1d6150b8fb13835b6d90f5a792fd8d0522"
+  },
+  "rgs_v3_1_cao_pc3.json": {
+   "bytes": 3780,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_cao_pc3.json",
+   "sha256": "7c61ac94be7430d77730dd5e23d9db53f64d944ce72877e877ae056b3681bacb"
+  },
+  "rgs_v3_1_cao_pc3_upgrade.json": {
+   "bytes": 3791,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_cao_pc3_upgrade.json",
+   "sha256": "9ab7749be431a7323a4ec3cf48ce80da66ca2b0007c6a2f0573405b5ed04e7bb"
+  },
+  "rgs_v3_1_defined_hepg2_r1.json": {
+   "bytes": 3642,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_defined_hepg2_r1.json",
+   "sha256": "42582f031a75b5d044e30724b2f3df08207909e067cfea4750cffc453b333a48"
+  },
+  "rgs_v3_1_defined_tcell_r1.json": {
+   "bytes": 3672,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_defined_tcell_r1.json",
+   "sha256": "bbb45b9deadaa106dcfa33f143dd63537cf5177fa5c930bd537e5351c8e089b6"
+  },
+  "rgs_v3_1_defined_tcell_r2.json": {
+   "bytes": 3671,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_defined_tcell_r2.json",
+   "sha256": "381fdc7fc30bf376ef1faea581567752153f78d130383cc8f43724c23323f118"
+  },
+  "rgs_v3_1_gate_audit.json": {
+   "bytes": 13011,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_gate_audit.json",
+   "sha256": "1085d5f210a70b80ef3f37fbaeaa5e8b6f781d95b771f2f4bf8e7e797c40fcb0"
+  },
+  "rgs_v3_1_gba1_esm.json": {
+   "bytes": 3707,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_gba1_esm.json",
+   "sha256": "9268676b57461afc8f77b307a7d5f5ae4d6081bc6979c447749212a9d18c0582"
+  },
+  "rgs_v3_1_gck_missense_esm.json": {
+   "bytes": 3720,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_gck_missense_esm.json",
+   "sha256": "110a06a4b2c490944279ac2d5d714b99e9b6e43150e46d836fdfd780eeaa1db7"
+  },
+  "rgs_v3_1_gse304851_gck.json": {
+   "bytes": 3801,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_gse304851_gck.json",
+   "sha256": "851bb36d7165a6d7b410c5a4d7635a27f62f003b745c1aed14880177817ce585"
+  },
+  "rgs_v3_1_gse349290.json": {
+   "bytes": 3780,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_gse349290.json",
+   "sha256": "0c91a4d5e68a7000fc07a873fa22752d6ef310065b6df8179f0637850f5d10b2"
+  },
+  "rgs_v3_1_n50_hek293t_r1.json": {
+   "bytes": 3668,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_n50_hek293t_r1.json",
+   "sha256": "8414ddb40bbde865dc2448ae4cea706db1cc9e2eca39d27143817440298b596f"
+  },
+  "rgs_v3_1_ogden.json": {
+   "bytes": 3681,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_ogden.json",
+   "sha256": "c066c09205fb1c062c2623f79a21929799add1c67e2f928b39e8916dee1c6524"
+  },
+  "rgs_v3_1_rad51d_esm.json": {
+   "bytes": 3736,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_rad51d_esm.json",
+   "sha256": "cd54da4753ee939ef5a432edbd97a89b0075e78c11d26fc6b2b6fc6ba91a27a1"
+  },
+  "rgs_v3_1_rbm20_splice_esm.json": {
+   "bytes": 4074,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_rbm20_splice_esm.json",
+   "sha256": "9795acc7ee83382789228b2f689efc5752aedfc54919732e781b2a05bab6b9dd"
+  },
+  "rgs_v3_1_scenario_aav9.json": {
+   "bytes": 3754,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_scenario_aav9.json",
+   "sha256": "bc434fae8e22d8dbd5e8dd5a678ab734ae402a294ae8f8759b8ac868f48833f5"
+  },
+  "rgs_v3_1_scenario_gb1.json": {
+   "bytes": 3782,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_scenario_gb1.json",
+   "sha256": "9e285751f7411abaf7840b1a4ddff4175103d27a766bac17ac6393ecf1e41771"
+  },
+  "rgs_v3_1_scenario_gfp.json": {
+   "bytes": 3733,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_scenario_gfp.json",
+   "sha256": "c5f17f5e1921f48aed7f07c934d00358a6047264214c1d9f670c3d52f8554e67"
+  },
+  "rgs_v3_1_summary.json": {
+   "bytes": 12354,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_1_summary.json",
+   "sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391"
+  },
+  "rgs_v3_2_abstain_summary.json": {
+   "bytes": 11777,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/rgs_v3_2_abstain_summary.json",
+   "sha256": "19e7ab973010b964da2316527fe5dd74ad8ee5c758c8f293459995f5ac384eb7"
+  },
+  "study_level_summary.json": {
+   "bytes": 2641,
+   "origin": "read-only frozen copy in deliverables/figures/v13/source_data",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/deliverables/figures/v13/source_data/study_level_summary.json",
+   "sha256": "523b1aeec1574a8695de3cbf062e5d250c70e10d7d3a5fcbb5aedf8060d959a0"
+  },
+  "summary.json": {
+   "bytes": 11250,
+   "origin": "read-only frozen staging result",
+   "path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/proxy-function gap/.pool_staging/prospective_firsteval_staging/results/summary.json",
+   "sha256": "2aecce981de27619a56c314efb859659f913bf7c78b83569013b669112a05655"
+  }
+ },
+ "note": "v14 house-style redo of Figure1-5. All numbers read from the frozen v13 source_data copies (themselves byte-identical staging copies) plus two frozen staging summaries (prospective_firsteval, gb1_repeated_split). No source file was modified; v13 deliverables untouched."
+}

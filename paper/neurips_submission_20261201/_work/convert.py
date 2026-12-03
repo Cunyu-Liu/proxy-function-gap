@@ -398,26 +398,32 @@ def strip_frontmatter(md):
 FIGURE1 = '''\\begin{figure}[t]
 \\centering
 \\includegraphics[width=0.75\\textwidth]{figures/Figure1_rgs_v3_multisurface.pdf}
-\\caption{\\textbf{Figure 1 | RGS v3.1 multi-surface validation.} (a) the degeneracy-aware gate; (b) per-surface gated relative regret reduction with cluster-bootstrap intervals across all 17 surfaces, including the eTIS quasi-prospective surface (significant surfaces filled, degenerate-arm surfaces marked); (c) gate decision versus realized better arm, with the four mechanism cases annotated. Source: \\texttt{deliverables/figures/v13/Figure1\\_rgs\\_v3\\_multisurface.pdf} (v13.1 update, same-name delivery).}
+\\caption{\\textbf{Figure 1 | RGS v3.1 multi-surface validation.} (a) the degeneracy-aware gate (protocol schematic); (b) per-surface gated relative regret reduction with cluster-bootstrap intervals across all 17 surfaces, including the eTIS quasi-prospective surface (significant surfaces filled, v3.2-abstained surfaces marked A, legacy Cao marked L); (c) gate-version decision counts v1 $\\to$ v3.2 (12 deployed, all significant vs RandomN; 4 abstained); (d) deployment-flow alluvial: 16 candidates $\\to$ 12 deployed / 4 abstained $\\to$ 7 material ($\\geq$10\\%) / 5 significant below 10\\% / 2 intrinsic-null correct abstentions / 2 conservative costs; (e) ranked deploy/abstain partition carrying the dual-number headline (12/12 significant vs RandomN, 7/12 material $\\geq$10\\%) with abstention mechanisms annotated. Source: \\texttt{deliverables/figures/v14/Figure1\\_rgs\\_v3\\_multisurface.pdf} (v14 house-style update, same-name delivery).}
 \\label{fig:rgs}
 \\end{figure}'''
 FIGURE2 = '''\\begin{figure}[t]
 \\centering
 \\includegraphics[width=0.85\\textwidth]{figures/Figure2_ablations_degeneracy.pdf}
-\\caption{\\textbf{Figure 2 | Ablations and degeneracy mechanisms.} (a) signal ablation (0 disagreements on v1 surfaces; 3 tail-vs-CTC on the v2 extension); (b) calibration negative control 3/7 $\\to$ 5/7; (c) four degeneracy cases: RAD51D repair, GFP v3.0 regression $\\to$ v3.1 repair, RBM20 artifact $\\to$ honest null, GCK full-pool conservative cost; (d) coverage decomposition. Source: \\texttt{deliverables/figures/v13/Figure2\\_ablations\\_degeneracy.pdf}.}
+\\caption{\\textbf{Figure 2 | Ablations and degeneracy mechanisms.} (a) calibration negative control 3/7 $\\to$ 5/7; (b) four degeneracy cases: RAD51D repair, GFP v3.0 regression $\\to$ v3.1 repair, RBM20 artifact $\\to$ honest null, GCK full-pool conservative cost; (c) coverage decomposition (opportunity vs within-tail regret, 16 $\\to$ 64 proposals); (d) signal ablation (0 disagreements on v1 surfaces; 3 tail-vs-CTC on the v2 extension). Source: \\texttt{deliverables/figures/v14/Figure2\\_ablations\\_degeneracy.pdf}.}
 \\label{fig:ablations}
 \\end{figure}'''
 FIGURE3 = '''\\begin{figure}[t]
 \\centering
 \\includegraphics[width=0.56\\textwidth]{figures/Figure3_external.pdf}
-\\caption{\\textbf{Figure 3 | External evidence.} (a) three ESM2 benefit surfaces (GBA1 29.78\\%, RAD51D 24.67\\%, GCK missense 9.79\\%) with perturbation-invariance certificates and the 35M-vs-8M scale-ablation overlay (31.50\\% / 32.72\\% / 5.82\\%); (b) boundaries: GSE349290 correct refusal, RBM20 underpowered null and endpoint decoupling, HEK v3 seed-noise ceiling, Cao architecture ladder; (c) study-level association $\\rho$ = 0.927; (d) eTIS quasi-prospective first evaluation: negative transfer ($-24.06\\%$), correct refusal by both gates, fallback benefit 73.75\\%. Source: \\texttt{deliverables/figures/v13/Figure3\\_external.pdf} (v13.1 update, same-name delivery).}
+\\caption{\\textbf{Figure 3 | External evidence.} (a) three ESM2 benefit surfaces (GBA1 29.78\\%, RAD51D 24.67\\%, GCK missense 9.79\\%) with the 35M-vs-8M scale-ablation overlay (31.50\\% / 32.72\\% / 5.82\\%), paired contrasts n.s.; (b) GSE349290 correct refusal (dev tail recall 0.060 vs fallback 0.217); (c) Cao architecture ladder (frozen proxy 0.38\\%, p = 0.090 n.s.; transformer-EDL 2.20\\%, p = 0.023; no architecture material); (d) HEK evaluation precision: proposal-seed noise floor, not sample size; (e) eTIS quasi-prospective first evaluation: negative transfer ($-24.06\\%$), correct refusal by both gates, fallback benefit 73.75\\%; (f) the 18th, analysis-prospective surface (RiboScan\\_HEK\\_library4-sublibrary1): gated ridge 16.88\\% (p = 0.0004) vs frozen CNN $-5.18\\%$ (n.s.) correctly refused --- analysis-prospective, not publication-prospective, non-blind. Source: \\texttt{deliverables/figures/v14/Figure3\\_external.pdf} (v14 house-style update, same-name delivery).}
 \\label{fig:external}
 \\end{figure}'''
 FIGURE4 = '''\\begin{figure}[t]
 \\centering
 \\includegraphics[width=0.85\\textwidth]{figures/Figure4_ctc_certificates.pdf}
-\\caption{\\textbf{Figure 4 | CTC-Gate v2 certificates.} (a) per-surface t\\_primary / t\\_fallback and decisions (19 rows, including the eTIS point at t 1500/1348, reject); (b) selected-arm t/n\\_test certificate strength, near-vacuous surfaces marked (RBM20 localization 1.016, eTIS 0.968); (c) Monte Carlo P(t\\_perm $\\leq$ t\\_p) versus primary tail signal t\\_p/n\\_dev, showing the falsified P5 boundary; (d) the corrected theorem's quantifier map. Source: \\texttt{deliverables/figures/v13/Figure4\\_ctc\\_certificates.pdf} (v13.1 update, same-name delivery).}
+\\caption{\\textbf{Figure 4 | CTC-Gate v2 certificates.} (a) per-surface t\\_primary / t\\_fallback and decisions extended to 20 points: the 19 rows, including the eTIS point at t 1500/1348, reject, plus the analysis-prospective surface at t 828/545, with trust/reject decision regions shaded; (b) mechanical better-arm counts on the 13 shared surfaces (12 frozen + eTIS; CTC v1 not run on eTIS, denominator 12), with RGS v3.1's 17-surface counts and the falsified P5 absolute-immunity boundary (MC P = 0.20 / 0.2655 / 0.49) annotated; (c) study-level tail-recall association (n = 10, $\\rho$ = 0.927, p = 0.00013); (d) the corrected theorem's quantifier map (protocol schematic). Source: \\texttt{deliverables/figures/v14/Figure4\\_ctc\\_certificates.pdf} (v14 house-style update, same-name delivery).}
 \\label{fig:ctc}
+\\end{figure}'''
+FIGURE5 = '''\\begin{figure}[t]
+\\centering
+\\includegraphics[width=0.75\\textwidth]{figures/Figure5_gate_increment.pdf}
+\\caption{\\textbf{Figure 5 | Strong-baseline increment (gate\\_increment).} 12 deployed surfaces, frozen paired contrasts of gated minus always-fallback (circles) and gated minus oracle (diamonds): significantly better than always-fallback on 5/12, worse on none; oracle matched on 10/12. The GB1 callout carries the real wrong-arm cost (gated$-$always-proxy +1.053 [+0.460, +1.457], p = 0.0008; 30.77 pp, proxy 34.19\\% vs gated 3.42\\%) together with the repeated-split diagnosis (0/20 trust votes; 4/5 dev positions intrinsically favor the fallback; leave-one-cluster-out flips 0/25); the eTIS callout marks the only significant win over always-proxy ($-559.678$, p = 0.0004, harmful CNN refused). Beating both blind policies at once is 0/12 --- structural for a two-arm selector; the oracle is a test-knowledge upper bound, not deployable; retrospective and non-blind. Source: \\texttt{deliverables/figures/v14/Figure5\\_gate\\_increment.pdf} (v14 house-style update, same-name delivery).}
+\\label{fig:gateinc}
 \\end{figure}'''
 
 
@@ -482,7 +488,7 @@ def build_main():
             else:
                 main_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
         elif t.startswith('3.1b'):
-            main_parts.append(('pfig1', 'Figures 1--4 (Appendix A) visualize the gate, per-surface forests, external evidence and certificates.'))
+            main_parts.append(('pfig1', 'Figures 1--5 (Appendix A) visualize the gate, per-surface forests, external evidence, certificates and the strong-baseline increment.'))
             appx_parts.append((t, heading(2, t) + '\n\n' + conv_block(b)))
             main_parts.append(('p31b', 'Abstention costs and sensitivity failures (S1--S4): Appendix A, Section 3.1b; all seven predictions P1--P7 confirmed.'))
         elif t.startswith('3.1c'):
@@ -542,7 +548,7 @@ def build_main():
             main_parts.append((t, heading(1, t) + '\n\n' + 'SHA-256-hashed protocols frozen before computation; independent multi-round re-derivation (check counts in Appendix A, Section 6). Environment pins, data scripts and the data-availability statement ship with the repository and supplementary.'))
             appx_parts.append(('6. Reproducibility (full text)', heading(2, '6. Reproducibility (full text)') + '\n\n' + conv_block(b)))
         elif t == '7. Figure captions':
-            appx_parts.append(('7. Figure captions (Figures 1-4)', heading(2, '7. Figure captions (Figures 1-4)') + '\n\n' + FIGURE1 + '\n\n' + FIGURE2 + '\n\n' + FIGURE3 + '\n\n' + FIGURE4))
+            appx_parts.append(('7. Figure captions (Figures 1-5)', heading(2, '7. Figure captions (Figures 1-5)') + '\n\n' + FIGURE1 + '\n\n' + FIGURE2 + '\n\n' + FIGURE3 + '\n\n' + FIGURE4 + '\n\n' + FIGURE5))
         elif t == 'References':
             pass  # handled by references.tex
         else:
@@ -597,7 +603,7 @@ if __name__ == '__main__':
         f.write('\n\n'.join(p[1] for p in main_parts))
     with open(os.path.join(PKG, 'appendix_main.tex'), 'w') as f:
         f.write('\\section*{Appendix A: Extended Results, Protocols and Full Disclosures}\n\n')
-        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.2f, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5e, 3.6, the full Limitations and Reproducibility statements, and Figures 2 and 4. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
+        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.2f, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5e, 3.6, the full Limitations and Reproducibility statements, and Figures 1--5. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
         f.write('\n\n'.join(p[1] for p in appx_parts))
     supp, davail = build_supp()
     with open(os.path.join(PKG, 'body_supp.tex'), 'w') as f:
