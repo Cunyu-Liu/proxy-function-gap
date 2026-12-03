@@ -26,7 +26,31 @@ CITE_KEYS = {
     21: 'angelopoulos2022gentle', 22: 'bates2023rcps', 23: 'angelopoulos2021ltt',
     24: 'angelopoulos2022crc', 25: 'barber2021limits', 26: 'barber2023beyond',
     27: 'tibshirani2019covariate', 28: 'trabucco2022designbench', 29: 'gse324577',
-    30: 'yao2024gabo', 31: 't3po', 32: 'patel2026mrnautilus',
+    # V2.8 (2026-12-03): [30]--[93] added from the prior-art novelty audit +
+    # gap sweep; the three package-added citations move to [94]--[96].
+    30: 'truchon2007bedroc', 31: 'michael2024regression', 32: 'greenman2025uq',
+    33: 'ding2026decision', 34: 'flynn2026fidelity', 35: 'fannjiang2022feedback',
+    36: 'boger2025mining', 37: 'jin2026txconformal', 38: 'fahmy2026protcover',
+    39: 'barducci2026probjanus', 40: 'yang2026ppicaliper', 41: 'bai2025jcimselection',
+    42: 'malekpouri2026crispr', 43: 'jung2026dftselection', 44: 'uddin2026saferouting',
+    45: 'tacr2026', 46: 'choi2026ccc', 47: 'peale2026flexible',
+    48: 'khan2026gpuforecasters', 49: 'ren2023knowno', 50: 'mouzouni2026blackbox',
+    51: 'yu2027jointcertificate', 52: 'jin2026score', 53: 'balaji2026certifiedabstention',
+    54: 'sun2026compcrc', 55: 'hegazy2026validstopping', 56: 'cise2026',
+    57: 'laghuvarapu2026confhit', 58: 'gui2024alignment', 59: 'wang2026lec',
+    60: 'crbh2026', 61: 'jin2024focal', 62: 'hegazy2025validselection',
+    63: 'wang2024conformalizedmt', 64: 'bai2024optcs', 65: 'lalakiya2026levelrank',
+    66: 'schlembach2026correctedmaxrank', 67: 'nagarsekar2026generalisation',
+    68: 'zhang2026pricingaudits', 69: 'guo2026scaffoldshift', 70: 'srivastava2026abstentionbudget',
+    71: 'cabezas2026amp', 72: 'zhang2026goodharttcr', 73: 'basu2026bsds',
+    74: 'shao2026benchmarkaverages', 75: 'rpa2026', 76: 'admissiongate2026',
+    77: 'prib2026', 78: 'tracer2026', 79: 'ranjan2026chipdeployment',
+    80: 'singlecell2026calibrationaudit', 81: 'yamaguchi2026distributionconstrained',
+    82: 'tagasovska2026pgpi', 83: 'bekov2026tcrpmhc', 84: 'lin2026bata',
+    85: 'notin2023proteingym', 86: 'arora2025rnagym', 87: 'eid2024fit4function',
+    88: 'vanderflier2026pgf', 89: 'arora2026pgllm', 90: 'gao2026tadabench',
+    91: 'zhao2026antibodyevidence', 92: 'tursunbadalov2026quietfailure', 93: 'li2026conformaltriage',
+    94: 'yao2024gabo', 95: 't3po', 96: 'patel2026mrnautilus',
 }
 
 UNI_MATH = {
@@ -56,7 +80,7 @@ UNI_TEXT = {
     '⌈': '$\\lceil$', '⌉': '$\\rceil$',
     'α': '$\\alpha$', 'β': '$\\beta$', 'δ': '$\\delta$', 'ε': '$\\varepsilon$',
     'η': '$\\eta$', 'κ': '$\\kappa$', 'λ': '$\\lambda$', 'μ': '$\\mu$',
-    'ρ': '$\\rho$', 'σ': '$\\sigma$', 'π': '$\\pi$', 'Δ': '$\\Delta$',
+    'ρ': '$\\rho$', 'σ': '$\\sigma$', 'π': '$\\pi$', 'Δ': '$\\Delta$', 'γ': '$\\gamma$', 'λ': '$\\lambda$',
     'τ': '$\\tau$', 'θ': '$\\theta$',
     '²': '$^2$', '³': '$^3$', '⁴': '$^4$', '₁': '$_1$', '₂': '$_2$',
     '′': "$'$", '✓': '\\checkmark', '✗': '$\\times$', '∎': '$\\blacksquare$',
@@ -460,9 +484,18 @@ def build_main():
             main_parts.append((t, heading(1, t) + '\n\n' + conv_block('\n\n'.join(keep))))
             appx_parts.append(('1. Introduction (four-question audit paragraph)', heading(3, '1. Introduction (four-question audit paragraph)') + '\n\n' + conv_block('\n\n'.join(moved))))
         elif t == '1.1 Related work':
-            rw = conv_block(b)
-            rw = rw.replace('(GABO, T3PO, mRNAutilus)', '(GABO, T3PO, mRNAutilus)\\citep{yao2024gabo,t3po,patel2026mrnautilus}')
-            main_parts.append((t, heading(2, t) + '\n\n' + rw))
+            # V2.8: the prior-art expansion exceeds the 9-page main-text budget;
+            # the full section (verbatim, incl. the GABO/T3PO/mRNAutilus formal
+            # citations) is relocated to Appendix A, Section 1.1, and the main
+            # text keeps the rewritten proxy-evaluation paragraph + pointer.
+            rw_full = conv_block(b)
+            rw_full = rw_full.replace('(GABO, T3PO, mRNAutilus)', '(GABO, T3PO, mRNAutilus)\\citep{yao2024gabo,t3po,patel2026mrnautilus}')
+            appx_parts.append(('1.1 Related work (full text)', heading(2, '1.1 Related work (full text)') + '\n\n' + rw_full))
+            paras = [p for p in b.split('\n\n') if p.strip()]
+            keep = [p for p in paras if p.startswith('**Proxy evaluation in biological design.**')
+                    or p.startswith('Extended per-work deltas')]
+            main_rw = conv_block('\n\n'.join(keep))
+            main_parts.append((t, heading(2, t) + '\n\n' + main_rw))
         elif t == '2. Method':
             main_parts.append((t, heading(1, t)))
         elif t.startswith(('2.6', '2.7')):
@@ -561,6 +594,21 @@ def build_main():
             merged.append((name, txt))
     return merged, appx_parts
 
+RW_DELTAS = os.path.join(PKG, '..', 'RELATED_WORK_DELTAS_APPENDIX_20261203.md')
+
+def build_rw_deltas():
+    md = open(RW_DELTAS).read()
+    md = re.sub(r'^# [^\n]*\n', '', md)
+    secs = split_sections(md)
+    out = [heading(2, 'R. Related-Work Deltas Appendix (V2.8 prior-art batch)')]
+    for h, b in secs:
+        if h is None:
+            out.append(conv_block(b))
+        else:
+            out.append(heading(3, h.lstrip('#').strip()))
+            out.append(conv_block(b))
+    return '\n\n'.join(out)
+
 def build_supp():
     md = open(APPX).read()
     md = re.sub(r'## 中文导读（先读这里）.*?(?=\n## 1\. )', '', md, flags=re.S)
@@ -603,8 +651,9 @@ if __name__ == '__main__':
         f.write('\n\n'.join(p[1] for p in main_parts))
     with open(os.path.join(PKG, 'appendix_main.tex'), 'w') as f:
         f.write('\\section*{Appendix A: Extended Results, Protocols and Full Disclosures}\n\n')
-        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.2f, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5e, 3.6, the full Limitations and Reproducibility statements, and Figures 1--5. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered.\n\n')
+        f.write('\\noindent This appendix carries, verbatim, the sections relocated from the main text to meet the 9-page limit: the draft-status version note, the full Related Work section 1.1 (V2.8 prior-art expansion), Sections 2.6--2.7, 3.1b, 3.1c, 3.2, 3.2f, 3.3d, 3.3e, 3.4, the full boundary-surface text of Section 3.5, Sections 3.5b--3.5e, 3.6, the full Limitations and Reproducibility statements, and Figures 1--5. Original section numbers are retained so that all in-text cross references resolve. No numeric value was altered. Section R tabulates the extended per-work related-work deltas and citation-status discipline (V2.8).\n\n')
         f.write('\n\n'.join(p[1] for p in appx_parts))
+        f.write('\n\n' + build_rw_deltas())
     supp, davail = build_supp()
     with open(os.path.join(PKG, 'body_supp.tex'), 'w') as f:
         f.write(supp)

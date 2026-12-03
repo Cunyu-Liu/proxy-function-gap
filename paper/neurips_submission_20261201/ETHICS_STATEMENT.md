@@ -1,6 +1,6 @@
 # Ethics Statement
 
-**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies (V2.7 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`).
+**Paper:** Reliability-Gated Selection: Degeneracy-Aware Calibration and Conformal Certificates for Deploying Sequence Proxies (V2.8 revision batch, `deliverables/paper/PAPER1_RGS_METHODS_V2_2_20261201.md`).
 
 ## 1. Data provenance: retrospective, public, no new experiments
 
@@ -41,7 +41,7 @@ The NeurIPS Code of Ethics requirements on honesty and rigor are implemented mec
 - **Negative controls retained**: the calibration-leakage run (3/7), the RBM20 id-artifact arm, the raw-rank C0-violation negative control, and the underpowered insertion v1 (test n = 27) are kept and labeled.
 - **Conservative costs disclosed**: the abstention gate's forgone significant benefits (HEK 8.65%, p = 0.0004; GCK full pool 4.20%, p = 0.0032) and both sensitivity failures (S1 legacy Cao: counting it would give 13/14; S3 RBM20 v2 composition shift) are reported, with both calibers frozen — never cherry-picked.
 - **Endpoint semantics strict**: TE is not protein production or MRL; TIE is not MRL, polysome load or protein yield; tropism is not production or clinical efficacy; no clinical claim is made anywhere.
-- **Independent verification**: every result family passed multi-round independent re-derivation (separate implementations, independent random streams, byte-identical deterministic rebuilds); the paper itself passed 3080 retained checks plus 821 V2.5, 424 V2.6 and 253 V2.7 figure-unification supplement checks (4578 total) with 0 failures.
+- **Independent verification**: every result family passed multi-round independent re-derivation (separate implementations, independent random streams, byte-identical deterministic rebuilds); the paper itself passed 3080 retained checks plus 821 V2.5, 424 V2.6, 253 V2.7 figure-unification and 455 V2.8 prior-art supplement checks (5033 total) with 0 failures.
 
 ## 5. Dual-use and misuse considerations
 

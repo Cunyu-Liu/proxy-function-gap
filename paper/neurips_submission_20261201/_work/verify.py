@@ -5,11 +5,11 @@ R1: numeric fidelity -- every numeric token of the source markdowns survives
     into the compiled PDFs (main.pdf union supplementary.pdf).
 R2: structure -- main text <= 9 pages before References; no unresolved
     citations; no overfull hboxes above tolerance; 5 figures embedded;
-    32 reference labels; supplementary carries 11b/12b/Data Availability.
+    96 reference labels (V2.8); supplementary carries 11b/12b/Data Availability.
 R3: reverse direction + provenance -- PDF numeric tokens trace back to the
     sources (line-number gutter and footers excluded); figure copies and
     neurips_2025.sty are byte-identical to their authoritative sources;
-    the V2.7 manuscript sha is unchanged.
+    the V2.8 manuscript sha is unchanged.
 """
 import re, os, sys, json, hashlib, subprocess
 
@@ -19,9 +19,9 @@ PAPER = os.path.join(PKG, '..', 'PAPER1_RGS_METHODS_V2_2_20261201.md')
 APPX = os.path.join(PKG, '..', 'CTC_THEOREM_APPENDIX_20261130.md')
 DATA = os.path.join(PKG, '..', '..', '..', 'DATA_AVAILABILITY.md')
 FIGSRC = os.path.join(PKG, '..', '..', 'figures', 'v14')
-# 2026-12-03 V2.7 figure-unification batch (captions/pointers v13 -> v14
-# house style, Figure 5 caption added; zero numeric changes).
-PAPER_SHA = '2c8d75aed786a3a5fc674290e15c51c0f729c11323dbef4b42366b76e9a68300'
+# 2026-12-03 V2.8 prior-art batch (related-work expansion + 64 added
+# references [30]--[93], naming disambiguation; zero scientific-number changes).
+PAPER_SHA = '3e98b484c1679cd72bbdc318033431f432b4f6b83395e5ce332d5ba81482509c'
 
 import fitz
 
@@ -123,8 +123,8 @@ def main():
                  'Figure3_external.pdf', 'Figure4_ctc_certificates.pdf', 'Figure5_gate_increment.pdf'])
     r2.append({'id': 'r2_figure_files_present', 'pass': figok})
     ref_labels = re.findall(r'\[(\d{1,2})\]', main_txt)
-    has32 = '32' in ref_labels and '1' in ref_labels
-    r2.append({'id': 'r2_reference_labels_1_to_32', 'pass': has32})
+    has96 = '96' in ref_labels and '1' in ref_labels
+    r2.append({'id': 'r2_reference_labels_1_to_96', 'pass': has96})
     st = norm_pdf(supp_txt)
     r2.append({'id': 'r2_supp_sections', 'has_11b': '11b' in st, 'has_12b': '12b' in st,
                'has_data_availability': 'Data Availability' in st,
@@ -163,7 +163,7 @@ def main():
     sty_ok = sha(os.path.join(PKG, 'neurips_2025.sty')) == sha(os.path.join(ROOT, 'neurips_styles', 'Styles', 'neurips_2025.sty'))
     r3.append({'id': 'r3_sty_official_byte_identical', 'pass': sty_ok})
     paper_ok = sha(PAPER) == PAPER_SHA
-    r3.append({'id': 'r3_v27_manuscript_sha_unchanged', 'sha256': sha(PAPER), 'pass': paper_ok})
+    r3.append({'id': 'r3_v28_manuscript_sha_unchanged', 'sha256': sha(PAPER), 'pass': paper_ok})
     rounds['round3'] = r3
 
     ok = all(c['pass'] for rr in rounds.values() for c in rr)
