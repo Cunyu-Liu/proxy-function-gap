@@ -25,7 +25,10 @@ def interval(values):
 def keras_layout_forward(state, seqs):
     """Independent channels-last calculation using Keras kernel layout."""
     a = np.array([["ACGU".index(b) for b in s.replace("T", "U")] for s in seqs])
-    x = np.eye(4)[a]
+    return channels_last_forward(state, np.eye(4)[a])
+
+
+def channels_last_forward(state, x):
     for i in range(3):
         k = state[f"convs.{i}.weight"].numpy().transpose(2, 1, 0)
         patches = np.lib.stride_tricks.sliding_window_view(x, k.shape[0], axis=1)
@@ -33,9 +36,9 @@ def keras_layout_forward(state, seqs):
             0, np.einsum("nlik,kio->nlo", patches, k, optimize=True) + state[f"convs.{i}.bias"].numpy()
         )
         length = x.shape[1] // 2
-        x = x[:, : 2 * length].reshape(len(seqs), length, 2, 150).max(axis=2)
+        x = x[:, : 2 * length].reshape(len(x), length, 2, 150).max(axis=2)
     h = np.maximum(
-        0, x.reshape(len(seqs), -1) @ state["hidden.weight"].numpy().T + state["hidden.bias"].numpy()
+        0, x.reshape(len(x), -1) @ state["hidden.weight"].numpy().T + state["hidden.bias"].numpy()
     )
     z = h @ state["output.weight"].numpy().T + state["output.bias"].numpy()
     return 1 / (1 + np.exp(z[:, 1] - z[:, 0]))
@@ -106,7 +109,7 @@ def verify_probabilities(directory, split, ids, stored, lookup, device=None, ori
     )
 
 
-def check_training(directory, label_data, lookup, device=None):
+def training_metadata(directory):
     meta = json.loads((directory / "metadata.json").read_text())
     hist = pd.read_csv(directory / "history.tsv", sep="\t")
     val = hist.val_loss.to_numpy()
@@ -120,6 +123,11 @@ def check_training(directory, label_data, lookup, device=None):
     ):
         raise ValueError(f"{directory}: checkpoint/early stopping/CUDA mismatch")
     np.testing.assert_allclose(val.min(), meta["best_validation_loss"], atol=1e-9, rtol=0)
+    return meta
+
+
+def check_training(directory, label_data, lookup, device=None):
+    meta = training_metadata(directory)
     verify_probabilities(directory, "val", label_data["val_id"], label_data["val_p"], lookup, device)
     return meta
 
