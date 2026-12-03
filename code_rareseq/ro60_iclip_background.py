@@ -63,18 +63,18 @@ def main():
         )
     )
     del exons
-    counts = Counter()
+    excluded = {}
     paired_pos, paired_neg, used = [], [], set()
     rng = np.random.default_rng(20261204)
     with pysam.FastaFile(str(args.fasta)) as fasta:
         for row in positive.itertuples():
             chrom, strand, center = row.chrom, row.strand, row.start + 50
             if strand not in ("+", "-"):
-                counts["unspecified_strand"] += 1
+                excluded[row.window_id] = "unspecified_strand"
                 continue
             key = (chrom, strand)
             if key not in genes:
-                counts["no_unique_basic_gene"] += 1
+                excluded[row.window_id] = "no_unique_basic_gene"
                 continue
             boundaries, labels = genes[key]
 
@@ -83,7 +83,7 @@ def main():
 
             g = gene(center)
             if g < 0:
-                counts["no_unique_basic_gene"] += 1
+                excluded[row.window_id] = "no_unique_basic_gene"
                 continue
             exonic = bool(touches(exon_index, key, center, center + 1))
             candidates = []
@@ -99,7 +99,7 @@ def main():
                 if seq is not None:
                     candidates.append((c, seq))
             if not candidates:
-                counts["no_eligible_local_background"] += 1
+                excluded[row.window_id] = "no_eligible_local_background"
                 continue
             c, neg_seq = candidates[int(rng.integers(len(candidates)))]
             used.add((key, c))
@@ -121,6 +121,10 @@ def main():
                     len=101,
                 )
             )
+    counts = Counter(excluded.values())
+    membership = positive[["window_id", "peak_id", "geo_score"]].copy()
+    membership["reason"] = membership.window_id.map(excluded).fillna("matched")
+    membership.to_csv(args.out / "peak_matching.tsv", sep="\t", index=False)
     pos, neg = pd.DataFrame(paired_pos), pd.DataFrame(paired_neg)
     if len(pos) + sum(counts.values()) != len(positive) or not neg.window_id.is_unique:
         raise ValueError("Inconsistent matched GM12878 panel")
