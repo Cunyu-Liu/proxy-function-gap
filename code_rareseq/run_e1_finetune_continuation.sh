@@ -29,9 +29,18 @@ COMMON=(train --windows-dir "$E0/windows" --neg-dir "$E0/neg"
 
 resource_gate() {
   local LABEL=$1 MIN_FREE=$2 FREE_MIB AVAIL_KIB ATTEMPT
+  local CG=/sys/fs/cgroup/memory LIMIT USED INACTIVE CG_KIB
   for ATTEMPT in $(seq 1 288); do
     FREE_MIB=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0)
     AVAIL_KIB=$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)
+    # The training container counts shared-memory files against its 60 GiB limit.
+    if [ -r "$CG/memory.limit_in_bytes" ]; then
+      read -r LIMIT < "$CG/memory.limit_in_bytes"
+      read -r USED < "$CG/memory.usage_in_bytes"
+      INACTIVE=$(awk '$1 == "total_inactive_file" {print $2}' "$CG/memory.stat")
+      CG_KIB=$(( (LIMIT - USED) / 1024 + INACTIVE / 1024 ))
+      if (( CG_KIB < AVAIL_KIB )); then AVAIL_KIB=$CG_KIB; fi
+    fi
     if [ "$FREE_MIB" -ge "$MIN_FREE" ] && [ "$AVAIL_KIB" -ge 12582912 ]; then
       echo "RESOURCE_OK $LABEL free_mib=$FREE_MIB mem_available_kib=$AVAIL_KIB"; return 0
     fi
