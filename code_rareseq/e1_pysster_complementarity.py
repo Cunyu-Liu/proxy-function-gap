@@ -10,6 +10,7 @@ import torch
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from e1_frozen_baselines import require_cuda
+from e1_pysster_verify import interval
 
 
 def percentiles(reference, values, device):
@@ -64,15 +65,6 @@ def compare_split(cnn, split, head, validation_head, selected, device):
         for name, pair in values.items()
         for metric, value in zip(("ap", "auroc"), pair)
     }
-
-
-def interval(values):
-    # The same resampling schedule is used for every nine-protein comparison.
-    if len(values) < 2:
-        return np.nan, np.nan
-    rng = np.random.default_rng(20261203)
-    draws = rng.choice(np.asarray(values), size=(10_000, len(values)), replace=True)
-    return np.quantile(draws.mean(axis=1), [0.025, 0.975])
 
 
 def summarize(rows, accepted, out):

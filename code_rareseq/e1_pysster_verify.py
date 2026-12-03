@@ -12,6 +12,15 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from e1_cross_cell_checkpoints import sequences
 
 
+def interval(values):
+    # The same resampling schedule is used for every nine-protein comparison.
+    if len(values) < 2:
+        return np.nan, np.nan
+    rng = np.random.default_rng(20261203)
+    draws = rng.choice(np.asarray(values), size=(10_000, len(values)), replace=True)
+    return np.quantile(draws.mean(axis=1), [0.025, 0.975])
+
+
 def keras_layout_forward(state, seqs):
     """Independent channels-last calculation using Keras kernel layout."""
     a = np.array([["ACGU".index(b) for b in s.replace("T", "U")] for s in seqs])
@@ -218,6 +227,11 @@ def main():
     unit.to_csv(args.out / "per_rbp.tsv", sep="\t", index=False)
     summary = unit.groupby(key)[metrics].mean().join(unit.groupby(key).rbp.size().rename("n_rbp"))
     summary["n_positive_ap"] = unit.groupby(key).delta_ap.apply(lambda s: int((s > 0).sum()))
+    for group_key, group in unit.groupby(key):
+        for metric in ["delta_ap", "delta_auroc"]:
+            lo, hi = interval(group[metric])
+            summary.loc[group_key, metric + "_lo"] = lo
+            summary.loc[group_key, metric + "_hi"] = hi
     summary.to_csv(args.out / "summary.tsv", sep="\t")
     n = len(sources) * len(folds) * len(seeds) * 2
     (args.out / "verification.json").write_text(
