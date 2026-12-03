@@ -29,9 +29,7 @@ def multitask_scores(work, data, indices, cell, fold, seeds, column, codes):
         m = ResidualBind(73).to(data.device)
         m.load_state_dict(torch.load(folder / "best.pt", map_location=data.device, weights_only=True))
         m.eval()
-        logits = (
-            predict(m, data, torch.as_tensor(unique, device=data.device), codes)[:, column].cpu().numpy()
-        )
+        logits = predict(m, data, torch.as_tensor(unique, device=data.device), codes)[:, column].cpu().numpy()
         probe = np.linspace(0, len(unique) - 1, 8, dtype=int)
         independent = independent_forward(m, data[unique[probe]].cpu().numpy())[:, column]
         np.testing.assert_allclose(
@@ -52,9 +50,7 @@ def bootstrap(records, device):
         gene = np.searchsorted(gene_names, rec["gene"])
         g = torch.as_tensor(np.tile(gene, 2), device=device)
         y = torch.as_tensor(rec["y"], device=device, dtype=torch.float64)
-        rankings = [
-            (ranked(m, y, device), ranked(h, y, device)) for m, h in zip(rec["multi"], rec["heads"])
-        ]
+        rankings = [(ranked(m, y, device), ranked(h, y, device)) for m, h in zip(rec["multi"], rec["heads"])]
         folds.append((g, rankings))
     gen = np.random.default_rng(20261204)
     n = len(gene_names)
@@ -76,6 +72,53 @@ def bootstrap(records, device):
         draws = gen.multinomial(n, np.full(n, 1 / n), size=size)
         effects.append(effect(torch.as_tensor(draws, device=device, dtype=torch.float64)))
     return original, np.quantile(np.concatenate(effects), [0.025, 0.975], axis=0)
+
+
+def compare_source_orderings(internal, external, out, phase):
+    keys = ["source", "encoder", "fold", "seed"]
+    internal = internal[internal.baseline.isin(["head_rnafm", "head_rinalmo"])].copy()
+    internal["encoder"] = internal.baseline.str.removeprefix("head_")
+    joined = external.merge(
+        internal[keys + ["rbp", "windows", "delta_ap50"]], on=keys, how="left", validate="one_to_one"
+    )
+    if joined.delta_ap50.isna().any():
+        raise ValueError("A fitted external head lacks its matched internal comparison")
+    signs = ["internal_multi_minus_head_ap50", "external_multi_minus_head_ap"]
+    joined = joined.rename(columns={"delta_ap50": signs[0], "delta_ap": signs[1]})
+    joined["ordering_changes"] = joined[signs[0]] * joined[signs[1]] < 0
+    cols = [
+        "rbp",
+        "source",
+        "encoder",
+        "assay",
+        "fold",
+        "seed",
+        "windows",
+        "pairs",
+        "genes",
+        *signs,
+        "ordering_changes",
+    ]
+    joined[cols].to_csv(out / f"{phase}_internal_external_same_source.tsv", sep="\t", index=False)
+    rows = []
+    for (rbp, source, enc, assay), g in joined.groupby(["rbp", "source", "encoder", "assay"]):
+        a, b = g[signs].mean()
+        rows.append(
+            dict(
+                rbp=rbp,
+                source=source,
+                encoder=enc,
+                assay=assay,
+                folds=g.fold.nunique(),
+                seeds=g.seed.nunique(),
+                paired_fits=len(g),
+                internal_multi_minus_head_ap50=a,
+                external_multi_minus_head_ap=b,
+                mean_order_changes=bool(a * b < 0),
+                individual_order_changes=int(g.ordering_changes.sum()),
+            )
+        )
+    pd.DataFrame(rows).to_csv(out / f"{phase}_internal_external_by_source.tsv", sep="\t", index=False)
 
 
 def main():
@@ -189,7 +232,10 @@ def main():
             del emb
     if len(tasks) != 8 * len(folds) * len(seeds):
         raise ValueError("Incomplete external assay, source and seed matrix")
-    pd.DataFrame(tasks).to_csv(out / f"{a.phase}_tasks.tsv", sep="\t", index=False)
+    task_frame = pd.DataFrame(tasks)
+    task_frame.to_csv(out / f"{a.phase}_tasks.tsv", sep="\t", index=False)
+    internal = pd.read_csv(work / f"{a.phase}_tasks.tsv", sep="\t")
+    compare_source_orderings(internal, task_frame, out, a.phase)
     table = pd.DataFrame(summary)
     table.to_csv(out / f"{a.phase}_summary.tsv", sep="\t", index=False)
     (out / f"{a.phase}.json").write_text(
