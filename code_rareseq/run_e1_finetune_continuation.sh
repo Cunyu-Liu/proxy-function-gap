@@ -80,11 +80,13 @@ train_run() {
   echo "TRAIN_END $DIR rc=$RC $(date -Is)"; return "$RC"
 }
 eval_run() {
-  local DIR=$1 LOGFILE=$2 RC
+  local DIR=$1 LOGFILE=$2 RC MIN_FREE=12000
+  # Rank-16 LoRA validation at batch 256 on 101-nt windows reserved 1530 MiB.
+  if [[ "$DIR" == *lora* ]]; then MIN_FREE=3072; fi
   if [ ! -f "$DIR/.eval_complete" ]; then
-    resource_gate "eval_${DIR##*/}" 12000 || return 1
+    resource_gate "eval_${DIR##*/}" "$MIN_FREE" || return 1
     cuda_lock_acquire "eval_${DIR##*/}" || return 1
-    if ! resource_gate "locked_eval_${DIR##*/}" 12000; then
+    if ! resource_gate "locked_eval_${DIR##*/}" "$MIN_FREE"; then
       rm -f "$CUDA_LOCK/owner"; rmdir "$CUDA_LOCK" 2>/dev/null; return 1
     fi
     echo "EVAL_START $DIR $(date -Is)"
