@@ -12,3 +12,5 @@
 | Chen 与 Guestrin，KDD 2016；Hollmann 等，Nature 2025 | XGBoost 提供非线性树集成；TabPFN 展示跨任务预训练对小表格数据的价值。 | 本轮训练 GPU 树模型与可移除的核交互。树允许条件分支，构成不同的非线性归纳偏置。TabPFN 要单独核算预训练及输入表示预算，本轮无同口径实测值。[XGBoost](https://arxiv.org/abs/1603.02754) · [TabPFN](https://www.nature.com/articles/s41586-024-08328-6) |
 
 **新任务的原始数据。** 两项工程数据在实验协议提交后下载。混凝土强度用 MPa，选择较高值；翼型自噪声用声压级，评价时统一取负，选择较安静者。二者分别检验按配方水灰比和风洞风速变化时的模型选择。它们说明门控能否迁移到新的排序决策，不能代替一次新的生物实验。[UCI 混凝土](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength) · [UCI 翼型](https://archive.ics.uci.edu/dataset/291/airfoil+self+noise)
+
+**项目已有的深模型证据。** 既有 ESM-2 8M→35M 表征规模消融在相同三个生物任务上报告了相对随机选择的遗憾降低幅度。GBA1 从 29.78% 升至 31.50%，RAD51D 从 24.67% 升至 32.72%，GCK 错义从 9.79% 降至 5.82%。8M 与 35M 的三项直接配对比较均未达到 0.05 显著性阈值。可写“两个点估计改善，一个下降，三项各自仍显著胜随机”。“不劣于 8M”需要预定非劣界及相应区间，原检验不足以支持这个结论。旧数据没有证明 CNN、岭回归或更大的预训练模型普遍最优。[既有规模消融](https://github.com/Cunyu-Liu/proxy-function-gap/blob/c016675/docs/reports_20261201/ESM_SCALE_ABLATION_20261201.md)
