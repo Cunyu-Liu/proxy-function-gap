@@ -49,6 +49,35 @@ def verify_sequence_disjointness(out, inputs):
     )
 
 
+def describe_supervision(root, out, names):
+    strict = pd.read_csv(root / "e1_tail_cross_cell_strict_20261204/tasks.tsv", sep="\t")
+    tasks = strict[["source", "rbp", "fold", "n_train_pos", "n_train_neg"]].drop_duplicates()
+    records = []
+    for cell in ("HepG2", "K562"):
+        labels = np.load(out / f"{cell}.labels.npy", mmap_mode="r")
+        for fold in range(5):
+            with np.load(out / f"{cell}.f{fold}.splits.npz") as parts:
+                train = parts["train"]
+            counts = labels[train].sum(0)
+            for row in tasks[(tasks.fold == fold) & tasks.source.str.endswith("_" + cell)].itertuples():
+                positives = int(counts[names.index(row.rbp)])
+                records.append(
+                    dict(
+                        source=row.source,
+                        fold=fold,
+                        head_positive_windows=row.n_train_pos,
+                        head_negative_windows=row.n_train_neg,
+                        multi_positive_tiles=positives,
+                        multi_other_occupied_tiles=len(train) - positives,
+                        other_72_target_positive_labels=int(counts.sum()) - positives,
+                    )
+                )
+    frame = pd.DataFrame(records)
+    if len(frame) != 90:
+        raise ValueError("Incomplete training supervision comparison")
+    frame.to_csv(out / "source_supervision.tsv", sep="\t", index=False)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("root", "e0", "genome", "annotations"):
@@ -131,6 +160,7 @@ def main():
                         f"Published tile intersection disagrees with the label matrix: {cell} row {i}"
                     )
             counts[cell] = len(ids)
+    describe_supervision(a.root, out, names)
     result = dict(
         status="passed",
         sources=counts,
