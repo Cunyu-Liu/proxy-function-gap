@@ -28,25 +28,47 @@ if ! flock -n 9; then
   echo "another CAFA3 v2 driver holds the lock" >&2
   exit 0
 fi
+owns_cuda_lock=0
+release_cuda() {
+  if [ "$owns_cuda_lock" -eq 1 ]; then
+    rm -f "$CUDA_LOCK/owner"
+    rmdir "$CUDA_LOCK"
+    owns_cuda_lock=0
+  fi
+}
 on_exit() {
   local rc=$?
+  release_cuda
   if [ "$rc" -ne 0 ]; then echo "FAILED rc=$rc $(date -Is)" > "$STATUS"; fi
 }
 trap on_exit EXIT
 set_status() { echo "$1 $(date -Is)" > "$STATUS"; }
 
+gpu_ready() {
+  local free ram
+  free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0)
+  ram=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
+  [ "$free" -ge "$1" ] && [ "$ram" -ge "$2" ]
+}
+
 gpu_wait() {
-  local required_free=$1 required_ram=$2 free used total ram
-  while true; do
-    read -r total used < <(nvidia-smi --query-gpu=memory.total,memory.used --format=csv,noheader,nounits -i 0)
-    total=${total//,/}; used=${used//,/}; free=$((total - used))
-    ram=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-    if [ "$free" -ge "$required_free" ] && [ "$ram" -ge "$required_ram" ]; then
-      echo "RESOURCE_OK required_free=${required_free}MiB actual_free=${free}MiB required_ram=${required_ram}GiB available_ram=${ram}GiB $(date -Is)"
-      return 0
-    fi
-    echo "RESOURCE_WAIT required_free=${required_free}MiB actual_free=${free}MiB required_ram=${required_ram}GiB available_ram=${ram}GiB $(date -Is)"
+  until gpu_ready "$1" "$2"; do
+    echo "RESOURCE_WAIT required_free=$1 MiB required_ram=$2 GiB $(date -Is)"
     sleep 300
+  done
+}
+
+acquire_cuda() {
+  local need=$1 label=$2
+  while true; do
+    gpu_wait "$need" 12
+    if mkdir "$CUDA_LOCK" 2>/dev/null; then
+      owns_cuda_lock=1
+      echo "$label $$" > "$CUDA_LOCK/owner"
+      if gpu_ready "$need" 12; then return 0; fi
+      release_cuda
+    fi
+    sleep 60
   done
 }
 
@@ -103,16 +125,16 @@ for fold in 0 1 2; do
       fi
       set_status "RUNNING fold=$fold track=$track ontology=$ontology"
       # serialize with the LoRA pipeline via the shared CUDA lock to avoid OOM
-      while ! mkdir "$CUDA_LOCK" 2>/dev/null; do sleep 60; done
-      echo "cafa_v2 fold$fold $track $ontology $$" > "$CUDA_LOCK/owner"
-      gpu_wait 6000 12
+      # Fold 2/main has the largest training library. Measured batch-512 CUDA
+      # reservations were 690/1084/588 MiB for MFO/BPO/CCO, including retrieval.
+      need_mib=2048
+      if [ "$ontology" = BPO ]; then need_mib=2560; fi
+      acquire_cuda "$need_mib" "cafa_v2 fold$fold $track $ontology"
       "$PY" cafa3_esmc_baselines.py --data-dir "$DATA" --emb-dir "$EMB" --out "$out" \
         --fold "$fold" --track "$track" --ontology "$ontology" --seeds 0,1,2 \
         --epochs 1000 --patience 20 --min-delta 0.0001 --batch 512 \
         > "$log" 2>&1
-      rc=$?
-      rm -f "$CUDA_LOCK/owner"; rmdir "$CUDA_LOCK" 2>/dev/null
-      if [ "$rc" -ne 0 ]; then set_status "FAILED rc=$rc fold=$fold track=$track ontology=$ontology"; exit "$rc"; fi
+      release_cuda
       test -s "$out/summary.json"
       date -Is > "$out/.complete"
     done
