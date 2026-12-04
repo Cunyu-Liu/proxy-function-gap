@@ -3,7 +3,7 @@
 **审计日期：** 2026-12-05  
 **项目：** ProxyFunctionGap / RARE-Seq  
 **项目根目录：** `/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/生物长尾数据`  
-**权威代码仓库：** `proxy-function-gap/`，结果 commit `7eeee99`
+**权威代码仓库：** `proxy-function-gap/`，结果 commit `dbca7f8`
 **审计范围：** 科学主张、数据划分、训练与评测实现、统计与复现、资源与时间线、外部 SOTA、ICML 2027 官方规则、审稿人模拟  
 **证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。  
 **发布清单：** `RELEASE_MANIFEST_2026-12-05.md`。
@@ -60,7 +60,7 @@
 | 资产 | 当前状态 | 证据 | 判断 |
 |---|---|---|---|
 | 代码 | 根目录 `code_rareseq/` 162 个脚本；nested repo 241 项 | `ls`、`diff`、`git ls-files` | 根目录是过期子集，含已撤回实现；权威代码在 `proxy-function-gap/` |
-| Git | nested repo 结果 commit `7eeee99`；v14/v15、诊断结果和发布清单已推送 | `git log`、`git remote -v` | 关键代码和结果已有 commit 锚点；报告/清单 HEAD 回写待提交 |
+| Git | nested repo 结果 commit `dbca7f8`；v14/v15、诊断结果和发布清单已推送 | `git log`、`git remote -v` | 关键代码和结果已有 commit 锚点；报告/清单 HEAD 回写待提交 |
 | 数据 | 原始数据、嵌入、划分均在集群 `/teams/.../ProxyFunctionGap/` | `README.md:92`；运维手册 | 本地无原始 bed/fasta/h5/npy，无法本地行级复算 |
 | 训练脚本 | E1 frozen、LoRA/full、Multi-resBind、Pysster、CAFA3 入口齐全 | `code_rareseq/` | 部分最终 driver 只在 nested repo |
 | 评测脚本 | AP50、AUROC、bootstrap、外部配对、CAFA F 均有独立对拍 | `e1_multiresbind_evaluate.py`、`e5_multiresbind_external.py` | 指标实现可信 |
@@ -68,7 +68,7 @@
 | 日志 | `experiments.jsonl` 787 行，全部 JSON 可解析；已回填 12 月关键结果 | `实验日志/experiments.jsonl` | LoRA 后续 seed/fold 需完成后继续追加 |
 | Checkpoint | Multi-resBind 与 LoRA fold0/seed0 权重已离机备份并通过 SHA256 | `artifacts/backups/20261204/` | 关键权重已有本地副本；其余 fold 权重仍在集群 |
 | 论文草稿 | v15 完整预印本 32 页；ICML 原型 4 页 | `manuscript/preprint_draft_v15_directionA.pdf`；`manuscript/icml2027_prototype.pdf` | 已形成可投稿形态；v15 已补强 related-work 边界并修正图编号 |
-| 匿名代码包 | 237 文件，4.6 MB，敏感信息扫描通过；含双编码器紧凑 SPIDR 预测、matched control、full-probe 基线与图 S2 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
+| 匿名代码包 | 239 文件，4.6 MB，敏感信息扫描通过；含双编码器紧凑 SPIDR 预测、matched control、full-probe 基线、图 S2 与 compact release 管线 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
 | 图表 | 34 个 PDF，约 19 MB；新增 Fig31/S2 尾部 matched control | `figures/` | 资产充足 |
 | 实验结果 | E1 59 个结果目录/326 MB；E5 14/28 MB | `du`、`ls` | 大量 12 月结果未入库 |
 | 复现状态 | 多数数值可回放；HepG2 fold2 两个共享模型失配 | `replay_checks.tsv`、`unreproduced/*.json` | 数值可信，复现基础设施有实质缺口 |

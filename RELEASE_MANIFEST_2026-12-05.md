@@ -3,10 +3,10 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`7eeee99`
+- Code HEAD：`dbca7f8`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `ace7173a321f90fa52ee5e711b4adee3f5657c42ccd3f6e5f685643e1e33e216`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `8ad2997017c709e548674c6da71f31356e90d1c7ded9aea172b2e651042b98d7`）
 - Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 
@@ -31,6 +31,7 @@
 | `241938c` | Tail protocol-matched control and revised capacity claims |
 | `cb61673` | Supplementary Figure S2 and anonymous bundle refresh |
 | `7eeee99` | Complete matched baseline for full-capacity probe |
+| `dbca7f8` | Verified compact fine-tuning release pipeline |
 
 ## Weight backups
 
