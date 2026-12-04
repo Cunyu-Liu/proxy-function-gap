@@ -3,7 +3,7 @@
 ## 12 月 5 日 ICML 2027 冲刺状态
 
 - 当前判决：ICML 2027 Datasets, Evaluations and Benchmarks / Application-driven `Conditional-Go`；新方法/SOTA 论文 `No-Go`。
-- Readiness score：**83/100**（从 58 分提升；详见 `ICML_2027_READINESS_REPORT.md`）。
+- Readiness score：**87/100**（从 58 分提升；详见 `ICML_2027_READINESS_REPORT.md`）。
 - 最新完整工作稿：`manuscript/preprint_draft_v15_directionA.md` / `.pdf`。
 - ICML 2027 官方样式原型：`manuscript/icml2027_prototype.tex` / `.pdf`，当前 4 页。
 - 已闭合：确定性辅助梯度诊断、SPIDR 第三外部压力测试、PARNET 外部对照、440 万负例重叠审计、证据入库、权重备份、环境锁定。

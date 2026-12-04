@@ -2,7 +2,7 @@
 
 ## Release state
 
-- Readiness score：83/100
+- Readiness score：87/100
 - Code HEAD：`82de499`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（29 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
