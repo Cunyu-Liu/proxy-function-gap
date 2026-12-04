@@ -1,0 +1,10 @@
+{
+  "source": "TROVE2_HepG2",
+  "track": "neg1c",
+  "test_rows": 2286,
+  "validation_rows": 2474,
+  "training_rows": 7455,
+  "best_epoch": 10,
+  "epochs_reproduced": 30,
+  "source_test_scores_exact": true
+}

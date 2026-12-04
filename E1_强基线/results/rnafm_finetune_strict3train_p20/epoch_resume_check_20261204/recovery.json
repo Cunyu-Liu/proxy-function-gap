@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "verified_epochs": 21,
+  "best_epoch": 1,
+  "training_rows": 48,
+  "validation_rows": 16,
+  "used_test_rows": 0,
+  "restart_after_committed_epoch": 2,
+  "identical_trainable_tensors": 52,
+  "identical_validation_scores": 16
+}

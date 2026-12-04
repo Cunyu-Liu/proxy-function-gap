@@ -1,0 +1,21 @@
+orientation	stage	peaks	score_q25	score_median	score_q75
+all	deposited	2445	6.0	14.0	129.0
+all	usable	2437	6.0	14.0	129.0
+all	matched	822	5.0	7.0	15.0
+all	held_out	817	5.0	7.0	15.0
+antisense	deposited	183	6.0	8.0	11.5
+antisense	usable	180	6.0	8.0	12.0
+antisense	matched	110	6.0	8.0	12.0
+antisense	held_out	110	6.0	8.0	12.0
+outside_Alu	deposited	2098	7.0	20.0	193.5
+outside_Alu	usable	2093	7.0	20.0	191.0
+outside_Alu	matched	669	5.0	7.0	17.0
+outside_Alu	held_out	664	5.0	7.0	17.0
+sense	deposited	102	6.0	8.0	14.0
+sense	usable	102	6.0	8.0	14.0
+sense	matched	43	6.0	8.0	14.5
+sense	held_out	43	6.0	8.0	14.5
+unspecified_strand	deposited	62	5.0	7.5	19.5
+unspecified_strand	usable	62	5.0	7.5	19.5
+unspecified_strand	matched	0			
+unspecified_strand	held_out	0			

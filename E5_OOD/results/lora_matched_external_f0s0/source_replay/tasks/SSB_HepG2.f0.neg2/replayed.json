@@ -1,0 +1,10 @@
+{
+  "source": "SSB_HepG2",
+  "track": "neg2",
+  "test_rows": 525,
+  "validation_rows": 367,
+  "training_rows": 1590,
+  "best_epoch": 17,
+  "epochs_reproduced": 37,
+  "source_test_scores_exact": true
+}

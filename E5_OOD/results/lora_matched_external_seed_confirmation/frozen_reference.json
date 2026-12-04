@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "phase": "frozen_reference",
+  "adapter_seeds": [
+    0
+  ],
+  "gene_draws": 1000,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

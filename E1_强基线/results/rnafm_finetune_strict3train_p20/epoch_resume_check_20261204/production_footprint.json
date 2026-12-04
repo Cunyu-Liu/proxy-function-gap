@@ -1,0 +1,202 @@
+{
+  "start": "2026-12-04T08:21:31+0800",
+  "code": "d811809ef9235d3035ab6bf445f5218d68f4ec489fcf8a4e839229c9e33cd552",
+  "hardware": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ],
+    "backward_probe": "passed",
+    "optimizer_probe": "passed",
+    "torch": "2.11.0+cu128"
+  },
+  "config": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/finetune_config.json",
+  "source": "AGGF1_HepG2",
+  "track": "neg2",
+  "train": 20421,
+  "validation": 5893,
+  "resident_tasks": 292,
+  "batch": 256,
+  "seed": 1,
+  "rank": 16,
+  "patience": 20,
+  "source_folds": [
+    2,
+    3,
+    4
+  ],
+  "validation_fold": 1,
+  "test_rows_scored": 0,
+  "projected_admission_kib": 3895060,
+  "initial_room_kib": 4437184,
+  "epochs": [
+    {
+      "epoch": 1,
+      "process_peak_rss_kib": 2618656,
+      "room_kib": 2138832,
+      "gpu_reserved_peak_mib": 2574
+    },
+    {
+      "epoch": 2,
+      "process_peak_rss_kib": 2618884,
+      "room_kib": 2466012,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 3,
+      "process_peak_rss_kib": 2619120,
+      "room_kib": 2482356,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 4,
+      "process_peak_rss_kib": 2620292,
+      "room_kib": 2493100,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 5,
+      "process_peak_rss_kib": 2620348,
+      "room_kib": 2489096,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 6,
+      "process_peak_rss_kib": 2620368,
+      "room_kib": 1348588,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 7,
+      "process_peak_rss_kib": 2620376,
+      "room_kib": 1897044,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 8,
+      "process_peak_rss_kib": 2620376,
+      "room_kib": 1877924,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 9,
+      "process_peak_rss_kib": 2620376,
+      "room_kib": 2224204,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 10,
+      "process_peak_rss_kib": 2620376,
+      "room_kib": 2507868,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 11,
+      "process_peak_rss_kib": 2620400,
+      "room_kib": 2498092,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 12,
+      "process_peak_rss_kib": 2620400,
+      "room_kib": 2464236,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 13,
+      "process_peak_rss_kib": 2620404,
+      "room_kib": 2460932,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 14,
+      "process_peak_rss_kib": 2620412,
+      "room_kib": 2139844,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 15,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2442972,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 16,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2441892,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 17,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2446740,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 18,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2437812,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 19,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2432776,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 20,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2133084,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 21,
+      "process_peak_rss_kib": 2620416,
+      "room_kib": 2432192,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 22,
+      "process_peak_rss_kib": 2620424,
+      "room_kib": 2487068,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 23,
+      "process_peak_rss_kib": 2620428,
+      "room_kib": 2482184,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 24,
+      "process_peak_rss_kib": 2620428,
+      "room_kib": 2477112,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 25,
+      "process_peak_rss_kib": 2620436,
+      "room_kib": 2256988,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 26,
+      "process_peak_rss_kib": 2620440,
+      "room_kib": 1940980,
+      "gpu_reserved_peak_mib": 2576
+    },
+    {
+      "epoch": 27,
+      "process_peak_rss_kib": 2620440,
+      "room_kib": 2248216,
+      "gpu_reserved_peak_mib": 2576
+    }
+  ],
+  "status": "converged",
+  "best_epoch": 7,
+  "stopped_epoch": 27,
+  "process_peak_rss_kib": 2627376
+}

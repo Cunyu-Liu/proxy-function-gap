@@ -1,0 +1,10 @@
+{
+  "source": "SSB_K562",
+  "track": "neg2",
+  "test_rows": 280,
+  "validation_rows": 281,
+  "training_rows": 1157,
+  "best_epoch": 13,
+  "epochs_reproduced": 33,
+  "source_test_scores_exact": true
+}

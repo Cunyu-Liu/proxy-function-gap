@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "definition": "harmonic_mean_of_protein_precision_and_recall",
+  "source": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/cafa3_timeholdout_esmc300m_p20_v2/runs/fold0/main/MFO",
+  "models": 4,
+  "validation_grid_rows": 400,
+  "selected_rows": 76,
+  "total_validation": 22545,
+  "annotated_validation": 11890,
+  "cuda": "NVIDIA GeForce RTX 5090"
+}

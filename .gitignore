@@ -11,3 +11,6 @@ artifacts/
 figures/_work/
 figures/contact_sheet*.png
 figures/gallery_comparison.png
+
+# Large raw annotation tables belong on /teams, not git
+E5_OOD/数据/ro60_hg19_annotation/rmsk.txt.gz

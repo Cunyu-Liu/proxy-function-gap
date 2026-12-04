@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "partial": true,
+  "runs": 16,
+  "bce_seed_runs": 48,
+  "deep_knn_runs": 16,
+  "embeddings": {
+    "t0": 66841,
+    "t1": 3328
+  },
+  "pending_protein_f": [],
+  "t0_proxy_boundary": "held-out fold also selects parameters; not independent test or all-homology isolation",
+  "t1": "final temporal OOD only; validation-selected tau and thresholds",
+  "checked": [
+    {
+      "fold": 0,
+      "track": "main",
+      "ontology": "MFO",
+      "summary_sha256": "77a92ffc9c98e2b8acceffd8d188384b817485600185b98d2c39d861c4d3fd36"
+    },
+    {
+      "fold": 0,
+      "track": "main",
+      "ontology": "BPO",
+      "summary_sha256": "9300f0463ec80d8211f66efca3b496e261a1ec4197c420ea72e977973a9b9b3b"
+    },
+    {
+      "fold": 0,
+      "track": "main",
+      "ontology": "CCO",
+      "summary_sha256": "9fde17c7312c1896b85da788a58925499c038ca0bd750c1bedc8a5b7ebe2c619"
+    },
+    {
+      "fold": 0,
+      "track": "id30",
+      "ontology": "MFO",
+      "summary_sha256": "093bc5c758a0e2d099d3579f723af70603b1ee996ff0615044c8a4503cec6293"
+    },
+    {
+      "fold": 0,
+      "track": "id30",
+      "ontology": "BPO",
+      "summary_sha256": "ab5d42c57ad49fdca7629a53388befaf440bf2d058342e751a15cc44e528dbe4"
+    },
+    {
+      "fold": 0,
+      "track": "id30",
+      "ontology": "CCO",
+      "summary_sha256": "64c59f6df8855085a053b60a987a8cdaf12f071080200702f8977e707f7a5111"
+    },
+    {
+      "fold": 0,
+      "track": "id50",
+      "ontology": "MFO",
+      "summary_sha256": "6c4681b283beae178821ae01110f09723186dcf742d7a4854ce9c6ba0f679f6d"
+    },
+    {
+      "fold": 0,
+      "track": "id50",
+      "ontology": "BPO",
+      "summary_sha256": "474ab4cbeb8a1bb0f1d3d5d721b00aee5205be327f3d10d336c458199a85066e"
+    },
+    {
+      "fold": 0,
+      "track": "id50",
+      "ontology": "CCO",
+      "summary_sha256": "722fbd2ed6abd6f4638944f69850abad2bbf2856e4b6aa90d8346094c1242f8b"
+    },
+    {
+      "fold": 0,
+      "track": "id90",
+      "ontology": "MFO",
+      "summary_sha256": "683f04f624cf06b5c7d16d4c36bdeb7a477458a4f469e5a561a1075cd212f5c6"
+    },
+    {
+      "fold": 0,
+      "track": "id90",
+      "ontology": "BPO",
+      "summary_sha256": "b82729809cd81c3cec6b4abba231e2852e250112fc6ad59d46aecd3907329723"
+    },
+    {
+      "fold": 0,
+      "track": "id90",
+      "ontology": "CCO",
+      "summary_sha256": "dbd1eb1dad8741968fb985a0ce73b1d1b62b53258237fa49eb4fa3472b9e443e"
+    },
+    {
+      "fold": 1,
+      "track": "main",
+      "ontology": "MFO",
+      "summary_sha256": "620358b6c9be9a5e11e8b2b7ecd2eb086f98d85b388a4556c5528e4f55409ff0"
+    },
+    {
+      "fold": 1,
+      "track": "main",
+      "ontology": "BPO",
+      "summary_sha256": "2959f26cae4292d6c440fc6f37164760aed592be37bcce9c8c311d4348930dde"
+    },
+    {
+      "fold": 1,
+      "track": "main",
+      "ontology": "CCO",
+      "summary_sha256": "4da613b8eda15660600eb5d3a356dc812293e83a486b8f2c40a96b3ef951994f"
+    },
+    {
+      "fold": 1,
+      "track": "id30",
+      "ontology": "MFO",
+      "summary_sha256": "d09e56ecf28b9a92d227b6ca5c2d34fd3216a95af109756c4f002fbcaa162939"
+    }
+  ]
+}

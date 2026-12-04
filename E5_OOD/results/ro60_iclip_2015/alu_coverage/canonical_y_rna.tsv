@@ -1,0 +1,5 @@
+gene	accession	chrom	strand	transcript_start	transcript_end	peak_id	score	center_in_transcript	usable	matched	held_out
+RNY5	NR_001571	chr7	+	148638579	148638663	GSM1863313.2099	9822	True	True	False	False
+RNY4	NR_004393	chr7	+	148660406	148660502	GSM1863313.2100	18068	True	True	False	False
+RNY3	NR_004392	chr7	+	148680846	148680948	GSM1863313.2101	4637	True	True	False	False
+RNY1	NR_004391	chr7	-	148684227	148684340	GSM1863313.2102	12815	True	True	False	False

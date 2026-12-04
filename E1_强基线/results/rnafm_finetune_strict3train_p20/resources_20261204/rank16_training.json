@@ -1,0 +1,63 @@
+{
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ],
+    "backward_probe": "passed",
+    "optimizer_probe": "passed",
+    "torch": "2.11.0+cu128"
+  },
+  "source": "AGGF1_K562",
+  "fold": 0,
+  "track": "neg2",
+  "available_allocator_mib": 7524.3125,
+  "runs": [
+    {
+      "status": "passed",
+      "batch": 32,
+      "checkpointing": false,
+      "losses": [
+        0.6967415809631348,
+        0.6776382327079773
+      ],
+      "peak_allocated_mib": 1571.7568359375,
+      "peak_reserved_mib": 1744.0
+    },
+    {
+      "status": "passed",
+      "batch": 32,
+      "checkpointing": true,
+      "losses": [
+        0.6967415809631348,
+        0.6776382327079773
+      ],
+      "peak_allocated_mib": 652.98193359375,
+      "peak_reserved_mib": 746.0
+    },
+    {
+      "status": "allocator_oom",
+      "batch": 256,
+      "checkpointing": false,
+      "peak_reserved_mib": 7306.0
+    },
+    {
+      "status": "passed",
+      "batch": 256,
+      "checkpointing": true,
+      "losses": [
+        0.692625880241394,
+        0.6795066595077515
+      ],
+      "peak_allocated_mib": 2306.95166015625,
+      "peak_reserved_mib": 2576.0
+    }
+  ],
+  "parity": {
+    "tensors": 210,
+    "exact": true,
+    "max_absolute_error": 0.0
+  }
+}

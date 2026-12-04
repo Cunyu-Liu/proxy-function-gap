@@ -1,0 +1,22 @@
+[
+  {
+    "stage": "interrupt",
+    "exit_code": 0,
+    "max_rss_kib": 1933628
+  },
+  {
+    "stage": "resume",
+    "exit_code": 0,
+    "max_rss_kib": 1929600
+  },
+  {
+    "stage": "uninterrupted",
+    "exit_code": 0,
+    "max_rss_kib": 1961128
+  },
+  {
+    "stage": "compare",
+    "exit_code": 0,
+    "max_rss_kib": 662012
+  }
+]
