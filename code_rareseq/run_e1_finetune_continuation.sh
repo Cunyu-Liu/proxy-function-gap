@@ -28,7 +28,7 @@ COMMON=(train --windows-dir "$E0/windows" --neg-dir "$E0/neg"
   --data-version e0-v2-id90-strict3train-main --log "$LOG")
 
 resource_gate() {
-  local LABEL=$1 MIN_FREE=$2 FREE_MIB AVAIL_KIB ATTEMPT
+  local LABEL=$1 MIN_FREE=$2 MIN_HOST_KIB=${3:-12582912} FREE_MIB AVAIL_KIB ATTEMPT
   local CG=/sys/fs/cgroup/memory LIMIT USED INACTIVE CG_KIB
   for ATTEMPT in $(seq 1 288); do
     FREE_MIB=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0)
@@ -41,10 +41,10 @@ resource_gate() {
       CG_KIB=$(( (LIMIT - USED) / 1024 + INACTIVE / 1024 ))
       if (( CG_KIB < AVAIL_KIB )); then AVAIL_KIB=$CG_KIB; fi
     fi
-    if [ "$FREE_MIB" -ge "$MIN_FREE" ] && [ "$AVAIL_KIB" -ge 12582912 ]; then
-      echo "RESOURCE_OK $LABEL free_mib=$FREE_MIB mem_available_kib=$AVAIL_KIB"; return 0
+    if [ "$FREE_MIB" -ge "$MIN_FREE" ] && [ "$AVAIL_KIB" -ge "$MIN_HOST_KIB" ]; then
+      echo "RESOURCE_OK $LABEL free_mib=$FREE_MIB mem_available_kib=$AVAIL_KIB required_host_kib=$MIN_HOST_KIB"; return 0
     fi
-    echo "RESOURCE_WAIT $LABEL attempt=$ATTEMPT free_mib=$FREE_MIB mem_available_kib=$AVAIL_KIB"; sleep 300
+    echo "RESOURCE_WAIT $LABEL attempt=$ATTEMPT free_mib=$FREE_MIB mem_available_kib=$AVAIL_KIB required_host_kib=$MIN_HOST_KIB"; sleep 300
   done
   echo "RESOURCE_BLOCKED $LABEL" >&2; return 1
 }
@@ -76,11 +76,30 @@ train_run() {
   if [ "$MODE" = full ]; then
     LR=1e-5; MIN_FREE=16000; CUDA_LOCK=$LOGDIR/e1_finetune_cuda_train.lock
   fi
+  local MIN_HOST_KIB=12582912
+  # A full production epoch with the 292-task fold cache peaked at 2.50 GiB RSS.
+  # Four GiB admits a warm single-fold LoRA run with 1.50 GiB of host headroom.
   if [ -f "$DIR/.train_complete" ]; then echo "SKIP train $DIR"; return 0; fi
+  if [ "$MODE" = lora ] && [ "$EXPS" = "$E0/main_exps.txt" ]; then
+    local CACHE_PATH
+    CACHE_PATH=$("$PY" - "$E0" "$EXPS" "$FOLD" <<'PYTHON'
+from pathlib import Path
+from types import SimpleNamespace
+import sys
+from e1_finetune import LOADER_CACHE_ROOT, _loader_cache_key
+base, experiments, fold = sys.argv[1:]
+args = SimpleNamespace(split_clstr=base + "/splits/clusters.id90.clstr", exps_file=experiments,
+                       positives_audit=base + "/positives_audit.tsv", neg_dir=base + "/neg",
+                       windows_dir=base + "/windows")
+print(Path(LOADER_CACHE_ROOT) / f"tasks_{_loader_cache_key(args)}_f{fold}.pkl")
+PYTHON
+    ) || return 1
+    if [ -f "$CACHE_PATH" ]; then MIN_HOST_KIB=4194304; fi
+  fi
   storage_gate "$MODE" "$EXPS" || return 1
-  resource_gate "train_f${FOLD}_s${SEED}_${MODE}" "$MIN_FREE" || return 1
+  resource_gate "train_f${FOLD}_s${SEED}_${MODE}" "$MIN_FREE" "$MIN_HOST_KIB" || return 1
   cuda_lock_acquire "train_f${FOLD}_s${SEED}_${MODE}" || return 1
-  if ! resource_gate "locked_train_f${FOLD}_s${SEED}_${MODE}" "$MIN_FREE"; then
+  if ! resource_gate "locked_train_f${FOLD}_s${SEED}_${MODE}" "$MIN_FREE" "$MIN_HOST_KIB"; then
     rm -f "$CUDA_LOCK/owner"; rmdir "$CUDA_LOCK" 2>/dev/null; return 1
   fi
   if ! storage_gate "$MODE" "$EXPS"; then
