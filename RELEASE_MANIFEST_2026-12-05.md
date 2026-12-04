@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`8e60cd8`
+- Code HEAD：`fd06abd`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（30 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `f997d4275cd373a0e24ed9aed5673977d1ce148c4413d28b6d5b4fe990befbb6`）
@@ -27,6 +27,7 @@
 | `d8ed8d9` | Full v15 preprint PDF |
 | `82de499` | README status update |
 | `8e60cd8` | v15 contribution boundaries and figure-numbering correction |
+| `fd06abd` | RiNALMo SPIDR validation, region bootstrap and readiness 90 |
 
 ## Weight backups
 
