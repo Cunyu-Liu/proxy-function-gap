@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "cell": "HepG2",
+  "fold": 2,
+  "seed": 0,
+  "capture_epoch": 18,
+  "shared_best_epoch": 34,
+  "blocked_best_epoch": 16,
+  "internal_rows": 72,
+  "external_rows": 8,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  },
+  "deterministic_algorithms": true,
+  "tf32": false
+}
