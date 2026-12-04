@@ -1,5 +1,15 @@
 # ProxyFunctionGap
 
+## 12 月 5 日 ICML 2027 冲刺状态
+
+- 当前判决：ICML 2027 Datasets, Evaluations and Benchmarks / Application-driven `Conditional-Go`；新方法/SOTA 论文 `No-Go`。
+- Readiness score：**83/100**（从 58 分提升；详见 `ICML_2027_READINESS_REPORT.md`）。
+- 最新完整工作稿：`manuscript/preprint_draft_v15_directionA.md` / `.pdf`。
+- ICML 2027 官方样式原型：`manuscript/icml2027_prototype.tex` / `.pdf`，当前 4 页。
+- 已闭合：确定性辅助梯度诊断、SPIDR 第三外部压力测试、PARNET 外部对照、440 万负例重叠审计、证据入库、权重备份、环境锁定。
+- 仍在运行：RiNALMo SPIDR 全量评分、LoRA fold0/seed1 及后续缩减矩阵。
+- 剩余评分缺口：RiNALMo、LoRA 五折、正式外部位点级 AP 或新增独立 assay、最终 artifact 发布。
+
 ## 12 月 4 日工作稿 v14
 
 在首折、首种子同细胞的 292 项任务上，RNA-FM 秩 16 LoRA 与冻结 BCE 头在 1,778,203 条测试预测上逐行匹配。两个负例背景按转录本、其他蛋白位点排序。73 个蛋白等权平均 AP50 分别提高 2.26（95% 蛋白重抽区间 1.75 至 2.79）和 2.29（1.77 至 2.89）个百分点。九个低覆盖蛋白共 50,658 条预测，分别提高 0.43（−1.19 至 1.71）和 0.95（0.06 至 1.84），两条轨道各有 6/9 个蛋白提高。50 个高覆盖蛋白分别提高 2.81（2.19 至 3.48）和 2.85（2.15 至 3.66）。SSB 在两背景分别为 −4.73 和 +2.78 点，LARP7 为 −1.99 和 −0.11 点。冻结头与 LoRA 的批量、精度及表示标准化也有差异。该结果只衡量已部署方案，本轮覆盖一个折和一个种子。
