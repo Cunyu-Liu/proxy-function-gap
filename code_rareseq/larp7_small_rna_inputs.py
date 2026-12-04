@@ -22,7 +22,7 @@ def counts(workbook, out):
     subset.to_csv(out / "counts.tsv", sep="\t", index=False)
 
 
-def inputs(root, out, e0, ref):
+def inputs(root, out, e0, ref, rbp="LARP7", experiment=EXPERIMENT, accession="GSE126592", quarter=2):
     import pyBigWig
     import pysam
     from e1_long_context_overlap import nearest_training_center
@@ -44,8 +44,8 @@ def inputs(root, out, e0, ref):
     loci = data[data.input_reads >= 10].merge(
         spans[~multiple], left_on="name", right_on="gene_name", validate="one_to_one"
     )
-    loci["center"] = (loci.start + loci.end - 1) // 2
     loci["length"] = loci.end - loci.start
+    loci["center"] = loci.start + (loci.length - 1) * quarter // 4
     mapper = TileMap(e0 / "splits/region_fold_map.id90.tsv")
     keys = mapper.keys(loci)
     data.loc[data.name.isin(loci.name), "reason"] = "outside_heldout_grid"
@@ -71,9 +71,9 @@ def inputs(root, out, e0, ref):
     )
     loci["tile"] = np.arange(len(loci))
     loci["window_id"] = [
-        f"{EXPERIMENT}|{r.chrom}|{r.center}|{r.strand}|{r.name}" for r in loci.itertuples()
+        f"{experiment}|{r.chrom}|{r.center}|{r.strand}|{r.name}" for r in loci.itertuples()
     ]
-    corpus = source_rows(e0, "LARP7")
+    corpus = source_rows(e0, rbp)
     allt = pd.read_csv(work / "tiles.tsv.gz", sep="\t", usecols=["chrom", "strand", "tile_start"]).rename(
         columns={"tile_start": "center"}
     )
@@ -86,7 +86,7 @@ def inputs(root, out, e0, ref):
             with np.load(work / f"{cell}.f{f}.splits.npz") as sp:
                 tiles.extend([sp["train"], sp["val"]])
             with np.load(
-                root / f"e1_tail_cross_cell_strict_20261204/rnafm/LARP7_{cell}.f{f}/retrieval.npz"
+                root / f"e1_tail_cross_cell_strict_20261204/rnafm/{rbp}_{cell}.f{f}/retrieval.npz"
             ) as lib:
                 windows.extend([lib["train_id"], lib["val_id"]])
         ix = np.unique(np.concatenate(tiles))
@@ -111,19 +111,19 @@ def inputs(root, out, e0, ref):
     np.save(out / "inputs.npy", raw[keep.tile])
     keep["tile"] = np.arange(len(keep))
     keep.to_csv(out / "candidates.tsv", sep="\t", index=False)
-    keep[["window_id", "seq"]].to_csv(out / f"{EXPERIMENT}.windows.tsv", sep="\t", index=False)
+    keep[["window_id", "seq"]].to_csv(out / f"{experiment}.windows.tsv", sep="\t", index=False)
     sentinel = (
-        pd.read_csv(e0 / "neg/LARP7_K562.negatives.tsv", sep="\t", usecols=["window_id", "seq", "track"])
+        pd.read_csv(e0 / f"neg/{rbp}_K562.negatives.tsv", sep="\t", usecols=["window_id", "seq", "track"])
         .query("track=='neg2'")
         .drop_duplicates("window_id")
     )
     sentinel.iloc[np.linspace(0, len(sentinel) - 1, 12, dtype=int)][["window_id", "seq"]].to_csv(
-        out / f"{EXPERIMENT}.negatives.tsv", sep="\t", index=False
+        out / f"{experiment}.negatives.tsv", sep="\t", index=False
     )
-    (out / "embed_experiments.txt").write_text(EXPERIMENT + "\n")
+    (out / "embed_experiments.txt").write_text(experiment + "\n")
     receipt = dict(
         status="passed",
-        source="GSE126592",
+        source=accession,
         named=len(data),
         eligible=len(keep),
         folds=keep.fold.value_counts().sort_index().to_dict(),

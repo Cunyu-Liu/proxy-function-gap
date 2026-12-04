@@ -1,4 +1,4 @@
-"""Resample named SNORD families jointly across folds and all LARP7 source fits."""
+"""Resample named SNORD families jointly across folds and all source fits."""
 
 import argparse
 from pathlib import Path
@@ -20,12 +20,7 @@ def ranks(values, w):
     return mid[:, order.argsort()] - w.sum(1, keepdim=True) / 2
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", required=True, type=Path)
-    out = parser.parse_args().out
-    frame = pd.read_csv(out / "scores.tsv.gz", sep="\t")
-    summary = pd.read_csv(out / "summary.tsv", sep="\t").set_index(["cell", "model"])
+def resampled_correlations(frame, cols, device):
     meta = frame.drop_duplicates("name").set_index("name")[["fold", "log_enrichment"]]
     family = meta.index.str.extract(r"^(SNORD\d+)", expand=False)
     if family.isna().any():
@@ -33,11 +28,11 @@ def main():
     names, group = np.unique(family, return_inverse=True)
     rng = np.random.default_rng(20261204)
     draws = rng.multinomial(len(names), np.full(len(names), 1 / len(names)), size=1000)
-    device, hw = require_cuda()
     w = torch.as_tensor(
-        np.vstack([np.ones(len(names)), draws])[:, group], device=device, dtype=torch.float64
+        np.vstack([np.ones(len(names)), draws, 1 - np.eye(len(names))])[:, group],
+        device=device,
+        dtype=torch.float64,
     )
-    cols = ["cell", "model", "seed"]
     scores = frame.pivot(index="name", columns=cols, values="score").loc[meta.index]
     totals = torch.zeros((len(w), len(scores.columns)), dtype=torch.float64, device=device)
     denom = torch.zeros_like(totals)
@@ -54,14 +49,27 @@ def main():
             denom[keep, j] += mass[keep]
     values = (
         pd.DataFrame((totals / denom).cpu().numpy(), columns=scores.columns)
-        .T.groupby(level=["cell", "model"])
+        .T.groupby(level=[c for c in cols if c != "seed"])
         .mean()
         .T
+    )
+    return names, draws, values
+
+
+def intervals(out):
+    frame = pd.read_csv(out / "scores.tsv.gz", sep="\t")
+    summary = pd.read_csv(out / "summary.tsv", sep="\t").set_index(["cell", "model"])
+    device, hw = require_cuda()
+    names, draws, values = resampled_correlations(frame, ["cell", "model", "seed"], device)
+    omissions = values.iloc[1 + len(draws) :].copy()
+    omissions.index = pd.Index(names, name="omitted")
+    omissions.T.rename_axis(columns="omitted").stack().rename("rho").to_csv(
+        out / "leave_one_family_out.tsv", sep="\t"
     )
     records = []
 
     def report(cell, measure, series):
-        lo, hi = np.quantile(series.iloc[1:], [0.025, 0.975])
+        lo, hi = np.quantile(series.iloc[1 : 1 + len(draws)], [0.025, 0.975])
         records.append(
             dict(
                 cell=cell,
@@ -70,7 +78,7 @@ def main():
                 lo=lo,
                 hi=hi,
                 families=len(names),
-                rnas=len(meta),
+                rnas=frame.name.nunique(),
                 draws=len(draws),
             )
         )
@@ -85,8 +93,10 @@ def main():
         for a, b in (("rnafm", "Multi-resBind"), ("rinalmo", "Multi-resBind"), ("rnafm", "rinalmo")):
             report(cell, a + " minus " + b, values[cell, a] - values[cell, b])
     pd.DataFrame(records).to_csv(out / "family_intervals.tsv", sep="\t", index=False)
-    print("RNA group intervals", len(names), len(meta), hw)
+    print("RNA group intervals", len(names), frame.name.nunique(), hw)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    intervals(parser.parse_args().out)

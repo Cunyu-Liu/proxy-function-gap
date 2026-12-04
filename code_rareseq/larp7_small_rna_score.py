@@ -47,79 +47,7 @@ def statistics(rows, device):
     return dict(rho=rho, partial_rho=partial, input_vs_enrichment=correlation(z, y))
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", required=True, type=Path)
-    root = p.parse_args().root
-    work = root / "e1_multiresbind_cross_cell_20261204"
-    strict = root / "e1_tail_cross_cell_strict_20261204"
-    out = root / "e5/larp7_small_rna_hek_20261204"
-    accepted = json.loads((out / "inputs.json").read_text())
-    if accepted["status"] != "passed" or json.loads((work / "full.json").read_text())["status"] != "passed":
-        raise ValueError("Missing external inputs or converged source fits")
-    rows = pd.read_csv(out / "candidates.tsv", sep="\t")
-    positive = pd.read_csv(out / f"{EXPERIMENT}.windows.tsv", sep="\t")
-    sentinel = pd.read_csv(out / f"{EXPERIMENT}.negatives.tsv", sep="\t")
-    np.testing.assert_array_equal(rows[["window_id", "seq"]], positive)
-    device, hw = require_cuda()
-    codes = torch.cat([torch.eye(4, device=device), torch.full((1, 4), 0.25, device=device)])
-    data = torch.as_tensor(np.load(out / "inputs.npy"), device=device)
-    col = (work / "rbps.txt").read_text().split().index("LARP7")
-    frames = []
-
-    def record(group, cell, model, seed, pred):
-        frame = group[["name", "fold", "input_reads", "ip_reads", "log_enrichment"]].copy()
-        frame = frame.assign(cell=cell, model=model, seed=seed, score=pred)
-        frame["model_rank"] = frame.score.rank(method="average", ascending=False)
-        frame["measured_rank"] = frame.log_enrichment.rank(method="average", ascending=False)
-        frames.append(frame)
-
-    for f, g in rows.groupby("fold"):
-        for cell in ("HepG2", "K562"):
-            for seed, pred in enumerate(
-                multitask_scores(work, data, g.tile.to_numpy(), cell, f, range(3), col, codes)
-            ):
-                record(g, cell, "Multi-resBind", seed, pred)
-    checks = {}
-    for enc in ("rnafm", "rinalmo"):
-        c = json.loads((strict / f"{enc}_full_config.json").read_text())
-        bank = out / f"emb_{enc}"
-        x = external_vectors(bank, positive, EXPERIMENT, "pos", c["model"])
-        chk = external_vectors(bank, sentinel, EXPERIMENT, "neg", c["model"])
-        old = embedding_rows(c["emb_dir"], c["model"], "LARP7_K562", sentinel.window_id)
-        checks[enc] = float(
-            np.min((chk * old).sum(1) / (np.linalg.norm(chk, axis=1) * np.linalg.norm(old, axis=1)))
-        )
-        if checks[enc] < 0.999:
-            raise ValueError(f"Encoder sentinel mismatch for {enc}")
-        for f, g in rows.groupby("fold"):
-            val_fold = (f + 1) % 5
-            for cell in ("HepG2", "K562"):
-                source = f"LARP7_{cell}"
-                folder = strict / enc / f"{source}.f{f}"
-                with np.load(folder / "retrieval.npz") as lib:
-                    val_x = embedding_rows(c["emb_dir"], c["model"], source, lib["val_id"])
-                task = dict(
-                    experiment=source,
-                    fold=f,
-                    val_fold=val_fold,
-                    train_folds=sorted(set(range(5)) - {f, val_fold}),
-                    track="neg2",
-                )
-                for seed in range(3):
-                    val, pred = score_checkpoint(
-                        folder / f"s{seed}.pt", task, seed, val_x, x[g.index], device
-                    )
-                    with np.load(folder / f"s{seed}.npz") as stored:
-                        np.testing.assert_array_equal(val, stored["val"])
-                    record(g, cell, enc, seed, pred)
-    scores = pd.concat(frames, ignore_index=True)
-    if (
-        len(scores) != accepted["eligible"] * 18
-        or scores.duplicated(["name", "cell", "model", "seed"]).any()
-    ):
-        raise ValueError("Missing or duplicated candidate predictions")
-    scores.to_csv(out / "scores.tsv.gz", sep="\t", index=False)
+def summarize_scores(scores, out, device):
     folds = []
     for (cell, model, seed, f), g in scores.groupby(["cell", "model", "seed", "fold"]):
         values = (
@@ -145,6 +73,78 @@ def main():
     )
     summary.columns = ["_".join(key) for key in summary.columns]
     summary.to_csv(out / "summary.tsv", sep="\t")
+
+
+def score(root, out, rbp, experiment, bank_dir):
+    work = root / "e1_multiresbind_cross_cell_20261204"
+    strict = root / "e1_tail_cross_cell_strict_20261204"
+    accepted = json.loads((out / "inputs.json").read_text())
+    if accepted["status"] != "passed" or json.loads((work / "full.json").read_text())["status"] != "passed":
+        raise ValueError("Missing external inputs or converged source fits")
+    rows = pd.read_csv(out / "candidates.tsv", sep="\t")
+    positive = pd.read_csv(out / f"{experiment}.windows.tsv", sep="\t")
+    sentinel = pd.read_csv(out / f"{experiment}.negatives.tsv", sep="\t")
+    np.testing.assert_array_equal(rows[["window_id", "seq"]], positive)
+    device, hw = require_cuda()
+    codes = torch.cat([torch.eye(4, device=device), torch.full((1, 4), 0.25, device=device)])
+    data = torch.as_tensor(np.load(out / "inputs.npy"), device=device)
+    col = (work / "rbps.txt").read_text().split().index(rbp)
+    frames = []
+
+    def record(group, cell, model, seed, pred):
+        frame = group[["name", "fold", "input_reads", "ip_reads", "log_enrichment"]].copy()
+        frame = frame.assign(cell=cell, model=model, seed=seed, score=pred)
+        frame["model_rank"] = frame.score.rank(method="average", ascending=False)
+        frame["measured_rank"] = frame.log_enrichment.rank(method="average", ascending=False)
+        frames.append(frame)
+
+    for f, g in rows.groupby("fold"):
+        for cell in ("HepG2", "K562"):
+            for seed, pred in enumerate(
+                multitask_scores(work, data, g.tile.to_numpy(), cell, f, range(3), col, codes)
+            ):
+                record(g, cell, "Multi-resBind", seed, pred)
+    checks = {}
+    for enc in ("rnafm", "rinalmo"):
+        c = json.loads((strict / f"{enc}_full_config.json").read_text())
+        bank = bank_dir / f"emb_{enc}"
+        x = external_vectors(bank, positive, experiment, "pos", c["model"])
+        chk = external_vectors(bank, sentinel, experiment, "neg", c["model"])
+        old = embedding_rows(c["emb_dir"], c["model"], f"{rbp}_K562", sentinel.window_id)
+        checks[enc] = float(
+            np.min((chk * old).sum(1) / (np.linalg.norm(chk, axis=1) * np.linalg.norm(old, axis=1)))
+        )
+        if checks[enc] < 0.999:
+            raise ValueError(f"Encoder sentinel mismatch for {enc}")
+        for f, g in rows.groupby("fold"):
+            val_fold = (f + 1) % 5
+            for cell in ("HepG2", "K562"):
+                source = f"{rbp}_{cell}"
+                folder = strict / enc / f"{source}.f{f}"
+                with np.load(folder / "retrieval.npz") as lib:
+                    val_x = embedding_rows(c["emb_dir"], c["model"], source, lib["val_id"])
+                task = dict(
+                    experiment=source,
+                    fold=f,
+                    val_fold=val_fold,
+                    train_folds=sorted(set(range(5)) - {f, val_fold}),
+                    track="neg2",
+                )
+                for seed in range(3):
+                    val, pred = score_checkpoint(
+                        folder / f"s{seed}.pt", task, seed, val_x, x[g.index], device
+                    )
+                    with np.load(folder / f"s{seed}.npz") as stored:
+                        np.testing.assert_array_equal(val, stored["val"])
+                    record(g, cell, enc, seed, pred)
+    scores = pd.concat(frames, ignore_index=True)
+    if (
+        len(scores) != accepted["eligible"] * 18
+        or scores.duplicated(["name", "cell", "model", "seed"]).any()
+    ):
+        raise ValueError("Missing or duplicated candidate predictions")
+    scores.to_csv(out / "scores.tsv.gz", sep="\t", index=False)
+    summarize_scores(scores, out, device)
     (out / "evaluation.json").write_text(
         json.dumps(
             dict(
@@ -159,6 +159,14 @@ def main():
         )
         + "\n"
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True)
+    root = parser.parse_args().root
+    out = root / "e5/larp7_small_rna_hek_20261204"
+    score(root, out, "LARP7", EXPERIMENT, out)
 
 
 if __name__ == "__main__":
