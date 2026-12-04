@@ -83,6 +83,7 @@ def main():
     parser.add_argument("--fold", type=int, default=2)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--capture-epoch", type=int, default=18)
+    parser.add_argument("--evaluate-only", action="store_true")
     args = parser.parse_args()
 
     device, hardware = require_cuda()
@@ -96,7 +97,7 @@ def main():
     blocked = work / "auxiliary_gradient"
     tag = f"{args.cell}.f{args.fold}.s{args.seed}"
     out = blocked / "deterministic_pair" / tag
-    if out.exists():
+    if out.exists() and not args.evaluate_only:
         raise FileExistsError(f"Refusing to overwrite {out}")
     targets = json.loads((blocked / "gradient_probe.json").read_text())["targets"]
     names = (work / "rbps.txt").read_text().split()
@@ -104,19 +105,20 @@ def main():
     codes = torch.cat([torch.eye(4, device=device), torch.full((1, 4), 0.25, device=device)])
     data = torch.as_tensor(np.load(work / "inputs.npy"), device=device)
 
-    fit(work, out / "shared", args.cell, args.fold, args.seed, "rna", device, hardware, capture_epoch=args.capture_epoch)
-    fit(
-        work,
-        out / "blocked",
-        args.cell,
-        args.fold,
-        args.seed,
-        "rna",
-        device,
-        hardware,
-        backbone_targets=targets,
-        capture_epoch=args.capture_epoch,
-    )
+    if not args.evaluate_only:
+        fit(work, out / "shared", args.cell, args.fold, args.seed, "rna", device, hardware, capture_epoch=args.capture_epoch)
+        fit(
+            work,
+            out / "blocked",
+            args.cell,
+            args.fold,
+            args.seed,
+            "rna",
+            device,
+            hardware,
+            backbone_targets=targets,
+            capture_epoch=args.capture_epoch,
+        )
 
     rel = Path("models") / tag
     models = {
@@ -129,7 +131,7 @@ def main():
     for rbp in targets:
         source = f"{rbp}_{args.cell}"
         with np.load(work / rel / f"{source}.target.npz") as target:
-            ids, tile, y = target["ids"], target["indices"], target["y"]
+            ids, tile, y = target["ids"], target["tile"], target["labels"]
         pred = score_pair(models, data, tile, names.index(rbp), codes)
         unique = representative_rows(ids, tile, y, starts)
         for unit, select in (("windows", slice(None)), ("tiles", unique)):
