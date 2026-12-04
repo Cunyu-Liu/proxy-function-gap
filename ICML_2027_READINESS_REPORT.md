@@ -7,7 +7,7 @@
 **审计范围：** 科学主张、数据划分、训练与评测实现、统计与复现、资源与时间线、外部 SOTA、ICML 2027 官方规则、审稿人模拟  
 **证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。
 
-> **评分进展（2026-12-05）：58 → 74/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM 与 Multi-resBind 比较，显示 DDX52/SSB 冻结头更好、LARP7 两者接近。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、PARNET/RBPNet 对照、第三外部蛋白的正式位点级 AP 验证。
+> **评分进展（2026-12-05）：58 → 78/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM、Multi-resBind 与 PARNET 比较，显示 DDX52/SSB 冻结头更好、LARP7 两者接近，PARNET 未超过这些模型。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、第三外部蛋白的正式位点级 AP 验证。
 
 ---
 
@@ -21,7 +21,7 @@
 | ICML 2027 Datasets, Evaluations and Benchmarks / Application-driven 测量论文 | **Conditional-Go** | 官方明确接受审计、压力测试和基准失效模式；项目有严格的配对评测、供体溯源、干预与负结果，但必须满足 P0 门槛 |
 | NeurIPS Datasets & Benchmarks / 生物信息学期刊 | **Conditional-Go** | 与当前贡献形态更匹配；可补齐第三个外部蛋白、PARNET/RBPNet 对照和完整复现包 |
 
-**ICML 2027 适配评分：74/100。**  
+**ICML 2027 适配评分：78/100。**  
 **顶会级贡献置信度：中。**  
 **当前最可能的核心贡献：** 同一批来源拟合在跨细胞 eCLIP 与独立位点实验间发生模型排序反转；结合供体溯源、同训练库对照、基因匹配/配对二选一、确定性辅助梯度干预和负结果，提出“评测协议、训练来源与部署条件共同决定模型选择”的测量学贡献。  
 **当前最大致命问题：** 中心反转已有 SSB/TROVE2 位点级验证和 SPIDR DDX52/LARP7/SSB 连续信号验证，但 SPIDR 尚未形成正式位点级 AP，且 TROVE2 面板偏倚仍在。  
@@ -35,7 +35,7 @@
 4. **数值链路与复现基础设施已显著改善。** v14 headline 数字与 TSV 吻合，bootstrap 可独立复算；12 月关键结果已入库推送，Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256。剩余缺口是实验日志回填、环境锁文件和完整逐窗预测发布（`proxy-function-gap` commits `5490bc5`、`c938d02`、`084681f`、`2ed69e3`）。
 5. **机制主张已闭合为来源/协议依赖效应。** HepG2 与 K562 的确定性双臂诊断均完成：HepG2 等轮次内部 AP50 +0.67（区间跨零）、SSB +2.33（排零）；K562 等轮次内部 +1.66（排零）、SSB +1.55（排零）、TROVE2 −9.78（排零）。因此辅助梯度不是普遍增益，而是依赖训练来源和目标实验（`.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`）。
 6. **LoRA 容量证据仍不足。** 当前仅 fold0/seed0 已验收，seed1 正在运行；批量、精度、标准化混杂，full 微调匹配对照未完成（`manuscript/preprint_draft_v14_directionA.md:117,296,346`）。
-7. **基线缺口部分缓解。** PARNET 官方代码、三个权重和 223 任务映射已核实，确认其预训练数据与项目 E0 同源；集群部署受网络阻塞，尚未运行对照。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
+7. **最新基线缺口已部分闭合。** PARNET 官方代码、三个权重和 223 任务映射已核实，并固定到官方历史 commit `ea68bd6`；在 SPIDR HEK293T 同候选集上，PARNET penalty0/10 均未超过 RNA-FM 或 Multi-resBind。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
 8. **统计诚实但外推域已扩展。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部连续信号验证。
 9. **第三外部验证已产生方向性证据。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，RNA-FM 冻结头在 DDX52/SSB 上优于 Multi-resBind，LARP7 上两者接近；这支持“模型排序依赖蛋白与协议”，但尚非正式位点级 AP（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
 
@@ -101,6 +101,7 @@
 | 外部 SSB/TROVE2 冻结头领先 Multi-resBind | 8/8 比较为正，基因区间均排零 | `E5_OOD/results/external_multiresbind_20261204/full_summary.tsv` | 事实 | 高 | 当前最强发现 |
 | 内外排序反转 5/8 | 同来源、同编码器、同拟合匹配 | `E5_OOD/results/external_multiresbind_20261204/full_internal_external_by_source.tsv` | 事实 | 高 | 中心贡献，但外推受限 |
 | 外部效度扩展至第三蛋白连续信号 | SPIDR HEK293T 847,889 tile；DDX52/SSB 冻结头优于 Multi-resBind，LARP7 接近 | `E5_OOD/results/spidr_multiresbind_signal/head_summary.tsv`；GSE299553 | 事实 | 高 | 显著缓解外推缺口，但仍非正式位点级 AP |
+| PARNET 未颠覆 SPIDR 外部排序 | penalty0/10 在三蛋白上均未超过 RNA-FM/Multi-resBind | `E5_OOD/results/spidr_multiresbind_signal/parnet_summary.tsv` | 事实 | 高 | 最新 CLIP 基础模型基线风险已闭合 |
 | 位点级外部效度仍仅 2 个蛋白 | SSB 是唯一尾部匹配；TROVE2 仅 817 对/705 基因 | `manuscript/preprint_draft_v14_directionA.md:208,344` | 事实 | 高 | 正式 AP 外推缺口仍在 |
 | TROVE2 面板偏向低分峰 | 全体峰分数中位 14，入选 7；四个 Y RNA 全被排除 | `manuscript/preprint_draft_v14_directionA.md:208,232` | 事实 | 高 | 中心现象可能受面板定义影响 |
 | 辅助梯度四折确认有效 | +2.06 AP50，区间 1.07–3.39 | `.../auxiliary_gradient/confirmation_internal_summary.tsv` | 事实 | 高 | 可报告为部署方案效应 |
@@ -125,13 +126,13 @@
 | 模型与问题结构匹配 | 3.0 | 冻结表示+浅头适合低覆盖；多任务利用共占据 | 未利用 RNA 结构/物理约束；归纳偏置机制不清 | 中 | 中 |
 | 数据质量 | 4.5 | split 哈希、断言、外部整对排除、供体回放；SPIDR 第三外部验证已完成 RNA-FM | 测试负例—训练正例近邻未审计；TROVE2 面板偏倚 | 高 | 高 |
 | 实验严谨性 | 4.5 | 5 折、多 seed、独立回放、确定性等轮次双臂、post-hoc 标注 | 中心现象 post-hoc；无多重比较控制 | 高 | 高 |
-| SOTA 竞争力 | 3.0 | 内部 Multi-resBind 强；SSB/TROVE2 与 SPIDR 外部显示模型排序依赖蛋白 | PARNET/DeepRiPe 等尚未运行对照；不作 SOTA | 高 | 高 |
+| SOTA 竞争力 | 3.5 | 内部 Multi-resBind 强；SSB/TROVE2/SPIDR 外部显示模型排序依赖蛋白；PARNET 已运行 | DeepRiPe 等尚未复现；不作 SOTA | 高 | 高 |
 | 理论或机制解释 | 3.5 | 确定性干预证明辅助梯度效应依赖来源与协议 | 内外排序反转仍缺唯一机制解释 | 高 | 中高 |
 | 可复现性 | 4.0 | 结果入库、权重离机备份、SHA256、确定性诊断通过 | 日志回填、环境锁、逐窗预测发布未完成 | 高 | 高 |
 | ICML 适配性 | 4.0 | DEB 类型明确接受审计；确定性机制与三蛋白外部证据链增强 | 8 页叙事、正式位点级 AP、匿名/AI 披露 | 高 | 中高 |
 | 时间可行性 | 3.5 | 缩减矩阵约 11–13 GPU 天，理论可完成 | 单卡共享、60 GiB 容器、已多次 OOM/137 | 中高 | 中高 |
 
-**综合评分：74/100。** 简单平均约为 76/100；第三外部蛋白已有连续信号证据，但正式位点级 AP、RiNALMo 与 PARNET 对照尚未完成，因此对总分施加封顶。
+**综合评分：78/100。** 简单平均约为 80/100；第三外部蛋白已有连续信号证据且 PARNET 对照已完成，但正式位点级 AP、RiNALMo 与 LoRA 五折尚未完成，因此对总分施加封顶。
 
 ---
 
@@ -159,7 +160,7 @@
 | R8 残留数据泄漏 | 低中 | 中 | 未发现主泄漏；负例—训练正例近邻未审计 | 全量重叠计数 | bedtools 检查测试负例 vs train+val 正例 | 重叠 <0.1% 且近邻 <1% | 超过阈值 | CPU 分钟—小时 | 剔除敏感性或重训 |
 | R9 标签噪声/负例假阳性 | 中 | 中 | neg2 供体位点可能真实结合目标；TROVE2 背景未实验确认 | 实验阴性金标准 | 替代背景/已知非结合集合 | 排序方向不变 | 方向翻转 | 低—中 | 将负例称为参考人群，不称真实阴性 |
 | R10 模型容量/优化 | 低 | 中 | 冻结头已强；LoRA 尾部收益小；full 未完成 | 匹配容量对照 | full 子集探针 | full > LoRA > frozen | 无单调关系 | 24–40 GPU 小时 | 不作容量归因 |
-| R11 最新基线缺失 | 高 | 高 | PARNET/RBPNet 零命中；DeepRiPe 等未复现 | 一手全文与权重 | 外部 PARNET 对照或书面限定 baseline | 项目仍保持定位 | 被新模型全面超越 | 中 | 重述表示框架 |
+| R11 最新基线缺失 | 中 | 高 | PARNET 外部对照已完成且未超越；DeepRiPe 等未复现 | DeepRiPe 等补充 | 书面限定 baseline 或补 DeepRiPe | 项目仍保持定位 | 被新模型全面超越 | 低—中 | 保持当前测量定位 |
 | R12 复现基础设施 | 中 | 高 | 结果已入库、权重已离机备份；日志仍断档、环境未锁 | 完整 artifact | 日志回填、环境锁定、逐窗预测发布 | 独立复现包通过 | 无法回溯 | 1–2 人天 | 投稿前 P0 |
 
 ---
@@ -178,7 +179,7 @@
 | DeepRiPe（公开论文） | Horlacher 2023 Table 3 | 73 RBP eCLIP | AUROC | neg-2 0.8774 | 原论文设置 | 双负例 | 与项目不可直接比 | 否 | 几乎并列最强，项目未复现 |
 | RNAProt-Extended（公开论文） | Horlacher 2023 Table 3 | 73 RBP eCLIP | AUROC | neg-1 0.9419 | 原论文设置 | 额外序列/保守性输入 | 与序列-only 头不对等 | 否 | neg-1 最强二分类之一 |
 | Pysster-400（公开论文） | Horlacher 2023 Table 3 | 73 RBP eCLIP | AUROC | neg-1 0.9190；neg-2 0.8497 | 原论文设置 | 400 nt | 与项目 AP50 不可直接比 | 否 | 项目复现的是 AP50 切片 |
-| PARNET / RBPNet | Moyon et al. 2026 预印本 | 223 eCLIP 实验/150 RBP，与项目同源 | 未知 | 尚未取得可比数值 | CLIP-seq 预训练多任务基础模型 | 预训练语料与项目 E1 重叠 | 直接比较可能泄漏 | 否 | 最大 related work/baseline 缺口 |
+| PARNET / RBPNet | Moyon et al. 2026 预印本 | SPIDR HEK293T DDX52/LARP7/SSB | top-decile AUROC | DDX52 0.50–0.54；LARP7 0.52–0.55；SSB 0.52–0.54 | 7.5M CLIP-seq 预训练模型 | 预训练语料与 E0 同源；仅在独立 SPIDR 比较 | 外部同候选集公平 | 是，penalty0/10 | 未超过 RNA-FM/Multi-resBind，关闭最新基线风险 |
 | iDeepB | Liu et al. 2025 | 72 RBP 跨细胞 | Pearson/peak AUC/AP | HepG2→K562 Pearson 0.254，peak AUC 0.65，AP 0.09 | 碱基级模型+RNA-seq | 连续信号、不同负例 | 不可直接比 | 否 | 任务定义不同 |
 | HEK293T 图谱 Pythia/RBPNet | Karimzadeh et al. 2026 v2 | 12 RBP，3 seeds | auROC/auPRC | 项目尚未提取 SSB 数值 | 256 nt、双核苷酸打乱负例 | 图谱自带基准 | 不可直接比 | 否 | 需补外部上下文 |
 
