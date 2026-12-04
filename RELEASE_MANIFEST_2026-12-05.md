@@ -49,6 +49,6 @@ Location：`artifacts/backups/20261204/`
 
 - RiNALMo SPIDR external validation.
 - LoRA fold0/seed1, seed2, full capacity probe and folds1–4×seed0.
-- Formal external peak/AP validation or an additional independent assay.
+- Formal external peak/AP validation: public-source search exhausted; contact authors for coordinates or accept the n=2 boundary.
 - Public release of derived predictions and final anonymous artifact.
 - Final OpenReview reciprocal-reviewer and author-profile checks.
