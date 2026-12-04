@@ -38,6 +38,8 @@ def encode(encoder, seqs, out):
 
     device, hardware = require_cuda()
     repo = REPOS[encoder]
+    if encoder == "rinalmo":
+        repo = "/root/hf_home/hub/models--multimolecule--rinalmo-giga/snapshots/2a71f6f98fb41dd2e6542a5e131d3778111d1468"
     tok = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
     fast = _fast_tokenizer_setup(tok)[0] if encoder == "rnafm" else None
     model = AutoModel.from_pretrained(repo, trust_remote_code=True).to(device).eval()
