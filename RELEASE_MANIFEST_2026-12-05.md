@@ -6,7 +6,7 @@
 - Code HEAD：`b5da1d0`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `8ad2997017c709e548674c6da71f31356e90d1c7ded9aea172b2e651042b98d7`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `858f4bbd835083e111c0df042a6f5a2914f8224c9e88bd422ba203d6bcfd05cd`）
 - Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 
