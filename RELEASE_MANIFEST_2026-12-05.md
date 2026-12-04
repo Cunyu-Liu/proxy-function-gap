@@ -4,9 +4,9 @@
 
 - Readiness score：90/100
 - Code HEAD：`fd06abd`
-- Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（30 pages）
+- Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `f997d4275cd373a0e24ed9aed5673977d1ce148c4413d28b6d5b4fe990befbb6`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `8c8a9b7dd6cbea6970ac9b3e276d7149ffe8b713e15f631f0324d3f84fdea354`）
 - Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 
