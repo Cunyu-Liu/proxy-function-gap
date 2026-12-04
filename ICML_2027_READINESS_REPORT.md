@@ -3,7 +3,7 @@
 **审计日期：** 2026-12-05  
 **项目：** ProxyFunctionGap / RARE-Seq  
 **项目根目录：** `/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/生物长尾数据`  
-**权威代码仓库：** `proxy-function-gap/`，结果 commit `1dd8277`
+**权威代码仓库：** `proxy-function-gap/`，结果 commit `9bf5071`
 **审计范围：** 科学主张、数据划分、训练与评测实现、统计与复现、资源与时间线、外部 SOTA、ICML 2027 官方规则、审稿人模拟  
 **证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。  
 **发布清单：** `RELEASE_MANIFEST_2026-12-05.md`。
@@ -60,7 +60,7 @@
 | 资产 | 当前状态 | 证据 | 判断 |
 |---|---|---|---|
 | 代码 | 根目录 `code_rareseq/` 162 个脚本；nested repo 241 项 | `ls`、`diff`、`git ls-files` | 根目录是过期子集，含已撤回实现；权威代码在 `proxy-function-gap/` |
-| Git | nested repo 结果 commit `1dd8277`；v14/v15、诊断结果和发布清单已推送 | `git log`、`git remote -v` | 关键代码和结果已有 commit 锚点；报告/清单 HEAD 回写待提交 |
+| Git | nested repo 结果 commit `9bf5071`；v14/v15、诊断结果和发布清单已推送 | `git log`、`git remote -v` | 关键代码和结果已有 commit 锚点；报告/清单 HEAD 回写待提交 |
 | 数据 | 原始数据、嵌入、划分均在集群 `/teams/.../ProxyFunctionGap/` | `README.md:92`；运维手册 | 本地无原始 bed/fasta/h5/npy，无法本地行级复算 |
 | 训练脚本 | E1 frozen、LoRA/full、Multi-resBind、Pysster、CAFA3 入口齐全 | `code_rareseq/` | 部分最终 driver 只在 nested repo |
 | 评测脚本 | AP50、AUROC、bootstrap、外部配对、CAFA F 均有独立对拍 | `e1_multiresbind_evaluate.py`、`e5_multiresbind_external.py` | 指标实现可信 |

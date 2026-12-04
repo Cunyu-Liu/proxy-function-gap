@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`1dd8277`
+- Code HEAD：`9bf5071`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `8ad2997017c709e548674c6da71f31356e90d1c7ded9aea172b2e651042b98d7`）
@@ -36,6 +36,7 @@
 | `945e457` | LoRA interim diagnostic refresh at 92 tasks |
 | `3551fd5` | SPIDR peak-coordinate author-request draft |
 | `1dd8277` | Qualified manuscript title to avoid overclaiming |
+| `9bf5071` | Correct PARNET bibliographic metadata |
 
 ## Weight backups
 
