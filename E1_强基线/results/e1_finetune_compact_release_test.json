@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "run": "f0_lora_r16_s0",
+  "archive_bytes": 16778592,
+  "archive_sha256": "187505db17b977458ba5dea47b85b51dda0df7a3f6dab614e3a2c830367dd4f1",
+  "files": [
+    "MANIFEST.json",
+    "SHA256SUMS",
+    "f0_lora_r16_s0/finetune_config.json",
+    "f0_lora_r16_s0/finetune_eval_config.json",
+    "f0_lora_r16_s0/finetune_results.tsv",
+    "f0_lora_r16_s0/finetune_test_predictions.tsv.gz",
+    "f0_lora_r16_s0/finetune_validation_results.tsv",
+    "f0_lora_r16_s0/pre_retention_verification.json",
+    "f0_lora_r16_s0/release_verification.json",
+    "f0_lora_r16_s0/split_audit.tsv"
+  ],
+  "checksums_verified": true
+}
