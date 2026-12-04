@@ -414,16 +414,26 @@ def checkpoint_lora_layers(model):
     model.disable_input_require_grads()
 
 
+def save_lora_epoch(path, state):
+    import torch
+    temporary = path + ".tmp"
+    torch.save(state, temporary)
+    os.replace(temporary, path)
+
+
 def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
     import torch
     import torch.nn.functional as F
     directory = task_dir(args.out, task)
     metadata_path = os.path.join(directory, "metadata.json")
+    progress = os.path.join(directory, "last_lora_epoch.pt")
     if os.path.isfile(metadata_path) and os.path.isfile(os.path.join(directory, ".complete")):
+        if os.path.isfile(progress):
+            os.remove(progress)
         return json.load(open(metadata_path))
-    if os.path.isdir(directory):
+    if args.mode != "lora" and os.path.isdir(directory):
         shutil.rmtree(directory)
-    os.makedirs(directory)
+    os.makedirs(directory, exist_ok=True)
     seed = stable_seed(args.seed, task)
     torch.manual_seed(seed)
     np.random.seed(seed % (2**32))
@@ -443,8 +453,36 @@ def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
     best_head = None
     history_path = os.path.join(directory, "history.jsonl")
     epoch = 0
-    with open(history_path, "w", buffering=1) as history_handle:
-        for epoch in range(1, args.epochs + 1):
+    resume = args.mode == "lora" and os.path.isfile(progress)
+    history_offset = 0
+    contract = {k: v for k, v in vars(args).items() if k not in {"out", "log", "command"}}
+    if resume:
+        saved = torch.load(progress, map_location="cpu", weights_only=True)
+        if saved["contract"] != contract or saved["seed"] != seed:
+            raise ValueError("LoRA epoch belongs to different training arguments or task")
+        restore_state(model, head, saved)
+        opt.load_state_dict(saved["optimizer"])
+        best_encoder, best_head = saved["best_encoder"], saved["best_head"]
+        stopping.best_epoch, stopping.best_metric, stopping.best_auroc = saved["best"]
+        epoch, history_offset = saved["epoch"], saved["history_offset"]
+        generator.set_state(saved["shuffle_rng"])
+        torch.set_rng_state(saved["cpu_rng"])
+        torch.cuda.set_rng_state(saved["cuda_rng"], device)
+        del saved
+        print(f"RESUME {task['experiment']} {task['track']} after epoch {epoch}", flush=True)
+    elif args.mode == "lora" and os.path.isfile(history_path):
+        os.replace(history_path, os.path.join(directory, f"history.interrupted.{time.time_ns()}.jsonl"))
+    with open(history_path, "r+" if resume else "w", buffering=1) as history_handle:
+        if resume:
+            history_handle.seek(0, os.SEEK_END)
+            if history_handle.tell() < history_offset:
+                raise ValueError("Training history is shorter than the saved LoRA epoch")
+            history_handle.seek(history_offset)
+            history_handle.truncate()
+        for next_epoch in range(epoch + 1, args.epochs + 1):
+            if stopping.should_stop(epoch):
+                break
+            epoch = next_epoch
             model.train()
             head.train()
             order = torch.randperm(len(y), device=device, generator=generator).cpu().numpy()
@@ -481,8 +519,15 @@ def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
             if improved:
                 best_encoder = encoder_state(model)
                 best_head = head_state(head)
-            if stopping.should_stop(epoch):
-                break
+            if args.mode == "lora":
+                save_lora_epoch(progress, {
+                    "epoch": epoch, "seed": seed, "contract": contract,
+                    "encoder_state": encoder_state(model), "head_state": head_state(head),
+                    "optimizer": opt.state_dict(), "best_encoder": best_encoder, "best_head": best_head,
+                    "best": (stopping.best_epoch, stopping.best_metric, stopping.best_auroc),
+                    "cpu_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state(device),
+                    "shuffle_rng": generator.get_state(), "history_offset": history_handle.tell(),
+                })
     info = stopping.info(epoch, args.epochs)
     if best_encoder is None or best_head is None:
         raise RuntimeError("No accepted best checkpoint")
@@ -523,6 +568,8 @@ def train_task(task, arrays, args, tokenizer, fast_encode, device, device_info):
                 "training_device": device_info, "stable_seed": seed}
     atomic_json(metadata_path, metadata)
     atomic_marker(os.path.join(directory, ".complete"))
+    if args.mode == "lora":
+        os.remove(progress)
     del model, head, opt, best_encoder, best_head, y, generator
     gc.collect()
     torch.cuda.empty_cache()
