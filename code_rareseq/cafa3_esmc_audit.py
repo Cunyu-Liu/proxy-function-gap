@@ -25,6 +25,45 @@ def validation_checkpoint(history, min_delta=1e-4):
     return best_loss, best_epoch
 
 
+def audit_protein_f(path, summary, original, correction):
+    keys = ["model", "seed", "split", "role", "slice_type", "slice_value"]
+    rows = original[original.frequency_bucket == "overall"].copy()
+    if summary.get("protein_f_definition") == "harmonic_mean_of_protein_precision_and_recall":
+        f = rows["fmax_at_val_threshold"]
+        precision, recall = rows.f_precision, rows.f_recall
+        thresholds = {}
+        for model, seed in rows[["model", "seed"]].drop_duplicates().itertuples(index=False):
+            suffix = "knn" if model == "deep_knn" else "seed" + str(seed)
+            grid = pd.read_csv(path / f"validation_thresholds_{suffix}.tsv", sep="\t")
+            thresholds[model, str(seed)] = grid.loc[grid.fmax_at_val_threshold.idxmax(), "threshold"]
+        chosen = rows.fmax_threshold
+    else:
+        receipt = json.loads((correction / "corrected.json").read_text())
+        if receipt.get("definition") != "harmonic_mean_of_protein_precision_and_recall" or receipt["status"] != "passed":
+            raise ValueError(f"Invalid protein F replay: {correction}")
+        corrected = pd.read_csv(correction / "selected_f.tsv", sep="\t", dtype={"seed":str, "slice_value":str})
+        if len(rows) != len(corrected):
+            raise ValueError("Incomplete corrected CAFA3 panel")
+        for k in ("seed", "slice_value"):
+            rows[k] = rows[k].astype(str)
+        rows = rows[keys].merge(corrected, on=keys, validate="one_to_one", how="left")
+        if rows.f.isna().any():
+            raise ValueError("A scored CAFA3 slice lacks a corrected F")
+        grid = pd.read_csv(correction / "validation_f_grid.tsv", sep="\t", dtype={"seed":str})
+        thresholds = {}
+        for (model, seed), frame in grid.groupby(["model", "seed"]):
+            np.testing.assert_allclose(frame.threshold, np.arange(1, 101)/100, atol=1e-12)
+            thresholds[model, seed] = frame.loc[frame.f.idxmax(), "threshold"]
+        f, precision, recall, chosen = rows.f, rows.precision, rows.recall, rows.threshold
+    expected = [thresholds[m, str(seed)] for m, seed in zip(rows.model, rows.seed)]
+    np.testing.assert_allclose(chosen, expected, atol=1e-12)
+    denom = precision.to_numpy() + recall.to_numpy()
+    np.testing.assert_allclose(f, np.divide(2 * precision * recall, denom, out=np.zeros_like(denom),
+                                            where=denom > 0), atol=1e-12)
+    if (rows.f_evaluable < 1).any():
+        raise ValueError(f"Undefined protein F denominator: {path}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-root", required=True)
@@ -44,7 +83,7 @@ def main():
         array = np.load(root / f"embeddings/{name}.npy", mmap_mode="r")
         if not np.isfinite(array).all():
             raise ValueError(f"Non-finite embedding: {name}")
-    checked = []
+    checked, pending_f = [], []
     for fold in range(3):
         for track in ("main", "id30", "id50", "id90"):
             for ontology in ("MFO", "BPO", "CCO"):
@@ -54,6 +93,12 @@ def main():
                         continue
                     raise ValueError(f"Incomplete run: {path}")
                 summary = json.loads((path / "summary.json").read_text())
+                correction = root / "protein_centric_f" / path.relative_to(root / "runs")
+                if not summary.get("protein_f_definition") and not (correction / "corrected.json").is_file():
+                    if args.allow_partial:
+                        pending_f.append(str(path.relative_to(root / "runs")))
+                        continue
+                    raise ValueError(f"Run needs corrected protein F evaluation: {path}")
                 if summary["seeds"] != [0, 1, 2] or summary["deep_knn"]["seed"] != "deterministic":
                     raise ValueError(f"Seed contract failed: {path}")
                 tau = pd.read_csv(path / "tau_validation.tsv", sep="\t")
@@ -75,6 +120,7 @@ def main():
                     if seed["fmax_threshold"] != fmax or seed["smin_threshold"] != smin:
                         raise ValueError(f"Validation threshold mismatch: {path} seed {seed['seed']}")
                 metrics = pd.read_csv(path / "metrics.tsv.gz", sep="\t")
+                audit_protein_f(path, summary, metrics, correction)
                 expected_models = {("frozen_bce_la", "0"), ("frozen_bce_la", "1"), ("frozen_bce_la", "2"),
                                    ("deep_knn", "deterministic")}
                 if set(zip(metrics.model, metrics.seed.astype(str))) != expected_models:
@@ -122,7 +168,7 @@ def main():
     if not checked:
         raise ValueError("No complete runs to audit")
     report = {"status": "passed", "partial": args.allow_partial, "runs": len(checked), "bce_seed_runs": len(checked) * 3,
-              "deep_knn_runs": len(checked), "embeddings": expected_rows,
+              "deep_knn_runs": len(checked), "embeddings": expected_rows, "pending_protein_f": pending_f,
               "t0_proxy_boundary": "held-out fold also selects parameters; not independent test or all-homology isolation",
               "t1": "final temporal OOD only; validation-selected tau and thresholds", "checked": checked}
     (root / "acceptance.json").write_text(json.dumps(report, indent=2) + "\n")

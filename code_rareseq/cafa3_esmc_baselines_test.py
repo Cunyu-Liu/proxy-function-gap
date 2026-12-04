@@ -20,11 +20,30 @@ class Cafa3BaselineMetricTest(unittest.TestCase):
 
     def test_protein_metric_and_smin(self):
         result = metric_at_threshold(self.y, self.p, self.ic, 0.5)
-        self.assertAlmostEqual(result["fmax_at_val_threshold"], 5 / 6)
+        self.assertAlmostEqual(result["fmax_at_val_threshold"], 6 / 7)
         self.assertAlmostEqual(result["coverage"], 1.0)
         self.assertAlmostEqual(result["ru"], 0.0)
         self.assertAlmostEqual(result["mi"], 0.5)
         self.assertAlmostEqual(result["smin_at_val_threshold"], 0.5)
+
+    def test_protein_f_full_mode_and_ontology_denominators(self):
+        truth = sparse.csr_matrix([[1, 0], [0, 1], [0, 0]])
+        pred = np.array([[0.8, 0.2], [0.1, 0.1], [0.8, 0.8]], dtype=np.float32)
+        result = metric_at_threshold(truth, pred, self.ic, 0.5, batch=1)
+        self.assertEqual(result["f_precision"], 1)
+        self.assertEqual(result["f_recall"], 0.5)
+        self.assertEqual(result["f_evaluable"], 2)
+        self.assertEqual(result["fmax_coverage"], 0.5)
+        self.assertAlmostEqual(result["fmax_at_val_threshold"], 2 / 3)
+        self.assertEqual(metric_at_threshold(truth, pred, self.ic, 1)["fmax_at_val_threshold"], 0)
+
+    def test_f_threshold_keeps_the_same_boundary_on_validation_and_test(self):
+        truth = sparse.csr_matrix([[1]])
+        rounded = np.array([[0.7]], dtype=np.float32)
+        for threshold in (np.float64(0.7), float(0.7)):
+            result = metric_at_threshold(truth, rounded, np.array([1.0]), threshold)
+            self.assertEqual(result["fmax_at_val_threshold"], 0)
+            self.assertEqual(result["fmax_coverage"], 0)
 
     def test_macro_auprc_excludes_undefined_and_masks_inactive_logits(self):
         y = sparse.csr_matrix(np.array([[1, 0, 0], [1, 0, 1]], dtype=np.uint8))

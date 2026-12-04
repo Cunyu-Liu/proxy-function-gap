@@ -93,10 +93,20 @@ def ancestor_closure(edges):
     return ancestors
 
 
+def f_score_cutoffs(thresholds):
+    # The smallest stored FP32 probability that meets each FP64 grid value.
+    exact = np.asarray(thresholds, dtype=np.float64)
+    rounded = exact.astype(np.float32)
+    return np.where(rounded.astype(np.float64) < exact,
+                    np.nextafter(rounded, np.float32(np.inf)), rounded)
+
+
 def metric_at_threshold(y, probability, information_content, threshold, batch=128):
     if probability.shape != y.shape or not np.isfinite(threshold):
         raise ValueError("Misaligned metric arrays or invalid threshold")
-    f_values, coverage, remaining, misinformation = [], [], [], []
+    precisions, recalls, coverage, remaining, misinformation = [], [], [], [], []
+    f_covered = 0
+    f_cutoff = f_score_cutoffs(threshold)
     for start in range(0, y.shape[0], batch):
         target = y[start:start + batch].toarray().astype(np.float32)
         scores = np.asarray(probability[start:start + batch], dtype=np.float32)
@@ -105,18 +115,30 @@ def metric_at_threshold(y, probability, information_content, threshold, batch=12
         pred = scores >= threshold
         n_pred = pred.sum(axis=1, dtype=np.float64)
         n_true = target.sum(axis=1, dtype=np.float64)
-        tp = (pred * target).sum(axis=1, dtype=np.float64)
-        denominator = n_pred + n_true
-        f_values.append(np.divide(2 * tp, denominator, out=np.zeros_like(tp), where=denominator > 0))
+        f_pred = scores >= f_cutoff
+        f_n_pred = f_pred.sum(axis=1, dtype=np.float64)
+        tp = (f_pred * target).sum(axis=1, dtype=np.float64)
+        evaluable = n_true > 0
+        predicted = (f_n_pred > 0) & evaluable
+        precisions.append(tp[predicted] / f_n_pred[predicted])
+        recalls.append(tp[evaluable] / n_true[evaluable])
+        f_covered += int(predicted.sum())
         coverage.append(n_pred > 0)
         true_ic = target * information_content
         remaining.append(true_ic.sum(axis=1) - (pred * true_ic).sum(axis=1))
         misinformation.append((pred * (1 - target) * information_content).sum(axis=1))
-    if not f_values:
+    if not coverage:
         raise ValueError("Cannot evaluate an empty protein slice")
+    recall_by_protein = np.concatenate(recalls)
+    n_evaluable = len(recall_by_protein)
+    precision = float(np.concatenate(precisions).mean()) if f_covered else 0.0
+    recall = float(recall_by_protein.mean()) if n_evaluable else np.nan
+    f = 2 * precision * recall / (precision + recall) if precision + recall > 0 else 0.0
     ru = float(np.concatenate(remaining).mean())
     mi = float(np.concatenate(misinformation).mean())
-    return {"fmax_at_val_threshold": float(np.concatenate(f_values).mean()),
+    return {"fmax_at_val_threshold": f if n_evaluable else np.nan,
+            "f_precision": precision, "f_recall": recall, "f_evaluable": n_evaluable,
+            "fmax_coverage": f_covered / n_evaluable if n_evaluable else np.nan,
             "coverage": float(np.concatenate(coverage).mean()), "ru": ru, "mi": mi,
             "smin_at_val_threshold": float(np.sqrt(ru * ru + mi * mi))}
 
@@ -378,7 +400,7 @@ class Cafa3Run:
         fieldnames = ["model", "seed", "split", "ontology", "role", "slice_type", "slice_value",
                       "frequency_bucket", "n_proteins", "official_role_proteins", "macro_auprc", "n_labels",
                       "fmax_threshold", "smin_threshold", "fmax_at_val_threshold", "smin_at_val_threshold",
-                      "fmax_coverage", "smin_coverage", "ru", "mi"]
+                      "fmax_coverage", "smin_coverage", "ru", "mi", "f_precision", "f_recall", "f_evaluable"]
         import io
         buffer = io.StringIO()
         writer = csv.DictWriter(buffer, fieldnames=fieldnames, delimiter="\t", extrasaction="ignore")
@@ -387,7 +409,6 @@ class Cafa3Run:
         val_metrics = metric_at_threshold(self.y_val, val_probability, self.information_content, fmax_threshold)
         val_smin = metric_at_threshold(self.y_val, val_probability, self.information_content, smin_threshold)
         val_metrics["smin_at_val_threshold"] = val_smin["smin_at_val_threshold"]
-        val_metrics["fmax_coverage"] = val_metrics.pop("coverage")
         val_metrics["smin_coverage"] = val_smin["coverage"]
         val_metrics["ru"], val_metrics["mi"] = val_smin["ru"], val_smin["mi"]
         write_metrics(writer, model, seed, "t0_proxy_test", self.ontology, "ALL", "all", "all",
@@ -414,7 +435,6 @@ class Cafa3Run:
                 metrics = metric_at_threshold(selected_y, selected_p, self.information_content, fmax_threshold)
                 smin = metric_at_threshold(selected_y, selected_p, self.information_content, smin_threshold)
                 metrics["smin_at_val_threshold"] = smin["smin_at_val_threshold"]
-                metrics["fmax_coverage"] = metrics.pop("coverage")
                 metrics["smin_coverage"] = smin["coverage"]
                 metrics["ru"], metrics["mi"] = smin["ru"], smin["mi"]
                 write_metrics(writer, model, seed, "t1", self.ontology, role, slice_type, slice_value,
@@ -515,7 +535,8 @@ class Cafa3Run:
         labels.drop(columns=["label_index"]).to_csv(self.out / "per_label_metrics.tsv.gz", sep="\t", index=False)
         summary_event = self.tasks.start("summary", self.fold, self.track, self.ontology,
                                          parent_run_id=self.combo_event["run_id"])
-        summary = {"schema_version": "cafa3-esmc-baseline-run-v1", "fold": self.fold, "track": self.track,
+        summary = {"schema_version": "cafa3-esmc-baseline-run-v1",
+                   "protein_f_definition": "harmonic_mean_of_protein_precision_and_recall", "fold": self.fold, "track": self.track,
                    "ontology": self.ontology, "seeds": seeds, "selected_tau": selected_tau,
                    "bce": seed_summaries, "deep_knn": {"k": self.args.k, "seed": "deterministic"},
                    "n_train": len(self.train_index), "n_validation": len(self.val_index),
