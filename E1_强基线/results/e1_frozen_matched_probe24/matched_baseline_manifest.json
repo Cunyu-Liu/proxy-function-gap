@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "tasks": 24,
+  "experiments": 12,
+  "tracks": [
+    "neg1c",
+    "neg2"
+  ],
+  "protocol": {
+    "batch": 256,
+    "precision": "bf16",
+    "normalize": "none"
+  },
+  "sources": [
+    {
+      "path": "E1_\u5f3a\u57fa\u7ebf/results/e1_frozen_matched_pilot20/modern_results.tsv",
+      "sha256": "d213b42ee695ecb3fc789405b0aa72e652cf1f5a4bf7b58cfdf9fe26ecdc0a88",
+      "bytes": 5806
+    },
+    {
+      "path": "E1_\u5f3a\u57fa\u7ebf/results/e1_frozen_matched_tail36/modern_results.tsv",
+      "sha256": "e16d23538670700aa024b7eaeb75f1fc645a699ac380e829c0f3bd30fc6c151a",
+      "bytes": 10286
+    },
+    {
+      "path": "E1_\u5f3a\u57fa\u7ebf/results/e1_frozen_matched_probe_complement/modern_results.tsv",
+      "sha256": "31a8acfa086e486f92700c0533146c87b1d00252f8b3bca746ddfed64d55c98c",
+      "bytes": 719
+    }
+  ]
+}

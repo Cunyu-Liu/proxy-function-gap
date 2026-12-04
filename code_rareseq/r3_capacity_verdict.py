@@ -29,6 +29,7 @@ def main():
     ap.add_argument("--root", default="/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20")
     ap.add_argument("--probe-exps", default="/root/rareseq/data/e0/probe_exps.txt")
     ap.add_argument("--baseline", required=True, help="frozen BCE per-task modern_results.tsv (test split)")
+    ap.add_argument("--matched-baseline", help="optional protocol-matched frozen BCE modern_results.tsv")
     ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--fold", type=int, default=0, choices=[0])
     ap.add_argument("--out", required=True)
@@ -39,7 +40,8 @@ def main():
     exps = [l.strip() for l in open(args.probe_exps) if l.strip()]
     seeds = [int(s) for s in args.seeds.split(",")]
     tracks = ["neg1c", "neg2"]
-    base = pd.read_csv(args.baseline, sep="\t")
+    base_path = args.matched_baseline or args.baseline
+    base = pd.read_csv(base_path, sep="\t")
     base = base[(base.split == "test") & (base.fold == args.fold)].set_index(["experiment", "track"], verify_integrity=True)
     selection = json.loads((Path(args.root) / "fold0_lora_rank_selection.json").read_text())
     rank = int(selection["selected_rank"])
@@ -76,7 +78,9 @@ def main():
     rng = np.random.default_rng(args.seed)
     df.to_csv(f"{args.out}/r3_pertask.tsv", sep="\t", index=False)
     summary = {"n_rows": len(df), "n_exps": df.experiment.nunique(), "seeds": seeds,
-               "selected_rank": rank, "baseline": args.baseline, "by_tier_and_track": {}}
+               "selected_rank": rank, "baseline": base_path,
+               "baseline_protocol": "matched_batch256_bf16_no_normalization" if args.matched_baseline else "original_batch512_fp32_standardized",
+               "by_tier_and_track": {}}
     for (tier, track), g in df.groupby(["tier", "track"]):
         t = {"rows": len(g), "n_rbps": g.rbp.nunique()}
         for metric in ("auroc", "auprc"):
