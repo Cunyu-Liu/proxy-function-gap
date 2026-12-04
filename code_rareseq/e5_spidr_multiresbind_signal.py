@@ -81,6 +81,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--spidr-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--evaluate-only", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     device, hardware = require_cuda()
@@ -88,45 +89,60 @@ def main():
     tiles = pd.read_csv(work / "tiles.tsv.gz", sep="\t")
     names = (work / "rbps.txt").read_text().split()
     data = torch.as_tensor(np.load(work / "inputs.npy"), device=device)
-    signals = {name: chromosome_signal(args.spidr_dir / file, tiles) for name, file in FILES.items()}
+    signals = None if args.evaluate_only else {name: chromosome_signal(args.spidr_dir / file, tiles) for name, file in FILES.items()}
     rows = []
     for rbp in ("DDX52", "LARP7", "SSB"):
-        target = signals[rbp]
-        igg = signals["IgG"]
-        empty = signals["EMPTY"]
-        enrichment = np.log1p(target) - np.log1p(igg)
-        scores = model_scores(work, data, tiles, names, rbp, device)
-        np.savez_compressed(
-            args.out / f"{rbp}.npz",
-            tile_index=np.arange(len(tiles), dtype=np.int32),
-            fold=tiles.fold.to_numpy(dtype=np.int8),
-            target=target,
-            igg=igg,
-            empty=empty,
-            enrichment=enrichment,
-            **scores,
-        )
-        high = enrichment >= np.quantile(enrichment, 0.9)
+        if args.evaluate_only:
+            with np.load(args.out / f"{rbp}.npz") as saved:
+                target = saved["target"]
+                igg = saved["igg"]
+                empty = saved["empty"]
+                enrichment = saved["enrichment"]
+                scores = {cell: saved[cell] for cell in ("HepG2", "K562")}
+        else:
+            target = signals[rbp]
+            igg = signals["IgG"]
+            empty = signals["EMPTY"]
+            enrichment = np.log1p(target) - np.log1p(igg)
+            scores = model_scores(work, data, tiles, names, rbp, device)
+            np.savez_compressed(
+                args.out / f"{rbp}.npz",
+                tile_index=np.arange(len(tiles), dtype=np.int32),
+                fold=tiles.fold.to_numpy(dtype=np.int8),
+                target=target,
+                igg=igg,
+                empty=empty,
+                enrichment=enrichment,
+                **scores,
+            )
+        covered = (target + igg + empty) > 0
+        positive = covered & (enrichment > 0)
+        high = np.zeros(len(tiles), dtype=bool)
+        if positive.any():
+            high[positive] = enrichment[positive] >= np.quantile(enrichment[positive], 0.9)
         for cell, score in scores.items():
             for fold in list(range(5)) + ["all"]:
-                take = np.ones(len(tiles), dtype=bool) if fold == "all" else tiles.fold.to_numpy() == fold
-                if len(np.unique(high[take])) < 2:
-                    continue
-                rows.append(
-                    dict(
-                        rbp=rbp,
-                        cell=cell,
-                        fold=fold,
-                        tiles=int(take.sum()),
-                        high_tiles=int(high[take].sum()),
-                        pearson_target=float(np.corrcoef(score[take], target[take])[0, 1]),
-                        spearman_target=float(pd.Series(score[take]).corr(pd.Series(target[take]), method="spearman")),
-                        pearson_enrichment=float(np.corrcoef(score[take], enrichment[take])[0, 1]),
-                        spearman_enrichment=float(pd.Series(score[take]).corr(pd.Series(enrichment[take]), method="spearman")),
-                        auroc_top_decile=float(roc_auc_score(high[take], score[take])),
+                base = np.ones(len(tiles), dtype=bool) if fold == "all" else tiles.fold.to_numpy() == fold
+                for scope, take in (("all", base), ("covered", base & covered)):
+                    if take.sum() < 100 or len(np.unique(high[take])) < 2:
+                        continue
+                    rows.append(
+                        dict(
+                            rbp=rbp,
+                            cell=cell,
+                            fold=fold,
+                            scope=scope,
+                            tiles=int(take.sum()),
+                            covered_tiles=int((take & covered).sum()),
+                            high_tiles=int(high[take].sum()),
+                            pearson_target=float(np.corrcoef(score[take], target[take])[0, 1]),
+                            spearman_target=float(pd.Series(score[take]).corr(pd.Series(target[take]), method="spearman")),
+                            pearson_enrichment=float(np.corrcoef(score[take], enrichment[take])[0, 1]),
+                            spearman_enrichment=float(pd.Series(score[take]).corr(pd.Series(enrichment[take]), method="spearman")),
+                            auroc_top_decile=float(roc_auc_score(high[take], score[take])),
+                        )
                     )
-                )
-        print("SCORED", rbp, len(tiles), flush=True)
+        print("EVALUATED", rbp, len(tiles), flush=True)
     pd.DataFrame(rows).to_csv(args.out / "summary.tsv", sep="\t", index=False)
     (args.out / "evaluation.json").write_text(
         json.dumps(dict(status="passed", tiles=len(tiles), proteins=3, cells=2, cuda=hardware), indent=2) + "\n"

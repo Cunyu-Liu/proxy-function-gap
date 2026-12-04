@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "tiles": 847889,
+  "proteins": 3,
+  "cells": 2,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}
