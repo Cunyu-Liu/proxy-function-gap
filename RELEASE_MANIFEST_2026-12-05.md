@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`241938c`
+- Code HEAD：`cb61673`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `1e5a614b46f1691f24a8cc123ac5e9ea517ac20f242d4d278f6fbe4ba3770d2a`）
@@ -29,6 +29,7 @@
 | `8e60cd8` | v15 contribution boundaries and figure-numbering correction |
 | `fd06abd` | RiNALMo SPIDR validation, region bootstrap and readiness 90 |
 | `241938c` | Tail protocol-matched control and revised capacity claims |
+| `cb61673` | Supplementary Figure S2 and anonymous bundle refresh |
 
 ## Weight backups
 
