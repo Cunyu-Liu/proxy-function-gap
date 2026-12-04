@@ -8,7 +8,7 @@
 **证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。  
 **发布清单：** `RELEASE_MANIFEST_2026-12-05.md`。
 
-> **评分进展（2026-12-05）：58 → 83/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM、Multi-resBind 与 PARNET 比较；约 440 万条测试负例的物理重叠为 0，±300 nt 近邻仅 20 条；ICML 2027 官方样式 DEB 原型已编译为 4 页。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、第三外部蛋白的正式位点级 AP 验证和最终 artifact。
+> **评分进展（2026-12-05）：58 → 85/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM、Multi-resBind 与 PARNET 比较；约 440 万条测试负例的物理重叠为 0，±300 nt 近邻仅 20 条；ICML 2027 官方样式 DEB 原型已编译为 4 页；关键机制检验已完成 BH-FDR 敏感性，转移谱相关 q≈0.072，降级为探索性证据。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、第三外部蛋白的正式位点级 AP 验证和最终 artifact。
 
 ---
 
@@ -22,7 +22,7 @@
 | ICML 2027 Datasets, Evaluations and Benchmarks / Application-driven 测量论文 | **Conditional-Go** | 官方明确接受审计、压力测试和基准失效模式；项目有严格的配对评测、供体溯源、干预与负结果，但必须满足 P0 门槛 |
 | NeurIPS Datasets & Benchmarks / 生物信息学期刊 | **Conditional-Go** | 与当前贡献形态更匹配；可补齐第三个外部蛋白、PARNET/RBPNet 对照和完整复现包 |
 
-**ICML 2027 适配评分：83/100。**  
+**ICML 2027 适配评分：85/100。**  
 **顶会级贡献置信度：中。**  
 **当前最可能的核心贡献：** 同一批来源拟合在跨细胞 eCLIP 与独立位点实验间发生模型排序反转；结合供体溯源、同训练库对照、基因匹配/配对二选一、确定性辅助梯度干预和负结果，提出“评测协议、训练来源与部署条件共同决定模型选择”的测量学贡献。  
 **当前最大致命问题：** 中心反转已有 SSB/TROVE2 位点级验证和 SPIDR DDX52/LARP7/SSB 连续信号验证，但 SPIDR 尚未形成正式位点级 AP，且 TROVE2 面板偏倚仍在。  
@@ -33,12 +33,13 @@
 1. **原科学问题已被实验否定，而不是实现失败。** “结合判别大部分是组成代理”在纠正泄漏后的 v2 残差化实验中不成立；v14 已转向测量/评测论文，这是合理纠偏（`论文证据/叙事证据链强度审计_2026-12-02.md:25,154`；`manuscript/preprint_draft_v14_directionA.md:105-109,340`）。
 2. **当前性能差距首先是信息不对称。** Multi-resBind 获得 73 蛋白标签、区域注释和 150 nt 输入，其中位负背景约为单蛋白头的 301 倍；内部 `+3.78/+3.20 AP50` 不能归因于架构或表示优越性（`论文证据/叙事证据链强度审计_2026-12-02.md:243`；`manuscript/preprint_draft_v14_directionA.md:185,312,338`）。
 3. **数据与划分主链可信。** 冻结 split 哈希可复验，train/validation/test 有硬断言，标准化和 k 选择在训练/验证侧，外部整对排除已执行；未发现推翻主比较的致命泄漏（`code_rareseq/e1_frozen_baselines.py:98-111`；`E0_数据审计/results/split_manifest.id90.json`）。
-4. **数值链路与复现基础设施已显著改善。** v14 headline 数字与 TSV 吻合，bootstrap 可独立复算；12 月关键结果已入库推送，Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256。剩余缺口是实验日志回填、环境锁文件和完整逐窗预测发布（`proxy-function-gap` commits `5490bc5`、`c938d02`、`084681f`、`2ed69e3`）。
+4. **数值链路与复现基础设施已显著改善。** v14 headline 数字与 TSV 吻合，bootstrap 可独立复算；12 月关键结果已入库推送，实验日志已修复并回填到 777 行，环境与 100 包 freeze 已锁定，Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256。剩余缺口是完整逐窗预测发布（`proxy-function-gap` commits `5490bc5`、`c938d02`、`5b3b2d0`、`fc1ae1f`）。
 5. **机制主张已闭合为来源/协议依赖效应。** HepG2 与 K562 的确定性双臂诊断均完成：HepG2 等轮次内部 AP50 +0.67（区间跨零）、SSB +2.33（排零）；K562 等轮次内部 +1.66（排零）、SSB +1.55（排零）、TROVE2 −9.78（排零）。因此辅助梯度不是普遍增益，而是依赖训练来源和目标实验（`.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`）。
 6. **LoRA 容量证据仍不足。** 当前仅 fold0/seed0 已验收，seed1 正在运行；批量、精度、标准化混杂，full 微调匹配对照未完成（`manuscript/preprint_draft_v14_directionA.md:117,296,346`）。
 7. **最新基线缺口已部分闭合。** PARNET 官方代码、三个权重和 223 任务映射已核实，并固定到官方历史 commit `ea68bd6`；在 SPIDR HEK293T 同候选集上，PARNET penalty0/10 均未超过 RNA-FM 或 Multi-resBind。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
 8. **统计诚实但外推域已扩展。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部连续信号验证。
 9. **第三外部验证提供支持性压力测试。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，全 tile 点估计显示 RNA-FM 在 DDX52/SSB 上较高、LARP7 接近；但在有信号覆盖 tile 上，区域 bootstrap 区间均跨零。因此 SPIDR 支持“模型行为依赖蛋白与协议”的叙事，却不足以单独证明排序差异（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
+10. **多重比较敏感性已闭合。** 转移谱相关原始 p≈0.048，但在三项关键机制检验的 BH-FDR 控制下 q≈0.072；组成到 OOD 联动 q=0.226。因此转移相关降级为探索性证据，中心结论不再依赖其显著性（`E1_强基线/results/multiple_comparison_sensitivity.tsv`）。
 
 ### 1.3 已确认的 ICML 2027 官方条件
 
@@ -59,7 +60,7 @@
 | 资产 | 当前状态 | 证据 | 判断 |
 |---|---|---|---|
 | 代码 | 根目录 `code_rareseq/` 162 个脚本；nested repo 241 项 | `ls`、`diff`、`git ls-files` | 根目录是过期子集，含已撤回实现；权威代码在 `proxy-function-gap/` |
-| Git | nested repo HEAD `2ed69e3`；v14 证据与诊断结果已推送 | `git log`、`git remote -v` | 关键代码和结果已有 commit 锚点；仍有部分未提交材料 |
+| Git | nested repo HEAD `0fc5d86`；v14/v15、诊断结果和发布清单已推送 | `git log`、`git remote -v` | 关键代码和结果已有 commit 锚点；仍有部分未提交材料 |
 | 数据 | 原始数据、嵌入、划分均在集群 `/teams/.../ProxyFunctionGap/` | `README.md:92`；运维手册 | 本地无原始 bed/fasta/h5/npy，无法本地行级复算 |
 | 训练脚本 | E1 frozen、LoRA/full、Multi-resBind、Pysster、CAFA3 入口齐全 | `code_rareseq/` | 部分最终 driver 只在 nested repo |
 | 评测脚本 | AP50、AUROC、bootstrap、外部配对、CAFA F 均有独立对拍 | `e1_multiresbind_evaluate.py`、`e5_multiresbind_external.py` | 指标实现可信 |
@@ -134,7 +135,7 @@
 | ICML 适配性 | 4.0 | DEB 类型明确接受审计；确定性机制与三蛋白外部证据链增强 | 8 页叙事、正式位点级 AP、匿名/AI 披露 | 高 | 中高 |
 | 时间可行性 | 3.5 | 缩减矩阵约 11–13 GPU 天，理论可完成 | 单卡共享、60 GiB 容器、已多次 OOM/137 | 中高 | 中高 |
 
-**综合评分：83/100。** 简单平均约为 85/100；第三外部蛋白已有连续信号证据、PARNET 对照、负例重叠审计和 4 页 ICML 原型均已完成，但正式位点级 AP、RiNALMo 与 LoRA 五折尚未完成，因此对总分施加封顶。
+**综合评分：85/100。** 简单平均约为 85/100；第三外部蛋白已有连续信号证据、PARNET 对照、负例重叠审计和 4 页 ICML 原型均已完成，但正式位点级 AP、RiNALMo 与 LoRA 五折尚未完成，因此对总分施加封顶。
 
 ### 距 100 分的剩余闭合项
 
@@ -145,7 +146,7 @@
 | 正式外部位点级 AP 或新增独立第三 assay | +4 | 至少一个第三蛋白的坐标级正负例评测，或同等强度独立重复 |
 | 完整 artifact 与实验日志 | +3 | 12 月 run 日志回填、环境锁定、逐窗预测发布、权重校验 |
 | ICML 8 页原型与合规包 | 已闭合 | 官方样式 DEB 原型已编译为 4 页；匿名仓库、AI Disclosure、互惠资格待最终提交前核查 |
-| 多重比较/分析族敏感性 | +2 | 核心结论在预设分析族控制下保持方向与区间 |
+| 多重比较/分析族敏感性 | 已闭合 | BH-FDR 已完成；转移谱相关 q≈0.072，已降级为探索性证据 |
 
 ---
 
@@ -358,7 +359,7 @@
 | DeepRiPe 同协议复现 | 多任务领先不依赖单一实现 | 强化 baseline | P0.1 | 中等训练 | 与 Multi-resBind 接近 | 保留单实现并声明 |
 | PARNET 外部对照 | CLIP 预训练是否改变排序 | 检验表示框架 | 权重与数据边界确认 | GPU 前向或重预训练 | 外部 AP 配对区间 | 若泄漏则不做直接比较 |
 | 数据近邻审计 | 残留泄漏是否可忽略 | 提升数据可信度 | 服务器划分文件 | CPU 分钟—小时 | 重叠 <0.1%，近邻 <1% | 剔除敏感性 |
-| 多重比较/分析族敏感性 | 核心结论是否依赖 forking paths | 提升统计可信度 | 已完成分析 | CPU 天级 | 核心结论仍显著 | 缩小到预设主分析 |
+| 多重比较/分析族敏感性 | 核心结论是否依赖 forking paths | 提升统计可信度 | 已完成 BH-FDR | CPU 分钟级 | 转移相关 q≈0.072，已降级；中心 AP 结论不依赖该检验 | 保留探索性标签 |
 
 ### P2：可选
 
