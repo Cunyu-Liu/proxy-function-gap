@@ -21,6 +21,7 @@ def run(root, sources):
     dest = blocked / "common_epoch_confirmation"
     dest.mkdir(exist_ok=True)
     device, hardware = require_cuda()
+    unmatched = []
     for fold, seed, cell in sources:
         rel = Path("models") / f"{cell}.f{fold}.s{seed}"
         receipt = dest / f"{cell}.f{fold}.s{seed}.json"
@@ -54,13 +55,32 @@ def run(root, sources):
                 raise ValueError(f"Missing common epoch for {rel}")
             key = ["epoch", "training_bce_weighted", "validation_bce"]
             old, new = [pd.read_csv(p / "history.tsv", sep="\t") for p in (archived, replay / rel)]
-            pd.testing.assert_frame_equal(old[key], new[key], check_exact=True)
-            a, b = [
-                torch.load(p / "best.pt", map_location="cpu", weights_only=True)
-                for p in (archived, replay / rel)
-            ]
-            if set(a) != set(b) or not all(torch.equal(v, b[k]) for k, v in a.items()):
-                raise ValueError(f"Best weights did not reproduce for {rel}")
+            if not old[key].equals(new[key]):
+                common = min(len(old), len(new))
+                differences = (old[key].iloc[:common] != new[key].iloc[:common]).any(axis=1)
+                first = int(differences.to_numpy().nonzero()[0][0]) if differences.any() else common
+                failure = dict(cell=cell, fold=fold, seed=seed, method=later,
+                               archived_best=epochs[later],
+                               replay_best=json.loads((replay / rel / "verified.json").read_text())["best_epoch"],
+                               archived_epochs=len(old), replay_epochs=len(new), first_different_epoch=first + 1,
+                               archived_first=old[key].iloc[first].to_dict() if first < len(old) else None,
+                               replay_first=new[key].iloc[first].to_dict() if first < len(new) else None,
+                               reason="trajectory_mismatch")
+            else:
+                a, b = [
+                    torch.load(p / "best.pt", map_location="cpu", weights_only=True)
+                    for p in (archived, replay / rel)
+                ]
+                failure = None if set(a) == set(b) and all(torch.equal(v, b[k]) for k, v in a.items()) else dict(
+                    cell=cell, fold=fold, seed=seed, method=later, reason="best_state_mismatch"
+                )
+            if failure:
+                missing = dest / "unreproduced"
+                missing.mkdir(exist_ok=True)
+                (missing / receipt.name).write_text(json.dumps(failure, indent=2) + "\n")
+                unmatched.append(receipt.stem)
+                print("UNREPRODUCED_SOURCE", failure, flush=True)
+                continue
             state[later] = str(captured.relative_to(work))
         report = dict(
             fold=fold,
@@ -75,6 +95,8 @@ def run(root, sources):
         receipt.with_suffix(".tmp").write_text(json.dumps(report, indent=2) + "\n")
         receipt.with_suffix(".tmp").replace(receipt)
         print("ACCEPTED_COMMON_EPOCH", report, flush=True)
+    if unmatched:
+        raise RuntimeError("Original common-epoch panel incomplete: " + ", ".join(unmatched))
 
 
 def main():
