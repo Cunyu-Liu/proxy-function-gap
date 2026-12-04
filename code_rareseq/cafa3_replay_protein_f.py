@@ -30,7 +30,7 @@ def counts_on_grid(probabilities, positive, cutoffs):
     return cumulative(encoded), cumulative(encoded[truth.row, truth.col])
 
 
-def curve(truth, predicted, correct):
+def curve(truth, predicted, correct, thresholds=THRESHOLDS):
     total = truth[:, None]
     valid = total > 0
     covered = (predicted > 0) & valid
@@ -44,7 +44,7 @@ def curve(truth, predicted, correct):
     ).mean(axis=0)
     return pd.DataFrame(
         dict(
-            threshold=THRESHOLDS,
+            threshold=thresholds,
             f=f if valid.any() else np.nan,
             precision=pr,
             recall=rc,
@@ -89,7 +89,8 @@ def load_predictor(run, source, seed, tau):
     return predict
 
 
-def score_split(run, predict, split, indices, y, cutoffs):
+def score_split(run, predict, split, indices, y, thresholds):
+    cutoffs = torch.from_numpy(f_score_cutoffs(thresholds)).cuda()
     pred, tp = [], []
     active_truth = y[:, run.active].tocsr()
     for start in range(0, len(indices), 512):
@@ -102,15 +103,16 @@ def score_split(run, predict, split, indices, y, cutoffs):
             m = min(8, len(where))
             all_scores = np.zeros((m, len(run.active)), dtype=np.float32)
             all_scores[:, run.active] = probability[:m]
-            reference = metric_at_threshold(y[:m], all_scores, run.information_content, THRESHOLDS[49])
-            sample = curve(np.asarray(y[:m].getnnz(axis=1)), n[:m], c[:m]).iloc[49]
+            middle = (len(thresholds) - 1) // 2
+            reference = metric_at_threshold(y[:m], all_scores, run.information_content, thresholds[middle])
+            sample = curve(np.asarray(y[:m].getnnz(axis=1)), n[:m], c[:m], thresholds).iloc[middle]
             np.testing.assert_allclose(sample.f, reference["fmax_at_val_threshold"], atol=1e-12)
         pred.append(n)
         tp.append(c)
     return np.asarray(y.getnnz(axis=1)), np.concatenate(pred), np.concatenate(tp)
 
 
-def selected_rows(run, arrays, best):
+def selected_rows(run, arrays, threshold):
     rows = []
     for role, ids in run.role_indices.items():
         subsets = [("role", role, ids)]
@@ -120,7 +122,7 @@ def selected_rows(run, arrays, best):
             subsets.append(("homology_bucket", bucket, ids[run.homology_bucket[ids] == bucket]))
         for name, value, ix in subsets:
             if len(ix):
-                row = curve(*(v[ix] for v in arrays)).iloc[best].to_dict()
+                row = curve(*(v[ix] for v in arrays), thresholds=threshold).iloc[0].to_dict()
                 rows.append(dict(split="t1", role=role, slice_type=name, slice_value=value, **row))
     return rows
 
@@ -141,11 +143,10 @@ def replay(root, data, fold, track, ontology):
     )
     run = Cafa3Run(args)
     config = json.loads((source / "summary.json").read_text())
-    cutoffs = torch.from_numpy(f_score_cutoffs(THRESHOLDS)).cuda()
     grids, rows = [], []
     for seed in [0, 1, 2, "knn"]:
         predict = load_predictor(run, source, seed, config["selected_tau"])
-        val = score_split(run, predict, "t0", run.val_index, run.y_val, cutoffs)
+        val = score_split(run, predict, "t0", run.val_index, run.y_val, THRESHOLDS)
         grid = curve(*val)
         model = "deep_knn" if seed == "knn" else "frozen_bce_la"
         seed_label = "deterministic" if seed == "knn" else str(seed)
@@ -165,8 +166,9 @@ def replay(root, data, fold, track, ontology):
                 **grid.iloc[best].to_dict(),
             )
         ]
-        test = score_split(run, predict, "t1", np.arange(len(run.t1_ids)), run.y_t1, cutoffs)
-        picked.extend(selected_rows(run, test, best))
+        threshold = THRESHOLDS[best : best + 1]
+        test = score_split(run, predict, "t1", np.arange(len(run.t1_ids)), run.y_t1, threshold)
+        picked.extend(selected_rows(run, test, threshold))
         rows.extend(dict(model=model, seed=seed_label, **r) for r in picked)
         print(
             "F_REPLAY",
