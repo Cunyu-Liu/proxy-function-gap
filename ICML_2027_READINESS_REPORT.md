@@ -112,6 +112,7 @@
 | 辅助梯度四折确认有效 | +2.06 AP50，区间 1.07–3.39 | `.../auxiliary_gradient/confirmation_internal_summary.tsv` | 事实 | 高 | 可报告为部署方案效应 |
 | 辅助梯度等轮次机制已闭合为条件性效应 | HepG2/K562 确定性双臂：内部与 SSB 的等轮次效应随来源变化，TROVE2 在 K562 来源显著受损 | `.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`；`周报/W9_2026-12-04.md:170-172` | 事实 | 高 | 可报告来源/协议依赖机制，不再作普遍增益 claim |
 | LoRA 容量证据仅单折单种子 | 292 任务、1,778,203 预测；批量/精度/标准化混杂 | `manuscript/preprint_draft_v14_directionA.md:117,296` | 事实 | 高 | 不能声称“微调对尾部无用” |
+| LoRA fold0/seed0 发布管线已完整验收 | 292 任务的训练、split、checkpoint、test 预测与指标一致性全部通过 | `E1_强基线/results/e1_rnafm_finetune_strict3train_p20/f0_lora_r16_s0/release_verification.json` | 事实 | 高 | 后续 seed/fold 完成后可直接复用同一验收与打包流程 |
 | whole-RNA 迁移窄 | LARP7 RIP ρ=0.347，嵌合 ρ=0.044；两实测相关 −0.057 | `manuscript/preprint_draft_v14_directionA.md:276-280` | 事实 | 高 | 支持评测协议依赖性，也限制金标准有效性 |
 | CAFA3 F 指标曾计算错误 | 21/64 阈值改变，3/32 排序改变 | `E5_OOD/CAFA3_蛋白中心F勘误_2026-12-04.md:28-36` | 事实 | 高 | CAFA 支线不能作为强性能证据 |
 | 结果数值与 TSV 一致 | 多个独立子代理抽查与 bootstrap 复算 | v14、W9、结果 TSV | 事实 | 高 | 无编造数字迹象 |
