@@ -1,0 +1,51 @@
+# ProxyFunctionGap Release Manifest — 2026-12-05
+
+## Release state
+
+- Readiness score：83/100
+- Code HEAD：`82de499`
+- Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（29 pages）
+- ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
+- Audit report：`ICML_2027_READINESS_REPORT.md`
+
+## Key evidence commits
+
+| Commit | Content |
+|---|---|
+| `5490bc5` | v14 evidence freeze and ICML readiness audit |
+| `c938d02` | HepG2 deterministic equal-epoch auxiliary-gradient result |
+| `dfe3c7d` | K562 deterministic pair confirmation |
+| `084681f` | SPIDR Multi-resBind external validation tooling |
+| `1f3c71b` | RNA-FM SPIDR evidence and readiness 74 |
+| `e8cc89c` | PARNET external validation and readiness 78 |
+| `4c4307e` | Full negative-overlap audit and readiness 80 |
+| `f9929f2` | Compiled 4-page ICML 2027 prototype |
+| `2518a1b` | Readiness 83 |
+| `6cc8b5e` | SPIDR region-bootstrap uncertainty revision |
+| `d8ed8d9` | Full v15 preprint PDF |
+| `82de499` | README status update |
+
+## Weight backups
+
+Location：`artifacts/backups/20261204/`
+
+| File | SHA256 |
+|---|---|
+| `lora_f0_r16_s0_weights.tar.gz` | `f48bbfb28e9a282864b4da62217992e1a77ba994476a4eed8ac4a1a447fa59cc` |
+| `lora_f0_r16_s0_receipts.tar.gz` | `778082f1bd5f776da1ff031fc179eaef2237481ff3ba09634c4906e4449c4dcd` |
+| `multiresbind_weights.tar.gz` | `2d1b94636d1326d7ccb5892e26d97a3c5d8d9bc6bd06c2503af76ef904ebe67c` |
+
+## Environment
+
+- Python 3.10.22
+- PyTorch 2.11.0+cu128 / CUDA 12.8
+- Full package freeze：`实验日志/environment_llr_env_freeze.txt`
+- Environment notes：`环境锁定_2026-12-05.md`
+
+## Pending before final submission
+
+- RiNALMo SPIDR external validation.
+- LoRA fold0/seed1, seed2, full capacity probe and folds1–4×seed0.
+- Formal external peak/AP validation or an additional independent assay.
+- Public release of derived predictions and final anonymous artifact.
+- Final OpenReview reciprocal-reviewer and author-profile checks.
