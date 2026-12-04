@@ -159,12 +159,17 @@ def split_audit_rows(task):
     return row
 
 
-def predict_torch(model, x, batch):
+def predict_torch(model, x, batch, precision="fp32"):
     import torch
     outputs = []
     with torch.no_grad():
         for i in range(0, len(x), batch):
-            outputs.append(model(x[i:i + batch]).squeeze(1).float().cpu().numpy())
+            if precision == "bf16":
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    output = model(x[i:i + batch])
+            else:
+                output = model(x[i:i + batch])
+            outputs.append(output.squeeze(1).float().cpu().numpy())
     return np.concatenate(outputs)
 
 
@@ -177,6 +182,9 @@ def train_modern(task, arrays, args, device):
     (train_ids, xtr, ytr), (_, xva, yva), (test_ids, xte, yte) = arrays
     mean = xtr.mean(axis=0, keepdims=True)
     std = xtr.std(axis=0, keepdims=True).clip(min=1e-5)
+    if getattr(args, "normalize", "standardize") == "none":
+        mean = np.zeros_like(mean)
+        std = np.ones_like(std)
     xtr = (xtr - mean) / std
     xva = (xva - mean) / std
     xte = (xte - mean) / std
@@ -201,7 +209,11 @@ def train_modern(task, arrays, args, device):
         total_loss = 0.0
         for i in range(0, len(order), args.batch):
             ii = order[i:i + args.batch]
-            logits = model(xtr_t[ii]).squeeze(1)
+            if getattr(args, "precision", "fp32") == "bf16":
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    logits = model(xtr_t[ii]).squeeze(1)
+            else:
+                logits = model(xtr_t[ii]).squeeze(1)
             target = ytr_t[ii]
             if args.loss == "bce":
                 target = target * (1 - args.label_smoothing) + 0.5 * args.label_smoothing
@@ -231,7 +243,7 @@ def train_modern(task, arrays, args, device):
             opt.step()
             total_loss += float(loss.detach()) * len(ii)
         model.eval()
-        val_score = predict_torch(model, xva_t, args.batch)
+        val_score = predict_torch(model, xva_t, args.batch, precision=getattr(args, "precision", "fp32"))
         val_auroc, val_auprc = metrics(yva, val_score)
         train_loss = total_loss / len(order)
         if not np.isfinite([val_auroc, val_auprc, train_loss]).all():
@@ -257,8 +269,8 @@ def train_modern(task, arrays, args, device):
         "info": {"best_epoch": best_epoch, "stopped_epoch": epoch, "early_stopped": True,
                  "best_val_auprc": best_metric, "best_val_auroc": best_auroc,
                  "patience": args.patience, "min_delta": args.min_delta},
-        "val_score": predict_torch(model, xva_t, args.batch),
-        "test_score": predict_torch(model, xte_t, args.batch),
+        "val_score": predict_torch(model, xva_t, args.batch, precision=getattr(args, "precision", "fp32")),
+        "test_score": predict_torch(model, xte_t, args.batch, precision=getattr(args, "precision", "fp32")),
         "val_ids": arrays[1][0], "test_ids": test_ids, "val_y": yva, "test_y": yte,
     }
     if not np.isfinite(result["val_score"]).all() or not np.isfinite(result["test_score"]).all():
@@ -484,6 +496,8 @@ def main():
     ap.add_argument("--patience", type=int, default=20)
     ap.add_argument("--min-delta", type=float, default=1e-4)
     ap.add_argument("--batch", type=int, default=512)
+    ap.add_argument("--normalize", choices=("standardize", "none"), default="standardize")
+    ap.add_argument("--precision", choices=("fp32", "bf16"), default="fp32")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--hidden", type=int, default=256)
