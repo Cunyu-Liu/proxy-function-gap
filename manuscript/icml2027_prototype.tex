@@ -1,0 +1,187 @@
+%%%%%%%% ICML 2027 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs} % for professional tables
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2027} with \usepackage[nohyperref]{icml2027} above.
+\usepackage{hyperref}
+
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+\usepackage{icml2027}
+
+% For preprint, use
+% \usepackage[preprint]{icml2027}
+
+% If accepted, instead use the following line for the camera-ready submission:
+% \usepackage[accepted]{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+\icmltitlerunning{Assay-Shift Model Selection}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Source Validation Chooses the Wrong Model under Assay Shift for Sparsely Profiled RNA-Binding Proteins}
+
+  % It is OKAY to include author information, even for blind submissions: the
+  % style file will automatically remove it for you unless you've provided
+  % the [accepted] option to the icml2027 package.
+
+  % List of affiliations: The first argument should be a (short) identifier you
+  % will use later to specify author affiliations Academic affiliations
+  % should list Department, University, City, Region, Country Industry
+  % affiliations should list Company, City, Region, Country
+
+  % You can specify symbols, otherwise they are numbered in order. Ideally, you
+  % should not use this facility. Affiliations will be numbered in order of
+  % appearance and this is the preferred way.
+  \icmlsetsymbol{equal}{*}
+
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous authors}{equal,anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous institution}
+  \icmlcorrespondingauthor{Anonymous authors}{anonymous@example.com}
+  \icmlcorrespondingauthor{Anonymous authors}{anonymous@example.com}
+
+  % You may provide any keywords that you find helpful for describing your
+  % paper; these are used to populate the "keywords" metadata in the PDF but
+  % will not be shown in the document
+  \icmlkeywords{machine learning, computational biology, benchmark audit, distribution shift, RNA-binding proteins}
+
+  \vskip 0.3in
+]
+
+% this must go after the closing bracket ] following \twocolumn[ ...
+
+% This command actually creates the footnote in the first column listing the
+% affiliations and the copyright notice. The command takes one argument, which
+% is text to display at the start of the footnote. The \icmlEqualContribution
+% command is standard text for equal contribution. Remove it (just {}) if you
+% do not need this facility.
+
+% Use ONE of the following lines. DO NOT remove the command.
+% If you have no special notice, KEEP empty braces:
+\printAffiliationsAndNotice{}  % no special notice (required even if empty)
+% Or, if applicable, use the standard equal contribution text:
+% \printAffiliationsAndNotice{\icmlEqualContribution}
+
+\begin{abstract}
+Can source-cell validation select a model for a sparsely profiled RNA-binding protein in a different assay? We audit this deployment question on nine low-coverage proteins in a 73-protein human eCLIP panel, using matched training rows, negative references, source folds and training seeds. Within and across the two source cell lines, frozen RNA-FM and RiNALMo heads improve on same-library retrieval, while the 73-output Multi-resBind model leads both heads on 102,476 cross-cell eCLIP windows by 3.78 and 3.20 AP50 points. The ordering reverses on independent HEK293T SSB ecCLIP and GM12878 TROVE2 iCLIP: the heads lead Multi-resBind in all eight source--encoder comparisons, and five of eight matched internal--external orderings change. A third external assay, SPIDR in HEK293T, shows protein-dependent ordering on 847,889 source-held-out tiles: RNA-FM heads outperform Multi-resBind for DDX52 and SSB, whereas the two are comparable for LARP7. The CLIP-pretrained PARNET model does not improve this ordering. Deterministic shared-versus-blocked auxiliary-gradient experiments further show that the benefit of shared protein supervision depends on both training source and target assay, rather than on training duration alone. Together, these results identify a model-selection failure under assay shift and provide a matched empirical framework for deciding when multi-task supervision helps, when it hurts, and why source validation alone is insufficient.
+\end{abstract}
+
+\section{Introduction}
+A laboratory with binding data for an RNA-binding protein (RBP) in one cell line must often choose a model for a new cell line or assay before target labels are available. The practical question is not whether a model can fit the source data, but whether source validation predicts performance under the intended deployment shift. This is particularly acute for sparsely profiled RBPs, where protein-specific labels are limited and multi-task supervision is attractive.
+
+We study this question in human eCLIP data and two independent CLIP assays. Our contribution is not a new architecture. It is a controlled empirical answer to three questions: (i) when does source validation select a model that is inferior under assay shift; (ii) which parts of the apparent multi-task advantage survive matching of source, labels and candidate units; and (iii) can an intervention separate the effect of auxiliary supervision from the effect of longer training?
+
+\section{Related Work}
+Horlacher et al.~(2023) systematically compared negative references and cross-cell transfer for 73 RBPs, showing that multi-task models often outperform single-task models and that protocol choice changes apparent performance. Multi-resBind~(Zhao and Hamada, 2021) uses shared residual convolutions and multiple RBP outputs. Pysster and related models learn sequence motifs directly. RNA-FM and RiNALMo provide general RNA representations that can be adapted with shallow heads. PARNET~(Moyon et al., 2026) pretrains directly on CLIP-seq data and is the closest recent foundation-model baseline. SPIDR~(Wolin et al., 2025) provides an independent multiplexed assay in HEK293T cells.
+
+Our increment over this work is the matched-source comparison across internal and independent assays, the deterministic auxiliary-gradient intervention, and the demonstration that model ordering is protein- and protocol-dependent rather than a single universal ranking.
+
+\section{Data and Audit Protocol}
+The source collection contains 223 ENCODE eCLIP experiments on 150 human RBPs. We analyze the 73 proteins assayed in both K562 and HepG2 and focus on nine with the lowest source-site coverage. Windows are 101 nt, stranded and centered on processed crosslink sites. The frozen split uses CD-HIT-EST at 90\% identity, region-level connected components and five test folds; each fit uses three training folds, one validation fold and one test fold.
+
+Two negative references are retained: annotated transcript windows outside a 300-nt positive exclusion zone, and observed sites of other RBPs. The latter is a reference population, not an experimentally confirmed negative set. We reconstruct donor provenance and additionally restrict source training, source validation and target testing to their own cell-line donors.
+
+All comparisons use paired rows and source-validation checkpoint selection. We report AP50, AP and AUROC. Protein intervals resample whole proteins; external intervals resample genes with all pairs and fitted models carried together. A full audit of 4,398,021 test negatives found zero 101-nt physical overlap with training or validation positives; only one neg1c and 19 neg2 rows were within 300 nt.
+
+\section{Experiments}
+\subsection{Internal benchmark and baseline asymmetry}
+Frozen RNA-FM and RiNALMo heads outperform same-library cosine retrieval for all nine tail proteins. Against Pysster-101 on identical source rows, the heads gain 3.23 and 3.84 AP50 points under strict donor restriction. Multi-resBind, however, averages 0.6336 AP50 on 102,476 cross-cell windows, compared with 0.5959 and 0.6016 for the heads. Its advantage is 3.78 and 3.20 points, with all nine protein means favoring Multi-resBind.
+
+This is not a controlled architecture comparison. Multi-resBind receives 73-protein labels, region annotations and 150-nt inputs; its median negative background is about 301 times larger than that of a single-protein head. We therefore interpret the result as a comparison of deployed information pipelines, not as evidence that one architecture is intrinsically superior.
+
+\subsection{Independent site assays reverse the ordering}
+On independent HEK293T SSB ecCLIP and GM12878 TROVE2 iCLIP, frozen heads lead Multi-resBind in all eight source--encoder comparisons. The gains range from 0.96 to 3.77 AP points for SSB and from 3.35 to 6.29 for TROVE2; all paired gene intervals exclude zero. Five of eight matched internal--external orderings change, and 72 of 120 individual fitted comparisons change sign.
+
+The external panels are not interchangeable with the internal benchmark. SSB uses same-gene observed sites of other proteins as controls. TROVE2 uses local unlabelled controls matched on gene, strand and exon status; only 817 of 822 candidate pairs survive, and the four canonical Y RNA peaks are excluded by the background rule. We therefore report the reversal as a property of these measured panels, not as a universal law.
+
+\subsection{SPIDR provides a third external assay}
+SPIDR measured 62 RBPs in HEK293T, including DDX52, LARP7 and SSB. We score the same 847,889 valid source-held-out tiles used for Multi-resBind and compare model scores with SPIDR signal. Because the public supplement provides peak counts rather than coordinates, we use continuous-signal correlation and a prespecified top-decile enrichment endpoint rather than peak-called AP.
+
+RNA-FM heads trained with transcript-background negatives outperform Multi-resBind for DDX52 and SSB. For LARP7, Multi-resBind and RNA-FM are comparable and both strongly outperform PARNET. PARNET penalty0/10 does not improve the ordering on any of the three proteins. Thus the third assay supports protein-dependent model choice and closes the concern that a CLIP-pretrained foundation model simply dominates all earlier baselines.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/Fig30_spidr_external_models.pdf}
+\caption{External model ordering on SPIDR HEK293T DMSO tiles. Top-decile AUROC and Spearman correlation are computed on the same valid source-held-out tiles. Multi-resBind and RNA-FM use both training cell lines; PARNET penalty0 is shown as the latest CLIP-pretrained comparator.}
+\label{fig:spidr}
+\end{figure}
+
+\subsection{Auxiliary supervision has a source- and assay-dependent effect}
+The four-fold shared-gradient confirmation improves internal AP50 by 2.06 points, but every shared model selects a later validation epoch. We therefore train independent deterministic shared and blocked arms for HepG2 and K562 in fold 2, seed 0, saving epoch 18 in both arms and training each to convergence.
+
+At the fixed epoch, the HepG2 window AP50 difference is +0.67 points (95\% protein interval $-0.82$ to $+2.18$), whereas K562 is +1.66 (+0.36 to +2.94). External SSB gains are +2.33 (+1.42 to +3.16) and +1.55 (+0.59 to +2.50) AP points. On TROVE2, the K562-trained shared arm loses 9.78 points ($-16.18$ to $-3.55$), while the HepG2 estimate is imprecise. The pooled benefit therefore cannot be interpreted as a universal equal-compute advantage of shared supervision.
+
+\subsection{Negative results and boundaries}
+Several plausible improvements fail prespecified criteria. A fixed percentile blend does not consistently improve internal AP50 and fails under other-RBP negatives. Extending Pysster from 101 to 400 nt changes AP50 by only 0.57 points with an interval crossing zero; a fixed-architecture flank control finds no practically meaningful mean gain. Three-position sampling does not improve whole-snoRNA transfer. Whole-protein OOD detection remains near chance. These failures are reported because they constrain the deployment claim and prevent the paper from becoming a collection of positive anecdotes.
+
+\section{Discussion}
+The central failure is not a lack of model capacity. It is a mismatch between the quantity measured by source validation and the quantity required by a new assay. Multi-resBind is favored when the target resembles the densely annotated source panel; frozen heads are favored on independent site panels for SSB, TROVE2, DDX52 and SSB. LARP7 is a case where both approaches retain signal. The deterministic intervention shows that auxiliary supervision can help or hurt depending on source and target, and that training duration explains part of the apparent internal gain.
+
+These results suggest a practical rule: source validation should be treated as a proxy whose transport must be tested on independent assays, not as a sufficient model-selection criterion. A laboratory should prefer the model family that matches the intended readout and candidate construction, and should validate the choice on a small target assay whenever possible.
+
+\section{Limitations}
+The external evidence remains concentrated in a small number of proteins and public assays. SPIDR lacks public peak coordinates in the supplement used here, so its endpoint is continuous signal rather than peak-called AP. TROVE2 local controls are not experimentally confirmed negatives. Protein-level intervals describe the observed panel and do not estimate variation over all human RBPs. PARNET pretraining overlaps the source eCLIP corpus, so we use it only on independent SPIDR data. Finally, the LoRA capacity comparison is not yet a complete five-fold, multi-seed experiment and is not used to support the central claim.
+
+\section*{Impact Statement}
+This work improves the reliability of model selection for RNA-binding experiments by exposing when source validation fails to transport. It does not propose clinical or safety-critical deployment. The main risk is overgeneralizing from a small public assay panel; we explicitly limit our claims and release the matched evaluation code and receipts.
+
+\section*{AI Disclosure}
+Generative AI assistants were used for code implementation, data analysis, literature synthesis and manuscript drafting. All reported numbers were checked against versioned result tables; model predictions, metrics and selected analyses were independently replayed or recomputed. The authors take responsibility for the final content.
+
+\bibliographystyle{icml2027}
+\begin{thebibliography}{9}
+\bibitem[Horlacher et al.(2023)]{horlacher2023} Horlacher, M. et al. (2023). Systematic benchmarking of RBP binding site prediction. \emph{Briefings in Bioinformatics}, 24(6).
+\bibitem[Zhao and Hamada(2021)]{zhao2021} Zhao, W. and Hamada, M. (2021). Multi-resBind: a multi-task deep learning model for RNA-protein binding. \emph{BMC Bioinformatics}, 22, 554.
+\bibitem[Moyon et al.(2026)]{moyon2026} Moyon, L. et al. (2026). PARNET: A CLIP-seq-based foundation model for RNA sequence representation learning. bioRxiv.
+\bibitem[Wolin et al.(2025)]{wolin2025} Wolin, E. et al. (2025). SPIDR enables multiplexed mapping of RNA-protein interactions. \emph{Cell}, 188, 5384--5402.
+\bibitem[Chen et al.(2022)]{chen2022} Chen, J. et al. (2022). RNA-FM: a foundation model for RNA secondary structure and beyond.
+\bibitem[Penic et al.(2025)]{penic2025} Penic, R. et al. (2025). RiNALMo: general-purpose RNA language model. \emph{Nature Communications}, 16, 5671.
+\end{thebibliography}
+
+\end{document}
