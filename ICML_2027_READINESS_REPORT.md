@@ -33,7 +33,7 @@
 1. **原科学问题已被实验否定，而不是实现失败。** “结合判别大部分是组成代理”在纠正泄漏后的 v2 残差化实验中不成立；v14 已转向测量/评测论文，这是合理纠偏（`论文证据/叙事证据链强度审计_2026-12-02.md:25,154`；`manuscript/preprint_draft_v14_directionA.md:105-109,340`）。
 2. **当前性能差距首先是信息不对称。** Multi-resBind 获得 73 蛋白标签、区域注释和 150 nt 输入，其中位负背景约为单蛋白头的 301 倍；内部 `+3.78/+3.20 AP50` 不能归因于架构或表示优越性（`论文证据/叙事证据链强度审计_2026-12-02.md:243`；`manuscript/preprint_draft_v14_directionA.md:185,312,338`）。
 3. **数据与划分主链可信。** 冻结 split 哈希可复验，train/validation/test 有硬断言，标准化和 k 选择在训练/验证侧，外部整对排除已执行；未发现推翻主比较的致命泄漏（`code_rareseq/e1_frozen_baselines.py:98-111`；`E0_数据审计/results/split_manifest.id90.json`）。
-4. **数值链路与复现基础设施已显著改善。** v14 headline 数字与 TSV 吻合，bootstrap 可独立复算；12 月关键结果已入库推送，实验日志已修复并回填到 788 行，环境与 100 包 freeze 已锁定，Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256。剩余缺口是完整逐窗预测发布（`proxy-function-gap` commits `5490bc5`、`c938d02`、`5b3b2d0`、`fc1ae1f`）。
+4. **数值链路与复现基础设施已显著改善。** v14 headline 数字与 TSV 吻合，bootstrap 可独立复算；12 月关键结果已入库推送，实验日志已修复并回填到 789 行，环境与 100 包 freeze 已锁定，Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256。剩余缺口是完整逐窗预测发布（`proxy-function-gap` commits `5490bc5`、`c938d02`、`5b3b2d0`、`fc1ae1f`）。
 5. **机制主张已闭合为来源/协议依赖效应。** HepG2 与 K562 的确定性双臂诊断均完成：HepG2 等轮次内部 AP50 +0.67（区间跨零）、SSB +2.33（排零）；K562 等轮次内部 +1.66（排零）、SSB +1.55（排零）、TROVE2 −9.78（排零）。因此辅助梯度不是普遍增益，而是依赖训练来源和目标实验（`.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`）。
 6. **LoRA 容量证据仍不足，但协议混杂已定量。** 当前仅 fold0/seed0 已验收；fold0/seed1 在 2026-12-05 06:03 已完成 86/292 任务。36 任务尾部 matched control 显示协议效应均值 +0.0011 AUPRC（蛋白区间跨零）；LoRA 相对匹配冻结头为 +0.0059 AUPRC（−0.0013 至 0.0121，跨零）与 +0.0080 AUROC（0.0030 至 0.0124，排零）。因此适配效应是小幅、蛋白依赖且指标不一致，不能写成“尾部收益更小”。full probe 的 24 任务协议匹配冻结基线已补齐，full 微调本身尚未运行（`manuscript/preprint_draft_v15_directionA.md:117,121,360`）。
 7. **最新基线缺口已部分闭合。** PARNET 官方代码、三个权重和 223 任务映射已核实，并固定到官方历史 commit `ea68bd6`；在 SPIDR HEK293T 同候选集上，PARNET penalty0/10 均未超过 RNA-FM 或 Multi-resBind。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
@@ -65,7 +65,7 @@
 | 训练脚本 | E1 frozen、LoRA/full、Multi-resBind、Pysster、CAFA3 入口齐全 | `code_rareseq/` | 部分最终 driver 只在 nested repo |
 | 评测脚本 | AP50、AUROC、bootstrap、外部配对、CAFA F 均有独立对拍 | `e1_multiresbind_evaluate.py`、`e5_multiresbind_external.py` | 指标实现可信 |
 | Baseline | kNN、Pysster-101/400、Multi-resBind、RNA-FM/RiNALMo 冻结头；PARNET 已完成 SPIDR 外部对照 | v15 Results | DeepRiPe、RNAProt、PrismNet、BERT-RBP、RBPNet 仍未复现；不作 comprehensive SOTA claim |
-| 日志 | `experiments.jsonl` 788 行，全部 JSON 可解析；已回填 12 月关键结果 | `实验日志/experiments.jsonl` | LoRA 后续 seed/fold 需完成后继续追加 |
+| 日志 | `experiments.jsonl` 789 行，全部 JSON 可解析；已回填 12 月关键结果 | `实验日志/experiments.jsonl` | LoRA 后续 seed/fold 需完成后继续追加 |
 | Checkpoint | Multi-resBind 与 LoRA fold0/seed0 权重已离机备份并通过 SHA256 | `artifacts/backups/20261204/` | 关键权重已有本地副本；其余 fold 权重仍在集群 |
 | 论文草稿 | v15 完整预印本 32 页；ICML 原型 4 页，已纳入 RiNALMo、尾部 matched control 与图 S2 | `manuscript/preprint_draft_v15_directionA.pdf`；`manuscript/icml2027_prototype.pdf`；`manuscript/icml2027_prototype_validation.json` | 已形成可投稿形态；官方样式编译通过，无未定义引用或替换字符 |
 | 匿名代码包 | 239 文件，4.6 MB，敏感信息扫描通过；含双编码器紧凑 SPIDR 预测、matched control、full-probe 基线、图 S2 与 compact release 管线 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
@@ -81,7 +81,7 @@
 | GPU 配额与当前队列 | 单卡 RTX 5090 32GB；GPU 利用率 100%，RiNALMo 与 LoRA 共享 | SSH 读取 `nvidia-smi`、进程与日志尾部 |
 | 当前存储余量 | 未知；12-01 约 102 GiB | SSH 执行 `df -h /teams` |
 | 作者 OpenReview 互惠资格 | 未知 | 逐作者检查 profile 与合格发表记录 |
-| 第三个外部尾部蛋白数据 | SPIDR HEK293T DDX52/LARP7/SSB bigWig；RNA-FM、RiNALMo、Multi-resBind、PARNET 均已完成。公开补充材料无峰坐标 | GSE299553 仅提供 bigWig/README；MMC1–7 无坐标列。GSE277414 的 LARP7 仅在 HepG2，WDR43/UTP18 仅在 K562，不能作为独立细胞外部队列 |
+| 第三个外部尾部蛋白数据 | SPIDR HEK293T DDX52/LARP7/SSB bigWig；RNA-FM、RiNALMo、Multi-resBind、PARNET 均已完成。公开补充材料无峰坐标；作者索取草案已准备但未发送 | GSE299553 仅提供 bigWig/README；MMC1–7 无坐标列。GSE277414 的 LARP7 仅在 HepG2，WDR43/UTP18 仅在 K562，不能作为独立细胞外部队列；草案见 `论文证据/SPIDR_峰坐标作者索取草案_2026-12-05.md` |
 | 权重是否有异地备份 | Multi-resBind 与 LoRA fold0/seed0 已离机备份并校验 SHA256 | `artifacts/backups/20261204/`；其余 fold 仍在集群 |
 | Python 与环境锁文件 | 未知；无 requirements/lock | 服务器 `python --version`、`pip freeze` |
 | ICML 2027 rebuttal 日期 | 官方未公布 | 每周检查 Dates 页 |
@@ -126,7 +126,7 @@
 | whole-RNA 迁移窄 | LARP7 RIP ρ=0.347，嵌合 ρ=0.044；两实测相关 −0.057 | `manuscript/preprint_draft_v14_directionA.md:276-280` | 事实 | 高 | 支持评测协议依赖性，也限制金标准有效性 |
 | CAFA3 F 指标曾计算错误 | 21/64 阈值改变，3/32 排序改变 | `E5_OOD/CAFA3_蛋白中心F勘误_2026-12-04.md:28-36` | 事实 | 高 | CAFA 支线不能作为强性能证据 |
 | 结果数值与 TSV 一致 | 多个独立子代理抽查与 bootstrap 复算 | v14、W9、结果 TSV | 事实 | 高 | 无编造数字迹象 |
-| 复现基础设施已实质修复 | 12 月关键结果已入库；788 条日志全部可解析；环境锁定；Multi-resBind 与 LoRA fold0/seed0 权重离机备份 | `实验日志/experiments.jsonl`；`环境锁定_2026-12-05.md`；`artifacts/backups/20261204/` | 事实 | 高 | 剩余仅为 LoRA 最终逐窗预测发布 |
+| 复现基础设施已实质修复 | 12 月关键结果已入库；789 条日志全部可解析；环境锁定；Multi-resBind 与 LoRA fold0/seed0 权重离机备份 | `实验日志/experiments.jsonl`；`环境锁定_2026-12-05.md`；`artifacts/backups/20261204/` | 事实 | 高 | 剩余仅为 LoRA 最终逐窗预测发布 |
 | PARNET related-work/baseline 风险 | PARNET 已引用并完成 SPIDR 外部对照；penalty0/10 未超过 RNA-FM/Multi-resBind | <https://doi.org/10.64898/2026.08.08.743506>；`E5_OOD/results/spidr_multiresbind_signal/parnet_summary.tsv` | 事实 | 高 | 该风险已闭合；RBPNet 等仍未复现 |
 | ICML 2027 CFP 已发布 | CFP、Dates、Author Instructions 一致 | <https://icml.cc/Conferences/2027/CallForPapers> | 事实 | 高 | 时间线明确 |
 | ICML 2027 接受 DEB 类审计贡献 | 官方贡献类型明确“无需新算法” | <https://icml.cc/Conferences/2027/ContributionTypes> | 事实 | 高 | 项目仍有 Conditional-Go 路径 |
@@ -144,7 +144,7 @@
 | 实验严谨性 | 4.8 | 5 折、多 seed、独立回放、确定性等轮次双臂、post-hoc 标注、BH-FDR 敏感性、双编码器 SPIDR 区间 | 中心现象 post-hoc；正式第三外部位点级 AP 缺失 | 高 | 高 |
 | SOTA 竞争力 | 3.8 | 内部 Multi-resBind 强；SSB/TROVE2/SPIDR 外部显示模型排序依赖蛋白；PARNET 与 RiNALMo 外部对照已完成 | DeepRiPe 等尚未复现；不作 SOTA | 高 | 高 |
 | 理论或机制解释 | 3.5 | 确定性干预证明辅助梯度效应依赖来源与协议 | 内外排序反转仍缺唯一机制解释 | 高 | 中高 |
-| 可复现性 | 4.0 | 结果入库、权重离机备份、SHA256、确定性诊断通过、788 条日志可解析、环境锁定 | LoRA 最终逐窗预测发布未完成 | 高 | 高 |
+| 可复现性 | 4.0 | 结果入库、权重离机备份、SHA256、确定性诊断通过、789 条日志可解析、环境锁定 | LoRA 最终逐窗预测发布未完成 | 高 | 高 |
 | ICML 适配性 | 4.2 | DEB 类型明确接受审计；确定性机制与三蛋白双编码器外部证据链增强 | 8 页叙事、正式位点级 AP、匿名/AI 披露 | 高 | 中高 |
 | 时间可行性 | 3.2 | 按当前约 15 分钟/任务，剩余缩减矩阵约 18–19 GPU 天，理论可完成 | 单卡共享、60 GiB 容器、已多次 OOM/137；写作与合规只剩约 30 天 | 中高 | 中高 |
 
@@ -362,7 +362,7 @@
 | P0.2 确定性等轮次诊断 | 辅助梯度效应是否独立于训练时长 | 区分实现伪影与科学效应 | P0.1 | `e1_multiresbind*.py`、`e1_auxiliary_common_epoch_*.py` | 2–3 天 | 单 GPU 数小时/对 | 逐轮复现；共同轮次 CI>0 或明确失败 | 删除机制 claim，仅保留部署效应 | 两次仍失配即停止机制归因 |
 | P0.3 LoRA 缩减矩阵 | 尾部适配收益是否跨折稳定 | 决定容量章节去留 | P0.1 | `run_e1_finetune_continuation.sh` | 约 18–19 GPU 天（实测 15 分钟/任务） | RTX 5090 单卡 | 5 折×1 seed 验收；尾部交互有区间 | 删除容量归因 | 再次 OOM/137 且无恢复则降级 |
 | P0.4 基线/相关工作补强 | 是否被 2026 新模型颠覆 | 降低 desk reject 风险 | 无 | PARNET 已完成；RBPNet/DeepRiPe 等原文与权重 | 1–2 人天 | 低 | 引用齐全；未复现基线书面限定 | 明确 baseline 边界 | 若新基线全面超越，重写表示框架 |
-| P0.5 第三外部蛋白/替代背景 | 反转是否超出两个构造面板 | 提升外部效度 | 公开数据检索已完成 | SPIDR 无坐标；GSE277414 非独立细胞；TROVE2 背景脚本 | 联系作者 1 周；评分 1–2 天 | 低—中 | 获得坐标级第三蛋白数据，或替代背景方向保留 | 标题明示 n=2，转向 DEB 案例研究 | 公开检索已穷尽；不再无限搜库，除非出现新数据或作者回复 |
+| P0.5 第三外部蛋白/替代背景 | 反转是否超出两个构造面板 | 提升外部效度 | 公开数据检索已完成；作者索取草案已准备 | SPIDR 无坐标；GSE277414 非独立细胞；TROVE2 背景脚本；作者邮件草案 | 发送后等待 1–2 周；评分 1–2 天 | 低—中 | 获得坐标级第三蛋白数据，或替代背景方向保留 | 标题明示 n=2，转向 DEB 案例研究 | 不再无限搜库；作者两周无回复则接受 n=2 |
 | P0.6 ICML 合规与 8 页原型 | 当前故事能否在 8 页内成立 | 决定是否值得投 | P0.1–P0.5 | icml2027 模板、匿名仓库、AI 声明 | 1 周 | 无 | 8 页正文、匿名包、profile/互惠资格通过 | 转 NeurIPS D&B/期刊 | 若必须靠删掉边界声明才能塞进 8 页则转投 |
 
 ### P1：高价值
