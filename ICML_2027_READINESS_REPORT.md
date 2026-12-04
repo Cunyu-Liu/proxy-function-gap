@@ -37,7 +37,7 @@
 6. **LoRA 容量证据仍不足。** 当前仅 fold0/seed0 已验收，seed1 正在运行；批量、精度、标准化混杂，full 微调匹配对照未完成（`manuscript/preprint_draft_v14_directionA.md:117,296,346`）。
 7. **最新基线缺口已部分闭合。** PARNET 官方代码、三个权重和 223 任务映射已核实，并固定到官方历史 commit `ea68bd6`；在 SPIDR HEK293T 同候选集上，PARNET penalty0/10 均未超过 RNA-FM 或 Multi-resBind。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
 8. **统计诚实但外推域已扩展。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部连续信号验证。
-9. **第三外部验证已产生方向性证据。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，RNA-FM 冻结头在 DDX52/SSB 上优于 Multi-resBind，LARP7 上两者接近；这支持“模型排序依赖蛋白与协议”，但尚非正式位点级 AP（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
+9. **第三外部验证提供支持性压力测试。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，全 tile 点估计显示 RNA-FM 在 DDX52/SSB 上较高、LARP7 接近；但在有信号覆盖 tile 上，区域 bootstrap 区间均跨零。因此 SPIDR 支持“模型行为依赖蛋白与协议”的叙事，却不足以单独证明排序差异（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
 
 ### 1.3 已确认的 ICML 2027 官方条件
 
@@ -101,7 +101,7 @@
 | Multi-resBind 内部领先但信息不对称 | 0.6336 vs 0.5959/0.6016 AP50；监督量差约 301 倍背景 | `E1_强基线/results/e1_multiresbind_cross_cell_20261204/full_summary.tsv`；审计 `:243` | 事实 | 高 | 不能归因于架构优越 |
 | 外部 SSB/TROVE2 冻结头领先 Multi-resBind | 8/8 比较为正，基因区间均排零 | `E5_OOD/results/external_multiresbind_20261204/full_summary.tsv` | 事实 | 高 | 当前最强发现 |
 | 内外排序反转 5/8 | 同来源、同编码器、同拟合匹配 | `E5_OOD/results/external_multiresbind_20261204/full_internal_external_by_source.tsv` | 事实 | 高 | 中心贡献，但外推受限 |
-| 外部效度扩展至第三蛋白连续信号 | SPIDR HEK293T 847,889 tile；DDX52/SSB 冻结头优于 Multi-resBind，LARP7 接近 | `E5_OOD/results/spidr_multiresbind_signal/head_summary.tsv`；GSE299553 | 事实 | 高 | 显著缓解外推缺口，但仍非正式位点级 AP |
+| 外部效度扩展至第三蛋白连续信号 | SPIDR HEK293T 847,889 tile；全 tile 点估计 DDX52/SSB 冻结头较高，但覆盖 tile 区域 bootstrap 区间均跨零 | `E5_OOD/results/spidr_multiresbind_signal/head_summary.tsv`；`region_bootstrap.tsv`；GSE299553 | 事实 | 高 | 提供支持性压力测试，不能作为决定性排序证据 |
 | PARNET 未颠覆 SPIDR 外部排序 | penalty0/10 在三蛋白上均未超过 RNA-FM/Multi-resBind | `E5_OOD/results/spidr_multiresbind_signal/parnet_summary.tsv` | 事实 | 高 | 最新 CLIP 基础模型基线风险已闭合 |
 | 位点级外部效度仍仅 2 个蛋白 | SSB 是唯一尾部匹配；TROVE2 仅 817 对/705 基因 | `manuscript/preprint_draft_v14_directionA.md:208,344` | 事实 | 高 | 正式 AP 外推缺口仍在 |
 | TROVE2 面板偏向低分峰 | 全体峰分数中位 14，入选 7；四个 Y RNA 全被排除 | `manuscript/preprint_draft_v14_directionA.md:208,232` | 事实 | 高 | 中心现象可能受面板定义影响 |

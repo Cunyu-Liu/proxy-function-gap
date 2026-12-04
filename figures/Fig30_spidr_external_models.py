@@ -35,7 +35,7 @@ def main():
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     rows = load_rows([Path(value) for value in args.data])
-    rows = rows[(rows.fold == "all") & (rows.scope == "all")].copy()
+    rows = rows[(rows.fold == "all") & (rows.scope == "covered")].copy()
     proteins = ["DDX52", "LARP7", "SSB"]
     series = [
         ("multiresbind_HepG2", "Multi-resBind HepG2", PALETTE["neutral"]),
