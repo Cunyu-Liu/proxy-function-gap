@@ -1,0 +1,182 @@
+---
+title: "Trained heads on frozen RNA representations outperform retrieval for sparsely profiled RNA-binding proteins under two eCLIP negative references"
+subtitle: "Research manuscript · working version 6"
+date: "4 December 2026"
+fontsize: 11pt
+bibliography: references.bib
+csl: numeric.csl
+geometry: "margin=0.86in"
+colorlinks: true
+linkcolor: black
+urlcolor: blue
+---
+
+## Abstract
+
+Crosslinking assays identify occupied RNA sites but leave the choice of negative examples to the analyst. We compared site-ranking methods across 73 human RNA-binding proteins (RBPs) assayed in K562 and HepG2 cells, with particular attention to the nine proteins with low site coverage. Given identical training rows and frozen RNA-FM or RiNALMo representations, a trained classifier exceeded cosine retrieval by 3.26–4.27 percentage points of average precision (AP) within cells across two negative references. Each of the nine proteins improved in all four comparisons. The other-RBP reference pooled both cell lines. Of its negative draws, 50.23% came from the cell line opposite to the positive assay. Restricting donor origin during both training and cross-cell testing yielded mean head-minus-retrieval differences of +2.92 and +1.67 points at fixed positive prevalence. Against a sequence-only Pysster-101 comparator, the cross-cell head advantages averaged 2.29 and 2.67 points on other-RBP sites but only 0.78 and 1.25 points on transcript background. A fixed average of source-validation percentiles improved cross-cell transcript-background AP over validation-selected single models for every low-coverage protein, whereas cross-cell AP on other-RBP sites declined on average. In a separate panel of 12 proteins, positive-site sequence composition was associated with cross-protein transfer. An independent HEK293T assay covered one low-coverage protein, SSB. These comparisons show when learning from sparse site labels improves ranking and identify settings in which combining sequence predictors loses accuracy.
+
+## Introduction
+
+For an RBP with few observed sites, an experimentalist can rank candidates by similarity to known sites or fit a classifier to pretrained RNA sequence representations. Evaluating the choice requires holding out similar sequences as groups so that the test does not reward retrieval of a training example.
+
+ENCODE eCLIP supplies protein- and cell-resolved observations of RNA binding [@vannostrand2020large]. Horlacher and colleagues compared negative references and both transfer directions for the same 73 shared RBPs [@horlacher2023systematic]. The base-resolution predictor iDeepB also evaluates cross-cell transfer [@liu2025ideepb]. A 94-dataset preprint examined how background choice changes the apparent contribution of a sequence model [@kesavan2026negatives]. We ask whether training a head improves on retrieval for individual sparse proteins under both references, whether that gain crosses cell lines, and whether resemblance between two proteins’ known sites predicts classifier transfer. The last comparison accounts for reuse of each protein in multiple pairs.
+
+\newpage
+
+## Results
+
+### A trained head improves average precision for each of nine sparsely profiled proteins
+
+We evaluated 146 protein–cell-line experiments under two negative references, yielding 292 binary tasks per encoder and fold. Both methods received embeddings from the same frozen RNA-FM or RiNALMo encoder [@chen2022rnafm; @penic2025rinalmo]. The shallow head used binary cross-entropy (BCE). The retrieval baseline retained one positive representative per training sequence cluster. On the primary analysis that first pooled each experiment's out-of-fold predictions, the mean tail average-precision gains over retrieval were 4.36 and 3.49 percentage points for RNA-FM and 3.22 and 2.97 for RiNALMo, in transcript-background and other-RBP order.
+
+We next averaged paired differences within each protein and gave the proteins equal weight. Against cluster-deduplicated retrieval, the tail gains were 4.34 and 3.72 points for RNA-FM and 3.33 and 3.24 for RiNALMo. All nine tail, 14 intermediate and 50 abundant proteins showed positive differences under both references and encoders.
+
+Cluster deduplication removed a mean of 19.23% of eligible training positives across the 18 tail experiments and five folds. To isolate the effect of fitting a head from the choice of training library, we reran retrieval with every training row used by the classifier. RNA-FM retained a mean gain of 4.27 points (95% protein bootstrap interval 3.53–4.95) against transcript background and 3.59 (3.20–3.95) against other sites. RiNALMo gained 3.26 (2.84–3.72) and 3.29 (2.70–3.79). All nine tail proteins improved on both metrics in all four comparisons (Fig. 1). Giving retrieval the omitted examples therefore did not explain the head's advantage.
+
+![](../figures/Fig19_rbp_equal_library.pdf){width=84%}
+
+**Figure 1. Gains for nine tail proteins with identical training libraries.** Points average paired differences across the two cell lines, five test folds and three head-training seeds. Bars show 95% intervals from 10,000 resamples of the nine observed proteins. Retrieval used all eligible positives and negatives, with $k$ selected on validation.
+
+\newpage
+
+### The benefit persists on average when the same protein is tested in the other cell line
+
+We transferred each source classifier and its complete retrieval library from K562 to HepG2 and in the reverse direction. Each classifier used the original source-cell checkpoint. Retrieval used only source-cell validation to select its neighbor count. Against transcript background the cross-cell AP gain averaged 4.03 points for RNA-FM (95% protein bootstrap interval 3.39–4.63) and 2.91 for RiNALMo (2.61–3.24). Against other RBP sites the corresponding gains were 2.65 (1.79–3.47) and 1.61 (0.88–2.18). All eight means computed separately by source direction, encoder and reference were positive.
+
+The mean masks a protein-level exception (Fig. 2). With RiNALMo and other-RBP negatives, SUPV3L1 had AP 0.457 for the head and 0.466 for retrieval, a loss of 0.81 points. The other eight proteins favored the head in that comparison. Checking the 275,637 target rows across tracks and folds found no sequence identical to a row of its corresponding source training or validation set. This check retains the possibility of close homologues and shared transcripts. The two cell lines belong to the same eCLIP collection and share a donor pool for the other-RBP reference. We reconstructed all 69,744 negative draws used in the five disjoint test folds of the 18 low-coverage experiments. Of these, 35,034 (50.23%) had been drawn from an assay in the other cell line.
+
+![](../figures/Fig21_tail_cross_cell.pdf){width=76%}
+
+**Figure 2. Paired changes in ranking performance within and across cell lines.** Each point denotes one of the nine tail proteins. Gains are the classifier AP minus full-library retrieval AP on matched target rows. The cross marks the equal-protein mean. The diagonal indicates identical gains for the two settings. SUPV3L1 is the sole negative cross-cell result.
+
+\newpage
+
+### Donor origin in the cross-cell comparison
+
+Restricting test negatives to target-cell donors retained 34,710 of 69,744 draws. At 50% positive prevalence, the RNA-FM and RiNALMo heads gained 2.80 and 1.74 AP points over retrieval, compared with 2.63 and 1.59 in the mixed pool. Paired changes were +0.17 (95% protein bootstrap interval −0.02 to +0.36) and +0.15 (−0.03 to +0.37). The mixed test pool did not explain the head advantage.
+
+When source training and validation also used only source-cell donors, mean standardized AP gains were +2.92 points for RNA-FM (95% interval +1.94 to +4.07) and +1.67 for RiNALMo (+0.71 to +2.59). All nine proteins improved with RNA-FM and eight with RiNALMo. SUPV3L1 lost 0.98 points with RiNALMo. At observed prevalence, AP gains averaged +2.16 and +1.20 points; AUROC gains were +2.00 and +1.38.
+
+### A sequence-only convolutional comparator on the same windows
+
+Against Pysster-101, the mean within-cell AP differences for the RNA-FM and RiNALMo heads were +0.67 and +1.19 percentage points with transcript-background negatives and +1.71 and +2.34 points with other-RBP negatives. Across cells, the two heads gained 0.78 and 1.25 points against transcript background and 2.29 and 2.67 against other-RBP sites (Fig. 3). LARP7 and SSB accounted for the largest cross-cell other-RBP differences (8.24–10.88 points across those proteins and encoders). TBRG4 favored the CNN under both encoders. For SSB, the only tail target in HEK293T, external AP averaged 0.5399 for Pysster-101, 0.5894 for RNA-FM and 0.5891 for RiNALMo. All contrasts used paired rows from 540 converged CNN fits and their corresponding frozen heads. Training objectives and checkpoint-selection criteria differ between these recipes.
+
+![](../figures/Fig22_tail_sequence_baseline.pdf){width=96%}
+
+**Figure 3. Head–CNN differences by protein and reference.** Symbols give the AP difference for each encoder, averaged within protein over five folds, three seeds and two cell directions. An open symbol shows the equal-protein mean. Values below zero favor the sequence-only CNN.
+
+\newpage
+
+### A reference-dependent contrast and a fixed score combination
+
+After inspecting fold 0, seed 0, we specified two analyses for the four remaining test folds and all three seeds. The first estimated the head–CNN AP difference against other-RBP sites minus the corresponding difference against transcript background. In RNA-FM and RiNALMo order, within-cell interactions were +0.88 (−0.11 to +1.87) and +0.98 (−0.50 to +2.91) percentage points. Cross-cell interactions were +1.22 (+0.26 to +2.24) and +1.20 (−0.34 to +2.93) points. All four estimates had the predicted sign. Only the cross-cell RNA-FM interval excluded zero. Parentheses give 95% protein bootstrap intervals. These folds excluded the discovery test fold but reused the same proteins and overlapping training sets.
+
+For the second analysis, we mapped each component score into its own source-validation percentile, giving ties half weight. We averaged the two percentiles and compared this fixed blend with the single model having greater source-validation AP. No target labels determined the transform, weights or choice of comparator. Table 1 gives all four settings in the nine-protein panel.
+
+| Evaluation and reference | RNA-FM blend minus selected single | RiNALMo blend minus selected single |
+|:---|---:|---:|
+| Within cell, transcript background | +1.34 (+0.91 to +1.67) | +1.37 (+0.95 to +1.75) |
+| Within cell, other RBP sites | +0.84 (+0.24 to +1.40) | +0.80 (−0.08 to +1.62) |
+| Across cells, transcript background | +1.40 (+0.99 to +1.78) | +1.79 (+1.06 to +2.60) |
+| Across cells, other RBP sites | −0.40 (−1.70 to +0.63) | −0.38 (−1.97 to +0.96) |
+
+**Table 1. Change in AP from averaging source-validation percentiles.** Entries are percentage points with 95% protein bootstrap intervals. Exact source-validation ties selected the trained head. Proteins received equal weight.
+
+On transcript background, combining scores improved the panel mean over both components within and across cell lines. Nine of nine proteins improved over validation selection in both cross-cell encoder comparisons. On other-RBP sites, the mean cross-cell AP of the blend fell below the selected single model and the frozen head. It still exceeded the CNN. The anticipated benefit across both references did not persist.
+
+In the single external HEK293T target SSB, over the same four source folds the blend changed AP by −1.77 and −1.51 points relative to validation selection. All external comparisons reuse the same matched target sites.
+
+\newpage
+
+### Positive-site composition is associated with which protein pairs transfer well
+
+We examined a separate K562 panel comprising six lowest-coverage and six highest-coverage eligible RBPs. For each ordered pair, we compared the target AUROC of a linear classifier fitted on the source with the cosine similarity of the two proteins' positive-site 3-mer profiles. The raw Spearman correlations were 0.440 for RNA-FM and 0.434 for RiNALMo. The 132 directed pairs share 12 protein identities. Simultaneously permuting row and column identities within the two abundance strata gave exact two-sided probabilities of 0.0478 and 0.0482. Both encoders used the same sites and permutations.
+
+Some proteins may provide generally effective training data and some may be easy targets for almost any classifier. In an exploratory analysis, we removed average source and target effects from the ranks of each matrix. The residual correlations were 0.672 for RNA-FM and 0.649 for RiNALMo (12 and 7 extreme permutations, respectively, out of 518,400). Omitting each protein in turn gave ranges of 0.571–0.759 and 0.556–0.732. Thus particular protein pairings carry information beyond the mean performance of a source or target in this panel (Fig. 4). Shared motifs, transcript occupancy and cell-specific sampling remain plausible explanations.
+
+![](../figures/Fig18_transfer_pairing.pdf){width=100%}
+
+**Figure 4. Protein pairs with unusually similar spectra often show unusually good transfer.** Each matrix gives off-diagonal rank residuals after fitting separate source and target effects, standardized within matrix. Blue indicates values below the additive prediction and red values above it. Grey diagonal cells were excluded. Lines separate the six lowest-coverage from the six highest-coverage proteins. The spectrum is symmetric, while model transfer is directional.
+
+The source and target assays can record identical windows. Reconstructing the original capped training indices identified 2,202 exact sequence matches among 2,919,334 target-row evaluations across the directed pairs. The largest pair-specific share was 2.10%, for TBRG4 to SUPV3L1. An evaluation counts once for each source applied to a target row. Even if every matching target sequence were deleted, the raw rank correlations would remain at least 0.418 for RNA-FM and 0.416 for RiNALMo, holding the source probes and composition profiles fixed (Methods). These bounds address the direction of the raw association. Near-homology and shared transcripts remain possible contributors.
+
+\newpage
+
+### A linear composition component contributes to ranking under both references
+
+In the same 12 K562 experiments, we asked how a linear probe performs after subtracting the component of a frozen embedding predicted by U content, GC content and the 64 three-nucleotide frequencies. The projection was fitted only to training positives. The original and residual probes used identical training examples and were scored on the same held-out genomic windows.
+
+AUROC and AP decreased in every protein for both encoders and references (Fig. 5). Under transcript background, mean RNA-FM AUROC fell from 0.8700 to 0.8318 and RiNALMo from 0.8948 to 0.8654. Under other-RBP negatives the changes were 0.7783 to 0.7335 and 0.7958 to 0.7554. Corresponding AP losses were 5.30 and 4.29 percentage points for transcript background and 5.85 and 5.81 points for other-RBP negatives. Thus a reference with smaller median U and GC imbalances still showed a measurable response to the projection. The residual probe remained above chance in every comparison. It may use unremoved composition, other sequence features or assay-related signals.
+
+![](../figures/Fig20_composition_holdout.pdf){width=82%}
+
+**Figure 5. Paired AUROC loss after subtracting a composition-predicted component.** Each point is the original-feature AUROC minus residual-feature AUROC on a common test set. The first six rows are the lower-coverage group, and the last six the higher-coverage group. Both groups were selected by site count; the estimates describe this panel.
+
+\newpage
+
+### Changing the reference changes what extra model capacity appears to buy
+
+Training a shared scoring function with a protein-dependent low-rank component improved tail AUROC by 0.0153 and average precision by 0.0110 against transcript background in the fold-0, seed-0 screen. Against other RBP sites the same selected configuration lost 0.0879 AUROC and 0.0968 average precision relative to the prespecified best reference. Rank 16 and shrinkage 0.1 were selected on transcript-background validation. This screen failed the requirement for improvement on both tracks. Frequency-dependent within-class margins [@cao2019ldam] changed tier-level metrics by at most 0.004 in the corresponding screen. Confidence-weighted expert aggregation yielded tail average-precision differences of −0.0015 and +0.0018 relative to the metric-wise best single expert per task, an oracle comparison. Both three-seed intervals included zero.
+
+The construction of the negative set helps interpret the discrepancy. With transcript-background windows, the median absolute difference in mean U content between positives and negatives across the 12 probe experiments was 5.77 percentage points. With sites assigned to other RBPs, it was 3.37. The corresponding GC differences were 7.31 and 2.72 points. For each measure the second reference was closer in ten of twelve experiments. Its sampling rule did not match on U, GC or 3-mers. Replacing the reference changes several properties of the examples at once.
+
+### Assay and target shifts test different capabilities
+
+An independently deposited HEK293T ecCLIP atlas profiled 67 tagged proteins [@karimzadeh2026atlas]. Sixteen symbols overlapped the 73-protein eCLIP panel, including one of its nine tail proteins, SSB. From 32,570 SSB crosslinks we obtained 24,678 pairs across 8,116 genes, matching an SSB positive to an observed site of another protein within the same gene and protocol. Without target fine-tuning, the head improved mean AP over retrieval from 0.5743 to 0.5863 (RNA-FM) and from 0.5702 to 0.5834 (RiNALMo) for HepG2-trained models. For K562-trained models these changes were 0.5881 to 0.5924 and 0.5893 to 0.5947. Dropping pairs containing a sequence seen in source training or validation removed at most four pairs per split and preserved the AP pattern. AUROC favored retrieval for the K562-trained RNA-FM models (0.5767 versus 0.5728 for the head). This is a matched, balanced test of one protein.
+
+For an external assay using a different protocol, we trained RNA-FM heads on eCLIP and scored 520,896 PAR-CLIP positive windows from nine overlapping proteins [@mukherjee2019deciphering]. Macro AUROC was 0.6462 (seed SD 0.0026) with eCLIP transcript-background negatives, 0.6079 (0.0026) with eCLIP other-RBP negatives, and 0.6557 (0.0050) with gene-matched other-RBP PAR-CLIP negatives. The last two evaluations used the same trained head. The change from 0.6079 to 0.6557 therefore occurred at evaluation, without adapting the head to the new assay.
+
+RNAcompete provides continuous in-vitro binding measurements [@ray2013compendium]. On held-out sequences for tail targets, mean Spearman correlation was 0.476 for the MLP, 0.430 for linear regression and 0.353 for retrieval. In the separately defined whole-protein holdout, correlations across all held-out targets were 0.112, 0.098 and 0.185 respectively. The target populations differ between these summaries. The ordering identifies a boundary to the ranking seen for familiar targets. In a separate eCLIP whole-protein detection task, deep-kNN's macro AUROC for distinguishing known from withheld proteins was about 0.508. Neither above-chance site discrimination nor a positive correlation between protein pairs establishes reliable detection of an unfamiliar protein.
+
+\newpage
+
+## Methods
+
+**eCLIP units and splits.** The source collection comprised 223 experiments on 150 human RBPs. We analyzed the 73 assayed in both K562 and HepG2. Stranded, 101-nt GRCh38 windows were centered on processed crosslink sites using GENCODE transcript annotation. Frequency tiers were assigned from source site totals before restricting to the two-cell-line panel. The 18 tail protein–cell experiments contained 582–7,632 deposited positive observations each. After assigning regions and holding out validation and test folds, individual fits had 316–4,620 positive training windows (median 2,031.5 across 90 experiment–fold combinations). Here, rare denotes relatively few observed sites in this collection. Protein abundance was not measured. The frozen split clustered positive sequences with CD-HIT-EST at 90% identity [@li2006cdhit]. For each of five test folds, the next fold cyclically served as validation and the remaining three assigned folds served as training. Unassigned rows were excluded. The transcript-background reference sampled annotated transcript windows outside the target's 300-nt exclusion zone. For the other-RBP reference, our benchmark reconstruction pooled donor experiments from both cell lines, excluded the target protein from both, removed donor intervals overlapping the target experiment's positives, and sampled the remaining donor centres with replacement. A K562 or HepG2 designation therefore identifies the positive assay; other-RBP negatives in the original analysis can come from either cell line. These labels describe experimental reference populations. Some sites in either reference may bind the target.
+
+**Frozen-feature comparison.** We used mean-pooled frozen RNA-FM (640 features) and RiNALMo-Giga (1,280 features). Each task-specific classifier had a 256-unit hidden layer. With logit $z$, probability $p=1/(1+\exp(-z))$ and smoothed binary target $y'$, the loss per window was $-y'\log p-(1-y')\log(1-p)$. AdamW optimized the head with label smoothing 0.02. We restored the best accepted validation-AP checkpoint following 20 epochs without an improvement greater than 0.0001. For cosine kNN, validation tail average precision selected $k$ from 5, 10 and 20. The primary retrieval library retained one positive per identity cluster. A follow-up on the nine tail proteins used every training row eligible for the MLP. For this comparison we repeated validation separately per encoder, fold and reference before pairing test results. All 20 fold–reference–encoder choices selected $k=20$. We checked ordered test identifiers and labels against the accepted split and recomputed AUROC and AP for all 360 retrieval tasks from saved scores.
+
+**Aggregation and uncertainty.** Average precision (AP, termed AUPRC in the output files) and AUROC were paired over the same evaluation rows. Primary estimates pooled out-of-fold scores within experiment, then averaged seed-level metrics and experiments. The protein sensitivity analysis instead computed each metric within its test fold before averaging paired differences across folds, seeds and cell lines. Two-sided 95% intervals resampled whole proteins within the tier, 10,000 times (seed 20261203). Both encoders and both metrics were retained. Training seeds share experimental data.
+
+**Cross-cell transfer.** Each of the nine tail RBPs contributed both training directions. We used the same source training rows for retrieval and its paired head, read the three archived source checkpoints and evaluated the opposite cell line on the corresponding test fold. We selected $k$ by mean validation AP across the nine proteins in the source cell only, separately for each encoder, fold and reference. Every source grid selected 20. Source-cell test AUROC and AP reproduced the archived values within $2\times 10^{-7}$ before target analysis. We checked target window identities, ordering and labels against the frozen test rows, retaining repeated observations, and compared target sequences with the corresponding source training and validation sequences. Aggregation and intervals used the same equal-protein procedure as the within-cell comparison.
+
+**Negative-donor provenance.** We replayed the original per-fold sampling from the ordered donor pool, preserving repeated draws and excluding both experiments for the target RBP. We reapplied the interval and reference-sequence filters and matched the recovered stranded sequence and identifier to each archived row. Donor origin refers to the experiment actually drawn; another experiment can observe the same site. Restrictions to one donor cell change the class ratio. For prevalence-standardized AP, we assigned equal total mass to positives and negatives and computed average precision with ties grouped. We retained natural-prevalence AP and AUROC alongside that measure.
+
+**Donor-restricted cross-cell transfer.** We first kept the archived models and restricted test negatives according to the cell of the donor experiment. All target positives were retained. We then removed other-cell donor draws from source training, source validation and target testing. We refitted each frozen head on the remaining rows and supplied exactly the same positive and negative rows to retrieval. All model hyperparameters were inherited from the main analysis. For each encoder, source cell and fold, the nine proteins’ mean source-validation AP selected the neighbor count. We applied the selected library and trained model to the opposite cell. This restriction also reduces the number of source negatives, so comparisons with the original fits combine donor origin and sample size.
+
+**Sequence-only comparator.** On the 18 low-coverage experiments, Pysster-101 used the same training, validation and test rows as the frozen heads. We implemented the published 101-nt variant of Pysster in PyTorch [@horlacher2023systematic]. Three valid convolutions with 150 filters of length 14 each fed twofold max pooling, a 100-unit hidden layer and two-class softmax. Input, convolutional and hidden dropout were 0.1, 0.3 and 0.6. Adam started at 0.0005. Source-training class frequencies supplied the weights. The learning rate halved after five epochs without a validation-loss improvement of 0.0001; training stopped after 15 epochs without a lower validation loss and restored the best checkpoint. We verified the input rows and independently replayed sampled checkpoint probabilities using channels-last kernels. The original benchmark also used longer sequence windows, structural inputs and multitask methods. This comparison fixes input length and evaluates the single-task sequence model.
+
+**Independent HEK293T ecCLIP.** We took the single tail protein shared with the public atlas, SSB, and the other 15 atlas proteins that also occurred in our E1 panel as reference donors. We expanded deposited hg38 single-base CIMS calls to strand-oriented 101-nt windows. Both members of each pair had to map by centre to the same unique GENCODE v42 BASIC gene on the same strand. We pooled distinct donor positions, excluded positions within 300 nt of any deposited same-strand SSB site and sampled without replacement within each gene (seed 20261204). Of 32,570 SSB centres, 25,096 mapped to an eligible unique gene and 24,678 could be paired. Both encoders used their original pooling pipeline; re-encoding 16 source controls checked compatibility with archived embeddings. The original other-RBP-reference source heads and full training libraries were transferred without target selection. We averaged the five source folds and three training seeds within each source cell line; these fits share one external target. A second analysis dropped both members of a pair if either exact sequence occurred in source training or validation.
+
+**Cross-protein analysis.** The original frequency rule selected the six eligible tail proteins with the fewest observed sites and the six eligible head proteins with the most sites, all assayed in K562. Each legacy standardized L2-regularized logistic probe used positives versus transcript-background negatives for its source, capped at 20,000 training rows (seed 20261129). Each probe scored the full target set. Analysis excluded the diagonal, which contains training examples. We counted overlapping 3-mers in strand-oriented positive windows, normalized each protein's count vector to unit sum and compared profiles by cosine similarity. Spearman coefficients used midranks. Under the abundance-stratified null, all $6!\times6!$ common row-and-column permutations were enumerated. Two-sided probabilities used absolute distance from the conditional permutation mean, which can be nonzero. The exploratory adjusted comparison correlated residuals after separate least-squares fits of source and target categorical effects to each matrix's off-diagonal ranks. Leave-one-protein-out estimates refitted both models after each omission. The two raw probabilities describe unadjusted, encoder-specific tests of the original association.
+
+**Composition projection.** Within each K562 experiment, we pooled positives and the two references and randomly assigned unique stranded genomic windows to 80% training and 20% test (seed 20261129). All rows at a given window shared its assignment. On training positives, an uncentered least-squares pseudoinverse mapped the 66 composition coordinates onto the frozen embedding. Subtracting that prediction defined each residual. For each reference we fitted a standardized binary logistic probe with a fixed L2 penalty ($C=1$, including the intercept) to at most 20,000 training rows, using the same row indices for both representations. All 96 fits used CUDA float64 optimization and reached a maximum absolute objective gradient below $10^{-5}$. Both encoders used exactly the same held-out window IDs and labels. Recomputing all 192 AUROC and AP values from the saved scores reproduced the reported results. This experiment replaced a withdrawn pipeline that reused negative rows and fitted the projection using held-out positives.
+
+**Exact-sequence sensitivity.** For each edge let $q$ be the product of the retained fractions of positive and negative target rows. The full AUROC $A$ is a mixture of the clean AUROC, with weight $q$, and the other pair comparisons. Hence the clean AUROC lies between $\max(0,(A+q-1)/q)$ and $\min(1,A/q)$. Disjoint intervals order pairs even without their individual scores. For each edge we computed its lowest and highest possible rank, then bounded its contribution to the rank covariance using the sign of its centered spectrum rank. Dividing the positive lower bound by the maximum rank norm (attained without ties) yields a conservative lower bound on the new correlation. All target spectra remain fixed. This calculation yields no post-deletion permutation probability.
+
+## Discussion
+
+When the protein and cell line were familiar, fitting a shallow classifier improved site ranking over retrieval for each of the nine low-coverage RBPs, even with identical training libraries. Across the two eCLIP cell lines all four panel means remained positive, but SUPV3L1 lost that advantage in one comparison. Restricting donor provenance on both sides preserved the mean advantage and the RiNALMo reversal for SUPV3L1. The protein-level estimates delimit how well a panel mean describes an individual target. The convolutional comparator shows how the head’s advantage changes when the alternative learns from the same sequence labels. These results describe the matched 101-nt input setting; longer-context and multitask methods use different information.
+
+The composition projection and the reference change address different questions. The projection changes the representation at fixed labels and sites. Replacing transcript background with other-RBP sites changes the candidate population, including its sequence composition and transcript occupancy. Both references retained predictive information after projection, and both lost performance. Consequently the smaller U and GC differences under the other-RBP reference cannot by themselves explain which model or representation will rank its sites best.
+
+Similar positive-site spectra identified pairs that tended to transfer well even after accounting for the average difficulty of a protein. These profiles aggregate all known positives for each target. Their present role is retrospective, and they would be unavailable for a target with no profiled sites. Co-binding, binding motif preferences, region-specific composition and assay biases could each generate this pattern. A separately specified 12-protein test relating the within-protein reference drop to whole-protein OOD degradation gave $\rho=0.378$ ($p=0.226$). It did not corroborate the proposed link to OOD failure.
+
+The externally assayed PAR-CLIP and RNAcompete results constrain the interpretation of the eCLIP gain. A new experimental protocol can change the distribution of both positives and negatives, while withholding a protein also removes its training labels. The third-cell-line SSB result extends the AP ordering to same-gene negatives observed under one independent protocol. Its small gains, one AUROC reversal and limited target coverage matter. Fourteen of the sixteen overlapping proteins had high site coverage, and SSB was the only low-coverage match. This atlas cannot establish the distribution of third-cell-line gains across the nine original tail targets.
+
+**Model capacity.** The RNA-FM adaptation comparison has a validation-selected LoRA rank of 16. All 292 fold-0 tests for the first seed passed verification. The remaining seed and fold runs and the matched full-tuning control are outstanding. Ranking frozen and fine-tuned encoders requires that comparison.
+
+## Data and code
+
+Public source assays are identified in the references. Benchmark and analysis code are available in the [project repository](https://github.com/Cunyu-Liu/proxy-function-gap/tree/main/code_rareseq). The frozen split identifier is `e0-v2-id90-strict3train-main`. The evidence index lists the source tables and analysis scripts. The complete head and CNN comparison includes both negative references, both source directions and all training seeds. The release of derived predictions and the final author, funding, competing-interest and contribution statements remain to be confirmed before submission.
+
+### Evidence index for the working package
+
+The E1 results directory contains the [matched within-cell estimates](../E1_强基线/results/e1_tail_same_library_20261204/summary.tsv), [cross-cell contrasts](../E1_强基线/results/e1_tail_cross_cell_20261204/summary.tsv), [donor-origin sensitivity](../E1_强基线/results/e1_tail_cross_cell_donors_20261204/summary.tsv) and [source-cell-restricted fits](../E1_强基线/results/e1_tail_cross_cell_strict_20261204/summary.tsv). The [sequence-only baseline](../E1_强基线/results/e1_tail_pysster101_20261204/five_fold_three_seed/summary.tsv) and [four-fold blend](../E1_强基线/results/e1_tail_pysster101_20261204/blend_prospective/summary.tsv) have separate source-validation records. The [composition-probe pairs](../figures/data_20261128/p0_residual_v2/paired_panel.tsv), [third-cell-line SSB results](../E5_OOD/results/ecclip_ssb_matched_20261204/source_summary.tsv) and [whole-protein holdout diagnostic](../figures/data_20261128/p0_4_e5holdout/p0_4_linkage.json) identify the inputs to the transfer and external evaluations. The project evidence index records the raw run locations for the remaining analyses.
+
+\newpage
+
+## References
+
+::: {#refs}
+:::

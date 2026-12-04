@@ -1,3 +1,5 @@
+> **Archived review draft · 3 December 2026 correction.** The v1 binding probe included held-out positives in projection fitting and reused negative windows for fitting and evaluation. The 6.9% and 4.1% estimates, tier comparisons, Figure 2, and title-level interpretation are withdrawn pending a held-out reanalysis. This version is unsuitable for submission.
+
 # Frozen RNA language models encode binding specificity beyond composition: apparent instability is largely a measurement artifact
 
 > **Direction A confirmed (user, 2026-12-02).** This manuscript reframes the central claim after the residualization intervention (`p0_residual_probe.py`) showed composition accounts for only ~7% (RNA-FM) / ~4% (RiNALMo) of above-chance binding discrimination (12/12 RBPs each; tail < head on both), refuting the v3 "most binding is composition" thesis. v3 preserved as `preprint_draft_v3_method.md` (legacy). R3 capacity verdict pending; whether the non-composition signal is functional specificity or other proxies (transcript region, gene identity, batch) is unresolved and requires cross-cell-line and fine-tuning tests.
