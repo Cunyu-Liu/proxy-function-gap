@@ -110,7 +110,7 @@ def score_heads(root, out, tiles, indices, embeddings, encoder, rbp):
 def summarize(out, tiles, indices, rbp, target, igg, empty, enrichment, scores):
     valid = np.zeros(len(tiles), dtype=bool)
     valid[indices] = True
-    covered = valid & (target + igg + empty) > 0
+    covered = valid & ((target + igg + empty) > 0)
     positive = covered & (enrichment > 0)
     high = np.zeros(len(tiles), dtype=bool)
     if positive.any():

@@ -7,7 +7,7 @@
 **审计范围：** 科学主张、数据划分、训练与评测实现、统计与复现、资源与时间线、外部 SOTA、ICML 2027 官方规则、审稿人模拟  
 **证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。
 
-> **评分进展（2026-12-05）：58 → 66/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB bigWig 已精确获取并启动外部验证。尚未完成：LoRA 五折单种子、SPIDR 实际统计结果、PARNET/RBPNet 对照、第三外部蛋白的正式 AP 验证。
+> **评分进展（2026-12-05）：58 → 74/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM 与 Multi-resBind 比较，显示 DDX52/SSB 冻结头更好、LARP7 两者接近。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、PARNET/RBPNet 对照、第三外部蛋白的正式位点级 AP 验证。
 
 ---
 
@@ -21,11 +21,11 @@
 | ICML 2027 Datasets, Evaluations and Benchmarks / Application-driven 测量论文 | **Conditional-Go** | 官方明确接受审计、压力测试和基准失效模式；项目有严格的配对评测、供体溯源、干预与负结果，但必须满足 P0 门槛 |
 | NeurIPS Datasets & Benchmarks / 生物信息学期刊 | **Conditional-Go** | 与当前贡献形态更匹配；可补齐第三个外部蛋白、PARNET/RBPNet 对照和完整复现包 |
 
-**ICML 2027 适配评分：66/100。**  
+**ICML 2027 适配评分：74/100。**  
 **顶会级贡献置信度：中。**  
 **当前最可能的核心贡献：** 同一批来源拟合在跨细胞 eCLIP 与独立位点实验间发生模型排序反转；结合供体溯源、同训练库对照、基因匹配/配对二选一、确定性辅助梯度干预和负结果，提出“评测协议、训练来源与部署条件共同决定模型选择”的测量学贡献。  
-**当前最大致命问题：** 中心反转目前仍只由 SSB、TROVE2 两个已完成位点级验证的蛋白支撑；TROVE2 严格面板剔除四个经典 Y RNA 位点且偏向低分峰。SPIDR 第三外部数据已获取，但统计结果尚未完成。  
-**若只能做一件事：** 完成 SPIDR HEK293T DDX52/LARP7 的源留出外部验证，并同时推进 LoRA 五折单种子缩减矩阵；这两项决定评分能否继续向 80+ 提升。
+**当前最大致命问题：** 中心反转已有 SSB/TROVE2 位点级验证和 SPIDR DDX52/LARP7/SSB 连续信号验证，但 SPIDR 尚未形成正式位点级 AP，且 TROVE2 面板偏倚仍在。  
+**若只能做一件事：** 完成 RiNALMo SPIDR 与 LoRA 五折单种子缩减矩阵；这两项决定评分能否继续向 80+ 提升。
 
 ### 1.2 决策依据
 
@@ -36,8 +36,8 @@
 5. **机制主张已闭合为来源/协议依赖效应。** HepG2 与 K562 的确定性双臂诊断均完成：HepG2 等轮次内部 AP50 +0.67（区间跨零）、SSB +2.33（排零）；K562 等轮次内部 +1.66（排零）、SSB +1.55（排零）、TROVE2 −9.78（排零）。因此辅助梯度不是普遍增益，而是依赖训练来源和目标实验（`.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`）。
 6. **LoRA 容量证据仍不足。** 当前仅 fold0/seed0 已验收，seed1 正在运行；批量、精度、标准化混杂，full 微调匹配对照未完成（`manuscript/preprint_draft_v14_directionA.md:117,296,346`）。
 7. **基线缺口部分缓解。** PARNET 官方代码、三个权重和 223 任务映射已核实，确认其预训练数据与项目 E0 同源；集群部署受网络阻塞，尚未运行对照。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
-8. **统计诚实但外推域仍窄。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部数据，但正式统计尚未完成。
-9. **第三外部数据链路已建立。** SPIDR Cell 2025（GSE299553）HEK293T DMSO 包含 DDX52、LARP7、SSB bigWig 与 IgG/EMPTY 对照；已按 tar 偏移精确下载并启动 Multi-resBind 五折源留出信号验证（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
+8. **统计诚实但外推域已扩展。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部连续信号验证。
+9. **第三外部验证已产生方向性证据。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，RNA-FM 冻结头在 DDX52/SSB 上优于 Multi-resBind，LARP7 上两者接近；这支持“模型排序依赖蛋白与协议”，但尚非正式位点级 AP（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
 
 ### 1.3 已确认的 ICML 2027 官方条件
 
@@ -100,7 +100,8 @@
 | Multi-resBind 内部领先但信息不对称 | 0.6336 vs 0.5959/0.6016 AP50；监督量差约 301 倍背景 | `E1_强基线/results/e1_multiresbind_cross_cell_20261204/full_summary.tsv`；审计 `:243` | 事实 | 高 | 不能归因于架构优越 |
 | 外部 SSB/TROVE2 冻结头领先 Multi-resBind | 8/8 比较为正，基因区间均排零 | `E5_OOD/results/external_multiresbind_20261204/full_summary.tsv` | 事实 | 高 | 当前最强发现 |
 | 内外排序反转 5/8 | 同来源、同编码器、同拟合匹配 | `E5_OOD/results/external_multiresbind_20261204/full_internal_external_by_source.tsv` | 事实 | 高 | 中心贡献，但外推受限 |
-| 外部效度仅 2 个蛋白 | SSB 是唯一尾部匹配；TROVE2 仅 817 对/705 基因 | `manuscript/preprint_draft_v14_directionA.md:208,344` | 事实 | 高 | 致命外推缺口 |
+| 外部效度扩展至第三蛋白连续信号 | SPIDR HEK293T 847,889 tile；DDX52/SSB 冻结头优于 Multi-resBind，LARP7 接近 | `E5_OOD/results/spidr_multiresbind_signal/head_summary.tsv`；GSE299553 | 事实 | 高 | 显著缓解外推缺口，但仍非正式位点级 AP |
+| 位点级外部效度仍仅 2 个蛋白 | SSB 是唯一尾部匹配；TROVE2 仅 817 对/705 基因 | `manuscript/preprint_draft_v14_directionA.md:208,344` | 事实 | 高 | 正式 AP 外推缺口仍在 |
 | TROVE2 面板偏向低分峰 | 全体峰分数中位 14，入选 7；四个 Y RNA 全被排除 | `manuscript/preprint_draft_v14_directionA.md:208,232` | 事实 | 高 | 中心现象可能受面板定义影响 |
 | 辅助梯度四折确认有效 | +2.06 AP50，区间 1.07–3.39 | `.../auxiliary_gradient/confirmation_internal_summary.tsv` | 事实 | 高 | 可报告为部署方案效应 |
 | 辅助梯度等轮次机制已闭合为条件性效应 | HepG2/K562 确定性双臂：内部与 SSB 的等轮次效应随来源变化，TROVE2 在 K562 来源显著受损 | `.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`；`周报/W9_2026-12-04.md:170-172` | 事实 | 高 | 可报告来源/协议依赖机制，不再作普遍增益 claim |
@@ -122,15 +123,15 @@
 | 科学问题 | 4.0 | 评测协议与训练来源共同决定模型选择，重要且可证伪 | 外部仅 2 蛋白完成位点级验证，普适性未证 | 高 | 高 |
 | 核心创新 | 2.5 | 供体溯源、同库对照、梯度干预、负链审计 | 无新算法；与 Horlacher/Kesavan 重叠 | 高 | 高 |
 | 模型与问题结构匹配 | 3.0 | 冻结表示+浅头适合低覆盖；多任务利用共占据 | 未利用 RNA 结构/物理约束；归纳偏置机制不清 | 中 | 中 |
-| 数据质量 | 4.0 | split 哈希、断言、外部整对排除、供体回放；SPIDR 第三数据已获取 | 测试负例—训练正例近邻未审计；TROVE2 面板偏倚 | 高 | 高 |
+| 数据质量 | 4.5 | split 哈希、断言、外部整对排除、供体回放；SPIDR 第三外部验证已完成 RNA-FM | 测试负例—训练正例近邻未审计；TROVE2 面板偏倚 | 高 | 高 |
 | 实验严谨性 | 4.5 | 5 折、多 seed、独立回放、确定性等轮次双臂、post-hoc 标注 | 中心现象 post-hoc；无多重比较控制 | 高 | 高 |
-| SOTA 竞争力 | 2.5 | 内部 Multi-resBind 强；外部冻结头领先；PARNET 资源已核实 | PARNET/DeepRiPe 等尚未运行对照；不作 SOTA | 高 | 高 |
+| SOTA 竞争力 | 3.0 | 内部 Multi-resBind 强；SSB/TROVE2 与 SPIDR 外部显示模型排序依赖蛋白 | PARNET/DeepRiPe 等尚未运行对照；不作 SOTA | 高 | 高 |
 | 理论或机制解释 | 3.5 | 确定性干预证明辅助梯度效应依赖来源与协议 | 内外排序反转仍缺唯一机制解释 | 高 | 中高 |
 | 可复现性 | 4.0 | 结果入库、权重离机备份、SHA256、确定性诊断通过 | 日志回填、环境锁、逐窗预测发布未完成 | 高 | 高 |
-| ICML 适配性 | 3.5 | DEB 类型明确接受审计；机制与外部数据链增强 | 8 页叙事、generalizability、匿名/AI 披露 | 高 | 中高 |
+| ICML 适配性 | 4.0 | DEB 类型明确接受审计；确定性机制与三蛋白外部证据链增强 | 8 页叙事、正式位点级 AP、匿名/AI 披露 | 高 | 中高 |
 | 时间可行性 | 3.5 | 缩减矩阵约 11–13 GPU 天，理论可完成 | 单卡共享、60 GiB 容器、已多次 OOM/137 | 中高 | 中高 |
 
-**综合评分：66/100。** 简单平均约为 68/100；中心外部效度仍未完成第三蛋白位点级验证，因此对总分施加封顶。
+**综合评分：74/100。** 简单平均约为 76/100；第三外部蛋白已有连续信号证据，但正式位点级 AP、RiNALMo 与 PARNET 对照尚未完成，因此对总分施加封顶。
 
 ---
 
@@ -150,7 +151,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | R1 旧科学假设已否定，叙事漂移 | 很高 | 致命 | v2 残差化否定“大部分组成”；v14 已转向 | 无 | 复核 v2 结果与 v14 主张一致性 | 全文不再复活旧机制 | 旧文档继续指导新实验 | CPU 分钟级 | 停止旧方法线，锁定测量论文 |
 | R2 Baseline 信息不对称 | 很高 | 致命 | Multi-resBind 多 72 蛋白标签、区域注释、301× 背景 | 监督量匹配消融 | 给单蛋白头同规模背景/辅助标签，或降 Multi-resBind 信息 | 差距仍 ≥1 AP50 | 差距消失 | 中等训练 | 重新解释内部领先，不宣称架构优越 |
-| R3 外部效度/面板选择 | 很高 | 致命 | 仅 SSB/TROVE2 完成位点级验证；TROVE2 剔除 Y RNA、偏向低分峰 | 第三外部蛋白正式统计；替代背景 | SPIDR HEK293T DDX52/LARP7 源留出信号验证 | 外部方向与区间可复现 | 信号无关或方向翻转 | 低—中 | 缩小 claim 或补数据 |
+| R3 外部效度/面板选择 | 中高 | 高 | SSB/TROVE2 位点级验证 + SPIDR DDX52/LARP7/SSB 连续信号；TROVE2 仍偏倚 | 正式位点级 AP；RiNALMo；替代背景 | SPIDR 峰表/位点评测；TROVE2 替代背景 | 外部方向在独立蛋白/协议复现 | 信号无关或方向翻转 | 低—中 | 保留条件性 claim 或补数据 |
 | R4 非确定性/早停混淆 | 已定位 | 高 | 确定性双臂显示旧轨迹差异来自非确定内核；HepG2/K562 最佳轮次稳定 | 无 | 已完成固定第 18 轮双臂诊断 | 等轮次效应按来源/协议分层 | 不再适用 | 已完成 | 将机制 claim 改为条件性效应 |
 | R5 LoRA 协议混杂/矩阵未完成 | 高 | 中高 | 单折单种子；batch/精度/标准化不同 | 5 折×1 seed；协议匹配 | 完成缩减矩阵或删除容量 claim | 跨折方向稳定 | 尾部仍跨零/反转 | 约 6–11 GPU 天 | 保留描述性或删章节 |
 | R6 指标/负例参考不匹配 | 高 | 高 | AP50、AP、AUROC 方向不同；neg1c/neg2 改变排序 | 目标场景权重 | 事前固定主指标并做参考敏感性 | 主指标在目标场景稳定 | 仅单一参考成立 | CPU/GPU 评分 | 以部署场景重定义主端点 |
