@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_models": 2,
+  "internal_panels": 18,
+  "external_panels": 4,
+  "gene_bootstraps": 1000,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

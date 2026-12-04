@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "rnas": 98,
+  "model_scores": 1764,
+  "source_fits": 90,
+  "source_sentinels_min_cosine": {
+    "rnafm": 0.9999936819076538,
+    "rinalmo": 0.999995231628418
+  },
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

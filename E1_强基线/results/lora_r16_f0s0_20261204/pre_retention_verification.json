@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "require_eval": true,
+  "require_independent_validation": false,
+  "runs": [
+    {
+      "run": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_r16_s0",
+      "mode": "lora",
+      "fold": "0",
+      "seed": 0,
+      "lora_r": 16,
+      "n_tasks": 292,
+      "train_passed": true,
+      "eval_passed": true
+    }
+  ]
+}

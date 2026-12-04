@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "device": "NVIDIA GeForce RTX 5090",
+  "fold": 1,
+  "track": "id30",
+  "ontology": "BPO",
+  "seed": 0,
+  "proteins": 1024,
+  "labels": 28723,
+  "active_labels": 17349,
+  "identical_logits": 29412352,
+  "probabilities_checked": 29412352,
+  "scratch_filesystem": "node-local temporary directory"
+}

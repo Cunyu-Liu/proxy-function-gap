@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "grid_tiles": 300,
+  "retained": 295,
+  "ambiguous150": 3,
+  "overlap_losses": {
+    "overlap150": 2,
+    "exact150": 0,
+    "overlap101": 0,
+    "exact101": 0
+  },
+  "mt_te_grid": 1,
+  "mt_te_kept": 1,
+  "mt_te_covered_nt": 25,
+  "mt_te_length": 69,
+  "region_channels": [
+    1,
+    4
+  ],
+  "library_coverage_sums": {
+    "HA_1": 29416,
+    "HA_2": 333029,
+    "HA_3": 88065,
+    "FASTKD4_1": 555659,
+    "FASTKD4_2": 916634,
+    "FASTKD4_3": 270357
+  }
+}

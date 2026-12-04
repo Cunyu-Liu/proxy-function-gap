@@ -1,0 +1,16 @@
+{
+  "fold": 1,
+  "seed": 2,
+  "cell": "K562",
+  "best_epochs": {
+    "shared": 37,
+    "blocked": 15
+  },
+  "common_epoch": 15,
+  "replayed": "shared",
+  "common_states": {
+    "shared": "auxiliary_gradient/common_epoch_confirmation/shared/models/K562.f1.s2/epoch_15.pt",
+    "blocked": "auxiliary_gradient/models/K562.f1.s2/best.pt"
+  },
+  "status": "passed"
+}

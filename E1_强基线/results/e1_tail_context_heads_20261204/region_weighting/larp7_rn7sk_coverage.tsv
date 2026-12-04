@@ -1,0 +1,13 @@
+target	phase	fold	positives	centers_in_rn7sk	inputs400_overlapping_rn7sk
+LARP7_K562	input_positives		1482	10	10
+LARP7_K562	tested_positives	0.0	330	10	10
+LARP7_K562	tested_positives	1.0	261	0	0
+LARP7_K562	tested_positives	2.0	322	0	0
+LARP7_K562	tested_positives	3.0	296	0	0
+LARP7_K562	tested_positives	4.0	260	0	0
+LARP7_HepG2	input_positives		1114	5	5
+LARP7_HepG2	tested_positives	0.0	273	5	5
+LARP7_HepG2	tested_positives	1.0	153	0	0
+LARP7_HepG2	tested_positives	2.0	233	0	0
+LARP7_HepG2	tested_positives	3.0	204	0	0
+LARP7_HepG2	tested_positives	4.0	244	0	0

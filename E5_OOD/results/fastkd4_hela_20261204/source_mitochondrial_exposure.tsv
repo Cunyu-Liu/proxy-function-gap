@@ -1,0 +1,49 @@
+source	fold	split	strand	model	mitochondrial_rows	tbrg4_positive	other_reference	overlap_with_scored_locus_input
+HepG2	0	train	+	frozen_head	48	48	0	0.0
+HepG2	0	train	+	Multi-resBind	79	22	57	0.0
+HepG2	0	train	-	frozen_head	0	0	0	0.0
+HepG2	0	train	-	Multi-resBind	0	0	0	0.0
+HepG2	0	val	+	frozen_head	0	0	0	0.0
+HepG2	0	val	+	Multi-resBind	0	0	0	0.0
+HepG2	0	val	-	frozen_head	0	0	0	0.0
+HepG2	0	val	-	Multi-resBind	0	0	0	0.0
+HepG2	2	train	+	frozen_head	117	117	0	
+HepG2	2	train	+	Multi-resBind	92	51	41	
+HepG2	2	train	-	frozen_head	4	4	0	
+HepG2	2	train	-	Multi-resBind	6	3	3	
+HepG2	2	val	+	frozen_head	20	20	0	
+HepG2	2	val	+	Multi-resBind	20	8	12	
+HepG2	2	val	-	frozen_head	0	0	0	
+HepG2	2	val	-	Multi-resBind	0	0	0	
+HepG2	3	train	+	frozen_head	145	145	0	
+HepG2	3	train	+	Multi-resBind	151	65	86	
+HepG2	3	train	-	frozen_head	4	4	0	
+HepG2	3	train	-	Multi-resBind	6	3	3	
+HepG2	3	val	+	frozen_head	0	0	0	
+HepG2	3	val	+	Multi-resBind	0	0	0	
+HepG2	3	val	-	frozen_head	0	0	0	
+HepG2	3	val	-	Multi-resBind	0	0	0	
+K562	0	train	+	frozen_head	44	43	1	0.0
+K562	0	train	+	Multi-resBind	90	19	71	0.0
+K562	0	train	-	frozen_head	0	0	0	0.0
+K562	0	train	-	Multi-resBind	0	0	0	0.0
+K562	0	val	+	frozen_head	0	0	0	0.0
+K562	0	val	+	Multi-resBind	0	0	0	0.0
+K562	0	val	-	frozen_head	0	0	0	0.0
+K562	0	val	-	Multi-resBind	0	0	0	0.0
+K562	2	train	+	frozen_head	68	68	0	
+K562	2	train	+	Multi-resBind	101	27	74	
+K562	2	train	-	frozen_head	10	10	0	
+K562	2	train	-	Multi-resBind	7	5	2	
+K562	2	val	+	frozen_head	20	20	0	
+K562	2	val	+	Multi-resBind	23	9	14	
+K562	2	val	-	frozen_head	0	0	0	
+K562	2	val	-	Multi-resBind	0	0	0	
+K562	3	train	+	frozen_head	92	91	1	
+K562	3	train	+	Multi-resBind	168	37	131	
+K562	3	train	-	frozen_head	10	10	0	
+K562	3	train	-	Multi-resBind	7	5	2	
+K562	3	val	+	frozen_head	0	0	0	
+K562	3	val	+	Multi-resBind	0	0	0	
+K562	3	val	-	frozen_head	0	0	0	
+K562	3	val	-	Multi-resBind	0	0	0	

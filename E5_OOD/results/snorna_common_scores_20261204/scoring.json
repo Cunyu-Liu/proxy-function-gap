@@ -1,0 +1,15 @@
+{
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  },
+  "rows": 23202,
+  "sentinel_min_cosine": {
+    "rnafm": 0.9999964237213135,
+    "rinalmo": 0.9999964833259583
+  }
+}

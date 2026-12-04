@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_models": 2,
+  "paired_baseline_scores": 90,
+  "paired_tile_sensitivity_scores": 90,
+  "independent_target_probabilities": 72,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

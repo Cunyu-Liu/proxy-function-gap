@@ -1,0 +1,22 @@
+{
+  "cell": "HepG2",
+  "fold": 2,
+  "seed": 0,
+  "method": "shared",
+  "archived_best": 34,
+  "replay_best": 24,
+  "archived_epochs": 49,
+  "replay_epochs": 39,
+  "first_different_epoch": 1,
+  "archived_first": {
+    "epoch": 1.0,
+    "training_bce_weighted": 0.2593698163630172,
+    "validation_bce": 0.0750378031336669
+  },
+  "replay_first": {
+    "epoch": 1.0,
+    "training_bce_weighted": 0.2593698163630172,
+    "validation_bce": 0.0750378033079019
+  },
+  "reason": "trajectory_mismatch"
+}

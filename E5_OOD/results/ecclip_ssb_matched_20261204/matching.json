@@ -1,0 +1,28 @@
+{
+  "n_ssb_raw": 32570,
+  "n_ssb_unique_gene": 25096,
+  "n_pairs_before_sequence_filter": 24678,
+  "n_final_pairs": 24678,
+  "n_final_genes": 8116,
+  "assembly": "hg38",
+  "width": 101,
+  "exclusion_nt": 300,
+  "donors": [
+    "DDX6",
+    "EFTUD2",
+    "HNRNPC",
+    "HNRNPK",
+    "HNRNPL",
+    "HNRNPM",
+    "HNRNPU",
+    "IGF2BP1",
+    "ILF3",
+    "LIN28b",
+    "PCBP1",
+    "RBM15",
+    "SRSF1",
+    "U2AF2",
+    "UPF1"
+  ],
+  "seed": 20261204
+}

@@ -1,0 +1,3 @@
+source_cell	source_tiles	targets	auxiliaries	max_logit_difference	head_weight_gradient_max_difference	head_bias_gradient_max_difference	shared_gradient_max_difference	auxiliary_shared_norm_original	auxiliary_shared_norm_blocked
+HepG2	137	9	64	0	0.0	0.0	0.0	0.026004794985055923	0.0
+K562	135	9	64	0	0.0	0.0	0.0	0.02497611753642559	0.0

@@ -1,0 +1,16 @@
+{
+  "fold": 1,
+  "seed": 0,
+  "cell": "HepG2",
+  "best_epochs": {
+    "shared": 30,
+    "blocked": 16
+  },
+  "common_epoch": 16,
+  "replayed": "shared",
+  "common_states": {
+    "shared": "auxiliary_gradient/common_epoch_confirmation/shared/models/HepG2.f1.s0/epoch_16.pt",
+    "blocked": "auxiliary_gradient/models/HepG2.f1.s0/best.pt"
+  },
+  "status": "passed"
+}

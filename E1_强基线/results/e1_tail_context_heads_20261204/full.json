@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "head_fits": 540,
+  "reused": 306,
+  "refitted": 234,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "fits": 540,
+  "original_rows": 102769,
+  "kept_rows": 102769,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

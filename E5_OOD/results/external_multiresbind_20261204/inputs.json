@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "assays": [
+    {
+      "rbp": "SSB",
+      "pairs": 24678,
+      "genes": 8116,
+      "retained": 24574,
+      "retained_genes": 8076,
+      "checked_101nt_cores": 49257,
+      "losses": {
+        "retained": 24574,
+        "outside_complete_grid": 99,
+        "different_or_unassigned_fold": 5
+      }
+    },
+    {
+      "rbp": "TROVE2",
+      "pairs": 822,
+      "genes": 710,
+      "retained": 817,
+      "retained_genes": 705,
+      "checked_101nt_cores": 1639,
+      "losses": {
+        "retained": 817,
+        "outside_complete_grid": 5
+      }
+    }
+  ]
+}

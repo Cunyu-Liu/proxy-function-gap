@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "source": "GSE277414",
+  "named": 175,
+  "eligible": 135,
+  "folds": {
+    "0": 28,
+    "1": 23,
+    "2": 31,
+    "3": 14,
+    "4": 39
+  },
+  "reasons": {
+    "retained": 135,
+    "low_input": 32,
+    "multiple_loci_or_spans": 5,
+    "unmapped_name": 3
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "pairs": 18,
+  "independent_validation_and_test_values": 864,
+  "cuda": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "experiments": 12,
+  "encoder_track_comparisons": 48,
+  "metric_values_replayed": 192,
+  "train_test_locus_overlap": 0,
+  "converged_fits": 96,
+  "max_gradient": 9.912709627287016e-06,
+  "models": [
+    "rnafm",
+    "rinalmo-giga"
+  ],
+  "inputs": [
+    "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/p0_residual_v2_rnafm",
+    "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/p0_residual_v2_rinalmo-giga"
+  ]
+}

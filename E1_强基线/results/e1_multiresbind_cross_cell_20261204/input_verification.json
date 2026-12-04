@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "sources": {
+    "HepG2": 146,
+    "K562": 146
+  },
+  "exact_sequence_disjointness": {
+    "source_validation_rows": 1024160,
+    "target_test_rows": 102476
+  },
+  "paired_bases_per_feature": 43800,
+  "expected_membership_calls": 21316
+}

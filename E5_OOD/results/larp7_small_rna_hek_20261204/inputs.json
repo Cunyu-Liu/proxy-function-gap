@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "source": "GSE126592",
+  "named": 190,
+  "eligible": 106,
+  "folds": {
+    "0": 7,
+    "1": 16,
+    "2": 31,
+    "3": 16,
+    "4": 36
+  },
+  "reasons": {
+    "retained": 106,
+    "low_input": 51,
+    "unmapped_name": 25,
+    "multiple_loci_or_spans": 8
+  }
+}

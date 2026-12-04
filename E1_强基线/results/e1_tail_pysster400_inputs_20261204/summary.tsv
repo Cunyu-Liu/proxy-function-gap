@@ -1,0 +1,5 @@
+split	label	rows	overlap101	overlap400	shared101_in_400	clean400
+test	0	34710	0	2	2	34708
+test	1	68094	0	1	1	68061
+val	0	34710	0	0	0	34710
+val	1	68094	0	4	1	68058

@@ -1,0 +1,41 @@
+{
+  "model": "rnafm",
+  "n_exps": 12,
+  "n_defined_fraction": 12,
+  "protocol": "p0_residual_v2_window_holdout",
+  "seed": 20261129,
+  "device": "NVIDIA GeForce RTX 5090",
+  "torch": "2.11.0+cu128",
+  "inputs": {
+    "emb_dir": "/root/rareseq/data/e0/emb",
+    "windows_dir": "/root/rareseq/data/e0/windows",
+    "neg_dir": "/root/rareseq/data/e0/neg",
+    "positives_audit": "/root/rareseq/data/e0/positives_audit.tsv",
+    "exps_file": "/root/rareseq/data/e0/main_exps.txt",
+    "model": "rnafm",
+    "out": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/p0_residual_v2_rnafm",
+    "rbps": "",
+    "n_per_tier": 6,
+    "seed": 20261129,
+    "resume_log": [
+      "/home/ProxyFunctionGap/logs/p0_residual_v2_rnafm.log"
+    ]
+  },
+  "orig_neg1c_mean": 0.8699777479127301,
+  "resid_neg1c_mean": 0.8317545560120597,
+  "orig_neg2_mean": 0.7782662117804128,
+  "resid_neg2_mean": 0.7335481619453089,
+  "comp_frac_neg1c_mean": 0.10846010292232448,
+  "by_tier": {
+    "head": {
+      "orig_neg1c": 0.8872162660328957,
+      "resid_neg1c": 0.8441807344343512,
+      "comp_frac": 0.12070870070997029
+    },
+    "tail": {
+      "orig_neg1c": 0.8527392297925646,
+      "resid_neg1c": 0.8193283775897684,
+      "comp_frac": 0.0962115051346787
+    }
+  }
+}
