@@ -2,12 +2,12 @@
 
 ## Release state
 
-- Readiness score：87/100
+- Readiness score：90/100
 - Code HEAD：`8e60cd8`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（30 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `9e83702a915128135746c24fdd740e6692af204ecda99e4652a7f47eba17a94d`）
-- Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `56610dcc2eed7abe76cf7b32d7c1e1f1f66d5d98e8b421aaded5f9aeab092a91`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `f997d4275cd373a0e24ed9aed5673977d1ce148c4413d28b6d5b4fe990befbb6`）
+- Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 
 ## Key evidence commits
@@ -47,7 +47,6 @@ Location：`artifacts/backups/20261204/`
 
 ## Pending before final submission
 
-- RiNALMo SPIDR external validation.
 - LoRA fold0/seed1, seed2, full capacity probe and folds1–4×seed0.
 - Formal external peak/AP validation: public-source search exhausted; contact authors for coordinates or accept the n=2 boundary.
 - Public release of derived predictions and final anonymous artifact.

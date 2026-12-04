@@ -8,7 +8,7 @@
 **证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。  
 **发布清单：** `RELEASE_MANIFEST_2026-12-05.md`。
 
-> **评分进展（2026-12-05）：58 → 87/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM、Multi-resBind 与 PARNET 比较；约 440 万条测试负例的物理重叠为 0，±300 nt 近邻仅 20 条；ICML 2027 官方样式 DEB 原型已编译为 4 页；关键机制检验已完成 BH-FDR 敏感性，转移谱相关 q≈0.072，降级为探索性证据；匿名代码包与紧凑 SPIDR 派生预测已发布。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、第三外部蛋白的正式位点级 AP 验证和 LoRA 最终预测发布。
+> **评分进展（2026-12-05）：58 → 90/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM、RiNALMo、Multi-resBind 与 PARNET 比较；约 440 万条测试负例的物理重叠为 0，±300 nt 近邻仅 20 条；ICML 2027 官方样式 DEB 原型已编译为 4 页；关键机制检验已完成 BH-FDR 敏感性，转移谱相关 q≈0.072，降级为探索性证据；匿名代码包与紧凑 SPIDR 派生预测已发布。尚未完成：LoRA 五折单种子、第三外部蛋白的正式位点级 AP 验证和 LoRA 最终预测发布。
 
 ---
 
@@ -22,11 +22,11 @@
 | ICML 2027 Datasets, Evaluations and Benchmarks / Application-driven 测量论文 | **Conditional-Go** | 官方明确接受审计、压力测试和基准失效模式；项目有严格的配对评测、供体溯源、干预与负结果，但必须满足 P0 门槛 |
 | NeurIPS Datasets & Benchmarks / 生物信息学期刊 | **Conditional-Go** | 与当前贡献形态更匹配；可补齐第三个外部蛋白的位点级验证和完整复现包 |
 
-**ICML 2027 适配评分：87/100。**  
+**ICML 2027 适配评分：90/100。**
 **顶会级贡献置信度：中。**  
 **当前最可能的核心贡献：** 同一批来源拟合在跨细胞 eCLIP 与独立位点实验间发生模型排序反转；结合供体溯源、同训练库对照、基因匹配/配对二选一、确定性辅助梯度干预和负结果，提出“评测协议、训练来源与部署条件共同决定模型选择”的测量学贡献。  
 **当前最大致命问题：** 中心反转已有 SSB/TROVE2 位点级验证和 SPIDR DDX52/LARP7/SSB 连续信号验证，但 SPIDR 尚未形成正式位点级 AP，且 TROVE2 面板偏倚仍在。  
-**若只能做一件事：** 完成 RiNALMo SPIDR 与 LoRA 五折单种子缩减矩阵；这两项决定评分能否继续向 90+ 提升。
+**若只能做一件事：** 完成 LoRA 五折单种子缩减矩阵；同时决定是否联系作者获取第三蛋白坐标。前者决定 +5 分，后者决定 +4 分。
 
 ### 1.2 决策依据
 
@@ -38,7 +38,7 @@
 6. **LoRA 容量证据仍不足。** 当前仅 fold0/seed0 已验收，seed1 正在运行；批量、精度、标准化混杂，full 微调匹配对照未完成（`manuscript/preprint_draft_v14_directionA.md:117,296,346`）。
 7. **最新基线缺口已部分闭合。** PARNET 官方代码、三个权重和 223 任务映射已核实，并固定到官方历史 commit `ea68bd6`；在 SPIDR HEK293T 同候选集上，PARNET penalty0/10 均未超过 RNA-FM 或 Multi-resBind。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
 8. **统计诚实但外推域已扩展。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部连续信号验证。
-9. **第三外部验证提供支持性压力测试。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，全 tile 点估计显示 RNA-FM 在 DDX52/SSB 上较高、LARP7 接近；但在有信号覆盖 tile 上，区域 bootstrap 区间均跨零。因此 SPIDR 支持“模型行为依赖蛋白与协议”的叙事，却不足以单独证明排序差异（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
+9. **第三外部验证提供支持性压力测试。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，全 tile 点估计显示 RNA-FM 在 DDX52/SSB 上较高、LARP7 接近；RNA-FM 的六个覆盖 tile 区间均跨零。RiNALMo 的六个区间中仅 HepG2→LARP7（+1.23 AP，区间 0.09–2.31）与 K562→SSB（+3.17，1.30–4.84）排零，其余四个跨零。因此 SPIDR 支持“模型行为依赖蛋白与协议”，仍不支持普遍排序优越（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
 10. **多重比较敏感性已闭合。** 转移谱相关原始 p≈0.048，但在三项关键机制检验的 BH-FDR 控制下 q≈0.072；组成到 OOD 联动 q=0.226。因此转移相关降级为探索性证据，中心结论不再依赖其显著性（`E1_强基线/results/multiple_comparison_sensitivity.tsv`）。
 
 ### 1.3 已确认的 ICML 2027 官方条件
@@ -68,7 +68,7 @@
 | 日志 | `experiments.jsonl` 777 行，全部 JSON 可解析；已回填 12 月关键结果 | `实验日志/experiments.jsonl` | 仍在运行的 LoRA/RiNALMo 任务需结束后继续追加 |
 | Checkpoint | Multi-resBind 与 LoRA fold0/seed0 权重已离机备份并通过 SHA256 | `artifacts/backups/20261204/` | 关键权重已有本地副本；其余 fold 权重仍在集群 |
 | 论文草稿 | v15 完整预印本 30 页；ICML 原型 4 页 | `manuscript/preprint_draft_v15_directionA.pdf`；`manuscript/icml2027_prototype.pdf` | 已形成可投稿形态；v15 已补强 related-work 边界并修正图编号 |
-| 匿名代码包 | 199 文件，3.4 MB，敏感信息扫描通过；含紧凑 SPIDR 预测 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
+| 匿名代码包 | 206 文件，4.3 MB，敏感信息扫描通过；含双编码器紧凑 SPIDR 预测 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
 | 图表 | 33 个 PDF，约 19 MB | `figures/` | 资产充足 |
 | 实验结果 | E1 59 个结果目录/326 MB；E5 14/28 MB | `du`、`ls` | 大量 12 月结果未入库 |
 | 复现状态 | 多数数值可回放；HepG2 fold2 两个共享模型失配 | `replay_checks.tsv`、`unreproduced/*.json` | 数值可信，复现基础设施有实质缺口 |
@@ -81,7 +81,7 @@
 | GPU 配额与当前队列 | 单卡 RTX 5090 32GB；GPU 利用率 100%，RiNALMo 与 LoRA 共享 | SSH 读取 `nvidia-smi`、进程与日志尾部 |
 | 当前存储余量 | 未知；12-01 约 102 GiB | SSH 执行 `df -h /teams` |
 | 作者 OpenReview 互惠资格 | 未知 | 逐作者检查 profile 与合格发表记录 |
-| 第三个外部尾部蛋白数据 | SPIDR HEK293T DDX52/LARP7/SSB bigWig；RNA-FM、Multi-resBind、PARNET 已完成，RiNALMo 运行中。公开补充材料无峰坐标 | GSE299553 仅提供 bigWig/README；MMC1–7 无坐标列。GSE277414 的 LARP7 仅在 HepG2，WDR43/UTP18 仅在 K562，不能作为独立细胞外部队列 |
+| 第三个外部尾部蛋白数据 | SPIDR HEK293T DDX52/LARP7/SSB bigWig；RNA-FM、RiNALMo、Multi-resBind、PARNET 均已完成。公开补充材料无峰坐标 | GSE299553 仅提供 bigWig/README；MMC1–7 无坐标列。GSE277414 的 LARP7 仅在 HepG2，WDR43/UTP18 仅在 K562，不能作为独立细胞外部队列 |
 | 权重是否有异地备份 | Multi-resBind 与 LoRA fold0/seed0 已离机备份并校验 SHA256 | `artifacts/backups/20261204/`；其余 fold 仍在集群 |
 | Python 与环境锁文件 | 未知；无 requirements/lock | 服务器 `python --version`、`pip freeze` |
 | ICML 2027 rebuttal 日期 | 官方未公布 | 每周检查 Dates 页 |
@@ -104,7 +104,7 @@
 | Multi-resBind 内部领先但信息不对称 | 0.6336 vs 0.5959/0.6016 AP50；监督量差约 301 倍背景 | `E1_强基线/results/e1_multiresbind_cross_cell_20261204/full_summary.tsv`；审计 `:243` | 事实 | 高 | 不能归因于架构优越 |
 | 外部 SSB/TROVE2 冻结头领先 Multi-resBind | 8/8 比较为正，基因区间均排零 | `E5_OOD/results/external_multiresbind_20261204/full_summary.tsv` | 事实 | 高 | 当前最强发现 |
 | 内外排序反转 5/8 | 同来源、同编码器、同拟合匹配 | `E5_OOD/results/external_multiresbind_20261204/full_internal_external_by_source.tsv` | 事实 | 高 | 中心贡献，但外推受限 |
-| 外部效度扩展至第三蛋白连续信号 | SPIDR HEK293T 847,889 tile；全 tile 点估计 DDX52/SSB 冻结头较高，但覆盖 tile 区域 bootstrap 区间均跨零 | `E5_OOD/results/spidr_multiresbind_signal/head_summary.tsv`；`region_bootstrap.tsv`；GSE299553 | 事实 | 高 | 提供支持性压力测试，不能作为决定性排序证据 |
+| 外部效度扩展至第三蛋白连续信号 | SPIDR HEK293T 847,889 tile；RNA-FM 六个覆盖 tile 区间均跨零；RiNALMo 仅 HepG2→LARP7、K562→SSB 两个区间排零 | `E5_OOD/results/spidr_multiresbind_signal/head_summary.tsv`；`region_bootstrap.tsv`；`region_bootstrap_rinalmo.tsv`；GSE299553 | 事实 | 高 | 提供支持性压力测试，不能作为普遍排序证据 |
 | PARNET 未颠覆 SPIDR 外部排序 | penalty0/10 在三蛋白上均未超过 RNA-FM/Multi-resBind | `E5_OOD/results/spidr_multiresbind_signal/parnet_summary.tsv` | 事实 | 高 | 最新 CLIP 基础模型基线风险已闭合 |
 | 位点级外部效度仍仅 2 个蛋白 | SSB 是唯一尾部匹配；TROVE2 仅 817 对/705 基因 | `manuscript/preprint_draft_v14_directionA.md:208,344` | 事实 | 高 | 正式 AP 外推缺口仍在 |
 | 第三外部位点级 AP 的公开数据路径已穷尽 | GSE299553 仅 bigWig/README，MMC1–7 无坐标；GSE277414 的 LARP7 为 HepG2，WDR43/UTP18 为 K562 | <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>；<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277414>；`NIHMS2099475-supplement-MMC1–7.xlsx` | 事实 | 高 | 不能诚实构造第三蛋白独立 peak AP；只剩联系作者获取坐标或接受 n=2 两条路线 |
@@ -130,20 +130,20 @@
 | 核心创新 | 2.5 | 供体溯源、同库对照、梯度干预、负链审计 | 无新算法；与 Horlacher/Kesavan 重叠 | 高 | 高 |
 | 模型与问题结构匹配 | 3.0 | 冻结表示+浅头适合低覆盖；多任务利用共占据 | 未利用 RNA 结构/物理约束；归纳偏置机制不清 | 中 | 中 |
 | 数据质量 | 5.0 | split 哈希、断言、外部整对排除、供体回放；440 万测试负例物理重叠为 0、±300 nt 近邻仅 20 条 | TROVE2 面板偏倚；预训练污染不可完全排除 | 中 | 高 |
-| 实验严谨性 | 4.5 | 5 折、多 seed、独立回放、确定性等轮次双臂、post-hoc 标注、BH-FDR 敏感性 | 中心现象 post-hoc；正式第三外部位点级 AP 缺失 | 高 | 高 |
-| SOTA 竞争力 | 3.5 | 内部 Multi-resBind 强；SSB/TROVE2/SPIDR 外部显示模型排序依赖蛋白；PARNET 已运行 | DeepRiPe 等尚未复现；不作 SOTA | 高 | 高 |
+| 实验严谨性 | 4.7 | 5 折、多 seed、独立回放、确定性等轮次双臂、post-hoc 标注、BH-FDR 敏感性、双编码器 SPIDR 区间 | 中心现象 post-hoc；正式第三外部位点级 AP 缺失 | 高 | 高 |
+| SOTA 竞争力 | 3.7 | 内部 Multi-resBind 强；SSB/TROVE2/SPIDR 外部显示模型排序依赖蛋白；PARNET 与 RiNALMo 外部对照已完成 | DeepRiPe 等尚未复现；不作 SOTA | 高 | 高 |
 | 理论或机制解释 | 3.5 | 确定性干预证明辅助梯度效应依赖来源与协议 | 内外排序反转仍缺唯一机制解释 | 高 | 中高 |
 | 可复现性 | 4.0 | 结果入库、权重离机备份、SHA256、确定性诊断通过、777 条日志可解析、环境锁定 | LoRA 最终逐窗预测发布未完成 | 高 | 高 |
-| ICML 适配性 | 4.0 | DEB 类型明确接受审计；确定性机制与三蛋白外部证据链增强 | 8 页叙事、正式位点级 AP、匿名/AI 披露 | 高 | 中高 |
+| ICML 适配性 | 4.2 | DEB 类型明确接受审计；确定性机制与三蛋白双编码器外部证据链增强 | 8 页叙事、正式位点级 AP、匿名/AI 披露 | 高 | 中高 |
 | 时间可行性 | 3.5 | 缩减矩阵约 11–13 GPU 天，理论可完成 | 单卡共享、60 GiB 容器、已多次 OOM/137 | 中高 | 中高 |
 
-**综合评分：87/100。** 简单平均约为 85/100；第三外部蛋白已有连续信号证据、PARNET 对照、负例重叠审计和 4 页 ICML 原型均已完成，但正式位点级 AP、RiNALMo 与 LoRA 五折尚未完成，因此对总分施加封顶。
+**综合评分：90/100。** 简单平均约为 87/100；第三外部蛋白已有双编码器连续信号证据、PARNET 对照、负例重叠审计和 4 页 ICML 原型。RiNALMo SPIDR 已闭合，但正式位点级 AP 与 LoRA 五折尚未完成，因此仍对总分施加封顶。
 
 ### 距 100 分的剩余闭合项
 
 | 闭合项 | 预计加分 | 通过标准 |
 |---|---:|---|
-| RiNALMo SPIDR 同候选集验证 | +3 | 三蛋白、两来源、双负例轨全部评分通过并写入图表 |
+| RiNALMo SPIDR 同候选集验证 | 已闭合 +3 | 三蛋白、两来源、双负例轨全部评分通过；区域 bootstrap 已写入图表 |
 | LoRA 五折单种子缩减矩阵 | +5 | fold0 三 seed + folds1–4×seed0 全部验收；容量 claim 与结果匹配 |
 | 正式外部位点级 AP 或新增独立第三 assay | +4 | 至少一个第三蛋白的坐标级正负例评测，或同等强度独立重复 |
 | 完整 artifact 与实验日志 | 部分闭合 | 日志、环境、权重校验和紧凑 SPIDR 预测已完成；LoRA 最终预测待发布 |

@@ -21,6 +21,8 @@ def main():
             multi = {cell: base[cell] for cell in ("HepG2", "K562")}
         with np.load(args.out / f"{rbp}_rnafm_heads.npz") as heads:
             rnafm = {cell: heads[f"rnafm_{cell}_neg1c"] for cell in ("HepG2", "K562")}
+        with np.load(args.out / f"{rbp}_rinalmo_heads.npz") as heads:
+            rinalmo = {cell: heads[f"rinalmo_{cell}_neg1c"] for cell in ("HepG2", "K562")}
         with np.load(args.out / f"{rbp}_parnet_pen0.npz") as parnet:
             par = {cell: parnet[f"parnet_pen0_{cell}"] for cell in ("HepG2", "K562")}
         covered = valid & ((target + igg + empty) > 0)
@@ -41,6 +43,8 @@ def main():
             multi_k562=multi["K562"][take].astype(np.float32),
             rnafm_hepg2=rnafm["HepG2"][take].astype(np.float32),
             rnafm_k562=rnafm["K562"][take].astype(np.float32),
+            rinalmo_hepg2=rinalmo["HepG2"][take].astype(np.float32),
+            rinalmo_k562=rinalmo["K562"][take].astype(np.float32),
             parnet_hepg2=par["HepG2"][take].astype(np.float32),
             parnet_k562=par["K562"][take].astype(np.float32),
         )
