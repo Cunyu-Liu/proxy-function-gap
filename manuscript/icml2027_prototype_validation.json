@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "pages": 4,
-  "sha256": "54c992902bcf0d61606441dc3061efc40573e54dc62fcf0a7c9607d0799563cf",
+  "sha256": "078dee7401d4845655db94a1503674db962e6e77de256af4368053e2067e0a6d",
   "undefined_references": 0,
   "replacement_glyphs": 0,
   "required_text": [
@@ -11,5 +11,6 @@
     "26 of 36",
     "Protocol-matched tail adaptation control"
   ],
-  "official_style": "icml2027"
+  "official_style": "icml2027",
+  "title": "Source Validation Can Choose the Wrong Model under Assay Shift for Sparsely Profiled RNA-Binding Proteins"
 }

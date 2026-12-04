@@ -1,5 +1,5 @@
 ---
-title: "Source validation chooses the wrong model under assay shift for sparsely profiled RNA-binding proteins"
+title: "Source validation can choose the wrong model under assay shift for sparsely profiled RNA-binding proteins"
 subtitle: "Research manuscript · working version 15"
 date: "5 December 2026"
 fontsize: 11pt
