@@ -3,9 +3,10 @@
 **审计日期：** 2026-12-05  
 **项目：** ProxyFunctionGap / RARE-Seq  
 **项目根目录：** `/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/生物长尾数据`  
-**权威代码仓库：** `proxy-function-gap/`，HEAD `2ed69e3`  
+**权威代码仓库：** `proxy-function-gap/`，HEAD `53592b2`  
 **审计范围：** 科学主张、数据划分、训练与评测实现、统计与复现、资源与时间线、外部 SOTA、ICML 2027 官方规则、审稿人模拟  
-**证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。
+**证据原则：** 区分已验证事实、基于事实的推断、尚未验证的假设和建议；不编造缺失数字。  
+**发布清单：** `RELEASE_MANIFEST_2026-12-05.md`。
 
 > **评分进展（2026-12-05）：58 → 83/100。** 上调依据：HepG2/K562 确定性等轮次诊断完成；辅助梯度效应被证明依赖训练来源和目标协议；v14 结果与审计报告已入库推送；Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256；SPIDR GSE299553 的 HEK293T DDX52/LARP7/SSB 外部验证已完成 RNA-FM、Multi-resBind 与 PARNET 比较；约 440 万条测试负例的物理重叠为 0，±300 nt 近邻仅 20 条；ICML 2027 官方样式 DEB 原型已编译为 4 页。尚未完成：RiNALMo SPIDR、LoRA 五折单种子、第三外部蛋白的正式位点级 AP 验证和最终 artifact。
 
