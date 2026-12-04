@@ -68,8 +68,8 @@
 | 日志 | `experiments.jsonl` 784 行，全部 JSON 可解析；已回填 12 月关键结果 | `实验日志/experiments.jsonl` | LoRA 后续 seed/fold 需完成后继续追加 |
 | Checkpoint | Multi-resBind 与 LoRA fold0/seed0 权重已离机备份并通过 SHA256 | `artifacts/backups/20261204/` | 关键权重已有本地副本；其余 fold 权重仍在集群 |
 | 论文草稿 | v15 完整预印本 32 页；ICML 原型 4 页 | `manuscript/preprint_draft_v15_directionA.pdf`；`manuscript/icml2027_prototype.pdf` | 已形成可投稿形态；v15 已补强 related-work 边界并修正图编号 |
-| 匿名代码包 | 222 文件，4.3 MB，敏感信息扫描通过；含双编码器紧凑 SPIDR 预测与 matched control 结果 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
-| 图表 | 33 个 PDF，约 19 MB | `figures/` | 资产充足 |
+| 匿名代码包 | 226 文件，4.5 MB，敏感信息扫描通过；含双编码器紧凑 SPIDR 预测、matched control 结果与图 S2 | `manuscript/icml2027_anonymous_code.zip`；`manuscript/spidr_compact_predictions.zip` | 可作 ICML 补充材料起点；LoRA 最终预测仍待发布 |
+| 图表 | 34 个 PDF，约 19 MB；新增 Fig31/S2 尾部 matched control | `figures/` | 资产充足 |
 | 实验结果 | E1 59 个结果目录/326 MB；E5 14/28 MB | `du`、`ls` | 大量 12 月结果未入库 |
 | 复现状态 | 多数数值可回放；HepG2 fold2 两个共享模型失配 | `replay_checks.tsv`、`unreproduced/*.json` | 数值可信，复现基础设施有实质缺口 |
 
