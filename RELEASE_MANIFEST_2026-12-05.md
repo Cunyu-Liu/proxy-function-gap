@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`dbca7f8`
+- Code HEAD：`09dd729`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `8ad2997017c709e548674c6da71f31356e90d1c7ded9aea172b2e651042b98d7`）
@@ -32,6 +32,7 @@
 | `cb61673` | Supplementary Figure S2 and anonymous bundle refresh |
 | `7eeee99` | Complete matched baseline for full-capacity probe |
 | `dbca7f8` | Verified compact fine-tuning release pipeline |
+| `09dd729` | ICML prototype refresh with RiNALMo and matched-control evidence |
 
 ## Weight backups
 
