@@ -3,10 +3,10 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`cb61673`
+- Code HEAD：`7eeee99`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `1e5a614b46f1691f24a8cc123ac5e9ea517ac20f242d4d278f6fbe4ba3770d2a`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `ace7173a321f90fa52ee5e711b4adee3f5657c42ccd3f6e5f685643e1e33e216`）
 - Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 
@@ -30,6 +30,7 @@
 | `fd06abd` | RiNALMo SPIDR validation, region bootstrap and readiness 90 |
 | `241938c` | Tail protocol-matched control and revised capacity claims |
 | `cb61673` | Supplementary Figure S2 and anonymous bundle refresh |
+| `7eeee99` | Complete matched baseline for full-capacity probe |
 
 ## Weight backups
 
