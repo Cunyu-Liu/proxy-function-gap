@@ -49,6 +49,7 @@
 | `310e95a` | Centralized validation receipts in release manifest |
 | `1fb38f8` | Critical script synchronization audit |
 | `15165a9` | Documentation link integrity audit |
+| `7c001a5` | Final submission gates in release manifest |
 
 ## Validation receipts
 
