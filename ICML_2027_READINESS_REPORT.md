@@ -121,7 +121,7 @@
 | 辅助梯度等轮次机制已闭合为条件性效应 | HepG2/K562 确定性双臂：内部与 SSB 的等轮次效应随来源变化，TROVE2 在 K562 来源显著受损 | `.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`；`周报/W9_2026-12-04.md:170-172` | 事实 | 高 | 可报告来源/协议依赖机制，不再作普遍增益 claim |
 | LoRA 容量证据仅单折单种子 | 292 任务、1,778,203 预测；批量/精度/标准化混杂 | `manuscript/preprint_draft_v14_directionA.md:117,296` | 事实 | 高 | 不能声称“微调对尾部无用” |
 | LoRA fold0/seed0 发布管线已完整验收 | 292 任务的训练、split、checkpoint、test 预测与指标一致性全部通过 | `E1_强基线/results/e1_rnafm_finetune_strict3train_p20/f0_lora_r16_s0/release_verification.json` | 事实 | 高 | 后续 seed/fold 完成后可直接复用同一验收与打包流程 |
-| LoRA seed1 interim 验证复现性正常 | 92 个完成任务与 seed0 配对：平均 ΔAUPRC +0.000085、ΔAUROC −0.000232；最大绝对 ΔAUPRC 0.006948 | `E1_强基线/results/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/interim_seed0_validation_comparison.tsv` | 事实 | 高 | 仅排除实现漂移；不作为容量或最终性能结论 |
+| LoRA seed1 interim 验证复现性正常 | 106 个完成任务与 seed0 配对：平均 ΔAUPRC +0.000093、ΔAUROC −0.000124；最大绝对 ΔAUPRC 0.006948 | `E1_强基线/results/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/interim_seed0_validation_comparison.tsv` | 事实 | 高 | 仅排除实现漂移；不作为容量或最终性能结论 |
 | LoRA 容量比较存在协议混杂 | 原始冻结头 batch 512/FP32/标准化；LoRA batch 256/BF16/无标准化 | `code_rareseq/e1_frozen_baselines.py`；`code_rareseq/e1_finetune.py` | 事实 | 高 | 不能把全部差异归因于适配容量；需 matched frozen control |
 | Matched frozen-head smoke 可运行 | AGGF1_K562/neg1c test AUPRC：原始冻结 0.913953、匹配冻结 0.915533、LoRA 0.924448 | 集群 `e1_frozen_matched_smoke/modern_results.tsv`；`f0_lora_r16_s0/finetune_results.tsv` | 事实 | 高 | 单任务显示协议差异存在但未解释全部 LoRA 增益；20 任务 pilot 运行中 |
 | 匹配参数未改变默认冻结基线 | 默认 FP32+标准化+batch512 重跑与归档结果 AUROC/AUPRC 最大差均为 0，轮次一致 | `E1_强基线/results/e1_frozen_regression_smoke/modern_results.tsv` | 事实 | 高 | 代码扩展安全，可继续 matched pilot |
