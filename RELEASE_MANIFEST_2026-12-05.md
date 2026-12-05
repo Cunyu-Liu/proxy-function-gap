@@ -55,6 +55,7 @@
 | `15890fe` | Readiness score consistency audit |
 | `dae1b25` | ICML 2027 author compliance checklist |
 | `4722958` | LoRA interim diagnostic refresh at 106 tasks |
+| `bb5bc1e` | Optional TROVE2 alternative-background parameters |
 
 ## Validation receipts
 
