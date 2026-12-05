@@ -47,6 +47,7 @@
 | `8fb9188` | Shell driver syntax audit |
 | `cbcadb6` | Python script syntax audit |
 | `310e95a` | Centralized validation receipts in release manifest |
+| `1fb38f8` | Critical script synchronization audit |
 
 ## Validation receipts
 
