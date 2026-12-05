@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`e1d50d1`
+- Code HEAD：`8fb9188`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `858f4bbd835083e111c0df042a6f5a2914f8224c9e88bd422ba203d6bcfd05cd`）
@@ -44,6 +44,7 @@
 | `bb5b304` | v15 numeric consistency audit |
 | `725c665` | Frozen split integrity recheck |
 | `e1d50d1` | W10 weekly research progress report |
+| `8fb9188` | Shell driver syntax audit |
 
 ## Weight backups
 
