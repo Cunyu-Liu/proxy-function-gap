@@ -46,6 +46,7 @@
 | `e1d50d1` | W10 weekly research progress report |
 | `8fb9188` | Shell driver syntax audit |
 | `cbcadb6` | Python script syntax audit |
+| `310e95a` | Centralized validation receipts in release manifest |
 
 ## Validation receipts
 
