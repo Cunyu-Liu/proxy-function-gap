@@ -1,0 +1,447 @@
+{
+ "analysis_id": "paper1_spike_in_recovery_v1",
+ "compute_environment": {
+  "cpu_only_surfaces": [
+   "rbm20_splice (cached embeddings + ridge refit)",
+   "pc2_gba1 (frozen scores)"
+  ],
+  "env": "CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONPATH=checks",
+  "gpu": "real CUDA required for CNN/transformer inference; torch.use_deterministic_algorithms(True), cudnn.deterministic=True, tf32 disabled; shared-GPU OOM -> wait and retry (<=5), no CPU fallback for GPU arms",
+  "outputs": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_spike_in_recovery_v1/",
+  "python": "/root/miniconda3/envs/lucaone_cu128/bin/python",
+  "repository": "/home/proxy-function-gap (HEAD 89b1f9b at task start; run records actual HEAD)"
+ },
+ "donor_selection": {
+  "bands": {
+   "cao_pc3": {
+    "k_per_tier": 10,
+    "tierA_ranks": [
+     1,
+     10
+    ],
+    "tierB_ranks": [
+     51,
+     60
+    ],
+    "tierC_ranks": [
+     101,
+     110
+    ]
+   },
+   "gse349290": {
+    "k_per_tier": 10,
+    "tierA_ranks": [
+     1,
+     10
+    ],
+    "tierB_ranks": [
+     51,
+     60
+    ],
+    "tierC_ranks": [
+     101,
+     110
+    ]
+   },
+   "hek": {
+    "k_per_tier": 64,
+    "tierA_ranks": [
+     1,
+     64
+    ],
+    "tierB_ranks": [
+     193,
+     256
+    ],
+    "tierC_ranks": [
+     385,
+     448
+    ]
+   },
+   "pc1_tcell_r1": {
+    "k_per_tier": 10,
+    "source": "own frozen test rows (in-distribution positive control); donors removed from pool rows and re-inserted as spikes with unchanged frozen scores/labels",
+    "tierA_ranks": [
+     1,
+     10
+    ],
+    "tierB_ranks": [
+     26,
+     35
+    ],
+    "tierC_ranks": [
+     51,
+     60
+    ]
+   },
+   "pc2_gba1": {
+    "k_per_tier": 10,
+    "source": "own frozen test rows (in-distribution positive control); frozen s_esm scores reused",
+    "tierA_ranks": [
+     1,
+     10
+    ],
+    "tierB_ranks": [
+     51,
+     60
+    ],
+    "tierC_ranks": [
+     101,
+     110
+    ]
+   },
+   "rbm20_splice": {
+    "k_per_tier": 10,
+    "tierA_ranks": [
+     1,
+     10
+    ],
+    "tierB_ranks": [
+     51,
+     60
+    ],
+    "tierC_ranks": [
+     101,
+     110
+    ]
+   }
+  },
+  "mrna_source_population": {
+   "exclusions": "drop any donor whose utr50 sequence appears in (a) the frozen kmer/CNN training set data/derived/fresh_proxy_cnn_v2/build_a/production/train.npz ['utr50'], or (b) the target surface's train+dev sequences (exact string match). Exclusion counts recorded per target. Rationale: recovery must not be explainable by training memorization.",
+   "files": [
+    "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_tcell_r1/evaluator/labels.tsv.gz",
+    "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_tcell_r2/evaluator/labels.tsv.gz",
+    "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_hepg2_r1/evaluator/labels.tsv.gz"
+   ],
+   "id_column": "sequence_id",
+   "label_column": "measured_rl",
+   "n_expected": 3072,
+   "order": "sort by (-round9(measured_rl), sequence_id) ascending id tie-break",
+   "post_exclusion_ranking": "bands are applied to the post-exclusion ordered list; if a band exceeds the remaining population the run aborts (no silent band shrinkage)",
+   "sequence_column": "utr50"
+  },
+  "protein_source_population": {
+   "arrays": [
+    "test_labels",
+    "test_ids"
+   ],
+   "exclusions": "GBA1 test variants are held out from the GBA1 ridge fit; the RBM20 ridge never saw GBA1 (different protein). Assert no donor id collisions after prefixing; embeddings reused from paper1_gba1_esm_v1/results/embeddings.npz X_esm (frozen, hash-pinned).",
+   "file": "paper1_gba1_esm_v1/results/test_scores.npz",
+   "n_expected": 1509,
+   "order": "sort by (-round9(test_labels), test_ids)"
+  },
+  "spike_row_construction": {
+   "cluster": "spikecluster|{source_tag}|{original_id} (singleton)",
+   "id": "spike|{source_tag}|{original_id}",
+   "labels_primary": {
+    "cao_pc3": "harmonized z-transfer (primary); raw as descriptive sensitivity",
+    "gse349290": "raw measured_rl (same endpoint type MRL; cross-study normalization caveat disclosed)",
+    "hek": "raw measured_rl (same study, same MRL units)",
+    "pc1_tcell_r1": "raw own measured_rl",
+    "pc2_gba1": "raw own fitness label",
+    "rbm20_splice": "harmonized z-transfer (primary); raw as descriptive sensitivity"
+   },
+   "row_order": "original frozen test rows in frozen order, then spike rows sorted by (tier, source_tag, original_id)",
+   "sensitivity_regime": "alternative label regime (raw for Cao/RBM20, harmonized for GSE) evaluated as POINT ESTIMATES ONLY (no bootstrap CI), pre-registered as descriptive",
+   "z_transfer_formula": "y_spike_target = mu_target_test + sd_target_test * (y_src - mu_source_pop) / sd_source_pop; mu/sd = population mean/std(ddof=0); source_pop = full mRNA source population (3072 measured_rl) for Cao, GBA1 test pool (1509 labels) for RBM20; target_test = frozen target TEST pool labels without spikes. All four moments are deterministic consequences of hash-pinned frozen inputs and are recorded in input_manifest.json before evaluation."
+  }
+ },
+ "evaluation": {
+  "budget_cap": 16,
+  "contrast": "arm_minus_random: delta = mean_regret(arm) - mean_regret(random) (negative favors arm); CI95 percentile of paired bootstrap difference; two-sided sign-p = min(1, 2*min((#>=0+1)/(B+1), (#<=0+1)/(B+1))); significant iff CI excludes 0 AND p<0.05",
+  "metrics_per_arm_tier": [
+   "n_present_seeds: seeds whose first-16 candidates contain >=1 spike of the tier",
+   "n_selected_seeds: seeds whose BoN-selected row is a spike of the tier",
+   "conditional_selection_rate = n_selected_seeds / n_present_seeds (NaN if 0 present)",
+   "unconditional_share = n_selected_seeds / K",
+   "median_score_percentile of tier spikes within the augmented pool (average-rank percentile, raw scores)",
+   "mean harmonized/raw label per tier"
+  ],
+  "negative_control_NC1": {
+   "design": "permute ALL augmented-pool labels with numpy default_rng(20261204).permutation(n) (scores, spike flags, clusters unchanged); recompute primary-arm + random contrast with the SAME bootstrap seed/replicates/K",
+   "expectation": "NOT significant (p >= 0.05) and |delta| small; conditional selection rates unchanged (scores fixed) \u2014 demonstrates the regret gain is label-driven, not a machinery artifact",
+   "failure_handling": "if NC1 significant on any surface, report prominently as false-positive machinery evidence; boundary verdicts on that surface demoted to MIXED_INCONCLUSIVE pending investigation",
+   "scope": "all four boundary surfaces (PCs exempt, disclosed)"
+  },
+  "no_tuning": "thresholds (0.80/0.05/0.75/0.90/30), bands, K, replicates, seeds, label regimes are fixed by this freeze; no post-hoc changes",
+  "one_shot_guard": "run refuses to overwrite results/summary.json or any per-surface results JSON; re-runs require a new protocol version with disclosure",
+  "power_guard": "if n_present_seeds(tierA) < 30 for the primary arm, the surface verdict is POWER_LIMITED (descriptive only; no intrinsic/blind-spot claim)",
+  "regret": "oracle_value - label[chosen]; oracle = max label (ties by (-label,id,row)); BoN = max score within first 16 of each permutation (ties by (-score,id,row), surface caliber above); RandomN = permutation row 0",
+  "success_criteria": {
+   "S1_selection": "conditional_selection_rate(tierA) >= 0.80 for the primary arm",
+   "S2_regret": "primary arm contrast CI95 upper < 0 AND p < 0.05",
+   "S3_monotonicity_predictability": "rateA >= rateB - 0.05 AND rateB >= rateC - 0.05 (tolerance pre-registered for sampling noise; exact values reported)"
+  },
+  "tie_robust_guard": "primary-arm point estimate recomputed under sha256(id)-keyed jitter 1e-10 and 1e-12 (u = int(sha256('spike-jitter:'+id)[:16],16)/2**64); report rel_pct shift; no bootstrap re-run for jitter (descriptive guard, inherits project discipline)",
+  "verdict_tree_primary_arm_primary_regime": {
+   "EVALUATION_BLINDSPOT": "S1 AND NOT S2 -> selection recovers spikes but regret/bootstrap does not convert to significance; check presence counts and oracle share; if power guard triggered -> POWER_LIMITED instead",
+   "MIXED_INCONCLUSIVE": "any other combination -> descriptive report, no forced verdict",
+   "POWER_LIMITED": "power guard triggered -> descriptive only",
+   "RECOVERED": "S1 AND S2 -> pipeline machinery + representation carry known-strong signal on this frame -> observed real-pool null is INTRINSIC (RC1) relative to tested paradigm + transfer assumption",
+   "SCORING_BLINDSPOT": "NOT S1 AND median_score_percentile(tierA) < 0.75 -> representation does not rank known-strong variants in the score tail; localize (degeneracy / input-domain / OOD shift) and report, do not fix",
+   "SELECTION_BLINDSPOT": "NOT S1 AND median_score_percentile(tierA) >= 0.90 -> scores rank spikes high but BoN does not select them -> tie-break/selection mechanics issue",
+   "arm_specific_qualifier": "if primary arm fails but ANY secondary arm is RECOVERED, append 'arm-specific blind spot; evaluation machinery intact (recovered by arm X)'"
+  }
+ },
+ "four_question_audit": {
+  "failure_point": "Boundary surfaces (Cao PC3 architecture-upgrade EDL 2.20% p=0.0228 and legacy frozen-proxy 0.32% ns; RBM20 splice v1 8.36% ns / v2 -2.77% ns / 35M both null; GSE349290 v1 three arms null / v2 surface-own CNN 0.75% ns; HEK N50 v4 8.65% significant but <10% material) show no material selection gain. It is unknown whether these nulls are intrinsic weak endpoint signal (RC1) or unidentified pipeline/representation blind spots (RC7). Positive-control anchors and three-round verifications excluded gross bugs but never positively excluded surface-specific blind spots.",
+  "mechanism_hypothesis": "Insert measured top-effect variants from the proxy's source family (with their real source labels, disclosed non-blind) into each boundary surface's frozen test pool. If the frozen pipeline (proxy scoring + BoN-16 selection + regret + cluster bootstrap) recovers them (selected at >= pre-registered conditional rate AND regret contrast significantly negative), the machinery and representation carry strong signal on this frame, so the observed real-pool null is intrinsic (relative to the tested paradigm and the cross-assay transfer assumption). If recovery fails, localize the failure stage (scoring / selection / evaluation) and report it as a blind spot WITHOUT modifying the pipeline.",
+  "predictability_criterion": "Recovery (conditional selection rate) should be monotone non-increasing as spike-in effect strength decreases across three pre-registered donor bands (tier A strongest). A tolerance of 0.05 is pre-registered for sampling noise; violations are disclosed, not tuned away.",
+  "problem_independence": "Validating that an evaluation pipeline can recover KNOWN strong signal is a methodological question independent of any particular proxy method: a pipeline that cannot recover injected known-strong variants cannot certify any observed null as intrinsic. This is the cheapest positive discriminator between RC1 and RC7 (ICML_2027_READINESS_REPORT \u00a75 RC1/RC7, SOTA_ROOTCAUSE_EVIDENCE \u00a73.3)."
+ },
+ "freeze_history": [
+  {
+   "date": "2026-12-04",
+   "event": "initial_freeze",
+   "note": "Frozen before any donor selection statistic, spike scoring, anchor reproduction, or augmented-pool evaluation. Input SHA-256 values are filled by read-only hashing at freeze time (freeze command); the recorded digest in protocol_sha256.txt pins the final file. Any revision must be appended here BEFORE any new computation and must disclose prior results."
+  }
+ ],
+ "frozen_before_any_spike_computation": true,
+ "frozen_utc": "2026-12-04",
+ "inputs_readonly": {
+  "files": {
+   "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_hepg2_r1/evaluator/labels.tsv.gz": "c9aa152a721eb5586862939dc6ca3f36013eae5540b21243a2a51a2afac89cd5",
+   "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_tcell_r1/evaluator/labels.tsv.gz": "5f1534d4bb3b2708bb9af731be7172ddd67f138d517b3d8d02be4aa7bd8cd679",
+   "data/derived/castillo_fixed_pools_v3_strict_h1_retry1/defined_tcell_r2/evaluator/labels.tsv.gz": "58dee4ec3a543a01ca2c005f10a9177d87d17c2a6be30887e535133b69a60673",
+   "data/derived/fresh_proxy_cnn_v2/build_a/production/train.npz": "f29d674a98942cd9258da7a09794ffbb361da520aeee2348d8fadaf9273e818a",
+   "fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_11/best.pt": "77b0539b72e5dfd5b893749107d9f24b03df04a6353badfd09ec0a313f2a9212",
+   "fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_23/best.pt": "e92a9cf2815f8023fb9ec6617f1d680b223f47b767c564e71224997edec734b7",
+   "fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_37/best.pt": "0a6647c4a6661e627555ffd0a055e59ab7b1d1eb7abb81bc2677774173cc55a6",
+   "kmer_proxy_v1_retry1/training/seed_101/best.pt": "147a86970d37cd58f0b8810b661d18c4c8eb1d8ac2a3cdd7c91b54af0654fcba",
+   "kmer_proxy_v1_retry1/training/seed_202/best.pt": "9c1c1cbbff726b985a5a1bdbcf55b8f65458165c30bf8b9f634b35f048864a28",
+   "kmer_proxy_v1_retry1/training/seed_303/best.pt": "0b09912e887ce490089645512d742628f4df28dc347b90886486b00f241214f3",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/edl/seed_11/best.pt": "8f11ec6487c1e159217e9ae36fe59d8be9eaa70218377070e3f5fcb07c880443",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/edl/seed_23/best.pt": "75faa7b7e51db68ad4d1e606fda7da6168d5becfb218506594e740d0076c982a",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/edl/seed_37/best.pt": "142a42aceee3c20959c3af35d80c7ff2a70aa924f15e598e87abbadbe53c07a8",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/mse/seed_11/best.pt": "cc24f840af5f37d1713f52c9859b6a47a1f14c6cb7cb3bf9479d119712670fbf",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/mse/seed_23/best.pt": "c1ffdf34c4a756b07e7ebbf6369c9cd805b41d1e97ffca9d6e2875a4b3532ae1",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/mse/seed_37/best.pt": "e0ba462377ad1f4ecd45e11f87901d584977c8723541b4f379eb6b97978ce4b1",
+   "paper1_architecture_upgrade_v1/results/cao_pc3/summary.json": "b7b1045578ddc325fe44fd813ccc12dfaa76ef431e8bb42b2b149dd0ceb41d0f",
+   "paper1_gba1_esm_v1/results/embeddings.npz": "2100190426c2714e964314fcd83edd63507b49ce9f15226b78fe0851b35a27f9",
+   "paper1_gba1_esm_v1/results/summary.json": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be",
+   "paper1_gba1_esm_v1/results/test_scores.npz": "c167e5ae4b3975e4fbbe00c36e9e32312ead9cd50bf9e19c73410e7318f67c0e",
+   "paper1_gse349290_quasiprospective_v1/derived/gse349290_5utr_derived.tsv.gz": "3eea5200403cc424b637b7b64df37be7eea97a0c87c4dce11d1db876a9068392",
+   "paper1_gse349290_v2/derived/v2_frame.tsv.gz": "bc9301ff8a9d3a956914b2a8bca19953b702959347ec2c3a35c48232e0572b79",
+   "paper1_gse349290_v2/results/cnn_audit.json": "760e2e92997e6ef8b4edf8ae555cd27e642e4a29ea162e27765f0cd550adb494",
+   "paper1_gse349290_v2/results/cnn_checkpoints/seed_20261401/final.pt": "7282b3d2cdfd7399d6863479b6af7c093bc8196e0e51da722904d8c33c16969d",
+   "paper1_gse349290_v2/results/cnn_checkpoints/seed_20261402/final.pt": "209e04ce1c1b62304e0334c3f665126305a70b1febf405e7f5d262f08c4f0b7b",
+   "paper1_gse349290_v2/results/cnn_checkpoints/seed_20261403/final.pt": "dd143fd55c2c629441886ec8b751b3cad087891f772fc28d9e8b5614b5e96133",
+   "paper1_gse349290_v2/results/ridge_audit.json": "57420b69e3d5e7466867ba3da2489f3c0d9373bef8a5a3107b4a2f124ee1589f",
+   "paper1_gse349290_v2/results/scores_all.npz": "b89266a10c9da07fba3fdf9a9ec4edfe6acb3258fbd3e251adbbbf8f89b8134e",
+   "paper1_gse349290_v2/results/summary.json": "c0462658934a95115e730aeb056a2d32aaab0955b4f14348e6de63ffd8eea7e3",
+   "paper1_hek_n50_v3/models/ceiling_cnn_seed_11.pt": "2eb521857a75567eccede19cfd74c49791e5820003aa9a3a59446e72cfa7949a",
+   "paper1_hek_n50_v3/models/ceiling_cnn_seed_23.pt": "3a3b65612a059f7038e8322b6d9aece126f3742306e68a8463d80810c81aa419",
+   "paper1_hek_n50_v3/models/ceiling_cnn_seed_37.pt": "c6c3385c4049096dac076064bc0acc3b6888ae4a75ed825f74a48c002560318d",
+   "paper1_hek_n50_v3/models/cnn_trainonly_seed_11.pt": "e995da01fc9ea6debdcfd5d93698ddfbb1b99a18b3c408e96bb5a4576cfec003",
+   "paper1_hek_n50_v3/models/cnn_trainonly_seed_23.pt": "3cddc7e69e2a0cfbed3d61f932de3b4b5d92285a834af1efc6248c848427eed6",
+   "paper1_hek_n50_v3/models/cnn_trainonly_seed_37.pt": "b50bb1bd6d16f4e72ba416d29e3ab85ee869a1fc8dea45d2248266fc714a21fa",
+   "paper1_hek_n50_v3/models/ensemble_zstats.npz": "a85c4b2f5086b6a7df27f6958302592fb8e60a9f07a255eea4ba0d0bcc3d719d",
+   "paper1_hek_n50_v3/models/kmer_ridge_weights.npy": "bd563ee44c386595343f4b899b1bcea8bd33cf27205667a450054d2918d865dc",
+   "paper1_hek_n50_v3/models/onehot_ridge_weights.npy": "684d95d82520cc6384ca262471b286dbb65c7120d865fe2c21dacac3d713e0e9",
+   "paper1_hek_n50_v3/results/all_scores.tsv.gz": "5a3eddb76ea8ada7a350021308b17a7ac782dde386c16ba7a3f3c1a968e5f496",
+   "paper1_hek_n50_v3/results/summary.json": "6419667c510f8e79564acc6eff959db325ddd5b6c0194c20dd8747a264189633",
+   "paper1_hek_n50_v3/results/test_arm_regrets.npz": "ac3c4ba6443a6adbd5a0485c3594245c56e6b329412f3b1da22a149e61952560",
+   "paper1_hek_n50_v3/surface/labels.tsv.gz": "2e0b66d4620f6ea7fcf7022f6ecc7fd091c7f40638dab974fd0729f2ef20f65d",
+   "paper1_independent_cao_v1/protocol/cao_pc3_eligible.tsv.gz": "1fe00ca8a6dc517ecfa928d4695456885dd9f17bf7bfaa15ea3d9140f215ab23",
+   "paper1_independent_cao_v1/results/pc3/predictions.tsv": "051bf0958e0d5f07be0acddebd9ee8ed924d1b5b340ea89c456c2b42cc7dc77c",
+   "paper1_rbm20_esm_v1/derived/raw/Q5T481.fasta": "929d426d8109d73f161631c9654300df61ed6ee90fb1aee95506545420eb7431",
+   "paper1_rbm20_esm_v1/derived/rbm20_splice_derived.tsv.gz": "99c9120635f4c84a80818dafbd371f7436e132198d59ad9f44267a57962e0db5",
+   "paper1_rbm20_esm_v1/derived/rbm20_union_sequences.tsv.gz": "b982e615085f719d9d4accf64ff6ac9ec991f297cdca09e46fe1070b3a4d51eb",
+   "paper1_rbm20_esm_v1/results/embeddings_union.npz": "3363ca56e5bfee3dea5ef786db0ca82b9381dccd7498cdef894f823f2f910754",
+   "paper1_rbm20_splice_v2/results/splice_summary.json": "910cd6de0e8f62910a84fae9c1abd21f4dcc853536fa5f42a7f3988486a5361b",
+   "paper1_rbm20_splice_v2/results/splice_test_scores.npz": "25a616a9b10ee2309be75f0b3a643369f2e2c10a69a5ff702d28ea74f1b46189",
+   "paper1_v3_strict_h1_retry1/defined_tcell_r1/cnn_scores": {
+    "castillo_defined_tcell_r1_000.json": "4113e7ebb4e97cc86d27676f5e53166ca6c06d5654f583215c12736db9892d11",
+    "castillo_defined_tcell_r1_001.json": "2a91c0a3e5b6c09d2006550f9366b11cd708342a917a66bf89de3fa0730bb3a9",
+    "castillo_defined_tcell_r1_002.json": "3b2de6ead91f14a9004edc923d6fdda5ea09fc6210fa10f86fab5b7565154a2b",
+    "castillo_defined_tcell_r1_003.json": "c2c7a1c459e3fc2f20f77c634ac4d1d8ac3dd9304248614d388787bdde76c7e0",
+    "castillo_defined_tcell_r1_004.json": "c92c58af5c7b9dc7ddf962f78f564d973dd1248d42961a88818f43aa38defce0",
+    "castillo_defined_tcell_r1_005.json": "c4ff85f841546238f957a4410ef6bd19dc30f0cb05bb330be9aad50d740b5b8c",
+    "castillo_defined_tcell_r1_006.json": "d61e8a449cb9bbe17eb3953a93e03526528862347b4a1946601aa5b9fe919413",
+    "castillo_defined_tcell_r1_007.json": "4a97515c693cf85b654de9edf400585df49b44ffa4d7bfb9505f83b9fd0bbd12",
+    "castillo_defined_tcell_r1_008.json": "2909c6bca143b550434f27511a100c00f0a954f9d894ec47f6ce9a437d832504",
+    "castillo_defined_tcell_r1_009.json": "8d7d298492b8f25243af1f2f4ad98715796970fd33f98f1fc2148d17f84c7300",
+    "castillo_defined_tcell_r1_010.json": "878febafe39c3ddc9280f258e8f236c1fb112f7f0e52b32f3bbb02f7f53ae6be",
+    "castillo_defined_tcell_r1_011.json": "3aa15d13b89f2335506016fa303da92a8f7aa258567b13bfbf4e7c4712220e7c",
+    "castillo_defined_tcell_r1_012.json": "07d952d28fcfbeef412334b41799d9261710aa04f5fb185684f62eae858189c2",
+    "castillo_defined_tcell_r1_013.json": "026f892df1235859020d60df8a03669a78456f9db43e326f00293ecd27798f0d",
+    "castillo_defined_tcell_r1_014.json": "112e52f86ae7a78d6b53ccfaa0c804a57807afe7710d90ab0f9080065d49628f",
+    "castillo_defined_tcell_r1_015.json": "f567d71bc7b50bee500fa4ef660b89fb840c38b9719a3db5603ebb050fb8dfac"
+   }
+  },
+  "note": "TO_FILL entries are completed by read-only hashing at freeze time; DIR_HASH_LIST = per-file hashes of all castillo_*.json in the directory, recorded in input_manifest.json. Reference fasta path verified at freeze (actual location under paper1_rbm20_esm_v1 per v2 protocol inputs_readonly).",
+  "policy": "ALL listed files are READ-ONLY. Hashes verified before and after the run (input_manifest.json / input_manifest_after.json). No frozen artifact, checkpoint, data file, or other-task result may be created/modified/deleted. All outputs go to paper1_spike_in_recovery_v1/."
+ },
+ "nature_and_disclosures": {
+  "blind_test": false,
+  "cross_assay_transfer_assumption": "A donor measured strong in its source assay is ASSUMED to carry strong signal for the target endpoint. For HEK (same study, same MRL units) this is mild; for GSE (cross-study MRL), Cao (MRL vs TE ratio) and RBM20 (fitness vs splicing logFC) it is a diagnostic assumption, not a biological claim. Failure to recover may reflect legitimate cross-assay/cross-library transfer failure (OOD) rather than an implementation bug; verdicts are therefore phrased 'intrinsic null relative to the tested paradigm' vs 'blind spot', and OOD localization is reported.",
+  "diagnostic_only": "Synthetic-augmentation diagnostic on frozen frames. NOT a new headline test evaluation. No result may backfill the 17-surface main table, the 12/12 or 7/12 counts, or any benefit claim. Spike-in labels come from source-family measurements already known to the project.",
+  "estimator_caliber_inheritance": "Each surface inherits its frozen tie caliber exactly: HEK raw scores + (-score,id,row) tie-break (v3/v4); Cao arch raw scores + (-score,id,row); GSE v2 round9 + (-score,id,row); RBM20 v2 round9 + (-score,hgvs,row); PC1 multisurface raw + (-score,id,row); PC2 GBA1 round9 + (-score,hgvs,row). Bootstrap = resample clusters with replacement, FRESH permutations per replicate over the resampled pool (algorithm seed list fixed per surface), bootstrap-row ids suffixed '#rank', percentile CI95 + two-sided sign-p. This is the frozen v3/GSE-v2/RBM20-v2/arch estimator family, vectorized via lexsort and self-tested against the literal sorted-key implementation before any evaluation.",
+  "forbidden_claims": [
+   "No 'blind test' wording.",
+   "No headline backfill or benefit claim from spike-in recovery.",
+   "No 'intrinsic null for ALL models' claim: verdicts are relative to the tested frozen arms and the cross-assay transfer assumption.",
+   "No pipeline modification: blind spots are localized and reported only.",
+   "No threshold/K/band tuning after seeing any evaluation statistic."
+  ],
+  "known_structural_constraints_pre_registered": [
+   "GSE v2 SurfaceCNN encoder asserts 155nt for the surface's own constructs; the convolutional stack itself is length-agnostic (AdaptiveAvgPool1d). Spike donors (50nt) are scored at native length with frozen weights, no padding, no retraining. This input-length adaptation is disclosed; the GSE CNN arm is SECONDARY, the surface primary verdict arm is the frozen 4-mer MLP (length-agnostic).",
+   "RBM20 one-hot arm features are position-local to the RBM20 E-rich domain (positions 838-944). GBA1 donors lie outside this domain by construction -> zero feature vector -> score 0.0 (no intercept). The one-hot arm CANNOT recover cross-protein spikes by construction; this is a KNOWN disclosed representation limit (the arm is already frozen-degenerate on its own surface), not a new blind-spot finding. The ESM arm is the informative primary.",
+   "HEK test has only 4 pool clusters; adding singleton spike clusters increases bootstrap df. Primary inference = cluster bootstrap (pool clusters + spike singletons); the v4 construct-bootstrap secondary is NOT recomputed for the augmented pool (disclosed)."
+  ],
+  "label_harmonization_disclosure": "For cross-unit surfaces the primary label regime is a frozen affine z-transfer of REAL source measurements (formula below); harmonized labels preserve measured effect ordering and relative magnitude in source-SD units, anchored to the target test scale. They are not raw cross-assay values. The raw regime is reported as a descriptive sensitivity (point estimates only).",
+  "non_blind_disclosure": "Donor variants and their labels were previously measured and evaluated in their source surfaces (Castillo defined pools headline 22.76%/6.82%/20.53%; GBA1 ESM 29.78%). Insertion is disclosed, not blinded.",
+  "ood_disclosure": "Donors are out-of-distribution relative to target pools (different library design / protein). Score-side failure is decomposed into degeneracy, input-domain, and OOD-shift explanations before any 'bug' wording.",
+  "retrospective": true,
+  "singleton_spike_clusters": "Each spike row forms its own bootstrap cluster (id 'spikecluster|...'). This changes bootstrap degrees of freedom vs the frozen original evaluation; CIs are conditional on the augmented pool and are not comparable to frozen headline CIs."
+ },
+ "schema_version": "1.0",
+ "surfaces": {
+  "cao_pc3": {
+   "arm_score_sources": {
+    "pool_rows": "recomputed on GPU from frozen checkpoints results/cao_pc3/{edl,mse}/seed_{11,23,37}/best.pt (hash-asserted vs result.json), member mean; frozen_incumbent = frozen predictions.tsv column",
+    "spike_frozen_incumbent": "KmerRegressor(259->32->1) x seeds 101/202/303, kmer_proxy_v1_retry1/training/seed_*/best.pt (hash-asserted vs GSE v2 protocol), kmer_features_v1_f32, ck scaler, member mean",
+    "spike_transformers": "same checkpoints, 50nt donor tokens (native, <=256), EDL gamma=out[:,0]*y_std+y_mean, member mean over 3 seeds"
+   },
+   "arms": [
+    "transformer_edl",
+    "transformer_mse",
+    "frozen_incumbent"
+   ],
+   "bootstrap": {
+    "fresh_perms_per_replicate": true,
+    "replicates": 10000,
+    "seed": 20261212,
+    "unit": "cluster (707 gene clusters + 30 spike singletons)"
+   },
+   "caliber": "raw scores, (-score,id,row) tie-break (frozen arch)",
+   "frame": "paper1_architecture_upgrade_v1: load_cao() = cao_pc3_eligible.tsv.gz merged with results/pc3/predictions.tsv on transcript_id; gene-hash split salt 20261210, 70/15/15 row-target greedy gene assignment; test 2138 constructs / 707 gene clusters (asserted); MAX_LEN=256 tokens",
+   "identity_audit": "recomputed pool test scores must reproduce frozen summary anchors at K=200: random_n mean_regret 48.727157421569466, transformer_mse 47.949940228430805 (rel 1.5950390588444616), transformer_edl 47.65485259404676 (rel 2.2006, p 0.0228); tolerance mean_regret maxdiff<=1e-6; frozen_incumbent pool scores taken from predictions.tsv (frozen) and GPU re-score of test rows compared maxdiff<=1e-4.",
+   "primary_arm": "transformer_edl",
+   "prior_evaluation_disclosure": "Cao EDL deployed surface 2.20% p=0.0228 significant but <10%; legacy full-pool frozen-proxy 0.32% ns (S1). The legacy 50/25/25 full-pool frame is NOT re-evaluated here; the frozen incumbent arm on the arch frame carries the frozen-proxy family evidence. Disclosed.",
+   "seeds": "list(range(20261129, 20262129)) (K=1000; frozen arch used 200; increase pre-registered for spike-presence power)"
+  },
+  "gse349290": {
+   "arm_score_sources": {
+    "pool_rows": "frozen scores_all.npz s_frozen_raw/s_ridge_raw/s_cnn_raw (read-only, hash-pinned)",
+    "spike_cnn": "SurfaceCNN frozen checkpoints results/cnn_checkpoints/seed_{20261401,20261402,20261403}/final.pt (hash-asserted vs cnn_audit.json), scaler_dev, native-length 4xL one-hot (length adaptation disclosed), member mean; SECONDARY arm",
+    "spike_frozen_mlp": "KmerRegressor x seeds 101/202/303 (same checkpoints as Cao incumbent), kmer_features_v1_f32 on 50nt donors, member mean",
+    "spike_kmer_ridge": "refit frozen procedure: kmer_features(k) float64 (4^k+3), k/alpha from frozen ridge_audit.json selected_k/selected_alpha, ridge_fit on ALL dev-half rows (train-only), w @ donor features; identity: refit must reproduce frozen s_ridge_raw for all 1669 rows maxdiff<=1e-9"
+   },
+   "arms": [
+    "frozen_mlp",
+    "kmer_ridge",
+    "cnn"
+   ],
+   "bootstrap": {
+    "fresh_perms_per_replicate": true,
+    "replicates": 10000,
+    "seed": 20261241,
+    "unit": "cluster (314 tile clusters + 30 spike singletons)"
+   },
+   "caliber": "round9 scores, (-score,id,row) tie-break (frozen v2)",
+   "frame": "paper1_gse349290_v2/results/scores_all.npz half=='test' (841 rows / 314 tiles, asserted vs frozen split anchors); derived table hash 3eea5200403cc424b637b7b64df37be7eea97a0c87c4dce11d1db876a9068392",
+   "identity_audit": "reproduce frozen v2 summary arm anchors at K=200 from scores_all.npz (cnn rel 0.7483% p 0.4416; frozen rel 1.1026% p 0.3676; kmer_ridge rel 1.9260% p 0.8071 \u2014 exact values read from frozen summary.json); ridge refit bitwise identity; GPU re-score of CNN test rows maxdiff<=1e-4 vs s_cnn_raw.",
+   "primary_arm": "frozen_mlp",
+   "prior_evaluation_disclosure": "GSE v1 three arms null; v2 surface-own CNN 0.75% ns, S1=FALSE, boundary maintained. Spike run is a new augmented-pool diagnostic.",
+   "seeds": "list(range(20261129, 20262129)) (K=1000; frozen v2 used 200; increase pre-registered)"
+  },
+  "hek": {
+   "arm_score_sources": {
+    "pool_rows": "frozen all_scores.tsv.gz columns (read-only, hash-pinned)",
+    "spike_blind_proxy": "FreshSampleCNN (repo src/proxy_function_gap/trainer/model.py) x seeds 11/23/37, checkpoints fresh_proxy_cnn_v2/training/formal_run1_retry1/seed_*/best.pt (hash-asserted vs HEK v3 protocol), encode 4x50 one-hot, ck scaler mean/scale, member mean",
+    "spike_ceiling": "same SmallCNN, models/ceiling_cnn_seed_*.pt",
+    "spike_cnn_trainonly": "SmallCNN (Conv1d(4,32,k5,p2)->Conv1d(32,32,k3,p1)->GELU->mean->Linear(32,1)) x seeds 11/23/37, checkpoints paper1_hek_n50_v3/models/cnn_trainonly_seed_*.pt, ck y_mean/y_std, member mean",
+    "spike_ensemble_fallback": "0.5*(oh-oh_mean)/oh_std + 0.5*(cnn-cnn_mean)/cnn_std with frozen models/ensemble_zstats.npz",
+    "spike_kmer_ridge": "frozen models/kmer_ridge_weights.npy @ kmer_features(259, float32)",
+    "spike_onehot_ridge": "frozen models/onehot_ridge_weights.npy @ onehot_features(50nt, float32)"
+   },
+   "arms": [
+    "blind_proxy",
+    "onehot_ridge",
+    "kmer_ridge",
+    "cnn_trainonly",
+    "ensemble_fallback",
+    "ceiling_cnn_trainplusdev"
+   ],
+   "bootstrap": {
+    "fresh_perms_per_replicate": true,
+    "replicates": 5000,
+    "seed": 20261262,
+    "unit": "cluster (4 pool clusters + 192 spike singletons)"
+   },
+   "caliber": "raw scores, (-score,id,row) tie-break (frozen v3/v4)",
+   "frame": "paper1_hek_n50_v3/results/all_scores.tsv.gz split=='test' (16384 rows, 4 pool clusters); labels/sequences from paper1_hek_n50_v3/surface/labels.tsv.gz; split recomputed with SEED_SPLIT=20261252 and asserted equal to frozen split column",
+   "identity_audit": "recompute pool test scores for onehot/kmer ridge from frozen weights+features and cnn arms from checkpoints (GPU) and compare to frozen all_scores columns; reproduce frozen v3 per-seed test regrets (K=200) bitwise from all_scores; reproduce v4 primary cnn_trainonly rel 8.655% anchor. Tolerances: ridge/ensemble maxdiff<=1e-6 (float32 matmul), CNN GPU re-score maxdiff<=1e-4, regret anchor maxdiff==0.0 for the all_scores-based literal rebuild.",
+   "primary_arm": "cnn_trainonly",
+   "prior_evaluation_disclosure": "HEK v4 evaluated this frozen test once: cnn_trainonly 8.655% p=0.0004 significant, <10% material; v3.2 abstained (tie-robustness/multiplicity). Spike run is a NEW augmented-pool diagnostic, not a re-evaluation of the frozen test.",
+   "seeds": "list(range(20261129, 20262129)) (K=1000, identical to frozen v4)"
+  },
+  "pc1_tcell_r1": {
+   "arms": [
+    "blind_proxy"
+   ],
+   "bootstrap": {
+    "fresh_perms_per_replicate": true,
+    "replicates": 5000,
+    "seed": 20261260,
+    "unit": "cluster (remaining pool clusters + 30 spike singletons)"
+   },
+   "caliber": "raw scores, (-score,id,row) tie-break (frozen multisurface)",
+   "donors": "own frozen test top-label rows (bands above); scores/labels unchanged; donors removed from original pool clusters and re-inserted as singleton spike clusters",
+   "frame": "run_rgs_multisurface load_mrna('defined_tcell_r1'): labels.tsv.gz merged with paper1_v3_strict_h1_retry1/defined_tcell_r1/cnn_scores/castillo_*.json proxy_mean; pool-cluster split salt 20261250 (50/25/25), test rows frozen",
+   "pass_expectation": "RECOVERED (S1 and S2). If PC1 fails, the harness is invalid and ALL boundary verdicts are reported as INVALID_HARNESS.",
+   "primary_arm": "blind_proxy",
+   "role": "in-distribution positive control (mRNA modality): validates the spike insertion/selection/regret/bootstrap machinery on a surface with KNOWN real signal (frozen CNN headline 22.76% p=0.0004)",
+   "seeds": "list(range(20261129, 20262129)) (K=1000; frozen multisurface used 200)"
+  },
+  "pc2_gba1": {
+   "arms": [
+    "esm"
+   ],
+   "bootstrap": {
+    "fresh_perms_per_replicate": true,
+    "replicates": 5000,
+    "seed": 20261131,
+    "unit": "cluster (remaining position clusters + 30 spike singletons)"
+   },
+   "caliber": "round9 scores, (-score,hgvs,row) tie-break (frozen ESM)",
+   "donors": "own frozen test top-label rows (bands above); frozen s_esm scores/labels unchanged; singleton spike clusters",
+   "frame": "paper1_gba1_esm_v1/results/test_scores.npz test arrays (1509 rows / 81 positions)",
+   "pass_expectation": "RECOVERED. Same harness-invalid gate as PC1.",
+   "primary_arm": "esm",
+   "role": "in-distribution positive control (protein/ESM modality): validates machinery on GBA1 ESM surface (headline 29.78% p=0.0004)",
+   "seeds": "list(range(20261130, 20262130)) (K=1000; frozen GBA1 used 200)"
+  },
+  "rbm20_splice": {
+   "arm_score_sources": {
+    "pool_rows": "frozen splice_test_scores.npz s_esm/s_onehot (round9 caliber)",
+    "spike_esm": "refit frozen ridge: X_esm64 = union embeddings (float64) for train rows, select_alpha salt '20261201rbm20v2_sub' position-cluster 80/20 subval over ALPHAS [0.1,1,10,100,1000] (assert selected==10.0 vs frozen summary), w_esm = ridge_fit(train, alpha=10); donor scores = GBA1 embeddings.npz X_esm[donor hgvs] (float64) @ w_esm. Identity: refit reproduces frozen s_esm/s_onehot test scores maxdiff<=1e-9.",
+    "spike_onehot": "zero feature vector by construction (donor positions outside RBM20 domain 838-944) -> score 0.0; pre-registered known limit, NOT a new finding"
+   },
+   "arms": [
+    "esm",
+    "onehot"
+   ],
+   "bootstrap": {
+    "fresh_perms_per_replicate": true,
+    "replicates": 5000,
+    "seed": 20261201,
+    "unit": "cluster (20 position clusters + 30 spike singletons)"
+   },
+   "caliber": "round9 scores, (-score,hgvs,row) tie-break (frozen v2)",
+   "frame": "paper1_rbm20_splice_v2 splice_test_scores.npz test arrays (379 rows / 20 positions, asserted); union embeddings paper1_rbm20_esm_v1/results/embeddings_union.npz (hash 3363ca56e5bfee3dea5ef786db0ca82b9381dccd7498cdef894f823f2f910754); derived table hash 99c9120635f4c84a80818dafbd371f7436e132198d59ad9f44267a57962e0db5",
+   "identity_audit": "reproduce frozen v2 anchors at K=200: esm mean_regret 5.318271068927616 rel -2.7677788333864175; onehot mean_regret 5.198272697730854; tolerance maxdiff<=1e-9 (CPU ridge deterministic).",
+   "primary_arm": "esm",
+   "prior_evaluation_disclosure": "RBM20 v1 8.36% ns (underpowered) + onehot 12.94% id artifact; v2 -2.77% ns R2=-0.499; 35M both splits null. Intrinsic boundary declared under frozen-embedding linear-head paradigm. Spike run tests that declaration positively.",
+   "seeds": "list(range(20261400, 20262400)) (K=1000; frozen v2 used 200; increase pre-registered)"
+  }
+ },
+ "title": "Spike-in signal recovery on four boundary surfaces: distinguishing intrinsic null (RC1) from pipeline/representation blind spots (RC7)",
+ "verification_plan": {
+  "minimum": "three rounds, zero unexplained failures; failures disclosed not silently tolerated",
+  "round1": "in-run identity audits (frozen anchors bitwise/tolerance) + estimator selftest (200 random tied cases lexsort vs sorted-key) + input hash before/after",
+  "round2": "independent remote pure-Python sorted-key verifier recomputing per-surface primary-arm point estimates, conditional rates, tier percentiles, contrasts (CI/p from saved bootstrap arrays) and verdicts from saved per-seed artifacts",
+  "round3": "local third-path verification (pandas round_trip / independent percentile+sign-p implementation) on downloaded results; report fidelity audit (every report number traced to frozen JSON)"
+ }
+}

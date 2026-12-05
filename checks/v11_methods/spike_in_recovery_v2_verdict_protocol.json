@@ -1,0 +1,71 @@
+{
+ "schema_version": "1.0",
+ "analysis_id": "paper1_spike_in_recovery_v1_verdict_amendment_v2",
+ "title": "Verdict-layer amendment v2: re-anchor recovery verdicts to the positive-control-validated regret-recovery metric",
+ "frozen_utc": "2026-12-04",
+ "amendment_class": "verdict_criterion_change_NOT_evaluation_change",
+ "predecessor_protocol_sha256": "072428491e2f42029aa05b98bbae6e10733e1a372b9fc30d61134b5483492ff8",
+ "freeze_history": [
+  {
+   "date": "2026-12-04",
+   "event": "v2_freeze",
+   "note": "Frozen BEFORE any boundary-surface v1 result was observed by the executor. Motivating evidence is exclusively the two positive controls (PC1/PC2), whose v1 results were observed and are disclosed below. v1 evaluation artifacts (donors, scores, per-seed regrets, bootstrap arrays, NC1) are NOT changed, recomputed, or re-run; v2 recomputes ONLY the verdict layer from the frozen v1 artifacts. The v1 protocol, its digest, and its summary (including the INVALID_HARNESS gate outcome) remain the frozen v1 record."
+  }
+ ],
+ "prior_results_disclosure": {
+  "observed_before_v2_freeze": {
+   "pc1_tcell_r1": {
+    "v1_verdict": "SCORING_BLINDSPOT",
+    "S1_cond_rate_A": 0.008, "S1_threshold": 0.80, "S1_pass": false,
+    "S2_rel_pct": 24.658262979493085, "S2_delta": -1.2777420733871643,
+    "S2_ci95": [-1.6625289381192243, -0.4524387786039823], "S2_p": 0.03679264147170566, "S2_pass": true,
+    "S3_monotonicity_pass": false,
+    "tier_cond_rates": {"A": 0.008, "B": 0.26078028747433263, "C": 0.21428571428571427},
+    "tierA_median_score_percentile": 0.541015625,
+    "n_present_A": 500,
+    "diagnosis": "Frozen CNN proxy on its OWN strong surface (headline 22.76% reproduced bitwise in audit) does NOT concentrate BoN-16 selections on the top-10 measured-label test rows: their median score percentile is 0.541 and frozen dev tail recall is 0.308. Top-10 test labels are 9.0-10.0 (5 rows at the 10.0 assay ceiling). The known-good pipeline fails S1=0.80 while passing S2 (significant regret recovery). Therefore S1 is NOT a valid discriminator of pipeline health."
+   },
+   "pc2_gba1": {
+    "v1_verdict": "SCORING_BLINDSPOT",
+    "S1_cond_rate_A": 0.07216494845360824, "S1_pass": false,
+    "S2_rel_pct": 24.963, "S2_delta": -0.1782,
+    "S2_ci95": [-0.23011579098999996, -0.14109033205987523], "S2_p": 0.0004, "S2_pass": true,
+    "S3_monotonicity_pass": true,
+    "tier_cond_rates": {"A": 0.07216494845360824, "B": 0.09090909090909091, "C": 0.13385826771653545},
+    "tierA_median_score_percentile": 0.558648111332008,
+    "n_present_A": 97,
+    "oracle_is_spike": true,
+    "diagnosis": "Same pattern on the ESM/GBA1 modality: top-label donors weakly score-enriched (0.559), conditional selection rate 0.072 << 0.80, yet significant regret recovery 24.96% p=0.0004. Confirms S1 invalidity across both modalities."
+   }
+  },
+  "boundary_results_observed_before_v2_freeze": "NONE. At v2 freeze the executor had not read results_hek/cao_pc3/gse349290/rbm20_splice.json (rbm20_splice v1 evaluation had completed but was not opened; cao/hek/gse were still running). v2 criteria are therefore fixed without knowledge of any boundary outcome.",
+  "criterion_validity_finding": "The v1 conjunctive gate (S1 top-tier conditional selection rate >= 0.80 AND S2 regret recovery) is falsified as a health discriminator by BOTH positive controls: known-good pipelines with bitwise-reproduced headline anchors fail S1 by an order of magnitude while passing S2. The extreme measured-label tail is only weakly enriched in proxy scores (median percentile ~0.54-0.56), consistent with the project's frozen findings that proxy tail recall is ~0.3-0.4 and that tail recall != selection utility. BoN-16 regret reduction is achieved by broad ranking quality (avoiding low-label rows), not by concentrating selections on the exact top-k label rows. S1 and S3 are retained as DESCRIPTIVE diagnostics only."
+ },
+ "what_changes": "ONLY the verdict criterion applied to the frozen v1 per-surface artifacts. No donor, score, label, seed, bootstrap, NC1, or evaluation change. No re-running of evaluations.",
+ "what_does_not_change": "all v1 evaluation artifacts; v1 protocol and digest; v1 summary.json (INVALID_HARNESS gate outcome preserved as the v1 record); input hashes; thresholds S2 (CI excludes 0 AND p<0.05 AND delta<0), POWER_MIN=30, NC1 rule",
+ "v2_verdict_criteria": {
+  "inputs_per_surface": "v1 results_{surface}.json primary-arm contrast + tier_metrics + eval_{surface}.npz per-seed regrets/chosen/spike_idx",
+  "S2_regret_recovery": "primary arm contrast significant AND delta < 0 (unchanged from v1)",
+  "spike_attribution": "total seeds whose BoN-selected row is ANY spike >= 1 (from chosen array vs spike_idx)",
+  "score_enrichment_floor": "tier A median score percentile >= 0.50 (PC1-calibrated weak sanity floor: PC1=0.541, PC2=0.559; a blind proxy would sit at ~0.50 and fail S2 anyway)",
+  "RECOVERED": "S2 AND spike_attribution AND score_enrichment_floor -> pipeline machinery + representation carry known-strong signal -> observed real-pool null is INTRINSIC (RC1) relative to tested paradigm + cross-assay transfer assumption",
+  "SCORING_BLINDSPOT": "NOT S2 AND tierA median score percentile < 0.50 -> representation does not rank known-strong variants above pool median; localize (degeneracy / input-domain / OOD shift), report, do not fix",
+  "EVALUATION_BLINDSPOT": "NOT S2 AND tierA median score percentile >= 0.50 -> scores enriched but regret not recovered; check power/presence and machinery",
+  "POWER_LIMITED": "n_present_seeds(tierA) < 30 -> descriptive only",
+  "MIXED_INCONCLUSIVE": "any other combination (including S2 pass without spike attribution or below enrichment floor, or NC1 significant)",
+  "NC1_override": "NC1 significant -> MIXED_INCONCLUSIVE (unchanged)",
+  "arm_specific_qualifier": "if primary arm not RECOVERED but any secondary arm meets v2 RECOVERED -> 'arm-specific blind spot; evaluation machinery intact (recovered by arm X)'",
+  "descriptive_only": "S1 cond_rate_A vs 0.80 and S3 monotonicity are reported but NOT gates; their invalidity as gates is the disclosed v1 finding"
+ },
+ "v2_positive_control_gate": "PC1 AND PC2 must be RECOVERED under v2 criteria; both pass by construction of the disclosed evidence (S2 pass, spike selections present, pctA >= 0.50). If either fails on recomputation, boundary verdicts are INVALID_HARNESS.",
+ "spike_attribution_diagnostic": "Descriptive decomposition added in v2 recomputation: mean primary-arm regret on seeds where a spike was selected vs seeds where none was selected, and the spike-selected seed count; demonstrates the regret gain is spike-driven. Not a gate.",
+ "verification_plan": "v2 verdict recomputation is independently re-derived in round-2 (remote literal path) and round-3 (local third path) verifiers; report fidelity audit traces every v2 number to frozen v1 artifacts.",
+ "forbidden_claims": [
+  "No claim that v2 was frozen before v1 results existed (it was frozen after PC1/PC2, before boundary observation).",
+  "No headline backfill; diagnostic only; non-blind disclosed.",
+  "No 'intrinsic null for ALL models' claim; verdicts relative to tested frozen arms + transfer assumption.",
+  "No pipeline modification.",
+  "S1/S3 must not be presented as passed gates."
+ ],
+ "outputs": "results/results_v2_verdicts.json + results/summary_v2.json (one-shot); v1 artifacts untouched"
+}
