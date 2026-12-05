@@ -79,6 +79,19 @@ Location：`artifacts/backups/20261204/`
 - Full package freeze：`实验日志/environment_llr_env_freeze.txt`
 - Environment notes：`环境锁定_2026-12-05.md`
 
+## Final submission gates
+
+| Gate | Pass criterion | Command / evidence |
+|---|---|---|
+| LoRA matrix | fold0 seeds 0–2 and folds1–4×seed0 all pass train/eval/retention; continuation verification passed | `e1_finetune_verify.py --runs <comma-separated runs> --require-eval --out continuation_verification.json`；`e1_finetune_summary.py --continuation` |
+| Full-capacity probe | Three full-probe seeds pass; R3 uses the 24-task matched baseline | `r3_capacity_verdict.py --baseline <original frozen results> --matched-baseline E1_强基线/results/e1_frozen_matched_probe24/modern_results.tsv --out <r3_out>` |
+| Final predictions | Compact release contains all verified runs and passes internal SHA256 checks | `e1_finetune_compact_release.py --verification continuation_verification.json --out <final.zip>` |
+| Manuscript numbers | v15 numeric receipt matches current result tables | `manuscript/v15_numeric_consistency_validation.json` |
+| Manuscript layout | 8-page ICML body, no undefined references, no replacement glyphs, all figures embedded | `tectonic -X compile manuscript/icml2027_prototype.tex`；`pdftotext` / `pdfinfo` checks |
+| Anonymity | Author names, institution, local paths, emails and cluster host absent from anonymous bundle | Identity scan over `manuscript/icml2027_anonymous_code.zip` |
+| AI / impact / reciprocity | AI Disclosure and Impact Statement present; every author profile and reciprocal-reviewer eligibility checked | ICML 2027 Author Instructions and OpenReview profiles |
+| Claim boundary | If third external peak/AP remains unavailable, title/abstract/limitations explicitly retain n=2; no universal ranking claim | `ICML_2027_READINESS_REPORT.md`; v15 Limitations |
+
 ## Pending before final submission
 
 - LoRA fold0/seed1, seed2, full capacity probe and folds1–4×seed0.
