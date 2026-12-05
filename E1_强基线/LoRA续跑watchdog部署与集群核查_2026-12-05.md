@@ -1,7 +1,7 @@
 # LoRA 续跑 watchdog 部署与集群核查（2026-12-05）
 
 **范围：** 仅运行编排、验证与结果入库；不改科学口径。权威仓库 `proxy-function-gap/`。
-**证据目录：** `E1_强基线/results/lora_continuation_orchestration_20261205/`（集群状态快照、seed2 预存任务合同核验、watchdog 部署记录）。
+**证据目录：** `E1_强基线/results/lora_continuation_orchestration_20261205/`（集群状态快照与历次复核、seed1/seed2 预存任务合同核验、watchdog 部署记录）。
 
 ## 1. 核查结论（23:42 实测）
 
@@ -55,7 +55,16 @@ ssh ... 'cd /home/ProxyFunctionGap/code_rareseq && \
 - 近 90 分钟实测 ~18 分钟/任务，seed1 剩 122 任务，按此速率 ETA ~12-07 14:00。
 - full probe 入场仍被共租阻塞（GPU 空闲 6899 MiB < 16000；头部空间 7.3 GiB < 12 GiB），watchdog+recovery 缓解方案在位，无需即时动作。
 
-### 4.2 部署时估计（2026-12-05，保留作历史）
+### 4.2 进度复核（2026-12-06 02:24–02:28 实测，证据 `results/lora_continuation_orchestration_20261205/cluster_status_recheck_20261206_0224.json` 及同名 `_raw.txt` 原始转录）
+
+- driver 2234605、watchdog 2561816、训练进程 2237190 均存活；状态仍 `CONTINUATION_START`（fold0/seed1 阶段），**recovery 从未接管**（无 recovery 锁/日志/令牌，watchdog 日志仍仅 WATCHDOG_START 一行）。seed1 未完成，按合同仅记录进度，**未触发** `e1_finetune_verify --require-eval`。
+- seed1 **175/292** 完成（01:12→170，+5/72min），剩 117 任务；当前 QKI_HepG2 neg2 第 27 轮（02:28），loss 0.173 下降、best epoch 14，逐 epoch 断点文件持续更新；`DEVICE_PROBE` cuda:0（torch 2.11.0+cu128），训练进程在 nvidia-smi 占 3250 MiB，GPU 100%。近 7 个完成时间戳实测 ~14 分钟/任务，**ETA 提前至 ~12-07 05:30–06:30**（01:12 估计为 12-07 14:00；历史 11–24 分钟/任务带宽对应 12-06 深夜至 12-08 凌晨）。
+- 计数口径已查清（非异常）：175 = 当前进程已处理 171（TRAIN 1–171，含 4 个 137 前 AGGF1 旧任务按 `.complete`+metadata 跳过）+ 4 个排序在后的预存任务（SSB_HepG2/K562 neg2、TROVE2_HepG2/K562 neg1c，12-04 09:43–10:02 产生）。本轮对该 4 任务在集群以 CPU 内存加载 checkpoint 逐个核验（不写任何临时文件进 run 目录）：base_seed=1、mode=lora、rank16、lr 3e-4/1e-3、stable_seed 与本地独立重算及 metadata 三方一致，**4/4 contract_ok=true**（`f0_lora_s1_preexisting_contract_check_20261206.json`），循环到达时可安全跳过。
+- 当前 s1 训练日志 OOM/CUDA error/Killed/Traceback/non-finite/exit137 命中全 0；**无新 OOM/137 标记**（logs 目录仅 12-04 pre_exit137 一对与 11-26/27 pilot 历史文件）。
+- seed2 未开始（仅 4 预存任务，合同已于 12-05 核验）；folds1–4×seed0 与 full probe 3 seeds 均未开始；s0 已验收产物未触碰（292 任务/292 test/三标记齐全）。
+- 资源：GPU 空闲 6899 MiB、cgroup 有效头部空间 ~6.7 GiB（略低于 01:12 的 ~7.3 GiB，仍高于 LoRA 4 GiB 暖缓存入场线；训练 RSS 稳定 ~2.2 GiB），full probe 入场仍被共租阻塞（6899<16000 MiB、6.7<12 GiB），watchdog+recovery 缓解在位，无需即时动作；/teams 剩余 ~175 GiB（较 23:42 回升），两存储闸均可过；continuation/watchdog/recovery/verify 四脚本集群 SHA256 与部署/同步记录全部一致，未被改动。
+
+### 4.3 部署时估计（2026-12-05，保留作历史）
 
 - seed1 剩 127 任务（实测 11–24 分钟/任务，随共租波动），预计 12-07 完成；seed2 288 任务约 2.5–4 天；folds1–4 共 1168 任务约 10–16 天；full probe 72 任务约 24–40 GPU 时。按 01-05 前完成 folds1–4 的周计划门槛，当前吞吐可行，但容错低。
 - 未完成：seed1/seed2 与 folds1–4 的训练+验收、full probe、最终逐窗预测发布（打包管线已验证，矩阵 zip 将由 recovery 自动生成或按上面命令手动生成）。

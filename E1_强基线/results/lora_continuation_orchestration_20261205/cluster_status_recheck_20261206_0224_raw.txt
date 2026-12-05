@@ -1,0 +1,186 @@
+LoRA continuation fresh recheck 2026-12-06 02:24-02:28 (+08:00), host ZDLg6Y (px2-jcy.matpool.com:29375)
+All batches read-only over one multiplexed SSH connection (ControlMaster reuse). Batch 5 includes a CPU-only in-memory checkpoint contract probe; no cluster state modified.
+
+=== BATCH 1 (02:24:25, main status batch) ===
+=== SECTION time_host ===
+2026-12-06T02:24:25+08:00
+ZDLg6Y
+=== SECTION status_token ===
+CONTINUATION_START 2026-12-04T08:30:31+08:00
+=== SECTION watchdog ===
+2561816
+2026-12-05T23:40:25+08:00 WATCHDOG_START pid=2561816 monitoring_driver=2234605 max_restarts=30 stop_date=2027-01-06
+=== SECTION processes ===
+2234605 Fri Dec  4 08:30:31 2026       00:00 bash run_e1_finetune_continuation.sh
+2561816 Sat Dec  5 23:40:24 2026       00:00 bash run_e1_finetune_watchdog.sh 2234605
+2234605 Fri Dec  4 08:30:31 2026       00:00   648 bash run_e1_finetune_continuation.sh
+2237190 Fri Dec  4 08:40:32 2026       00:00 2265388 /root/miniconda3/envs/llr_env/bin/python e1_finetune.py train --windows-dir /root/rareseq/data/e0/windows --neg-dir /root/rareseq/data/e0/neg --positives-audit /root/rareseq/data/e0/positives_audit.tsv --split-clstr /root/rareseq/data/e0/splits/clusters.id90.clstr --exps-file /root/rareseq/data/e0/main_exps.txt --tracks neg1c,neg2 --epochs 1000 --patience 20 --min-delta 1e-4 --batch 256 --data-version e0-v2-id90-strict3train-main --log /home/ProxyFunctionGap/logs/experiments.jsonl --mode lora --folds 0 --seed 1 --encoder-lr 3e-4 --lora-r 16 --exps-file /root/rareseq/data/e0/main_exps.txt --out /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1
+2561816 Sat Dec  5 23:40:24 2026       00:00  3060 bash run_e1_finetune_watchdog.sh 2234605
+=== SECTION recovery_evidence ===
+recovery_lock ABSENT
+recovery_logs ABSENT
+no RECOVERY token in status
+=== SECTION cuda_locks ===
+total 28
+drwxr-xr-x  2 root root    27 Dec  4 08:40 .
+drwxr-xr-x 11 root root 20480 Dec  6 01:39 ..
+-rw-r--r--  1 root root    32 Dec  4 08:40 owner
+-- /home/ProxyFunctionGap/logs/e1_lora_cuda.lock/owner
+train_f0_s1_lora ZDLg6Y 2234605
+full_train_lock ABSENT
+=== SECTION run_markers_and_tasks ===
+f0_lora_r16_s0 task_dirs=292 complete=292 test_tasks=292 markers: .train_complete .eval_complete .retention_complete
+f0_lora_s1 task_dirs=176 complete=175 test_tasks=0 markers: none
+f0_lora_s2 task_dirs=4 complete=4 test_tasks=0 markers: none
+f0_fullprobe_s0 ABSENT
+f0_fullprobe_s1 ABSENT
+f0_fullprobe_s2 ABSENT
+f1_lora_s0 ABSENT
+f2_lora_s0 ABSENT
+f3_lora_s0 ABSENT
+f4_lora_s0 ABSENT
+=== SECTION s1_train_log ===
+mtime=2026-12-06 02:24:24.103628215 +0800 size=9964332
+TRAIN 169/292 QKI_K562 f0 neg1c best=17 stop=37
+TRAIN 170/292 QKI_K562 f0 neg2 best=14 stop=34
+TRAIN 171/292 QKI_HepG2 f0 neg1c best=15 stop=35
+DEVICE_PROBE {"device": "cuda:0", "name": "NVIDIA GeForce RTX 5090", "numeric_probe": [2.5, -6.0], "backward_probe": "passed", "optimizer_probe": "passed", "torch": "2.11.0+cu128"}
+  QKI_HepG2 neg2 epoch=2 loss=0.324021 val_auprc=0.963589 best=2
+  QKI_HepG2 neg2 epoch=3 loss=0.280122 val_auprc=0.973999 best=3
+  QKI_HepG2 neg2 epoch=4 loss=0.257189 val_auprc=0.976596 best=4
+  QKI_HepG2 neg2 epoch=5 loss=0.245198 val_auprc=0.977211 best=5
+  QKI_HepG2 neg2 epoch=6 loss=0.237133 val_auprc=0.977830 best=6
+  QKI_HepG2 neg2 epoch=7 loss=0.229447 val_auprc=0.978183 best=7
+  QKI_HepG2 neg2 epoch=8 loss=0.228088 val_auprc=0.979188 best=8
+  QKI_HepG2 neg2 epoch=9 loss=0.222730 val_auprc=0.978924 best=8
+  QKI_HepG2 neg2 epoch=10 loss=0.217499 val_auprc=0.979027 best=8
+  QKI_HepG2 neg2 epoch=11 loss=0.213626 val_auprc=0.979465 best=11
+  QKI_HepG2 neg2 epoch=12 loss=0.208143 val_auprc=0.979836 best=12
+  QKI_HepG2 neg2 epoch=13 loss=0.209469 val_auprc=0.980058 best=13
+  QKI_HepG2 neg2 epoch=14 loss=0.204500 val_auprc=0.980798 best=14
+  QKI_HepG2 neg2 epoch=15 loss=0.202520 val_auprc=0.980639 best=14
+  QKI_HepG2 neg2 epoch=16 loss=0.197536 val_auprc=0.980007 best=14
+  QKI_HepG2 neg2 epoch=17 loss=0.191631 val_auprc=0.980186 best=14
+  QKI_HepG2 neg2 epoch=18 loss=0.192654 val_auprc=0.980367 best=14
+  QKI_HepG2 neg2 epoch=19 loss=0.188066 val_auprc=0.979808 best=14
+--- error_scan_s1_train_log ---
+out of memory: 0
+CUDA error: 0
+Killed: 0
+Traceback: 0
+non-finite: 0
+exit 137: 0
+=== SECTION oom137_markers ===
+-rw-r--r--  1 root root   235022 Dec  4 04:50 e1_continuation_f0_lora_s1.pre_exit137_20261204.log
+-rw-r--r--  1 root root       23 Dec  4 04:50 e1_finetune_continuation.pre_exit137_20261204.status
+-rw-r--r--  1 root root    61169 Nov 27 00:55 e1_finetune_pilot_full_attempt4_parallel_cuda_oom.log
+-rw-r--r--  1 root root    59391 Nov 27 01:08 e1_finetune_pilot_full_attempt5_serial_cuda_oom.log
+-rw-r--r--  1 root root    59392 Nov 26 21:49 e1_finetune_pilot_lora_attempt3_cuda_oom.log
+=== SECTION gpu ===
+NVIDIA GeForce RTX 5090, 32607 MiB, 25213 MiB, 6899 MiB, 100 %
+2096367, 612 MiB
+2096397, 876 MiB
+2096395, 892 MiB
+2096392, 812 MiB
+2096398, 886 MiB
+2096396, 944 MiB
+2237190, 3250 MiB
+2267656, 16890 MiB
+=== SECTION memory ===
+cgroup_v1
+64045965312
+64424509440
+total_inactive_file 6852632576
+MemAvailable:   43790240 kB
+=== SECTION storage ===
+fx             9663676416000 9475356360704 188320055296  99% /teams/HoulabData_1788502323
+=== SECTION script_hashes ===
+8d11b27449b841bf9c99846d4e68eedb6d35fce7e25a945d8d5a624829754b92  /home/ProxyFunctionGap/code_rareseq/run_e1_finetune_continuation.sh
+820cccd9a07b8f91ebf50215034c2c3127d3c709dfd7292ba79b1865cf7b7377  /home/ProxyFunctionGap/code_rareseq/run_e1_finetune_watchdog.sh
+d3b3052daf40ef0c82557abe2337955b4d0c7612cb3b3338979ca2cb85e58a1c  /home/ProxyFunctionGap/code_rareseq/run_e1_finetune_recovery.sh
+77d620af7e3eb85177bc2359860fbded1459a4d2a235ba72cb200e75c7a9d4b4  /home/ProxyFunctionGap/code_rareseq/e1_finetune_verify.py
+=== SECTION experiments_jsonl_tail ===
+{"run_id": "E1-frozen-modern-20261204-230324-ZDLg6Y", "stage": "E1", "kind": "frozen-modern", "start_utc": "2026-12-04T23:03:24.409213+00:00", "host": "ZDLg6Y", "config": {"command": "modern", "windows_dir": "/root/rareseq/data/e0/windows", "neg_dir": "/root/rareseq/data/e0/neg", "emb_dir": "/root/rareseq/data/e0/emb", "positives_audit": "/root/rareseq/data/e0/positives_audit.tsv", "split_clstr": "/root/rareseq/data/e0/splits/clusters.id90.clstr", "exps_file": "/tmp/rareseq_dgcr8_hepg2.txt", "ou
+{"run_id": "E1-frozen-modern-20261204-230324-ZDLg6Y", "stage": "E1", "kind": "frozen-modern", "start_utc": "2026-12-04T23:03:24.409213+00:00", "host": "ZDLg6Y", "config": {"command": "modern", "windows_dir": "/root/rareseq/data/e0/windows", "neg_dir": "/root/rareseq/data/e0/neg", "emb_dir": "/root/rareseq/data/e0/emb", "positives_audit": "/root/rareseq/data/e0/positives_audit.tsv", "split_clstr": "/root/rareseq/data/e0/splits/clusters.id90.clstr", "exps_file": "/tmp/rareseq_dgcr8_hepg2.txt", "ou
+=== SECTION END ===
+
+=== BATCH 2 (02:25, complete-count composition) ===
+=== train_line_count ===
+171
+TRAIN 1/292 AGGF1_K562 f0 neg1c best=9 stop=29
+TRAIN 2/292 AGGF1_K562 f0 neg2 best=9 stop=29
+=== preexisting_completes_before_current_invocation ===
+2026-12-04+03:12:12.1030074500 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AGGF1_K562.f0.neg1c/.complete
+2026-12-04+03:33:46.8851433940 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AGGF1_K562.f0.neg2/.complete
+2026-12-04+04:12:41.8926426620 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AGGF1_HepG2.f0.neg1c/.complete
+2026-12-04+08:38:52.8721629860 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AGGF1_HepG2.f0.neg2/.complete
+=== recent_complete_timestamps ===
+2026-12-06+00:51:48.8809601770 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/PTBP1_K562.f0.neg1c/.complete
+2026-12-06+01:05:39.5444994080 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/PTBP1_K562.f0.neg2/.complete
+2026-12-06+01:19:08.7237728110 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/PTBP1_HepG2.f0.neg1c/.complete
+2026-12-06+01:33:14.5147092430 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/PTBP1_HepG2.f0.neg2/.complete
+2026-12-06+01:46:52.5364523870 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/QKI_K562.f0.neg1c/.complete
+2026-12-06+01:59:09.5136149950 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/QKI_K562.f0.neg2/.complete
+2026-12-06+02:15:31.6620003080 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/QKI_HepG2.f0.neg1c/.complete
+=== in_progress_task ===
+/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/QKI_HepG2.f0.neg2/
+total 0
+drwxr-xr-x 0 root 2000  10590574 Dec  6 02:25 .
+drwxr-xr-x 0 root 2000 453590176 Dec  6 02:15 ..
+-rw-r--r-- 0 root 2000      6285 Dec  6 02:25 history.jsonl
+-rw-r--r-- 0 root 2000  10584576 Dec  6 02:25 last_lora_epoch.pt
+=== s1_run_config ===
+-rw-r--r-- 0 root 2000 1473 Dec  4 08:40 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/finetune_config.json
+=== END ===
+
+=== BATCH 3 (02:26, TRAIN line count reconciliation, read-only) ===
+=== anchored_vs_unanchored_TRAIN ===
+anchored: 171
+unanchored: 171
+=== embedded_TRAIN_lines_not_at_line_start ===
+=== completes_newer_than_current_invocation ===
+171
+=== last_TRAIN_indices_unanchored ===
+TRAIN 166/292 PTBP1_K562 f0 neg2
+TRAIN 167/292 PTBP1_HepG2 f0 neg1c
+TRAIN 168/292 PTBP1_HepG2 f0 neg2
+TRAIN 169/292 QKI_K562 f0 neg1c
+TRAIN 170/292 QKI_K562 f0 neg2
+TRAIN 171/292 QKI_HepG2 f0 neg1c
+=== END ===
+
+=== BATCH 4 (02:27, future-index task dirs identification, read-only) ===
+=== task_dirs_after_current_inprogress ===
+QKI_K562.f0.neg1c
+QKI_K562.f0.neg2
+SSB_HepG2.f0.neg2
+SSB_K562.f0.neg2
+TROVE2_HepG2.f0.neg1c
+TROVE2_K562.f0.neg1c
+=== their_complete_mtimes ===
+2026-12-06 01:46:52.536452387 +0800 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/QKI_K562.f0.neg1c/.complete
+2026-12-06 01:59:09.513614995 +0800 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/QKI_K562.f0.neg2/.complete
+2026-12-04 09:47:24.000000000 +0800 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/SSB_HepG2.f0.neg2/.complete
+2026-12-04 09:43:58.000000000 +0800 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/SSB_K562.f0.neg2/.complete
+2026-12-04 10:02:16.000000000 +0800 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/TROVE2_HepG2.f0.neg1c/.complete
+2026-12-04 09:53:54.000000000 +0800 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/TROVE2_K562.f0.neg1c/.complete
+=== oldest_new_completes_after_0840 ===
+2026-12-04+08:46:21.4300553680 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AKAP1_K562.f0.neg1c/.complete
+2026-12-04+08:51:06.9233524660 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AKAP1_K562.f0.neg2/.complete
+2026-12-04+09:06:21.6709390200 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AKAP1_HepG2.f0.neg1c/.complete
+2026-12-04+09:26:49.6820888440 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/AKAP1_HepG2.f0.neg2/.complete
+2026-12-04+09:43:58.0000000000 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/SSB_K562.f0.neg2/.complete
+2026-12-04+09:47:24.0000000000 /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1/tasks/SSB_HepG2.f0.neg2/.complete
+=== END ===
+=== BATCH 5 (02:27-02:28, s1 preexisting contract probe + post-probe state) ===
+S1_PREEXISTING_CONTRACT [{"task_dir": "SSB_HepG2.f0.neg2", "checkpoint_mode": "lora", "base_seed": 1, "lora_r": 16, "encoder_lr": 0.0003, "head_lr": 0.001, "model": "multimolecule/rnafm", "hidden": 256, "dropout": 0.1, "checkpoint_seed": 1452982067, "expected_stable_seed_for_base1": 1452982067, "metadata_stable_seed": 1452982067, "seed_match": true, "task_experiment": "SSB_HepG2", "task_fold": 0, "task_track": "neg2", "complete_mtime": 1796348844.0, "contract_ok": true}, {"task_dir": "SSB_K562.f0.neg2", "checkpoint_mode": "lora", "base_seed": 1, "lora_r": 16, "encoder_lr": 0.0003, "head_lr": 0.001, "model": "multimolecule/rnafm", "hidden": 256, "dropout": 0.1, "checkpoint_seed": 3116151664, "expected_stable_seed_for_base1": 3116151664, "metadata_stable_seed": 3116151664, "seed_match": true, "task_experiment": "SSB_K562", "task_fold": 0, "task_track": "neg2", "complete_mtime": 1796348638.0, "contract_ok": true}, {"task_dir": "TROVE2_HepG2.f0.neg1c", "checkpoint_mode": "lora", "base_seed": 1, "lora_r": 16, "encoder_lr": 0.0003, "head_lr": 0.001, "model": "multimolecule/rnafm", "hidden": 256, "dropout": 0.1, "checkpoint_seed": 4164895900, "expected_stable_seed_for_base1": 4164895900, "metadata_stable_seed": 4164895900, "seed_match": true, "task_experiment": "TROVE2_HepG2", "task_fold": 0, "task_track": "neg1c", "complete_mtime": 1796349736.0, "contract_ok": true}, {"task_dir": "TROVE2_K562.f0.neg1c", "checkpoint_mode": "lora", "base_seed": 1, "lora_r": 16, "encoder_lr": 0.0003, "head_lr": 0.001, "model": "multimolecule/rnafm", "hidden": 256, "dropout": 0.1, "checkpoint_seed": 4172347836, "expected_stable_seed_for_base1": 4172347836, "metadata_stable_seed": 4172347836, "seed_match": true, "task_experiment": "TROVE2_K562", "task_fold": 0, "task_track": "neg1c", "complete_mtime": 1796349234.0, "contract_ok": true}]
+=== post_probe_state ===
+2026-12-06T02:28:06+08:00
+CONTINUATION_START 2026-12-04T08:30:31+08:00
+2234605 bash run_e1_finetune_continuation.sh
+2237190 /root/miniconda3/envs/llr_env/bin/python e1_finetune.py train --windows-dir /root/rareseq/data/e0/windows --neg-dir /root/rareseq/data/e0/neg --positives-audit /root/rareseq/data/e0/positives_audit.tsv --split-clstr /root/rareseq/data/e0/splits/clusters.id90.clstr --exps-file /root/rareseq/data/e0/main_exps.txt --tracks neg1c,neg2 --epochs 1000 --patience 20 --min-delta 1e-4 --batch 256 --data-version e0-v2-id90-strict3train-main --log /home/ProxyFunctionGap/logs/experiments.jsonl --mode lora --folds 0 --seed 1 --encoder-lr 3e-4 --lora-r 16 --exps-file /root/rareseq/data/e0/main_exps.txt --out /teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20/f0_lora_s1
+2561816 bash run_e1_finetune_watchdog.sh 2234605
+175
+  QKI_HepG2 neg2 epoch=26 loss=0.174585 val_auprc=0.978198 best=14
+  QKI_HepG2 neg2 epoch=27 loss=0.172951 val_auprc=0.976420 best=14
+=== END ===

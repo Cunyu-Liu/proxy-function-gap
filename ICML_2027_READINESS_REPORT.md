@@ -35,7 +35,7 @@
 3. **数据与划分主链可信。** 冻结 split 哈希可复验，train/validation/test 有硬断言，标准化和 k 选择在训练/验证侧，外部整对排除已执行；未发现推翻主比较的致命泄漏（`code_rareseq/e1_frozen_baselines.py:98-111`；`E0_数据审计/results/split_manifest.id90.json`）。
 4. **数值链路与复现基础设施已显著改善。** v14 headline 数字与 TSV 吻合，bootstrap 可独立复算；12 月关键结果已入库推送，实验日志已修复并回填到 809 行，环境与 100 包 freeze 已锁定，Multi-resBind 与 LoRA 权重已离机备份并通过 SHA256。剩余缺口是完整逐窗预测发布（`proxy-function-gap` commits `5490bc5`、`c938d02`、`5b3b2d0`、`fc1ae1f`）。
 5. **机制主张已闭合为来源/协议依赖效应。** HepG2 与 K562 的确定性双臂诊断均完成：HepG2 等轮次内部 AP50 +0.67（区间跨零）、SSB +2.33（排零）；K562 等轮次内部 +1.66（排零）、SSB +1.55（排零）、TROVE2 −9.78（排零）。因此辅助梯度不是普遍增益，而是依赖训练来源和目标实验（`.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`）。
-6. **LoRA 容量证据仍不足，但协议混杂已定量。** 当前仅 fold0/seed0 已验收；fold0/seed1 当前已完成 170/292 任务（2026-12-06 01:12 集群只读复核，近 90 分钟实测约 18 分钟/任务；`E1_强基线/results/lora_continuation_orchestration_20261205/cluster_status_recheck_20261206.json`）。36 任务尾部 matched control 显示协议效应均值 +0.0011 AUPRC（蛋白区间跨零）；LoRA 相对匹配冻结头为 +0.0059 AUPRC（−0.0013 至 0.0121，跨零）与 +0.0080 AUROC（0.0030 至 0.0124，排零）。因此适配效应是小幅、蛋白依赖且指标不一致，不能写成“尾部收益更小”。full probe 的 24 任务协议匹配冻结基线已补齐，full 微调本身尚未运行（`manuscript/preprint_draft_v15_directionA.md:117,121,360`）。
+6. **LoRA 容量证据仍不足，但协议混杂已定量。** 当前仅 fold0/seed0 已验收；fold0/seed1 当前已完成 175/292 任务（2026-12-06 02:24 集群只读复核，最近 7 个完成任务实测约 14 分钟/任务；`E1_强基线/results/lora_continuation_orchestration_20261205/cluster_status_recheck_20261206_0224.json`）。36 任务尾部 matched control 显示协议效应均值 +0.0011 AUPRC（蛋白区间跨零）；LoRA 相对匹配冻结头为 +0.0059 AUPRC（−0.0013 至 0.0121，跨零）与 +0.0080 AUROC（0.0030 至 0.0124，排零）。因此适配效应是小幅、蛋白依赖且指标不一致，不能写成“尾部收益更小”。full probe 的 24 任务协议匹配冻结基线已补齐，full 微调本身尚未运行（`manuscript/preprint_draft_v15_directionA.md:117,121,360`）。
 7. **最新基线缺口已部分闭合。** PARNET 官方代码、三个权重和 223 任务映射已核实，并固定到官方历史 commit `ea68bd6`；在 SPIDR HEK293T 同候选集上，PARNET penalty0/10 均未超过 RNA-FM 或 Multi-resBind。DeepRiPe、RNAProt-Extended、PrismNet、BERT-RBP 仍未复现。
 8. **统计诚实但外推域已扩展。** n=9 蛋白 bootstrap、大量 post-hoc 分析、中心反转源于首折观察；SPIDR GSE299553 已提供 HEK293T DDX52/LARP7/SSB 第三外部连续信号验证。
 9. **第三外部验证提供支持性压力测试。** SPIDR HEK293T DMSO 的 847,889 个源留出 tile 上，全 tile 点估计显示 RNA-FM 在 DDX52/SSB 上较高、LARP7 接近；RNA-FM 的六个覆盖 tile 区间均跨零。RiNALMo 的六个区间中仅 HepG2→LARP7（+1.23 AP，区间 0.09–2.31）与 K562→SSB（+3.17，1.30–4.84）排零，其余四个跨零。因此 SPIDR 支持“模型行为依赖蛋白与协议”，仍不支持普遍排序优越（<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>）。
@@ -81,7 +81,7 @@
 | GPU 配额与当前队列 | 单卡 RTX 5090 32GB；GPU 利用率 100%，RiNALMo 与 LoRA 共享 | SSH 读取 `nvidia-smi`、进程与日志尾部 |
 | 当前存储余量 | 未知；12-01 约 102 GiB | SSH 执行 `df -h /teams` |
 | 作者 OpenReview 互惠资格 | 未知；逐作者清单模板已准备 | 填写 `manuscript/ICML2027_author_compliance_checklist.md`，逐作者检查 profile 与合格发表记录 |
-| 第三个外部尾部蛋白数据 | SPIDR HEK293T DDX52/LARP7/SSB bigWig；RNA-FM、RiNALMo、Multi-resBind、PARNET 均已完成。公开补充材料无峰坐标；作者索取草案已准备但未发送 | GSE299553 仅提供 bigWig/README；MMC1–7 无坐标列。GSE277414 的 LARP7 仅在 HepG2，WDR43/UTP18 仅在 K562，不能作为独立细胞外部队列；草案见 `论文证据/SPIDR_峰坐标作者索取草案_2026-12-05.md` |
+| 第三个外部尾部蛋白数据 | SPIDR HEK293T DDX52/LARP7/SSB bigWig；RNA-FM、RiNALMo、Multi-resBind、PARNET 均已完成。2026-12-06 深度核查确认全部公开沉积物无坐标级 peak，且 HEK293T 为单技术重复、作者本身未生成其 IDR 峰集；作者索取草案已准备但未发送 | GSE299553 RAW.tar 官方 filelist 268 条全为 bigWig；MMC1–7/Table S2 全单元格坐标扫描 0 命中；作者管线止于 clusters+bigWig。GSE277414 的 LARP7 仅在 HepG2，WDR43/UTP18 仅在 K562，不能作为独立细胞外部队列；深度核查见 `论文证据/SPIDR_GSE299553_第三坐标深度核查_2026-12-06.md`，草案见 `论文证据/SPIDR_峰坐标作者索取草案_2026-12-05.md` |
 | 权重是否有异地备份 | Multi-resBind 与 LoRA fold0/seed0 已离机备份并校验 SHA256 | `artifacts/backups/20261204/`；其余 fold 仍在集群 |
 | Python 与环境锁文件 | 未知；无 requirements/lock | 服务器 `python --version`、`pip freeze` |
 | ICML 2027 rebuttal 日期 | 官方未公布 | 每周检查 Dates 页 |
@@ -119,6 +119,7 @@
 | PARNET 未颠覆 SPIDR 外部排序 | penalty0/10 在三蛋白上均未超过 RNA-FM/Multi-resBind | `E5_OOD/results/spidr_multiresbind_signal/parnet_summary.tsv` | 事实 | 高 | 最新 CLIP 基础模型基线风险已闭合 |
 | 位点级外部效度仍仅 2 个蛋白 | SSB 是唯一尾部匹配；TROVE2 仅 817 对/705 基因 | `manuscript/preprint_draft_v14_directionA.md:208,344` | 事实 | 高 | 正式 AP 外推缺口仍在 |
 | 第三外部位点级 AP 的公开数据路径已穷尽 | GSE299553 仅 bigWig/README，MMC1–7 无坐标；GSE277414 的 LARP7 为 HepG2，WDR43/UTP18 为 K562 | <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299553>；<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277414>；`NIHMS2099475-supplement-MMC1–7.xlsx` | 事实 | 高 | 不能诚实构造第三蛋白独立 peak AP；只剩联系作者获取坐标或接受 n=2 两条路线 |
+| GSE299553 第三蛋白坐标深度核查确认不存在 | RAW.tar 官方 filelist 268 条全为 bigWig、0 坐标/peak/bam；MMC1–7+Table S2 全单元格 chr 模式命中 0（MMC2≡Table S2 哈希一致）；作者 Snakefile 止于 clusters+bigWig，PeakCalling.jar 未接线且仓库无 LICENSE；HEK293T 单技术重复，作者 IDR concordant 峰集仅对 K562 生成；SRA fastq 公开但重跑只得自调用峰，不等于作者发表位点 | `论文证据/SPIDR_GSE299553_第三坐标深度核查_2026-12-06.md`（含 GEO filelist/series-matrix、GitHub API、PMC12396178 STAR Methods、E-utilities、S3 探测的可复核来源清单） | 事实（已核实） | 高 | +4 闭合项的公开数据路线正式关闭；唯一诚实路径为作者提供已发表峰坐标或接受 n=2；现有 SPIDR tile 评测不得升级为位点级 AP |
 | TROVE2 面板偏向低分峰 | 全体峰分数中位 14，入选 7；四个 Y RNA 全被排除 | `manuscript/preprint_draft_v14_directionA.md:208,232` | 事实 | 高 | 中心现象可能受面板定义影响 |
 | 辅助梯度四折确认有效 | +2.06 AP50，区间 1.07–3.39 | `.../auxiliary_gradient/confirmation_internal_summary.tsv` | 事实 | 高 | 可报告为部署方案效应 |
 | 辅助梯度等轮次机制已闭合为条件性效应 | HepG2/K562 确定性双臂：内部与 SSB 的等轮次效应随来源变化，TROVE2 在 K562 来源显著受损 | `.../deterministic_pair/HepG2.f2.s0/`、`K562.f2.s0/`；`周报/W9_2026-12-04.md:170-172` | 事实 | 高 | 可报告来源/协议依赖机制，不再作普遍增益 claim |
@@ -177,7 +178,7 @@
 | ICML 8 页原型与合规包 | 已闭合 | 官方样式 DEB 原型已编译为 4 页；匿名仓库、AI Disclosure、互惠资格待最终提交前核查 |
 | 多重比较/分析族敏感性 | 已闭合 | BH-FDR 已完成；转移谱相关 q≈0.072，已降级为探索性证据 |
 
-**2026-12-06 更新：** TROVE2 完整替代背景敏感性已完成（far/reseed/near 三变体，12/12 AP 方向保留），关闭 R3/R9 中的替代背景阻塞。但该敏感性共享同一批阳性峰与同一批冻结模型、仅覆盖 TROVE2/GM12878 单蛋白的局部未标记背景家族，不是独立生物学重复，也不消除峰入选偏倚，**不满足 +4 闭合项的"第三蛋白坐标级评测或同等强度独立重复"标准，本轮不增加 +4；综合评分维持 90/100。** LoRA seed1 进度更新为 170/292（集群只读复核），+5 闭合项仍开放。
+**2026-12-06 更新：** TROVE2 完整替代背景敏感性已完成（far/reseed/near 三变体，12/12 AP 方向保留），关闭 R3/R9 中的替代背景阻塞。但该敏感性共享同一批阳性峰与同一批冻结模型、仅覆盖 TROVE2/GM12878 单蛋白的局部未标记背景家族，不是独立生物学重复，也不消除峰入选偏倚，**不满足 +4 闭合项的"第三蛋白坐标级评测或同等强度独立重复"标准，本轮不增加 +4；综合评分维持 90/100。** LoRA seed1 进度更新为 175/292（2026-12-06 02:24 集群只读复核），+5 闭合项仍开放。同日 GSE299553 第三蛋白坐标深度核查（`论文证据/SPIDR_GSE299553_第三坐标深度核查_2026-12-06.md`）确认全部公开沉积物无坐标级 peak、HEK293T 单技术重复无作者 IDR 峰集，+4 的公开数据路线正式关闭，**+4 仍开放（仅作者提供坐标或接受 n=2 两条诚实路径），综合评分维持 90/100。**
 
 ---
 
@@ -380,7 +381,7 @@
 | P0.2 确定性等轮次诊断 | 辅助梯度效应是否独立于训练时长 | 区分实现伪影与科学效应 | P0.1 | `e1_multiresbind*.py`、`e1_auxiliary_common_epoch_*.py` | 2–3 天 | 单 GPU 数小时/对 | 逐轮复现；共同轮次 CI>0 或明确失败 | 删除机制 claim，仅保留部署效应 | 两次仍失配即停止机制归因 |
 | P0.3 LoRA 缩减矩阵 | 尾部适配收益是否跨折稳定 | 决定容量章节去留 | P0.1 | `run_e1_finetune_continuation.sh` | 约 18–19 GPU 天（实测 15 分钟/任务） | RTX 5090 单卡 | 5 折×1 seed 验收；尾部交互有区间 | 删除容量归因 | 再次 OOM/137 且无恢复则降级 |
 | P0.4 基线/相关工作补强 | 是否被 2026 新模型颠覆 | 降低 desk reject 风险 | 无 | PARNET 已完成；RBPNet/DeepRiPe 等原文与权重 | 1–2 人天 | 低 | 引用齐全；未复现基线书面限定 | 明确 baseline 边界 | 若新基线全面超越，重写表示框架 |
-| P0.5 第三外部蛋白/替代背景 | 反转是否超出两个构造面板 | 提升外部效度 | 公开数据检索已完成；作者索取草案已准备；TROVE2 替代背景敏感性已完成（2026-12-06） | SPIDR 无坐标；GSE277414 非独立细胞；作者邮件草案 | 发送后等待 1–2 周 | 低—中 | 获得坐标级第三蛋白数据，或替代背景方向保留（后者已于 TROVE2 局部背景家族满足，不替代第三蛋白） | 标题明示 n=2，转向 DEB 案例研究 | 不再无限搜库；作者两周无回复则接受 n=2 |
+| P0.5 第三外部蛋白/替代背景 | 反转是否超出两个构造面板 | 提升外部效度 | 公开数据检索已完成；GSE299553 深度核查确认无第三蛋白坐标且 HEK293T 无作者 IDR 峰集（2026-12-06）；作者索取草案已准备；TROVE2 替代背景敏感性已完成（2026-12-06） | SPIDR 无坐标；GSE277414 非独立细胞；作者邮件草案 | 发送后等待 1–2 周 | 低—中 | 获得坐标级第三蛋白数据，或替代背景方向保留（后者已于 TROVE2 局部背景家族满足，不替代第三蛋白） | 标题明示 n=2，转向 DEB 案例研究 | 不再无限搜库；作者两周无回复则接受 n=2 |
 | P0.6 ICML 合规与 8 页原型 | 当前故事能否在 8 页内成立 | 决定是否值得投 | P0.1–P0.5 | icml2027 模板、匿名仓库、AI 声明 | 1 周 | 无 | 8 页正文、匿名包、profile/互惠资格通过 | 转 NeurIPS D&B/期刊 | 若必须靠删掉边界声明才能塞进 8 页则转投 |
 
 ### P1：高价值

@@ -1,0 +1,78 @@
+{
+  "recheck_utc8": "2026-12-06T02:24:25+08:00 (main batch); follow-up read-only probes until 02:28:06+08:00",
+  "method": "single multiplexed SSH connection (ControlMaster reuse), read-only batches; no task launched, no cluster state modified; one CPU-only in-memory checkpoint contract probe (zlib->BytesIO->torch.load, no temp files written into run dirs)",
+  "raw_transcript": "cluster_status_recheck_20261206_0224_raw.txt",
+  "processes": {
+    "continuation_driver": {"pid": 2234605, "alive": true, "lstart": "Fri Dec  4 08:30:31 2026", "cmdline": "bash run_e1_finetune_continuation.sh"},
+    "watchdog": {"pid": 2561816, "alive": true, "lstart": "Sat Dec  5 23:40:24 2026", "cmdline": "bash run_e1_finetune_watchdog.sh 2234605"},
+    "lora_train_python": {"pid": 2237190, "alive": true, "lstart": "Fri Dec  4 08:40:32 2026", "mode": "lora", "fold": 0, "seed": 1, "lora_r": 16, "encoder_lr": "3e-4", "convergence_contract": "epochs=1000 patience=20 min_delta=1e-4 batch=256", "rss_kib": 2265388, "gpu_mib": 3250},
+    "recovery_takeover": false,
+    "recovery_lock_or_logs": "absent (e1_finetune_recovery.lock, e1_recovery_*, e1_finetune_recovery.nohup.* none exist; no RECOVERY token in status)",
+    "watchdog_log_tail": "only WATCHDOG_START 2026-12-05T23:40:25+08:00; no restart events",
+    "post_probe_state_0228": "driver/watchdog/train all alive, status token unchanged, s1 complete count still 175"
+  },
+  "status_token": "CONTINUATION_START 2026-12-04T08:30:31+08:00 (still fold0 seed1 phase; driver has NOT entered seed2)",
+  "cuda_lock": "e1_lora_cuda.lock owner: train_f0_s1_lora ZDLg6Y 2234605 (live driver); e1_finetune_cuda_train.lock absent",
+  "seed1_verdict": {
+    "complete": false,
+    "action_per_contract": "progress recorded only; e1_finetune_verify --require-eval NOT triggered (condition: seed1 complete, not met)",
+    "f0_lora_s1_tasks_complete": 175,
+    "f0_lora_s1_tasks_total": 292,
+    "f0_lora_s1_remaining_to_train": 117,
+    "f0_lora_s1_task_dirs": 176,
+    "f0_lora_s1_test_tasks": 0,
+    "f0_lora_s1_run_markers": "none (.train_complete/.eval_complete/.retention_complete all absent)",
+    "current_task": "QKI_HepG2.f0.neg2 (TRAIN index 172 in progress): epoch 27 at 02:28, loss 0.172951 decreasing, val_auprc 0.976420, best epoch 14; last_lora_epoch.pt + history.jsonl mtime 02:25 (per-epoch resume checkpoint live)",
+    "complete_count_composition": {
+      "current_invocation_train_lines": 171,
+      "train_line_count_check": "grep '^TRAIN ' = 171 and unanchored grep 'TRAIN [0-9]*/292' = 171 (no stderr-interleaved hidden lines); first line TRAIN 1/292 AGGF1_K562 neg1c",
+      "pre_exit137_skips_inside_prefix": "4 AGGF1 tasks (K562 neg1c/neg2, HepG2 neg1c/neg2) completed 2026-12-04 03:12-08:38 before current python lstart 08:40:32; skipped via .complete+metadata, TRAIN lines printed from cached metadata",
+      "future_index_preexisting": "4 tasks SSB_HepG2.f0.neg2 / SSB_K562.f0.neg2 / TROVE2_HepG2.f0.neg1c / TROVE2_K562.f0.neg1c completed 2026-12-04 09:43-10:02 by an earlier partial run; alphabetically after current prefix, will be skipped when loop reaches them",
+      "arithmetic": "175 = 171 processed (167 newly trained + 4 AGGF1 skips) + 4 future-index preexisting; 176 dirs = 172 prefix (incl. 1 in-progress) + 4 future dirs; completes newer than 08:40:32 = 171 (167 loop + 4 SSB/TROVE2)"
+    },
+    "s1_preexisting_contract_check": "all 4 SSB/TROVE2 tasks contract_ok=true (base_seed=1, mode=lora, rank16, lr 3e-4/1e-3, rnafm/hidden256/dropout0.1, checkpoint seed == locally recomputed stable_seed(base1) == metadata.stable_seed); see f0_lora_s1_preexisting_contract_check_20261206.json",
+    "complete_history": {"2026-12-05T22:55": 163, "2026-12-05T23:42": 165, "2026-12-06T00:25": 167, "2026-12-06T01:12": 170, "2026-12-06T02:24": 175},
+    "recent_complete_timestamps": ["00:51:48 PTBP1_K562 neg1c", "01:05:39 PTBP1_K562 neg2", "01:19:08 PTBP1_HepG2 neg1c", "01:33:14 PTBP1_HepG2 neg2", "01:46:52 QKI_K562 neg1c", "01:59:09 QKI_K562 neg2", "02:15:31 QKI_HepG2 neg1c"],
+    "measured_rate_min_per_task": {"last_7_completes_0051_to_0215": 13.95, "count_delta_0112_to_0224": 14.36},
+    "s1_eta_at_measured_rate": "~2026-12-07 05:30-06:30 (117 tasks x ~14 min = ~27-28 h); historical 11-24 min/task band gives 12-06 23:50 to 12-08 01:10; earlier than the 01:12 estimate of 12-07 14:00"
+  },
+  "other_runs": {
+    "f0_lora_r16_s0": {"task_dirs": 292, "complete": 292, "test_tasks": 292, "markers": ".train_complete .eval_complete .retention_complete", "status": "accepted, untouched"},
+    "f0_lora_s2": {"task_dirs": 4, "complete": 4, "test_tasks": 0, "run_markers": "none", "status": "only the 4 pre-existing tasks (contract verified 2026-12-05); driver has not started seed2"},
+    "f0_fullprobe_s0_s1_s2": "absent (not started)",
+    "f1_f2_f3_f4_lora_s0": "absent (not started)"
+  },
+  "gpu_cuda": {
+    "model": "NVIDIA GeForce RTX 5090 32607 MiB",
+    "free_mib": 6899,
+    "used_mib": 25213,
+    "utilization_pct": 100,
+    "training_on_gpu_confirmed": "PID 2237190 in nvidia-smi compute apps with 3250 MiB; DEVICE_PROBE cuda:0, torch 2.11.0+cu128, numeric/backward/optimizer probes passed",
+    "co_tenants_unchanged": {"rna-sc-p2_pid2267656_mib": 16890, "codonflow_6procs_mib_total": 5022}
+  },
+  "health": {
+    "error_scan_current_s1_train_log": {"out_of_memory": 0, "cuda_error": 0, "killed": 0, "traceback": 0, "non_finite": 0, "exit_137": 0},
+    "new_oom137_markers": "none; logs dir contains only historical e1_continuation_f0_lora_s1.pre_exit137_20261204.log + e1_finetune_continuation.pre_exit137_20261204.status (Dec 4 04:50) and Nov 26-27 pilot cuda_oom logs",
+    "cgroup_v1_usage_bytes": 64045965312,
+    "cgroup_v1_limit_bytes": 64424509440,
+    "cgroup_total_inactive_file_bytes": 6852632576,
+    "effective_headroom_bytes": 7231176704,
+    "effective_headroom_kib": 7061696,
+    "effective_headroom_gib": 6.73,
+    "headroom_note": "slightly below 01:12 (7650628 KiB ~7.3 GiB) but above the 4 GiB LoRA warm-cache admission line; train RSS stable ~2.16 GiB",
+    "host_mem_available_kib": 43790240,
+    "probe_admission_still_blocked": "GPU free 6899 < 16000 MiB and cgroup headroom ~6.7 GiB < 12 GiB; unchanged co-tenant footprint; watchdog+recovery remains the mitigation, no action needed now"
+  },
+  "storage": {
+    "teams_fx_free_bytes": 188320055296,
+    "teams_fx_free_gib": 175.4,
+    "note": "free space increased vs 23:42 snapshot (166.4 GiB); LoRA gate 22.6 GB and full-probe gate 31.6 GB both pass; df -B1 on run root resolves the fx mount"
+  },
+  "script_hashes_cluster": {
+    "run_e1_finetune_continuation.sh": "8d11b27449b841bf9c99846d4e68eedb6d35fce7e25a945d8d5a624829754b92",
+    "run_e1_finetune_watchdog.sh": "820cccd9a07b8f91ebf50215034c2c3127d3c709dfd7292ba79b1865cf7b7377",
+    "run_e1_finetune_recovery.sh": "d3b3052daf40ef0c82557abe2337955b4d0c7612cb3b3338979ca2cb85e58a1c",
+    "e1_finetune_verify.py": "77d620af7e3eb85177bc2359860fbded1459a4d2a235ba72cb200e75c7a9d4b4",
+    "all_match_deployment_and_sync_records": true
+  }
+}
