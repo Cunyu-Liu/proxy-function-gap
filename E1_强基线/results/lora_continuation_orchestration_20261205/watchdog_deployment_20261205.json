@@ -1,0 +1,63 @@
+{
+  "deployment_utc8": "2026-12-05T23:40:25+08:00",
+  "purpose": "Protect the deadline-critical LoRA five-fold matrix (+5 readiness item) from continuation-driver exit on full-probe admission timeout or OOM/137, without editing the running script (bash incremental-read risk; prohibited by 微调矩阵期限决策与续跑计划_2026-12-01.md).",
+  "new_files_authoritative_repo": [
+    "code_rareseq/run_e1_finetune_recovery.sh",
+    "code_rareseq/run_e1_finetune_watchdog.sh"
+  ],
+  "cluster_paths": [
+    "/home/ProxyFunctionGap/code_rareseq/run_e1_finetune_recovery.sh",
+    "/home/ProxyFunctionGap/code_rareseq/run_e1_finetune_watchdog.sh"
+  ],
+  "sha256": {
+    "run_e1_finetune_recovery.sh": "d3b3052daf40ef0c82557abe2337955b4d0c7612cb3b3338979ca2cb85e58a1c",
+    "run_e1_finetune_watchdog.sh": "820cccd9a07b8f91ebf50215034c2c3127d3c709dfd7292ba79b1865cf7b7377",
+    "local_cluster_match": true
+  },
+  "verification": {
+    "bash_n_local": "passed (both scripts)",
+    "bash_n_cluster": "passed (both scripts)",
+    "gate_function_identity": "resource_gate, cuda_lock_acquire, storage_gate, train_run, eval_run, lora_fold0_dir are byte-identical to run_e1_finetune_continuation.sh (regex-extracted function bodies compared)",
+    "watchdog_dry_run": {
+      "method": "isolated harness in mktemp dir on cluster; dummy processes and dummy lock dirs; no production state touched",
+      "CASE1_dead_pid_not_alive": "OK",
+      "CASE2_live_non_driver_not_matched": "OK",
+      "CASE3_fake_driver_cmdline_matched": "OK",
+      "CASE4_stale_lora_lock_cleaned": "OK",
+      "CASE5_live_owner_lock_untouched": "OK",
+      "CASE6_stale_recovery_lock_cleaned": "OK",
+      "CASE7_status_routing": "ALL_DONE->exit0; CONTINUATION_VERIFY_FAILED->stop1; PROBE_TRAIN_FAILED/FOLD0_TRAIN_FAILED/CONTINUATION_START/MATRIX_VERIFIED->restart"
+    },
+    "watchdog_process": {
+      "pid": 2561816,
+      "cmdline": "bash run_e1_finetune_watchdog.sh 2234605",
+      "monitored_driver_pid": 2234605,
+      "persisted_after_ssh_disconnect": true,
+      "log": "/home/ProxyFunctionGap/logs/e1_finetune_watchdog.log",
+      "pidfile": "/home/ProxyFunctionGap/logs/e1_finetune_watchdog.pid",
+      "first_log_line": "2026-12-05T23:40:25+08:00 WATCHDOG_START pid=2561816 monitoring_driver=2234605 max_restarts=30 stop_date=2027-01-06"
+    },
+    "running_driver_untouched": "PID 2234605 alive before and after deployment; status token unchanged; no production lock or artifact modified"
+  },
+  "recovery_driver_design": {
+    "launch_condition": "only by watchdog after monitored driver PID exits without ALL_DONE/CAFA_V2_LAUNCHED",
+    "idempotency": ".train_complete/.eval_complete/.retention_complete run-level skips; per-task .complete+metadata skips; LoRA per-epoch resume (last_lora_epoch.pt with contract check); own mkdir lock e1_finetune_recovery.lock prevents double instance",
+    "phase_order": "fold0 seeds0-2 (resume) -> folds1-4 x seed0 -> matrix verify (7 LoRA runs, --require-eval --expected-rank 16) -> lora_matrix_compact_release.zip -> full probe seeds0-2 -> continuation_verification.json (10 runs) + summary -> ALL_DONE -> CAFA3 v2 launch",
+    "matrix_acceptance_outputs": [
+      "$ROOT/lora_matrix_verification.json",
+      "$ROOT/lora_matrix_compact_release.zip"
+    ],
+    "log_namespacing": "recovery logs use e1_recovery_* prefixes so original continuation logs are never truncated",
+    "status_tokens": "shares e1_finetune_continuation.status; adds RECOVERY_START and MATRIX_VERIFIED; failure tokens identical to original",
+    "hard_failures_not_retried": ["SELECTION_MISSING", "PROBE_EXPS_MISSING", "CONTINUATION_VERIFY_FAILED", "CONTINUATION_SUMMARY_FAILED", "MATRIX_VERIFY_FAILED", "MATRIX_RELEASE_FAILED"],
+    "restart_budget": 30,
+    "stop_date": "2027-01-06",
+    "stale_lock_cleanup": "e1_lora_cuda.lock / e1_finetune_cuda_train.lock (owner PID field 3) and e1_finetune_recovery.lock (owner PID field 2) removed only when owner PID is dead"
+  },
+  "scientific_protocol": "unchanged: same frozen rank selection (16), same convergence contract (epochs=1000/patience=20/min_delta=1e-4/batch256), same admission gates, same retention policy, same verifier and summary; only execution order and restart orchestration differ",
+  "residual_risks": [
+    "If the whole container is OOM-killed (watchdog included), no auto-restart survives; manual relaunch command documented in the handoff note",
+    "Full probe may remain resource-blocked by co-tenants; recovery retries admission on each restart (24h window per attempt, 30 restarts), and the LoRA matrix acceptance/release no longer depends on probe success",
+    "PID reuse could theoretically fool driver_alive; mitigated by cmdline grep for e1_finetune"
+  ]
+}

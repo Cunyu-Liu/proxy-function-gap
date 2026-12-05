@@ -1,0 +1,85 @@
+{
+  "snapshot_utc8": "2026-12-05T23:42:24+08:00",
+  "host": "ZDLg6Y (px2-jcy.matpool.com:29375)",
+  "method": "single multiplexed SSH connection, batched read-only commands (batches 1-6)",
+  "continuation_driver": {
+    "script": "/home/ProxyFunctionGap/code_rareseq/run_e1_finetune_continuation.sh",
+    "pid": 2234605,
+    "lstart": "Fri Dec  4 08:30:31 2026",
+    "status_file": "/home/ProxyFunctionGap/logs/e1_finetune_continuation.status",
+    "status_token": "CONTINUATION_START 2026-12-04T08:30:31+08:00",
+    "phase": "fold0 seed1 training (sequential driver: fold0 seeds0-2 -> full probe 3 seeds -> folds1-4 x seed0 -> verify+summary)",
+    "sha256": "8d11b27449b841bf9c99846d4e68eedb6d35fce7e25a945d8d5a624829754b92",
+    "matches_authoritative_repo": true
+  },
+  "gpu": {
+    "model": "NVIDIA GeForce RTX 5090 32607 MiB",
+    "free_mib": 6899,
+    "used_mib": 25213,
+    "utilization_pct": 100,
+    "our_lora_train_pid": 2237190,
+    "our_lora_train_mib": 3250,
+    "co_tenants": [
+      {"env": "rna-sc-p2", "pid": 2267656, "mib": 16890},
+      {"env": "codonflow", "pids": [2096367, 2096392, 2096395, 2096396, 2096397, 2096398], "mib_total": 5022}
+    ]
+  },
+  "memory_60gib_container": {
+    "cgroup_limit_bytes": 64424509440,
+    "cgroup_usage_bytes": 64284659712,
+    "cgroup_total_inactive_file_bytes": 7714205696,
+    "effective_headroom_kib": 7669976,
+    "host_mem_available_kib": 43764764,
+    "dev_shm": "29G used / 30G (e1_slim_batch_20261128, rinalmo_emb, codonflow_a10_e2, hf_home, efg_slim_20261130)",
+    "lora_train_rss_kib": 2263940,
+    "oom_137_history": "2026-12-04 04:50 FOLD0_TRAIN_FAILED s=1 (pre_exit137 status preserved); fixed by memory-aware admission gate + per-epoch LoRA resume; current s1 train log has 0 CUDA-OOM/Killed/Traceback hits"
+  },
+  "storage": {
+    "teams_mount": "/teams/HoulabData_1788502323 type fuse.fx (independent network mount, NOT the root overlay)",
+    "teams_free_bytes": 178723487744,
+    "root_overlay": "300G total, 26G avail, 92% used (other projects; do not write here)",
+    "lora_gate_required_bytes": 22642836480,
+    "full_probe_gate_required_bytes": 31554836480,
+    "storage_gates_pass": true,
+    "note": "earlier same-day 'df -h /teams' showed the overlay because the fx mount is at /teams/HoulabData_1788502323; df -B1 on the run root resolves the fx mount correctly"
+  },
+  "run_artifacts_root": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e1_rnafm_finetune_strict3train_p20",
+  "runs": {
+    "f0_lora_r16_s0": {"train_complete": true, "eval_complete": true, "retention_complete": true, "tasks": 292, "retained_checkpoints": 6, "test_tasks": 292, "results_lines": 585, "status": "accepted (release_verification.json passed)"},
+    "f0_lora_s1": {"train_complete": false, "tasks_dirs_at_2255": 164, "tasks_complete_at_2255": 163, "tasks_complete_at_2342": 165, "checkpoints_at_2247": 162, "test_tasks": 0, "status": "training in progress, GPU cuda:0 confirmed via DEVICE_PROBE and per-task metadata"},
+    "f0_lora_s2": {"train_complete": false, "tasks_complete": 4, "status": "4 pre-existing tasks (SSB_HepG2/K562 neg2, TROVE2_HepG2/K562 neg1c) from 2026-12-04; checkpoint contracts verified identical to seed2 rank16 production contract, safe to skip; no run-level finetune_config.json yet (written when seed2 train starts)"},
+    "f0_fullprobe_s0_s1_s2": "absent (not started)",
+    "f1_f2_f3_f4_lora_s0": "absent (not started)"
+  },
+  "throughput": {
+    "s1_complete_at_2255": 163,
+    "s1_complete_at_2342": 165,
+    "recent_rate_min_per_task": "11-24 (GPU co-tenant contention varies)",
+    "s1_remaining_tasks": 127,
+    "s1_eta": "~2026-12-07 (25-42 h)",
+    "full_matrix_remaining_lora_tasks": "127 (s1) + 288 (s2) + 1168 (folds1-4) = 1583; ~11-16 days at observed rate",
+    "deadline_check": "readiness weekly plan requires folds1-4 by 2027-01-05; feasible if no prolonged admission block"
+  },
+  "probe_admission_risk_measured": {
+    "full_probe_min_gpu_free_mib": 16000,
+    "actual_gpu_free_mib": 6899,
+    "full_probe_min_host_kib": 12582912,
+    "actual_cgroup_headroom_kib": 7669976,
+    "gate_timeout": "resource 288x300s=24h, storage 36x300s=3h",
+    "consequence_without_fix": "PROBE_TRAIN_FAILED -> driver exits BEFORE folds1-4; the +5 readiness item would never run",
+    "fix": "watchdog + recovery driver (folds1-4 before probe, independent matrix acceptance + compact release)"
+  },
+  "critical_script_hashes_cluster": {
+    "run_e1_finetune_continuation.sh": "8d11b27449b841bf9c99846d4e68eedb6d35fce7e25a945d8d5a624829754b92",
+    "e1_finetune.py": "d811809ef9235d3035ab6bf445f5218d68f4ec489fcf8a4e839229c9e33cd552",
+    "e1_finetune_verify.py": "77d620af7e3eb85177bc2359860fbded1459a4d2a235ba72cb200e75c7a9d4b4",
+    "e1_finetune_retention.py": "38cc140b02073befea262b57e69f83897bfc958de7470def32ecd078e7e10d42",
+    "e1_finetune_compact_release.py": "7fe9c808d02052466bb733b4daf2dd1b9a098d88b3b82147e081f0d70749ee05",
+    "all_match_critical_script_sync_2026-12-05.json": true
+  },
+  "cuda_locks": {
+    "e1_lora_cuda.lock": "held by live driver 2234605 (train_f0_s1_lora)",
+    "e1_finetune_cuda_train.lock": "absent",
+    "e1_finetune_chain.lock": "stale dir from Nov 27, unused by continuation/recovery; left untouched"
+  }
+}

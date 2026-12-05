@@ -1,0 +1,42 @@
+{
+  "recheck_utc8": "2026-12-06T01:12:38+08:00",
+  "method": "single multiplexed SSH connection, read-only batch; no task launched, no state modified",
+  "processes": {
+    "continuation_driver": {"pid": 2234605, "alive": true, "cmdline": "bash run_e1_finetune_continuation.sh"},
+    "watchdog": {"pid": 2561816, "alive": true, "cmdline": "bash run_e1_finetune_watchdog.sh 2234605"},
+    "lora_train_python": {"pid": 2237190, "alive": true, "mode": "train", "fold": 0, "seed": 1, "gpu_mib": 3250},
+    "recovery_takeover": false,
+    "recovery_lock_or_logs": "absent (e1_finetune_recovery.lock, e1_recovery_*, e1_finetune_recovery.nohup.* none exist)",
+    "watchdog_log_tail": "only WATCHDOG_START 2026-12-05T23:40:25+08:00; no restart events"
+  },
+  "status_token": "CONTINUATION_START 2026-12-04T08:30:31+08:00 (still fold0 seed1 phase)",
+  "cuda_lock": "e1_lora_cuda.lock owner: train_f0_s1_lora ZDLg6Y 2234605 (live driver)",
+  "progress": {
+    "f0_lora_s1_tasks_complete": 170,
+    "f0_lora_s1_tasks_total": 292,
+    "f0_lora_s1_remaining": 122,
+    "current_task": "PTBP1_HepG2.f0.neg1c at epoch 14, loss 0.162505 decreasing, val_auprc 0.974464, best epoch 8",
+    "complete_history": {"2026-12-05T22:55": 163, "2026-12-05T23:42": 165, "2026-12-06T00:25": 167, "2026-12-06T01:12": 170},
+    "measured_rate_min_per_task_last_90min": 18,
+    "s1_eta_at_measured_rate": "~2026-12-07 14:00 (+36.6 h)",
+    "f0_lora_s2": {"run_markers": 0, "preexisting_tasks_complete": 4},
+    "f1_f2_f3_f4_lora_s0": {"run_markers": 0, "tasks": 0},
+    "f0_fullprobe_s0": {"run_markers": 0, "tasks": 0}
+  },
+  "gpu_cuda": {
+    "free_mib": 6899,
+    "used_mib": 25213,
+    "utilization_pct": 100,
+    "co_tenants_unchanged": {"rna-sc-p2_pid2267656_mib": 16890, "codonflow_6procs_mib_total": 5022},
+    "training_on_gpu_confirmed": "PID 2237190 listed in nvidia-smi compute apps with 3250 MiB"
+  },
+  "health": {
+    "oom_killed_traceback_nonfinite_hits_in_current_s1_train_log": 0,
+    "cgroup_usage_bytes": 64286224384,
+    "cgroup_limit_bytes": 64424509440,
+    "cgroup_total_inactive_file_bytes": 7695958016,
+    "effective_headroom_kib": 7650628,
+    "host_mem_available_kib": 43557048,
+    "probe_admission_still_blocked": "GPU free 6899 < 16000 MiB and cgroup headroom ~7.3 GiB < 12 GiB; unchanged co-tenant footprint; watchdog+recovery remains the mitigation, no action needed now"
+  }
+}

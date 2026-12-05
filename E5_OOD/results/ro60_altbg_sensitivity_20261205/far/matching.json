@@ -1,0 +1,23 @@
+{
+  "usable_peaks": 2437,
+  "matched_pairs": 764,
+  "genes": 646,
+  "exonic_pairs": 130,
+  "all_excluded_source_peaks": 5046,
+  "source_peaks_with_lifted_interval": 5046,
+  "loss": {
+    "no_unique_basic_gene": 916,
+    "no_eligible_local_background": 695,
+    "unspecified_strand": 62
+  },
+  "offsets": [
+    -2500,
+    -2000,
+    -1500,
+    1500,
+    2000,
+    2500
+  ],
+  "exclusion_bp": 300,
+  "seed": 20261204
+}

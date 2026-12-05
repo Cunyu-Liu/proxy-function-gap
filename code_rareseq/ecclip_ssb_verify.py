@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 
-def check_panel(work, downloads, fasta, ref, rbp="SSB"):
+def check_panel(work, downloads, fasta, ref, rbp="SSB", offsets=(500, 750, 1000)):
     name = {"SSB": "SSB_HEK293T_ecCLIP", "TROVE2": "TROVE2_GM12878_iCLIP"}[rbp]
     pos, neg = [pd.read_csv(work / f"{name}.{suffix}.tsv", sep="\t") for suffix in ("windows", "negatives")]
     np.testing.assert_array_equal(pos[["pair_id", "gene"]], neg[["pair_id", "gene"]])
@@ -48,7 +48,7 @@ def check_panel(work, downloads, fasta, ref, rbp="SSB"):
         if rbp == "TROVE2":
             for field in ("chrom", "strand", "exonic"):
                 np.testing.assert_array_equal(pos[field], neg[field])
-            if not (pos.start - neg.start).abs().isin([500, 750, 1000]).all():
+            if not (pos.start - neg.start).abs().isin(list(offsets)).all():
                 raise ValueError("Local control was not drawn from a specified offset")
             anchors = pd.read_csv(downloads / "peak_centers/GM12878/windows.tsv", sep="\t").set_index("window_id")
             for field in ("chrom", "strand", "start", "end", "seq"):
@@ -99,8 +99,9 @@ def main():
     for field in ("work","downloads","fasta","reference"):
         p.add_argument("--"+field,type=Path,required=True)
     p.add_argument("--rbp", choices=["SSB","TROVE2"], default="SSB")
+    p.add_argument("--offsets", type=int, nargs="+", default=[500, 750, 1000])
     args = p.parse_args()
-    pos, neg = check_panel(args.work,args.downloads,args.fasta,args.reference,args.rbp)
+    pos, neg = check_panel(args.work,args.downloads,args.fasta,args.reference,args.rbp,args.offsets)
     ids = pd.concat([pos,neg]).window_id.to_numpy()
     labels = np.repeat([1,0],len(pos))
     official = []

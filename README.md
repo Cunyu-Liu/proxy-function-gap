@@ -7,11 +7,11 @@
 - 最新完整工作稿：`manuscript/preprint_draft_v15_directionA.md` / `.pdf`。
 - ICML 2027 官方样式原型：`manuscript/icml2027_prototype.tex` / `.pdf`，当前 4 页。
 - 已闭合：确定性辅助梯度诊断、RNA-FM/RiNALMo/Multi-resBind/PARNET SPIDR 外部对照、36 任务尾部协议匹配对照、440 万负例重叠审计、证据入库、权重备份、环境锁定、compact release 管线。
-- 仍在运行：LoRA fold0/seed1 及后续缩减矩阵（2026-12-05 更新：101/292）。
+- 仍在运行：LoRA fold0/seed1 及后续缩减矩阵（2026-12-06 01:12 更新：170/292）。
 - 本周进展：`周报/W10_2026-12-05.md`。
 - 剩余评分缺口：LoRA 五折单种子矩阵、正式外部位点级 AP 或新增独立 assay、LoRA 最终预测发布。
 - 最新关键结果：RiNALMo SPIDR 的 6 个蛋白×来源区间中 2 个排零；尾部 matched control 中 LoRA−matched AUPRC +0.0059（蛋白区间跨零）、AUROC +0.0080（排零），因此容量 claim 已收紧为“小幅、蛋白依赖、指标不一致”。
-- 最新 artifact：v15 32 页、ICML 原型 4 页、图 S2、239 文件匿名包；compact release 已在 seed0 上通过 16.8 MB/10 文件打包验证。
+- 最新 artifact：v15 34 页、ICML 原型 4 页、图 S2、匿名包 248 个条目（233 个文件）；compact release 已在 seed0 上通过 16.8 MB/10 文件打包验证。
 
 ## 12 月 4 日工作稿 v14
 

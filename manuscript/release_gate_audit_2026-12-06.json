@@ -1,0 +1,224 @@
+{
+  "status": "passed",
+  "generated_at": "2026-12-05T18:19:58.826812+00:00",
+  "repo_head": "5b0e9f37594d8eb328765e73217ea92673c9ff6e",
+  "audit_script_sha256": "7b2aafd3363b311f2a1ba1f2e25f48db4ffa8958ab04671cd424322c5d714f96",
+  "sanitize_replacements": null,
+  "anonymous_bundle_sha256": "4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5",
+  "checks": {
+    "manifest_receipts": {
+      "passed": true,
+      "files": [
+        {
+          "path": "manuscript/icml2027_prototype_validation.json",
+          "resolved_at": "repo",
+          "expected": "96759150c3cdfec06eb9f8c36c9fe3ecddd13e654ea78782e6409b4f4b107007",
+          "actual": "96759150c3cdfec06eb9f8c36c9fe3ecddd13e654ea78782e6409b4f4b107007",
+          "passed": true
+        },
+        {
+          "path": "manuscript/preprint_draft_v15_layout_validation.json",
+          "resolved_at": "repo",
+          "expected": "c534c7ba705d398411816e6badc05c3059a0d7af26f92dc82ef8586ef118067a",
+          "actual": "c534c7ba705d398411816e6badc05c3059a0d7af26f92dc82ef8586ef118067a",
+          "passed": true
+        },
+        {
+          "path": "manuscript/v15_numeric_consistency_validation.json",
+          "resolved_at": "repo",
+          "expected": "fcd928f4b0d40c331c45ec76478bf6915ecd705ca86a88eff798427ad1189885",
+          "actual": "fcd928f4b0d40c331c45ec76478bf6915ecd705ca86a88eff798427ad1189885",
+          "passed": true
+        },
+        {
+          "path": "E1_强基线/results/split_integrity_recheck_2026-12-05.json",
+          "resolved_at": "repo",
+          "expected": "a2933e8ecd406fa05856ebe2faf2c042723ba7e9698ea4913531235797b313ad",
+          "actual": "a2933e8ecd406fa05856ebe2faf2c042723ba7e9698ea4913531235797b313ad",
+          "passed": true
+        },
+        {
+          "path": "E1_强基线/results/e1_finetune_compact_release_test.json",
+          "resolved_at": "repo",
+          "expected": "2ca2ee3119fb5d4c3d1a845e188ed9b782be8edff098b33d953c162381907c4e",
+          "actual": "2ca2ee3119fb5d4c3d1a845e188ed9b782be8edff098b33d953c162381907c4e",
+          "passed": true
+        },
+        {
+          "path": "E1_强基线/results/e1_frozen_matched_tail36/effect_summary.tsv",
+          "resolved_at": "repo",
+          "expected": "5864eb4a1c5a1e406c9016b56380246fdbaae922fffe950a0310f083d4115cbd",
+          "actual": "5864eb4a1c5a1e406c9016b56380246fdbaae922fffe950a0310f083d4115cbd",
+          "passed": true
+        },
+        {
+          "path": "E5_OOD/results/spidr_multiresbind_signal/region_bootstrap_rinalmo.tsv",
+          "resolved_at": "repo",
+          "expected": "a15d86a7d4c95db24f1dac267e424095c4e1d11887ad7a9f6ea1fe4c5f4b84f4",
+          "actual": "a15d86a7d4c95db24f1dac267e424095c4e1d11887ad7a9f6ea1fe4c5f4b84f4",
+          "passed": true
+        },
+        {
+          "path": "E5_OOD/results/ro60_altbg_sensitivity_20261205/altbg_vs_primary.tsv",
+          "resolved_at": "repo",
+          "expected": "e2762291ec455bf897dd9a8ea7575df0010cd5d80a33848df6a15f483983dac1",
+          "actual": "e2762291ec455bf897dd9a8ea7575df0010cd5d80a33848df6a15f483983dac1",
+          "passed": true
+        }
+      ]
+    },
+    "weight_backups": {
+      "passed": true,
+      "files": [
+        {
+          "path": "lora_f0_r16_s0_weights.tar.gz",
+          "resolved_at": "project_root",
+          "expected": "f48bbfb28e9a282864b4da62217992e1a77ba994476a4eed8ac4a1a447fa59cc",
+          "actual": "f48bbfb28e9a282864b4da62217992e1a77ba994476a4eed8ac4a1a447fa59cc",
+          "passed": true
+        },
+        {
+          "path": "lora_f0_r16_s0_receipts.tar.gz",
+          "resolved_at": "project_root",
+          "expected": "778082f1bd5f776da1ff031fc179eaef2237481ff3ba09634c4906e4449c4dcd",
+          "actual": "778082f1bd5f776da1ff031fc179eaef2237481ff3ba09634c4906e4449c4dcd",
+          "passed": true
+        },
+        {
+          "path": "multiresbind_weights.tar.gz",
+          "resolved_at": "project_root",
+          "expected": "2d1b94636d1326d7ccb5892e26d97a3c5d8d9bc6bd06c2503af76ef904ebe67c",
+          "actual": "2d1b94636d1326d7ccb5892e26d97a3c5d8d9bc6bd06c2503af76ef904ebe67c",
+          "passed": true
+        }
+      ]
+    },
+    "release_archives": {
+      "passed": true,
+      "files": [
+        {
+          "path": "manuscript/icml2027_anonymous_code.zip",
+          "resolved_at": "repo",
+          "expected": "4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5",
+          "actual": "4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5",
+          "passed": true
+        },
+        {
+          "path": "manuscript/spidr_compact_predictions.zip",
+          "resolved_at": "repo",
+          "expected": "0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31",
+          "actual": "0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31",
+          "passed": true
+        }
+      ]
+    },
+    "receipt_pdf_hashes": {
+      "passed": true,
+      "files": [
+        {
+          "receipt": "manuscript/icml2027_prototype_validation.json",
+          "pdf": "manuscript/icml2027_prototype.pdf",
+          "expected": "e6b4bb4b5322a09576412c1b6b6d94ca5a4cfca1d90b52f304fb185708831664",
+          "actual": "e6b4bb4b5322a09576412c1b6b6d94ca5a4cfca1d90b52f304fb185708831664",
+          "passed": true
+        },
+        {
+          "receipt": "manuscript/preprint_draft_v15_layout_validation.json",
+          "pdf": "manuscript/preprint_draft_v15_directionA.pdf",
+          "expected": "bfe52ea008d3caee21a4517e417e8c633a1af8a2d6134794d6caa5b2433474f7",
+          "actual": "bfe52ea008d3caee21a4517e417e8c633a1af8a2d6134794d6caa5b2433474f7",
+          "passed": true
+        }
+      ]
+    },
+    "anonymous_identity_scan": {
+      "passed": true,
+      "hits": {},
+      "entries_including_dirs": 248,
+      "files": 233,
+      "python_syntax_errors": []
+    },
+    "anonymous_python_syntax": {
+      "passed": true,
+      "errors": []
+    },
+    "gate_command_interfaces": {
+      "passed": true,
+      "commands": [
+        {
+          "gate": "LoRA matrix",
+          "script": "code_rareseq/e1_finetune_verify.py",
+          "unknown_flags": [],
+          "missing_required_flags": [],
+          "passed": true
+        },
+        {
+          "gate": "LoRA matrix",
+          "script": "code_rareseq/e1_finetune_summary.py",
+          "unknown_flags": [],
+          "missing_required_flags": [],
+          "passed": true
+        },
+        {
+          "gate": "Full-capacity probe",
+          "script": "code_rareseq/r3_capacity_verdict.py",
+          "unknown_flags": [],
+          "missing_required_flags": [],
+          "passed": true
+        },
+        {
+          "gate": "Final predictions",
+          "script": "code_rareseq/e1_finetune_compact_release.py",
+          "unknown_flags": [],
+          "missing_required_flags": [],
+          "passed": true
+        }
+      ]
+    },
+    "readiness_score_consistency": {
+      "passed": true,
+      "docs": [
+        {
+          "path": "README.md",
+          "current_scores": [
+            "90"
+          ],
+          "passed": true
+        },
+        {
+          "path": "ICML_2027_READINESS_REPORT.md",
+          "current_scores": [
+            "90"
+          ],
+          "passed": true
+        },
+        {
+          "path": "RELEASE_MANIFEST_2026-12-05.md",
+          "current_scores": [
+            "90"
+          ],
+          "passed": true
+        },
+        {
+          "path": "项目信息卡_2026-12-05.md",
+          "current_scores": [
+            "90"
+          ],
+          "passed": true
+        },
+        {
+          "path": "周报/W10_2026-12-05.md",
+          "current_scores": [
+            "90"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "environment_freeze": {
+      "passed": true,
+      "path": "实验日志/environment_llr_env_freeze.txt",
+      "sha256": "9fea9f1e84a80d8a88391786ae313f5dfe004ffa85b6c3aa13ecf61039cf19ef"
+    }
+  }
+}

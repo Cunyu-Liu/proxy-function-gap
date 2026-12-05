@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "pages": 4,
-  "sha256": "078dee7401d4845655db94a1503674db962e6e77de256af4368053e2067e0a6d",
+  "sha256": "e6b4bb4b5322a09576412c1b6b6d94ca5a4cfca1d90b52f304fb185708831664",
   "undefined_references": 0,
   "replacement_glyphs": 0,
   "required_text": [
@@ -9,8 +9,14 @@
     "0.0059",
     "0.0080",
     "26 of 36",
-    "Protocol-matched tail adaptation control"
+    "Protocol-matched tail adaptation control",
+    "only two proteins",
+    "AI Disclosure",
+    "Limitations",
+    "alternative-background sensitivity",
+    "all twelve head-minus-retrieval AP contrasts"
   ],
   "official_style": "icml2027",
-  "title": "Source Validation Can Choose the Wrong Model under Assay Shift for Sparsely Profiled RNA-Binding Proteins"
+  "title": "Source Validation Can Choose the Wrong Model under Assay Shift for Sparsely Profiled RNA-Binding Proteins",
+  "note": "Rebuilt 2026-12-06 with tectonic after adding the TROVE2 alternative-background sensitivity (background-definition evidence only)."
 }
