@@ -48,6 +48,7 @@
 | `cbcadb6` | Python script syntax audit |
 | `310e95a` | Centralized validation receipts in release manifest |
 | `1fb38f8` | Critical script synchronization audit |
+| `15165a9` | Documentation link integrity audit |
 
 ## Validation receipts
 
