@@ -47,6 +47,18 @@
 | `8fb9188` | Shell driver syntax audit |
 | `cbcadb6` | Python script syntax audit |
 
+## Validation receipts
+
+| Receipt | Purpose | SHA256 |
+|---|---|---|
+| `manuscript/icml2027_prototype_validation.json` | Official-style prototype build and text checks | `cdac1cf25adbf166fcc4ca6e25faf91fdb8aa316dfc5d5740ed80e1cad28c4b8` |
+| `manuscript/preprint_draft_v15_layout_validation.json` | v15 page, caption and layout checks | `e3c86bf98e6b7bdd8ee03985ac61c74986afce8212b81ca260c0d99b8f9123ab` |
+| `manuscript/v15_numeric_consistency_validation.json` | v15 headline-number recomputation | `caac390d07a5a63117ced06e07c0400e31a64738dfeabe26a5ef4e6e4e9472c6` |
+| `E1_强基线/results/split_integrity_recheck_2026-12-05.json` | Frozen split counts, hashes and LoRA data contract | `a2933e8ecd406fa05856ebe2faf2c042723ba7e9698ea4913531235797b313ad` |
+| `E1_强基线/results/e1_finetune_compact_release_test.json` | Seed0 compact prediction release test | `2ca2ee3119fb5d4c3d1a845e188ed9b782be8edff098b33d953c162381907c4e` |
+| `E1_强基线/results/e1_frozen_matched_tail36/effect_summary.tsv` | Tail matched-control effect summary | `5864eb4a1c5a1e406c9016b56380246fdbaae922fffe950a0310f083d4115cbd` |
+| `E5_OOD/results/spidr_multiresbind_signal/region_bootstrap_rinalmo.tsv` | RiNALMo SPIDR region bootstrap | `a15d86a7d4c95db24f1dac267e424095c4e1d11887ad7a9f6ea1fe4c5f4b84f4` |
+
 ## Weight backups
 
 Location：`artifacts/backups/20261204/`
