@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`bb5b304`
+- Code HEAD：`725c665`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（32 pages）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `858f4bbd835083e111c0df042a6f5a2914f8224c9e88bd422ba203d6bcfd05cd`）
@@ -42,6 +42,7 @@
 | `dd202f9` | Anonymous bundle sanitization and identity audit |
 | `46c60ff` | v15 PDF layout and caption audit |
 | `bb5b304` | v15 numeric consistency audit |
+| `725c665` | Frozen split integrity recheck |
 
 ## Weight backups
 
