@@ -1,0 +1,37 @@
+{
+  "analysis_id": "paper1_ctc_gate_v2_trainonly",
+  "date": "2026-12-06",
+  "purpose": "Close the disclosed CTC theorem assumption-(i) deviation by selecting the fallback ridge regularization using a train-internal cluster sub-split only; dev is used solely for conformal calibration and test solely for evaluation.",
+  "basis": "CTC-Gate v2 frozen protocol 5f3e8ae9a7c6e5caa6fc6a2a0bc88bc98c1518c8368cd0820a61c978e92ddc4f; legacy fallback alpha was selected by dev MSE.",
+  "alpha_total": 0.1,
+  "alpha_per_arm": 0.05,
+  "surfaces_order": ["defined_tcell_r1", "defined_tcell_r2", "n50_hek293t_r1", "defined_hepg2_r1", "cao_pc3", "gse349290", "ogden"],
+  "split_rule": "Identical to CTC v2: clusters sorted by sha256(f'{20261250+i}:{cluster}').hexdigest(); n_train=round(0.5*n_clusters), n_dev=round(0.25*n_clusters); train/dev/test masks by cluster membership.",
+  "fallback_features": "Identical to CTC v2: kmer features for cao_pc3/gse349290; positional one-hot for defined/n50/ogden.",
+  "alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "train_internal_alpha_selection": {
+    "unit": "train cluster",
+    "ordering": "train clusters sorted by sha256(f'20261206ctc:{surface}:{cluster}').hexdigest()",
+    "fit_fraction": 0.8,
+    "rule": "fit on the first 80% of train clusters, evaluate MSE on the remaining 20%, choose the alpha minimizing MSE (first grid value on exact ties), refit on all train clusters",
+    "forbidden": "dev and test labels/statistics must not be used for alpha selection"
+  },
+  "proxy_scores": "Frozen primary proxy scores reproduced exactly as in CTC v2; real CUDA required for GSE349290/Ogden scoring; CPU fallback aborts.",
+  "conformal": "Identical to CTC v2: alpha_total=0.1, alpha_per_arm=0.05, k=max(3,ceil(0.1*n_dev)), q=ceil((m+1)*0.95), q>m => +inf, trust primary iff t_primary<=t_fallback.",
+  "evaluation": "Identical 200 permutation seeds range(20261129,20261329); BoN-16 vs RandomN; test evaluated once.",
+  "comparators": "Legacy dev-selected alpha and all legacy CTC v2 rows are read-only comparators; no legacy file is modified.",
+  "equivalence_gates": {
+    "primary_t_exact": "new t_primary must equal frozen CTC v2 t_primary on all 7 surfaces",
+    "blind_effect_tolerance": 1e-06,
+    "blind_effect_rule": "new blind_minus_random must equal frozen CTC v2 blind_minus_random within 1e-6 on all surfaces",
+    "unchanged_alpha_rule": "when train-only alpha equals legacy dev-selected alpha, fallback t and all fallback/CTC effects must match frozen v2 within 1e-6",
+    "on_failure": "abort before writing the new summary; retain logs as negative control"
+  },
+  "success_rule": "All equivalence gates pass; report alpha changes, t changes, decision changes, certificate changes and effect changes without tuning or selective omission.",
+  "failure_rule": "Any equivalence failure, CUDA unavailable, protocol/input hash mismatch, or use of dev/test in alpha selection aborts the run.",
+  "outputs": {
+    "results": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_gate_v2_trainonly/results/summary.json",
+    "artifacts": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_ctc_gate_v2_trainonly/results/artifacts/<surface>.npz",
+    "report_local": "deliverables/reports/docs/CTC_GATE_V2_TRAINONLY_20261206.md"
+  }
+}

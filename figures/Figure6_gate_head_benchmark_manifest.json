@@ -1,0 +1,101 @@
+{
+ "figure": "Figure6_gate_head_benchmark",
+ "data_rows": 100,
+ "data_extrema": [
+  {
+   "inventory": "GBA1",
+   "policy": "utility",
+   "min": 0.0042141084791674,
+   "max": 0.0243163816776782
+  },
+  {
+   "inventory": "GBA1",
+   "policy": "dual",
+   "min": 0.0124495059528083,
+   "max": 0.0435645975768662
+  },
+  {
+   "inventory": "GBA1",
+   "policy": "stable_gate",
+   "min": 0.0062460710884455,
+   "max": 0.0315676557088423
+  },
+  {
+   "inventory": "GCK",
+   "policy": "utility",
+   "min": 0.0,
+   "max": 0.0566745045394603
+  },
+  {
+   "inventory": "GCK",
+   "policy": "dual",
+   "min": 0.0,
+   "max": 0.0184853044925277
+  },
+  {
+   "inventory": "GCK",
+   "policy": "stable_gate",
+   "min": 0.0,
+   "max": 0.0352413033004328
+  },
+  {
+   "inventory": "Parkin",
+   "policy": "utility",
+   "min": 0.0013320867672628,
+   "max": 0.0230183695782469
+  },
+  {
+   "inventory": "Parkin",
+   "policy": "dual",
+   "min": 0.0004529887336702,
+   "max": 0.0065260350820003
+  },
+  {
+   "inventory": "Parkin",
+   "policy": "stable_gate",
+   "min": 0.0004529887336702,
+   "max": 0.0134312889375629
+  },
+  {
+   "inventory": "RAD51D",
+   "policy": "utility",
+   "min": 0.0009401979962753,
+   "max": 0.0434877369627122
+  },
+  {
+   "inventory": "RAD51D",
+   "policy": "dual",
+   "min": 0.096700480792017,
+   "max": 0.1223462158062348
+  },
+  {
+   "inventory": "RAD51D",
+   "policy": "stable_gate",
+   "min": 0.0021322301606254,
+   "max": 0.0690606230798003
+  }
+ ],
+ "files": {
+  "Figure6_gate_head_benchmark.pdf": {
+   "bytes": 44036,
+   "sha256": "b9250bd8bad034457908787a9ef9816432213419fda0004a965257c6610aec83"
+  },
+  "Figure6_gate_head_benchmark.svg": {
+   "bytes": 57066,
+   "sha256": "6d3d47441db7a122c7b0bb639fe1f97e58ed72c662bfed505507f27adc3479b2"
+  },
+  "Figure6_gate_head_benchmark.png": {
+   "bytes": 263545,
+   "sha256": "ca38cf64d5b88f5b5c790bbedfbd7c2a76df9df0ed50df5bf5622d1ae67f1d33"
+  },
+  "Figure6_gate_head_benchmark_600dpi.png": {
+   "bytes": 568663,
+   "sha256": "12b953ff5e55928453e44324ce1d1063a9b5e886abc5589ced1fbf03be13d6e0"
+  }
+ },
+ "pdf_text_spans": 54,
+ "min_font_pt": 7.5,
+ "all_text_inside_page": true,
+ "svg_editable_text": true,
+ "all_pass": true
+}
