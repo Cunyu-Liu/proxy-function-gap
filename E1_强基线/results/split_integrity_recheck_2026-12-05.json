@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "data_version": "e0-v2-id90-strict3train-main",
+  "positive_windows": 2168739,
+  "positive_fold_counts": {
+    "-1": 21420,
+    "0": 439609,
+    "1": 426928,
+    "2": 426928,
+    "3": 426927,
+    "4": 426927
+  },
+  "region_fold_counts": [
+    1338,
+    3272,
+    3292,
+    39878,
+    3262
+  ],
+  "clusters": 1117660,
+  "input_sha256": {
+    "splits/clusters.id90.clstr": "73a45dbb0c1406f501ebda483ffb3bdb00fc3a0aab384e28f77b9924b69b04c6",
+    "splits/region_fold_map.id90.tsv": "c47cc70201f95b755f592e7683334daa9554df96069e628bf38e4a9c109d9110",
+    "neg/window_fold_map.tsv": "12f80384f698fc952a4dcdbf8086f6bff024e3761d3e48fcf308356e09480fac",
+    "main_exps.txt": "7606d2ab3e77d878757c4a19b5819a868b7bb9c4c7b58417cfab76a79c2c7240",
+    "positives_audit.tsv": "6a94f4ea2cf057ff01ceb556c3fbb60342b15f69b7d86db5500d1f20f87446d1"
+  },
+  "lora_run_data_version": "e0-v2-id90-strict3train-main",
+  "lora_run_code_sha256": "d811809ef9235d3035ab6bf445f5218d68f4ec489fcf8a4e839229c9e33cd552",
+  "strict_train_folds": true,
+  "notes": "Positive-window counts were recomputed from all 146 positive window files and joined to window_fold_map.tsv; negative rows were excluded from the manifest comparison."
+}
