@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checked_files": 8,
+  "local_cluster_hashes": {
+    "e1_finetune.py": "d811809ef9235d3035ab6bf445f5218d68f4ec489fcf8a4e839229c9e33cd552",
+    "e1_finetune_verify.py": "77d620af7e3eb85177bc2359860fbded1459a4d2a235ba72cb200e75c7a9d4b4",
+    "e1_finetune_retention.py": "38cc140b02073befea262b57e69f83897bfc958de7470def32ecd078e7e10d42",
+    "run_e1_finetune_continuation.sh": "8d11b27449b841bf9c99846d4e68eedb6d35fce7e25a945d8d5a624829754b92",
+    "e1_frozen_baselines.py": "0c46bb1fcf5cd37793d192231aaa491c64735ea799fb7b7913afea4a49c3f68a",
+    "r3_capacity_verdict.py": "257f89cd052b4e18031eea4871703546406970d2714f3c47d501fdb92c66efce",
+    "e1_finetune_compact_release.py": "7fe9c808d02052466bb733b4daf2dd1b9a098d88b3b82147e081f0d70749ee05",
+    "e1_finetune_compare_completed_validation.py": "9e5b01bfabf221b499155811d98acd836a3105a867ebc411225db016ecc44b6e"
+  },
+  "r3_resynced": true,
+  "notes": "All critical scripts match between the authoritative repository and /home/ProxyFunctionGap/code_rareseq after syncing r3_capacity_verdict.py."
+}
