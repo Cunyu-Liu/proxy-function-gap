@@ -37,6 +37,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("centers", "raw", "chain", "crossmap", "ref", "fasta", "out"):
         p.add_argument("--" + k, required=True, type=Path)
+    p.add_argument("--offsets", type=int, nargs="+", default=[-1000, -750, -500, 500, 750, 1000])
+    p.add_argument("--seed", type=int, default=20261204)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     positive = pd.read_csv(args.centers, sep="\t").sort_values(["chrom", "strand", "start"])
@@ -65,7 +67,7 @@ def main():
     del exons
     excluded = {}
     paired_pos, paired_neg, used = [], [], set()
-    rng = np.random.default_rng(20261204)
+    rng = np.random.default_rng(args.seed)
     with pysam.FastaFile(str(args.fasta)) as fasta:
         for row in positive.itertuples():
             chrom, strand, center = row.chrom, row.strand, row.start + 50
@@ -87,7 +89,7 @@ def main():
                 continue
             exonic = bool(touches(exon_index, key, center, center + 1))
             candidates = []
-            for delta in (-1000, -750, -500, 500, 750, 1000):
+            for delta in args.offsets:
                 c = center + delta
                 if c < 50 or (key, c) in used or g != gene(c):
                     continue
@@ -138,9 +140,9 @@ def main():
         all_excluded_source_peaks=len(raw),
         source_peaks_with_lifted_interval=int(lifted.id.nunique()),
         loss=dict(counts),
-        offsets=[-1000, -750, -500, 500, 750, 1000],
+        offsets=list(args.offsets),
         exclusion_bp=300,
-        seed=20261204,
+        seed=args.seed,
     )
     (args.out / "matching.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report, flush=True)
