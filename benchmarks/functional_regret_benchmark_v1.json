@@ -1,25 +1,347 @@
 {
   "benchmark": "functional_regret_equal_budget_v1",
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-11-30",
   "description": "Fixed-pool equal-budget functional-regret acceptance benchmark with the RGS gate. Each surface provides a frozen candidate pool with measured endpoint, a frozen proxy score, a cluster unit, and a pre-registered protocol. Metrics: BoN-B minus RandomN realized regret (endpoint units), relative regret reduction (%), top-decile tail recall, cluster-bootstrap 95% CI and two-sided sign p.",
   "harness": "src/proxy_function_gap/rgs.py",
   "algorithm_seeds": "20261129-20261328 (200)",
   "default_cap": 16,
   "surfaces": [
-    {"name": "defined_tcell_r1", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
-    {"name": "defined_tcell_r2", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
-    {"name": "n50_hek293t_r1", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
-    {"name": "defined_hepg2_r1", "family": "mRNA", "endpoint": "measured MRL", "cluster": "pool", "protocol": "paper1_v3_strict_h1_retry1", "rgs_summary": "paper1_rgs_multisurface_v1/results/summary.json"},
-    {"name": "gb1_binding", "family": "protein", "endpoint": "IgG-Fc binding lnW", "cluster": "position-pair pool", "protocol": "scenario_gb1_v1"},
-    {"name": "gfp_brightness", "family": "protein", "endpoint": "brightness", "cluster": "permanent pool", "protocol": "scenario_gfp_v1"},
-    {"name": "aav9_production", "family": "gene therapy", "endpoint": "VRPM/DRPM enrichment", "cluster": "disjoint pool", "protocol": "scenario_aav_v1"},
-    {"name": "tem1_amp", "family": "enzyme", "endpoint": "relative resistance", "cluster": "position", "protocol": "scenario_tem1_v1"},
-    {"name": "cao_pc3_te", "family": "mRNA", "endpoint": "endogenous TE", "cluster": "gene", "protocol": "paper1_independent_cao_v1/protocol/p1a_cao_frozen_protocol.json"},
-    {"name": "ogden_aav2_tropism", "family": "gene therapy", "endpoint": "log2 liver tropism", "cluster": "variant component", "protocol": "paper1_independent_ogden_v1/protocol/p1b_ogden_frozen_protocol.json"},
-    {"name": "gse349290_polysome", "family": "mRNA", "endpoint": "polysome MRL", "cluster": "tile", "protocol": "paper1_gse349290_quasiprospective_v1/protocol/gse349290_frozen_protocol.json", "note": "quasi-prospective external surface, public 2026-11-13"}
+    {
+      "name": "defined_tcell_r1",
+      "family": "mRNA",
+      "endpoint": "measured MRL",
+      "cluster": "pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "defined_tcell_r1",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "origin_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+      "origin_summary_sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+      "note": "v3.1 trust; 22.76% vs RandomN (weak baseline); retrospective, non-blind"
+    },
+    {
+      "name": "defined_tcell_r2",
+      "family": "mRNA",
+      "endpoint": "measured MRL",
+      "cluster": "pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "defined_tcell_r2",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "origin_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+      "origin_summary_sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+      "note": "v3.1 trust; 6.82% significant but <10% material; repeated-split sensitivity 7/20 (GB1 repeated-split audit)"
+    },
+    {
+      "name": "defined_hepg2_r1",
+      "family": "mRNA",
+      "endpoint": "measured MRL",
+      "cluster": "pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "defined_hepg2_r1",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "origin_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+      "origin_summary_sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+      "note": "v3.1 trust; 20.53%; beats always-fallback ns (p=0.0532)"
+    },
+    {
+      "name": "ogden_aav2_tropism",
+      "family": "gene therapy",
+      "endpoint": "log2 liver tropism",
+      "cluster": "variant component",
+      "protocol": "paper1_independent_ogden_v1/protocol/p1b_ogden_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "ogden",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "origin_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+      "origin_summary_sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+      "additional_frozen_pointers": {
+        "origin_frozen_summary": {
+          "path": "paper1_independent_ogden_v1/results/summary.json",
+          "sha256": "4241665a2cb8f4e3d8f68d92ffe3fdb80cfb1870a85c6fac8fc470a0935d2f60"
+        }
+      },
+      "note": "v3.1 trust; 47.43%; tropism endpoint, not production/clinical"
+    },
+    {
+      "name": "n50_hek293t",
+      "family": "mRNA",
+      "endpoint": "measured MRL",
+      "cluster": "pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "n50_hek293t_r1",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "origin_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+      "origin_summary_sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+      "additional_frozen_pointers": {
+        "precision_revision_v4": {
+          "path": "paper1_hek_n50_v4/results/summary.json",
+          "sha256": "083fc7ea3e7107e711fb780c9e572883a3b590758cd8d606e31fbab8f044526d"
+        }
+      },
+      "note": "main-table row is v1 (2.60% ns, reject); CURRENT precision caliber is v4 (K=200->1000 paired CRN, 8.65% p=0.0004, SE 0.308->0.143; evaluation-precision revision, non-blind, no-escalation; v3.2 abstains, S4 alpha=0.025 deployable)"
+    },
+    {
+      "name": "cao_pc3_te",
+      "family": "mRNA",
+      "endpoint": "endogenous TE",
+      "cluster": "gene",
+      "protocol": "paper1_independent_cao_v1/protocol/p1a_cao_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "cao_pc3",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "origin_summary": "paper1_rgs_multisurface_v1/results/summary.json",
+      "origin_summary_sha256": "093da166bcbbfcdacfa950820bfb2095038b61ceeeb13c5c5f5b054b1e0681f5",
+      "note": "legacy full-pool frozen proxy reference (0.32% ns); v3.2 sensitivity S1: if counted as a deployment candidate, all-deployed-significant fails (13/14); TE is not protein yield/MRL"
+    },
+    {
+      "name": "gse349290_polysome",
+      "family": "mRNA",
+      "endpoint": "polysome MRL",
+      "cluster": "tile",
+      "protocol": "paper1_gse349290_quasiprospective_v1/protocol/gse349290_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "gse349290",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "origin_frozen_summary": {
+          "path": "paper1_gse349290_quasiprospective_v1/results/summary.json",
+          "sha256": "c6c6c074da39c8f026f647f3e4ce2f94bdc9434569517a730c458aac565d9b2b"
+        },
+        "surface_own_representation_v2": {
+          "path": "paper1_gse349290_v2/results/summary.json",
+          "sha256": "c0462658934a95115e730aeb056a2d32aaab0955b4f14348e6de63ffd8eea7e3"
+        }
+      },
+      "note": "correct abstention (intrinsic null; v2 surface-own CNN 0.75% p=0.442); public 2026-11-13"
+    },
+    {
+      "name": "gck_y2h_fullpool",
+      "family": "protein",
+      "endpoint": "GCK Y2H interaction (GSE304851, full pool incl. synonymous references)",
+      "cluster": "position",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "gse304851_gck",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "note": "pre-registered conservative cost P7: primary degenerate (max round-9 tie group 0.950); 4.20% p=0.0032 significant but abstained under v3.2; benefit mechanism is reference/synonymous detection, NOT missense tail discrimination; always-proxy edge is an id artifact"
+    },
+    {
+      "name": "gb1_binding",
+      "family": "protein",
+      "endpoint": "IgG-Fc binding lnW",
+      "cluster": "position-pair pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "scenario_gb1",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "repeated_split_negative_result": {
+          "path": "paper1_gb1_repeated_split_v1/results/summary.json",
+          "sha256": "2c72e1ecbe576bad846cbb52358e9a91496f6bbe17ae1dcca9ebee0a08573f4a"
+        }
+      },
+      "note": "3.42% vs RandomN but gated selects the WRONG arm: +1.053 p=0.0008 worse than always-proxy (30.77pp cost); dev has only 5 positions; K=20 repeated calibration trust 0/20 (composition drift, fix requires new dev positions); percentile CI excludes point estimate (small-cluster skew)"
+    },
+    {
+      "name": "gfp_brightness",
+      "family": "protein",
+      "endpoint": "brightness",
+      "cluster": "permanent pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "scenario_gfp",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "note": "58.87%; fallback arm degenerate (degeneracy-aware v3.1 trusts non-degenerate primary)"
+    },
+    {
+      "name": "aav9_production",
+      "family": "gene therapy",
+      "endpoint": "VRPM/DRPM enrichment",
+      "cluster": "disjoint pool",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "scenario_aav9",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "note": "0.81% significant but far below the 10% internal material anchor; opportunity-dominated"
+    },
+    {
+      "name": "cao_pc3_edl_upgrade",
+      "family": "mRNA",
+      "endpoint": "endogenous TE (gene-isolated split)",
+      "cluster": "gene",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "cao_pc3_upgrade",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "architecture_frozen_summary": {
+          "path": "paper1_architecture_upgrade_v1/results/cao_pc3/summary.json",
+          "sha256": "b7b1045578ddc325fe44fd813ccc12dfaa76ef431e8bb42b2b149dd0ceb41d0f"
+        }
+      },
+      "note": "transformer-EDL 2.20% p=0.0208 (v3.1 rerun; arch original 0.0228 is a separate frozen evaluation); significant but <10%; dev marginal signal selects the wrong arm vs oracle (ns)"
+    },
+    {
+      "name": "gba1_esm2",
+      "family": "protein",
+      "endpoint": "GBA1 functional assay (GSE346421, CC0)",
+      "cluster": "position",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "gba1_esm",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "esm_frozen_summary": {
+          "path": "paper1_gba1_esm_v1/results/summary.json",
+          "sha256": "3ece1296dda5cd72f4ccac6563e6454faab14e687e62d7f65c83a5c3856378be"
+        },
+        "scale_ablation_35m": {
+          "path": "paper1_esm_scale_ablation_v1/results/summary.json",
+          "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1"
+        }
+      },
+      "note": "ESM2 t6_8M + ridge, 70/15/15 position-cluster split; 29.78% p=0.0004; seen-split new model family, NON-BLIND; 35M 31.50% paired ns (only 'not below 8M' claimed)"
+    },
+    {
+      "name": "rad51d_esm2",
+      "family": "protein",
+      "endpoint": "RAD51D fitness assay (GSE312720, article CC BY-NC-ND 4.0)",
+      "cluster": "position",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "rad51d_esm",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "esm_frozen_summary": {
+          "path": "paper1_rad51d_esm_v1/results/summary.json",
+          "sha256": "483a58fb3f80773e8e289b7c4aa8fdc0a35c61f055fbe75a288254b685c7c650"
+        },
+        "scale_ablation_35m": {
+          "path": "paper1_esm_scale_ablation_v1/results/summary.json",
+          "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1"
+        }
+      },
+      "note": "24.67% p=0.0088; seen-split new model family, NON-BLIND; 35M 32.72% paired ns"
+    },
+    {
+      "name": "gck_missense_esm2",
+      "family": "protein",
+      "endpoint": "GCK missense-only interaction (GSE304851, caliber A)",
+      "cluster": "position",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "gck_missense_esm",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "missense_frozen_summary": {
+          "path": "paper1_gse304851_missense_v1/results/summary.json",
+          "sha256": "1a6f2033b55b696db0413be4e2290e0c3f2930e7f54234ff5fe9e596c098e972"
+        },
+        "scale_ablation_35m": {
+          "path": "paper1_esm_scale_ablation_v1/results/summary.json",
+          "sha256": "2643858d4e09ff3d746dfd67929025f7ba46f535313dd7a2a509d627a74e1ae1"
+        }
+      },
+      "note": "9.79% p=0.0004 (caliber B 8.43% p=0.0012); significant but just below the 10% internal anchor; 35M 5.82% decrease disclosed; NON-BLIND seen split"
+    },
+    {
+      "name": "rbm20_splice_esm2",
+      "family": "protein",
+      "endpoint": "RBM20 E-rich domain splicing (GSE348647 / MaveDB 00001332-a-1, CC BY 4.0)",
+      "cluster": "position",
+      "protocol": "paper1_rgs_v3/v3_1/protocol/rgs_v3_1_frozen_protocol.json",
+      "rgs_summary": "paper1_rgs_v3/v3_1/results/summary.json",
+      "rgs_summary_sha256": "cb6761e545785a66340ec645302d2a202b6acd6dcf44aea2e7735ea82e617391",
+      "row_key": "rbm20_splice_esm",
+      "protocol_sha256": "9cfe243cb524c971591a6201b7b761e4e78fb5f7a80d1a2b1f6ec20d802be5dd",
+      "additional_frozen_pointers": {
+        "v2_resplit_counter_evidence": {
+          "path": "paper1_rbm20_splice_v2/results/splice_summary.json",
+          "sha256": "910cd6de0e8f62910a84fae9c1abd21f4dcc853536fa5f42a7f3988486a5361b"
+        },
+        "35m_counter_evidence": {
+          "path": "paper1_rbm20_splice_35m/results/splice_35m_summary.json",
+          "sha256": "187aa5cf96a63307cbae5f7593eaf53d8197356a9cff1856742fd50bdfb01e58"
+        }
+      },
+      "note": "v1 8.36% p=0.171 underpowered null; ANY citation of v1 MUST carry v2 (-2.77% p=0.972, R2=-0.499) and 35M (both splits null) counter-evidence; one-hot 12.94% is an id artifact (1e-12 -> -2.41%); intrinsic boundary, no further representation attempts"
+    },
+    {
+      "name": "etis_tie_library1",
+      "family": "translation initiation",
+      "endpoint": "eTIS TIE FACS endpoint (GSE324577 RiboScan_HEK_library1)",
+      "cluster": "suffix50",
+      "protocol": "paper1_etis_quasiprospective_v1/protocol",
+      "rgs_summary": "paper1_etis_quasiprospective_v1/results/summary.json",
+      "rgs_summary_sha256": "e78ac692263c5f5f3f30920dd4d5c58ed1aaa7d1baaccd489c12cab15c7aca00",
+      "protocol_sha256": "212fb242cf10b377a6f1409d51693e2b3fa54098fa3f974192d65aab13fc5973",
+      "note": "quasi-prospective first evaluation, NON-BLIND; CNN negative transfer -24.06% p=0.064 ns correctly rejected by both gates; fallback train-only 4-mer ridge 73.75% p=0.0004 = ceiling separation (62.3% ceiling censoring), NOT within-gate discrimination; 1,806 short-class rows excluded; same translation-initiation family as Optimus MRL; percentile CI excludes point estimate"
+    },
+    {
+      "name": "etis_riboscan_hek_library4_sub1",
+      "family": "translation initiation",
+      "endpoint": "eTIS continuous endpoint (GSE324577 RiboScan_HEK_library4-sublibrary1)",
+      "cluster": "suffix50",
+      "protocol": "paper1_prospective_firsteval_v1/protocol",
+      "rgs_summary": "paper1_prospective_firsteval_v1/results/summary.json",
+      "rgs_summary_sha256": "2aecce981de27619a56c314efb859659f913bf7c78b83569013b669112a05655",
+      "protocol_sha256": "cec621f94941426aaa30dd577e89e0add4e3392bd97895da1aea8dcdbfb183c0",
+      "note": "18th evaluation surface, analysis-prospective first evaluation (protocol frozen before any label ACCESS; data public 2026-05-13, labels downloaded 2026-12-01 before freeze); analysis-prospective != publication-prospective, NON-BLIND; zero sequence/suffix50 overlap with all touched data; gated=ridge 16.88% p=0.0004 significant and material; CNN -5.18% p=0.119 ns correctly rejected (harm-avoidance increment -337.96 p=0.0004); NOT a fourth frozen-proxy external-benefit surface; not backfilled into the 17-surface main table; headline counts 12/12 and 7/12 unchanged"
+    }
   ],
-  "baselines": ["random_n", "additive_ridge", "one_hot_ridge", "com_style_conservative", "transformer_mse", "transformer_edl"],
-  "acceptance_rule": "a proxy is accepted on a surface only if its equal-budget BoN-B regret beats RandomN with the cluster-bootstrap 95% CI excluding zero and a pre-registered material magnitude; the RGS gate decides trust vs fallback on held-out dev data",
-  "license_note": "raw public datasets remain under their original licenses; only derived scores/protocols/metrics are released here"
+  "baselines": [
+    "random_n",
+    "additive_ridge",
+    "one_hot_ridge",
+    "com_style_conservative",
+    "transformer_mse",
+    "transformer_edl",
+    "always_proxy",
+    "always_fallback",
+    "oracle_gate_test_knowledge_upper_bound",
+    "uncertainty_gate_ensemble_disagreement",
+    "learned_gate_loo",
+    "ctc_gate_v2_1_fractional_rank",
+    "rcps_bentkus_variant",
+    "esm2_t6_8M_ridge",
+    "esm2_t12_35M_ridge",
+    "kmer_composition_ridge"
+  ],
+  "acceptance_rule": "a proxy is accepted on a surface only if its equal-budget BoN-B regret beats RandomN with the cluster-bootstrap 95% CI excluding zero and a pre-registered material magnitude; the RGS gate decides trust vs fallback on held-out dev data Significance = frozen cluster-bootstrap 95% CI excluding zero AND sign-p<0.05; material = rel>=10% (project-internal prior anchor below the weakest historical positive scenario 17.7%, NOT a field standard). Beating RandomN does NOT imply beating strong fixed arms: gated beats always-fallback on 5/12 and always-proxy on 1/12 deployed surfaces, and is significantly WORSE than always-proxy on GB1 (+1.053, p=0.0008); oracle matching 10/12 does not distinguish gated from always-proxy (also 10/12).",
+  "license_note": "raw public datasets remain under their original licenses; only derived scores/protocols/metrics are released here",
+  "date_extended": "2026-12-04",
+  "extension_protocol_sha256": "12b63cbe2288acaacf756c1a475b8342deba333fb4d28e853d9a1a2c16b0df09",
+  "summary_root": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap",
+  "n_surfaces": 18,
+  "surface_count_note": "18 evaluation surfaces = the 17-surface v3.1 diagnostic main table (HEK row keeps its v1 origin with the v4 precision-revision summary pinned) + the 18th analysis-prospective surface (eTIS library4-sub1). Deployment headline caliber is v3.2: 12/12 deployed surfaces significant vs equal-budget RandomN (WEAK baseline) and 7/12 material (>=10%, project-internal anchor); 4 abstentions (2 correct intrinsic-null, 2 disclosed conservative costs). All surfaces retrospective / non-blind; no publication-prospective blind test exists.",
+  "tie_robust_caliber": "harness tie_robust=True: scores rounded to 9 decimals (ROUND_DECIMALS=9) with deterministic (-score, id, row) keys in tail recall and BoN selection, identical to checks/v11_methods/esm_common.py frozen runs; default (legacy) caliber matches run_rgs_multisurface.py. Degenerate near-constant arms collapse to one round-9 group so selection follows the id key (id-artifact protection).",
+  "historical_surfaces": [
+    {
+      "name": "tem1_amp",
+      "family": "enzyme",
+      "endpoint": "relative resistance",
+      "cluster": "position",
+      "protocol": "scenario_tem1_v1",
+      "note": "historical surface retained from manifest v1.0; NOT part of the paper's 17-surface main table or the 18-surface evaluation caliber; no frozen summary pointer was released for it"
+    }
+  ]
 }
