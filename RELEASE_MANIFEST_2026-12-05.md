@@ -53,6 +53,7 @@
 | `3aed9e3` | LoRA progress status update to 101 tasks |
 | `b07cd27` | Git main synchronization audit |
 | `15890fe` | Readiness score consistency audit |
+| `dae1b25` | ICML 2027 author compliance checklist |
 
 ## Validation receipts
 
