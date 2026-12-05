@@ -56,6 +56,7 @@
 | `dae1b25` | ICML 2027 author compliance checklist |
 | `4722958` | LoRA interim diagnostic refresh at 106 tasks |
 | `bb5bc1e` | Optional TROVE2 alternative-background parameters |
+| `e1b1de4` | Experiment log latest-status audit view |
 
 ## Validation receipts
 
