@@ -3,7 +3,7 @@
 ## Release state
 
 - Readiness score：90/100
-- Code HEAD：`5b0e9f3`
+- Code HEAD：`b86772a`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（34 pages；2026-12-06 增补 Limitations/AI 披露/待回填清单与 TROVE2 替代背景敏感性）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
 - Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（SHA256 `4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5`）
