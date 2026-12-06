@@ -1,0 +1,205 @@
+{
+ "analysis_id": "fresh_inventory_prefreeze_fgfr2_met_v1",
+ "schema_version": "1.0",
+ "frozen_utc": "2026-12-06T09:46:35.196515+00:00",
+ "frozen_before_any_label_access": true,
+ "discipline": {
+  "identity_only_parse": true,
+  "no_label_column_parsed": true,
+  "no_label_statistic_computed": true,
+  "mavedb_scoreDistribution_scoreCalibrations_not_read": true,
+  "no_gpu_job_launched": true,
+  "no_tracked_file_modified": true,
+  "incidental_exposure": "one -a-3 row score displayed during endpoint format probe; disclosed in prefreeze_audit.json; no statistic/decision used it"
+ },
+ "resource_constraints": "local CPU-only; identity/metadata downloads + parses; no training/inference/GPU/remote; no git; no credentials",
+ "candidates": {
+  "fgfr2": {
+   "uniprot": "P21802",
+   "n_sets": 13,
+   "primary_candidate_set": "urn:mavedb:00001329-a-3",
+   "library_protein_unique": 2175,
+   "test_clusters": 70
+  },
+  "met": {
+   "uniprot": "P08581",
+   "assay": "MET_HUMAN_Estevam_2023",
+   "n_rows": 5393,
+   "test_clusters": 67
+  }
+ },
+ "confirmatory_run_status": "BLOCKED until GPU scoring authorized; protocol pre-registration-ready; runner + postfreeze builder implemented and synthetic-dry-tested (no real label/embedding/GPU/test executed)",
+ "freeze_history": [
+  {
+   "event": "initial_prefreeze",
+   "detail": "identity/split/hash manifests + confirmatory protocol frozen before any label access"
+  },
+  {
+   "event": "runner_implementation_update",
+   "detail": "added das_estimand.py (verbatim DAS-v1 estimand reuse), guarded postfreeze derived builder, confirmatory runner (prepare/extract/fit/dev_audit/deploy/summarize/combine), synthetic dry tests (13 groups pass); regime_criterion tau_sd=0.02 added; re-frozen still before any label access; no real label/embedding/GPU/test executed"
+  }
+ ],
+ "input_manifest_sha256": "160cac4bce5a14231b04c409af58196bdc85cc6cb8437d4af9909db70acfe7ef",
+ "entries": {
+  "builder/build_identity_manifests.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/build_identity_manifests.py",
+   "sha256": "fd37dcb4db8df4064bc363e9ba310bd326d916039b790fc49f3fa792a7266d03",
+   "bytes": 14234
+  },
+  "builder/build_split_manifests.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/build_split_manifests.py",
+   "sha256": "c609ba5e5fe1bd34fa87902e1056208164c8b71c5ad1240abee67930b21225f2",
+   "bytes": 4277
+  },
+  "builder/audit_prefreeze.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/audit_prefreeze.py",
+   "sha256": "0ac63eec55ae98ccd9c618f0cc9ce72a940d508163a0116303f2b957586abb51",
+   "bytes": 9779
+  },
+  "builder/build_fresh_inventory_protocol.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/build_fresh_inventory_protocol.py",
+   "sha256": "fdcd3f39790ce609b327b2d7c493748f80167280380d511fc68a1948acbabcbd",
+   "bytes": 16331
+  },
+  "builder/freeze_prefreeze.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/freeze_prefreeze.py",
+   "sha256": "3ebbba4a87b73b3a75771f814b6f5377a72126eb04f0760862aa0ee4f70051d6",
+   "bytes": 5875
+  },
+  "builder/launch_fresh_inventory_confirmatory.sh": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/launch_fresh_inventory_confirmatory.sh",
+   "sha256": "34f811ec5fe6a683f739a0264660adc046dbce6a9ec9e722f82f3c04de38d2cb",
+   "bytes": 5160
+  },
+  "builder/das_estimand.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/das_estimand.py",
+   "sha256": "8198702d93a75b1d081dc8dd8c0e5ab0086cf8f0f45b25b853fdb38021a2b7a2",
+   "bytes": 6355
+  },
+  "builder/build_fresh_inventory_derived_postfreeze.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/build_fresh_inventory_derived_postfreeze.py",
+   "sha256": "7eb2938fe4cf72c24e14988ba9cbef390d4ced114e7e2f08b181aa064fdeffeb",
+   "bytes": 12117
+  },
+  "builder/run_das_v1_tier2b_fresh.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/run_das_v1_tier2b_fresh.py",
+   "sha256": "1d10a509e3b41117141efbf0f6d97d32d7f204ba62104de39025bc0d317b00ea",
+   "bytes": 27215
+  },
+  "builder/test_fresh_runner_dry.py": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/test_fresh_runner_dry.py",
+   "sha256": "5313c1b26d438c75d4d8e6b8f61d2c1592dc033f5e3f76c5f6eba891beda7e81",
+   "bytes": 14297
+  },
+  "manifest/identity_manifest.json": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_manifest.json",
+   "sha256": "a96ebbc247ddceeecc18d4e77cbe7bc8382ac80fb4171424ea59c3cc92e0aed5",
+   "bytes": 15816
+  },
+  "manifest/split_manifest.json": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/split_manifest.json",
+   "sha256": "5401eca05de422631146204c793730c7e1541dadfec705686a757626185fd18a",
+   "bytes": 13824
+  },
+  "manifest/hash_manifest.json": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/hash_manifest.json",
+   "sha256": "e15ca015e4478ac95712e24b3f6e67d3f21ad45b6f2e69fa0f451c087bca6bb8",
+   "bytes": 4343
+  },
+  "manifest/prefreeze_audit.json": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/prefreeze_audit.json",
+   "sha256": "e8d63fd3150d85896ba00ce073fd9f3d1cac23588f1478790ce86406f8abb76a",
+   "bytes": 9046
+  },
+  "manifest/fresh_inventory_confirmatory_protocol.json": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/fresh_inventory_confirmatory_protocol.json",
+   "sha256": "f1be7c62d9e4360a5212a6ce954791e022eb35afd09ec06eda4ed50bb881c3c0",
+   "bytes": 16873
+  },
+  "identity_tsv/identity_fgfr2_00001256-a-1.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001256-a-1.tsv",
+   "sha256": "3e4dc796a4977089b6d347c90c8f26e7ca2f2547815219d53f293920a145881a",
+   "bytes": 151770
+  },
+  "identity_tsv/identity_fgfr2_00001256-a-7.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001256-a-7.tsv",
+   "sha256": "95efae85f28bd404e7f277c223f4bc1e284b2b3b31bca9dff52efccfbd05d4a6",
+   "bytes": 151770
+  },
+  "identity_tsv/identity_fgfr2_00001256-a-9.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001256-a-9.tsv",
+   "sha256": "b37cc1798207631f193c187ec5998d2841b1ade9a3156b7e52fb7d9f3b544f14",
+   "bytes": 151770
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-10.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-10.tsv",
+   "sha256": "32c9a5b0192043d73e5165c5c90fb8df9a753c549cedbd01a9de6f6329f57a57",
+   "bytes": 198860
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-11.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-11.tsv",
+   "sha256": "23a892c59873ad1b89e9f26891f519f961f9ea2990ac53cefe179fc1a98c3ae8",
+   "bytes": 198860
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-2.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-2.tsv",
+   "sha256": "c0baf22b65d0572945929278b426c0800760280f4a5aec54fed75876176a55ab",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-3.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-3.tsv",
+   "sha256": "ee3c7c05b8851c4d147e4e27ec8ebbcc6f56473f218776fca0c71f9fa5c4a7fc",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-4.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-4.tsv",
+   "sha256": "1b41be982e74b19ff41c7c9c5641d88d9c8928679d4cb547a270557281b2f233",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-5.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-5.tsv",
+   "sha256": "f563c40e71b6136a4f7f52ca674d1a0b72dc001c448cc6dcc0770c07cf9f9d35",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-6.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-6.tsv",
+   "sha256": "53d2c4a9adcb07e603b7a3c2f42f8b3b2b369e79135a5034e4d772f57a8469f7",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-7.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-7.tsv",
+   "sha256": "195557940034691200af1ae79c1ed03a942ab7dcd0fc67f6032efaabde0da006",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-8.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-8.tsv",
+   "sha256": "a4917763e7be5fcc7ce60ffd071ad3c225ec46c4c05829135bd714c1716906d9",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_fgfr2_00001329-a-9.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_fgfr2_00001329-a-9.tsv",
+   "sha256": "613940e6b459e5b4e5f707db7004a8028dd8676725018362814ba1bb1951805e",
+   "bytes": 196122
+  },
+  "identity_tsv/identity_met_MET_HUMAN_Estevam_2023.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/identity_met_MET_HUMAN_Estevam_2023.tsv",
+   "sha256": "e0d7b17ba46dcae041b3ab9cbb9a388f25438962cfcd61ee60b6b2191820baf0",
+   "bytes": 152425
+  },
+  "split_tsv/split_fgfr2_P21802_461_780.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/split_fgfr2_P21802_461_780.tsv",
+   "sha256": "20ba797830e17112b3bee594acd274bc513223ee33413eefb54cf5ea89025f46",
+   "bytes": 8779
+  },
+  "split_tsv/split_met_P08581_1059_1345.tsv": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/split_met_P08581_1059_1345.tsv",
+   "sha256": "b6771c4c963ca820bc8ad3adae5936e6dc16d30bff6521b7c6aa8c085c48e988",
+   "bytes": 8489
+  },
+  "protocol_md": {
+   "path": ".pool_staging/fresh_inventory_prefreeze_staging/FRESH_INVENTORY_PREFREEZE_PROTOCOL_20261206.md",
+   "sha256": "98b95ef098e02afb1648d96b7ad5ae259a47e6812def2a171bc7458f0610b2ac",
+   "bytes": 14718
+  }
+ }
+}

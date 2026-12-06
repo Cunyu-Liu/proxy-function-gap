@@ -7,7 +7,7 @@
   "name": "adrb2_jones2020",
   "assay": "ADRB2_HUMAN_Jones_2020",
   "source": "ProteinGym v1.3 DMS_ProteinGym_substitutions.zip (single member range-fetched) + official reference_files/DMS_substitutions.csv",
-  "endpoint": "beta2-adrenergic receptor (GPCR) deep mutational scanning; Jones et al 2020 eLife 9:e54895 (DOI 10.7554/eLife.54895); ProteinGym selection assay = Activity (luciferase transcriptional report / surface expression context per original paper)",
+  "endpoint": "beta2-adrenergic receptor (GPCR) deep mutational scanning; Jones et al 2020 eLife 9:e54895 (DOI 10.7554/eLife.54895); ProteinGym selection assay = Activity (official reference-row endpoint: Receptor activity; luciferase transcriptional reporter in the original study)",
   "license": "original paper eLife CC BY 4.0 (Crossref license field re-read this run); ProteinGym code MIT, data license follows original paper",
   "publication_date": "2020-10-21 (eLife); data public since 2020 -> analysis-prospective only, weaker recency than Parkin, disclosed",
   "reference": {

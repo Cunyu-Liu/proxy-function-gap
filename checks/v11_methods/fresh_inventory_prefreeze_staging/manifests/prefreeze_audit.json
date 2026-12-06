@@ -1,0 +1,284 @@
+{
+ "schema_version": "1.0",
+ "audit_utc": "2026-12-06T09:07:47.322759+00:00",
+ "discipline": "read-only metadata/identity audit; no label column parsed; no label statistic computed",
+ "license_audit": {
+  "fgfr2": {
+   "mavedb_score_set_license": [
+    "CC BY-SA 4.0"
+   ],
+   "mavedb_license_evidence": "raw/mavedb/exp_00001329a_scoresets.json + exp_00001256a_scoresets.json (license.shortName per set)",
+   "underlying_paper": {
+    "doi": "10.1038/s41588-025-02431-8",
+    "title": [
+     "Saturation mutagenesis identifies activating and resistance-inducing FGFR kinase domain mutations"
+    ],
+    "container": [
+     "Nature Genetics"
+    ],
+    "published": [
+     [
+      2025,
+      12,
+      8
+     ]
+    ],
+    "license_urls": [
+     "https://creativecommons.org/licenses/by/4.0"
+    ]
+   },
+   "redistribution_note": "MaveDB deposit CC BY-SA 4.0: ShareAlike applies to redistributed adaptations; evaluation/analysis use permitted; derived manifests must carry SA notice if redistributed."
+  },
+  "met": {
+   "proteingym_assay": "MET_HUMAN_Estevam_2023 (DMS_sub_94)",
+   "underlying_paper_elife": {
+    "doi": "10.7554/eLife.91619",
+    "title": [
+     "Conserved regulatory motifs in the juxtamembrane domain and kinase N-lobe revealed through deep mutational scanning of the MET receptor tyrosine kinase domain"
+    ],
+    "published": [
+     [
+      2024,
+      9,
+      13
+     ]
+    ],
+    "license_urls": [
+     "http://creativecommons.org/licenses/by/4.0/"
+    ]
+   },
+   "biorxiv_preprint_doi": "10.1101/2023.08.03.551866",
+   "author_github": {
+    "repo": "fraser-lab/MET_KinaseDomain_DMS",
+    "license_spdx": "MIT",
+    "default_branch": "main"
+   },
+   "sra": "PRJNA993160 (raw reads; NOT downloaded)",
+   "proteingym_policy": "ProteinGym code MIT; data license follows original paper (eLife CC BY 4.0).",
+   "redistribution_note": "CC BY 4.0 / MIT permissive; attribution required; no ShareAlike constraint."
+  }
+ },
+ "overlap_audit": {
+  "fgfr2_uniprot": "P21802",
+  "met_uniprot": "P08581",
+  "touched_protein_uniprots": {
+   "GBA1": "P04062",
+   "RAD51D": "O75771",
+   "GCK": "P35557",
+   "RBM20": "Q5T481",
+   "Parkin_PRKN": "O60260",
+   "avGFP": "P42212",
+   "TEM1_BLAT_ECOLX": "P62593",
+   "GB1_proteinG": "P06654",
+   "AAV2_capsid": "P03135"
+  },
+  "fgfr2_in_touched": false,
+  "met_in_touched": false,
+  "rna_surfaces_zero_protein_overlap": [
+   "HEK293T_N50_GSE232927",
+   "Leppek_GSE173083",
+   "Ogden_GSE139657",
+   "Sample_GSE114002",
+   "Cao_PC3",
+   "GSE349290_polysome",
+   "eTIS_GSE324577",
+   "AAV9_production",
+   "Tcell_MRL",
+   "HepG2_defined_end"
+  ],
+  "fgfr2_met_exact_variant_overlap": 0,
+  "fgfr2_met_position_overlap": 0,
+  "fgfr2_met_family_note": "Both human receptor tyrosine kinase domains (distinct genes/families: FGFR2 vs MET); kinase-domain homology exists at family level but zero exact sequence/variant overlap; independent studies/labs. Not independent at RTK-family level; disclosed.",
+  "fgfr2_cross_drug_non_independence": "All 10 urn:mavedb:00001329-a drug sets share the identical 2738-row / 2175-protein variant library; cross-drug surfaces are NOT independent (same variants, different drug labels).",
+  "fgfr2_00001256_subset_of_00001329": true,
+  "never_evaluated_confirmation": {
+   "method": "local grep for 00001329|00001256|MET_HUMAN_Estevam|Estevam_2023|fraser-lab/MET across repo",
+   "findings": "Matches only in NEW_DOUBLE_ARM_INVENTORY_SEARCH_20261204.md (search mention), prospective_double_arm_adrb2_staging build_adrb2_prospective_protocol.py (FGFR 00001329-a-3 listed as fallback candidate requiring its OWN separate frozen protocol), anonymous_release copies of that ADRB2 builder, and Cao raw RBP motif tables (coincidental substring). NO FGFR2/MET scores file, frozen protocol, derived table, or result summary exists.",
+   "conclusion": "FGFR2 and MET are previously unevaluated fresh inventories (G5 satisfied)."
+  }
+ },
+ "identity_integrity": {
+  "fgfr2": {
+   "00001256-a-1": {
+    "n_rows": 2122,
+    "n_protein_unique": 1876,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001256-a-7": {
+    "n_rows": 2122,
+    "n_protein_unique": 1876,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001256-a-9": {
+    "n_rows": 2122,
+    "n_protein_unique": 1876,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-2": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-3": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-4": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-5": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-6": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-7": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-8": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-9": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-10": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   },
+   "00001329-a-11": {
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "n_positions": 320,
+    "ref_allele_mismatches": 0,
+    "all_missense": true
+   }
+  },
+  "met": {
+   "n_rows": 5393,
+   "n_positions": 287,
+   "ref_allele_mismatches": 0,
+   "uniprot_range_1based": [
+    1059,
+    1345
+   ]
+  },
+  "fgfr2_reference": {
+   "uniprot": "P21802",
+   "deposited_ref": "P21802 + C-terminal GSG tag (824 aa)",
+   "kinase_window_461_780_identical_to_P21802": true,
+   "offset": 0
+  },
+  "met_reference": {
+   "uniprot": "P08581",
+   "construct": "P08581[1059:1345] (287 aa)",
+   "offset0": 1058
+  }
+ },
+ "split_adequacy": {
+  "fgfr2_P21802_461_780": {
+   "test_clusters": 70,
+   "dev_positions": 73,
+   "test_rows": 594,
+   "ge_30_test_clusters": true
+  },
+  "met_P08581_1059_1345": {
+   "test_clusters": 67,
+   "dev_positions": 44,
+   "test_rows": 1248,
+   "ge_30_test_clusters": true
+  }
+ },
+ "excluded_fgfr2_set": {
+  "urn": "urn:mavedb:00001329-a-1",
+  "reason": "metadata inconsistency: title/targetGene=FGFR3, n=2784 != 2738; experiment-level FGFR2"
+ },
+ "incidental_exposure_disclosure": {
+  "event": "MaveDB /scores endpoint format probe (head -2) on urn:mavedb:00001329-a-3 displayed ONE data row including its score value incidentally.",
+  "impact": "No label column was programmatically parsed; no label statistic computed; no selection/threshold/split decision used the exposed value. Identity manifests and splits were built exclusively from identity columns and reference sequences.",
+  "mitigation": "All subsequent downloads read header only (head -1); the confirmatory candidate ranking does not depend on the exposed set's labels."
+ },
+ "evidence_hashes": {
+  "mavedb/expset_00001329.json": {
+   "sha256": "bb8e263810eb8c6105d20df02bdfc8989eaaabd4f7e333428de15b28bcec3f44",
+   "bytes": 7247
+  },
+  "mavedb/expset_00001256.json": {
+   "sha256": "8e9e87a689e289aec50d5476ff697449bf59c454c3ebfe56195fbab129fdbc88",
+   "bytes": 11448
+  },
+  "mavedb/exp_00001329a_scoresets.json": {
+   "sha256": "0b05fb370769d53a2a0e67033de85817818f14f5ca58586398c8bb2e7ca0ec62",
+   "bytes": 159833
+  },
+  "mavedb/exp_00001256a_scoresets.json": {
+   "sha256": "26139feb876a98518ab433d4019a47ab27767a31c3ee42dfaff2181c6d716747",
+   "bytes": 252309
+  },
+  "mavedb/P21802.fasta": {
+   "sha256": "4f4fec55c8c4a20f1322fa8b17b0ec517ffa31946b9e0a0b7252794da82fdd7d",
+   "bytes": 937
+  },
+  "mavedb/P08581.fasta": {
+   "sha256": "2d486d35ada5e590e8b783ec25e09c2125c067ab944e091b3cc53c1f6c8412c3",
+   "bytes": 1510
+  },
+  "crossref/met_biorxiv.json": {
+   "sha256": "dd458d7c5b1937fb186ecf59e368d9f2463be2e82dee4de802a506f8e9d0dc30",
+   "bytes": 17004
+  },
+  "crossref/met_elife.json": {
+   "sha256": "36b8a2f6d8b9723522c930c3142670c9888c063c7d8d44dfc849c11ecaf323d1",
+   "bytes": 39836
+  },
+  "crossref/fgfr2_natgenet.json": {
+   "sha256": "a015ccc20ea57e46af93db9210907672ed4a534896ce4eb741f304ec9880b4da",
+   "bytes": 44703
+  },
+  "crossref/met_github_repo.json": {
+   "sha256": "4ffb5db2eaea3b4cadadc9858b95a0622d971239b052a30191c64dd0e17c8bde",
+   "bytes": 7435
+  },
+  "elife/elife-91619-v1.xml": {
+   "sha256": "f7c92838c81e0bf97f0fa6cf0102c5d16b228f0385505f36c0b39fd0f32e1fbd",
+   "bytes": 251412
+  }
+ }
+}

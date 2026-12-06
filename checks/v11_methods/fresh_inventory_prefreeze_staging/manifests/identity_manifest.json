@@ -1,0 +1,532 @@
+{
+ "schema_version": "1.0",
+ "built_utc": "2026-12-06T09:07:47.203983+00:00",
+ "discipline": "identity-only; no label column parsed; no label statistic computed; MaveDB scoreDistribution/scoreCalibrations not read",
+ "fgfr2": {
+  "reference_uniprot": "P21802",
+  "reference_len": 821,
+  "per_set": {
+   "00001256-a-1": {
+    "urn": "urn:mavedb:00001256-a-1",
+    "n_rows": 2122,
+    "n_protein_unique": 1876,
+    "class_counts": {
+     "missense": 2122
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001256-a-1.tsv",
+    "identity_tsv_sha256": "3e4dc796a4977089b6d347c90c8f26e7ca2f2547815219d53f293920a145881a",
+    "raw_scores_csv": "mavedb/scores_00001256-a-1.csv"
+   },
+   "00001256-a-7": {
+    "urn": "urn:mavedb:00001256-a-7",
+    "n_rows": 2122,
+    "n_protein_unique": 1876,
+    "class_counts": {
+     "missense": 2122
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001256-a-7.tsv",
+    "identity_tsv_sha256": "95efae85f28bd404e7f277c223f4bc1e284b2b3b31bca9dff52efccfbd05d4a6",
+    "raw_scores_csv": "mavedb/scores_00001256-a-7.csv"
+   },
+   "00001256-a-9": {
+    "urn": "urn:mavedb:00001256-a-9",
+    "n_rows": 2122,
+    "n_protein_unique": 1876,
+    "class_counts": {
+     "missense": 2122
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001256-a-9.tsv",
+    "identity_tsv_sha256": "b37cc1798207631f193c187ec5998d2841b1ade9a3156b7e52fb7d9f3b544f14",
+    "raw_scores_csv": "mavedb/scores_00001256-a-9.csv"
+   },
+   "00001329-a-2": {
+    "urn": "urn:mavedb:00001329-a-2",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-2.tsv",
+    "identity_tsv_sha256": "c0baf22b65d0572945929278b426c0800760280f4a5aec54fed75876176a55ab",
+    "raw_scores_csv": "mavedb/scores_00001329-a-2.csv"
+   },
+   "00001329-a-3": {
+    "urn": "urn:mavedb:00001329-a-3",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-3.tsv",
+    "identity_tsv_sha256": "ee3c7c05b8851c4d147e4e27ec8ebbcc6f56473f218776fca0c71f9fa5c4a7fc",
+    "raw_scores_csv": "mavedb/scores_00001329-a-3.csv"
+   },
+   "00001329-a-4": {
+    "urn": "urn:mavedb:00001329-a-4",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-4.tsv",
+    "identity_tsv_sha256": "1b41be982e74b19ff41c7c9c5641d88d9c8928679d4cb547a270557281b2f233",
+    "raw_scores_csv": "mavedb/scores_00001329-a-4.csv"
+   },
+   "00001329-a-5": {
+    "urn": "urn:mavedb:00001329-a-5",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-5.tsv",
+    "identity_tsv_sha256": "f563c40e71b6136a4f7f52ca674d1a0b72dc001c448cc6dcc0770c07cf9f9d35",
+    "raw_scores_csv": "mavedb/scores_00001329-a-5.csv"
+   },
+   "00001329-a-6": {
+    "urn": "urn:mavedb:00001329-a-6",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-6.tsv",
+    "identity_tsv_sha256": "53d2c4a9adcb07e603b7a3c2f42f8b3b2b369e79135a5034e4d772f57a8469f7",
+    "raw_scores_csv": "mavedb/scores_00001329-a-6.csv"
+   },
+   "00001329-a-7": {
+    "urn": "urn:mavedb:00001329-a-7",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-7.tsv",
+    "identity_tsv_sha256": "195557940034691200af1ae79c1ed03a942ab7dcd0fc67f6032efaabde0da006",
+    "raw_scores_csv": "mavedb/scores_00001329-a-7.csv"
+   },
+   "00001329-a-8": {
+    "urn": "urn:mavedb:00001329-a-8",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-8.tsv",
+    "identity_tsv_sha256": "a4917763e7be5fcc7ce60ffd071ad3c225ec46c4c05829135bd714c1716906d9",
+    "raw_scores_csv": "mavedb/scores_00001329-a-8.csv"
+   },
+   "00001329-a-9": {
+    "urn": "urn:mavedb:00001329-a-9",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-9.tsv",
+    "identity_tsv_sha256": "613940e6b459e5b4e5f707db7004a8028dd8676725018362814ba1bb1951805e",
+    "raw_scores_csv": "mavedb/scores_00001329-a-9.csv"
+   },
+   "00001329-a-10": {
+    "urn": "urn:mavedb:00001329-a-10",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-10.tsv",
+    "identity_tsv_sha256": "32c9a5b0192043d73e5165c5c90fb8df9a753c549cedbd01a9de6f6329f57a57",
+    "raw_scores_csv": "mavedb/scores_00001329-a-10.csv"
+   },
+   "00001329-a-11": {
+    "urn": "urn:mavedb:00001329-a-11",
+    "n_rows": 2738,
+    "n_protein_unique": 2175,
+    "class_counts": {
+     "missense": 2738
+    },
+    "n_positions": 320,
+    "pos_min": 461,
+    "pos_max": 780,
+    "ref_allele_mismatches": 0,
+    "identity_tsv": "manifests/identity_fgfr2_00001329-a-11.tsv",
+    "identity_tsv_sha256": "23a892c59873ad1b89e9f26891f519f961f9ea2990ac53cefe179fc1a98c3ae8",
+    "raw_scores_csv": "mavedb/scores_00001329-a-11.csv"
+   }
+  },
+  "reference_summary": {
+   "00001256-a-1": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2025-11-13",
+    "title": "FGFR2 activation",
+    "numVariants_meta": 2122
+   },
+   "00001256-a-7": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2025-11-13",
+    "title": "FGFR2 futibatinib resistance",
+    "numVariants_meta": 2122
+   },
+   "00001256-a-9": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2025-11-13",
+    "title": "FGFR2 pemigatinib resistance",
+    "numVariants_meta": 2122
+   },
+   "00001329-a-2": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Futibatinib (50 nM) resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-3": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Erdafitinib resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-4": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Lenvatinib resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-5": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Infigratinib resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-6": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Lirafugratinib resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-7": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Tinengotinib (50 nM) resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-8": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Tinengotinib (200 nM) resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-9": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 LCMB-12 resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-10": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 DGY-09-192 resistance",
+    "numVariants_meta": 2738
+   },
+   "00001329-a-11": {
+    "targetGene_name": "FGFR2",
+    "dna_len": 2472,
+    "prot_len": 824,
+    "prot_sha256": "8225654e1c0f978d5c9a78f0bd2882c881951e025e4be58249a32f8a51753a3a",
+    "mapping_to_P21802": {
+     "kind": "uniprot_substr_of_ref",
+     "offset": 0,
+     "extra_Cterm": "GSG",
+     "extra_Nterm": ""
+    },
+    "license": "CC BY-SA 4.0",
+    "publishedDate": "2026-11-20",
+    "title": "FGFR2 Fexagratinib resistance",
+    "numVariants_meta": 2738
+   }
+  },
+  "library_overlap": {
+   "00001256-a-1": {
+    "n": 1876,
+    "jaccard_vs_00001256-a-1": 1.0,
+    "identical_to_base": true,
+    "subset_of_00001329_library": true
+   },
+   "00001256-a-7": {
+    "n": 1876,
+    "jaccard_vs_00001256-a-1": 1.0,
+    "identical_to_base": true,
+    "subset_of_00001329_library": true
+   },
+   "00001256-a-9": {
+    "n": 1876,
+    "jaccard_vs_00001256-a-1": 1.0,
+    "identical_to_base": true,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-2": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-3": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-4": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-5": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-6": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-7": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-8": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-9": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-10": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   },
+   "00001329-a-11": {
+    "n": 2175,
+    "jaccard_vs_00001256-a-1": 0.862529,
+    "identical_to_base": false,
+    "subset_of_00001329_library": true
+   }
+  },
+  "library_overlap_summary": {
+   "lib_00001329_unique": 2175,
+   "lib_00001256_unique": 1876,
+   "00001256_subset_of_00001329": true,
+   "intersection": 1876,
+   "only_00001329": 299
+  },
+  "excluded_set": {
+   "urn": "urn:mavedb:00001329-a-1",
+   "reason": "metadata inconsistency: title/targetGene=FGFR3, n=2784 != 2738; experiment-level FGFR2"
+  }
+ },
+ "met": {
+  "DMS_id": "MET_HUMAN_Estevam_2023",
+  "UniProt_ID": "P08581",
+  "n_rows": 5393,
+  "class_counts": {
+   "missense": 5393
+  },
+  "n_positions": 287,
+  "pos_min": 1,
+  "pos_max": 287,
+  "ref_allele_mismatches": 0,
+  "construct_len": 287,
+  "construct_sha256": "81df7bdf1ca228f0a9664346b33823ab74dd126175c1825f28d1ed936fa77f69",
+  "construct_to_P08581_offset0": 1058,
+  "uniprot_range_1based": [
+   1059,
+   1345
+  ],
+  "identity_tsv": "manifests/identity_met_MET_HUMAN_Estevam_2023.tsv",
+  "identity_tsv_sha256": "e0d7b17ba46dcae041b3ab9cbb9a388f25438962cfcd61ee60b6b2191820baf0",
+  "raw_csv": "proteingym_MET_HUMAN_Estevam_2023.csv",
+  "source_doi_biorxiv": "10.1101/2023.08.03.551866",
+  "source_doi_elife": "10.7554/eLife.91619",
+  "license": "CC BY 4.0 (eLife 2024, Crossref vor/am/tdm)"
+ }
+}

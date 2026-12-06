@@ -1,0 +1,35 @@
+{
+ "R2_identity": {
+  "fgfr2_a3": {
+   "n_indep": 2738,
+   "n_frozen": 2738,
+   "row_order_identical": true,
+   "ref_mismatch_frozen": 0
+  },
+  "met": {
+   "n_indep": 5393,
+   "n_frozen": 5393,
+   "row_order_identical": true,
+   "ref_mismatch_frozen": 0
+  }
+ },
+ "R2_split": {
+  "fgfr2_P21802_461_780": {
+   "n_positions": 320,
+   "assignment_and_hash_match": true
+  },
+  "met_P08581_1059_1345": {
+   "n_positions": 287,
+   "assignment_and_hash_match": true
+  }
+ },
+ "R3_hash": {
+  "entries_checked": 32,
+  "entries_total": 32,
+  "mismatches": [],
+  "all_match": true
+ },
+ "input_manifest_sha256_match": true,
+ "ALL_PASS": true,
+ "verified_utc": "2026-12-06T09:46:35.623270+00:00"
+}

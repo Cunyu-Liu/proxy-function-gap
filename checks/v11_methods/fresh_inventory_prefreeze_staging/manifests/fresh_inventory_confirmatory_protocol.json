@@ -1,0 +1,248 @@
+{
+ "analysis_id": "das_v1_tier2b_fresh_inventory_v1",
+ "schema_version": "1.0",
+ "status": "pre-registration-ready; confirmatory run BLOCKED until GPU scoring authorized (shared GPU; no GPU jobs in prefreeze swarm)",
+ "built_utc": "2026-12-06T09:32:00.830444+00:00",
+ "task_origin": "DAS-v1 frozen protocol \u00a711 Tier-2b: C-METHOD aggregate significance requires fresh inventories (>=30 test clusters, dev gate pass); existing-asset method family M has only 2 surfaces (sign-test floor p=0.5). FGFR2/MET prepared as fresh candidate inventories.",
+ "inherits_from": {
+  "das_v1_frozen_protocol": ".pool_staging/das_v1_staging/das_v1_frozen_protocol.json",
+  "das_v1_frozen_protocol_sha256": "dec285efd8f7e952b15cf48cc382ad92f08080ad1dc40859982f7c2016229785",
+  "protocol_md": "deliverables/reports/docs/DEGENERACY_AWARE_SELECTION_PROTOCOL_20261206.md"
+ },
+ "estimand": {
+  "k": 16,
+  "round": 9,
+  "U_tie_neutral": "sum_g M_g * mean_label_g ; M_g = sum_{j in g} C(n-1-j,k-1)/C(n,k) (gammaln path)",
+  "U_id_lex": "sum_j w_j * label_[key-order j] ; key-order = (-score9, id, row) ; w_j = C(n-1-j,k-1)/C(n,k)",
+  "U_das_uni": "equals U_tie_neutral exactly (uniform tie-break expectation)",
+  "U_das_sec": "sum_j w_j * label_[combined-key-order j] ; combined = (-primary9, -secondary9, id, row)",
+  "regret": "pool_max_label - U",
+  "random_regret": "pool_max_label - mean_label",
+  "point_estimates": "exact expectations, zero MC noise"
+ },
+ "thresholds": {
+  "degeneracy_max_tie_frac": 0.5,
+  "boundary_cut": "dev score9 rank16 == rank17 (k=16)",
+  "secondary_gate_G1": "secondary dev non-degenerate (max_tie<0.5) AND min_pos_gap>2e-10",
+  "secondary_gate_G2": "within dev boundary group Spearman(secondary,label) one-sided exact/permutation p<=0.05",
+  "sensitivity_only": "degeneracy 0.25/0.75; round-6; BCa/BC"
+ },
+ "bootstrap": {
+  "unit": "frozen position cluster",
+  "replicates": 5000,
+  "caliber_matched": "each replicate recomputes U_id and U_DAS with the SAME tie handling as the point estimate",
+  "ci": "percentile 95 (primary); BCa/BC sensitivity-only, never switched post-hoc",
+  "sign_p_floor": "2/(B+1)",
+  "seeds": {
+   "met_estevam2023": 20261206,
+   "fgfr2_erdafitinib": 20261207
+  },
+  "new_surface_seed_rule": "20261206+i by surface order (DAS protocol \u00a73.3); met_estevam2023 rank1 i=0 -> 20261206, fgfr2_erdafitinib rank2 i=1 -> 20261207"
+ },
+ "surfaces": {
+  "met_estevam2023": {
+   "gene": "MET",
+   "uniprot": "P08581",
+   "source": "ProteinGym v1.3 MET_HUMAN_Estevam_2023 (eLife 2024-09-13, DOI 10.7554/eLife.91619)",
+   "endpoint": "human cell line growth linked to kinase activity (IL-3 withdrawal); single-aa substitutions, construct 1-287 = P08581 1059-1345",
+   "license": "CC BY 4.0 (eLife); author GitHub MIT; ProteinGym data follows original paper",
+   "identity_tsv": "manifests/identity_met_MET_HUMAN_Estevam_2023.tsv",
+   "raw_scores_csv": "proteingym_MET_HUMAN_Estevam_2023.csv",
+   "n_rows": 5393,
+   "n_protein_unique": 5393,
+   "split_surface_id": "met_P08581_1059_1345",
+   "pool_unit": "protein substitution row",
+   "public_date": "2023-08-03 (bioRxiv) / 2024-09-13 (eLife); analysis-prospective only",
+   "published_two_model_prior": {
+    "ESM2_8M_Spearman": 0.452,
+    "ESM2_35M_Spearman": 0.515,
+    "ESM2_8M_Top_recall": 0.143,
+    "ESM2_35M_Top_recall": 0.148,
+    "source": "ProteinGym official DMS_substitutions_{Spearman,Top_recall}_DMS_level.csv (published zero-shot aggregates; NOT computed from this inventory's labels)"
+   },
+   "boot_seed": 20261206,
+   "rank": 1,
+   "split": {
+    "test_clusters": 67,
+    "dev_positions": 44,
+    "train_positions": 176,
+    "test_rows": 1248,
+    "split_tsv": "manifests/split_met_P08581_1059_1345.tsv",
+    "split_tsv_sha256": "b6771c4c963ca820bc8ad3adae5936e6dc16d30bff6521b7c6aa8c085c48e988",
+    "ge_30_test_clusters": true
+   }
+  },
+  "fgfr2_erdafitinib": {
+   "gene": "FGFR2",
+   "uniprot": "P21802",
+   "source": "MaveDB urn:mavedb:00001329-a-3 (Nat Genet 2025-12-08, DOI 10.1038/s41588-025-02431-8)",
+   "endpoint": "NCI-H1581 overexpression positive-selection resistance to erdafitinib (fitness); missense-only deposited rows",
+   "license": "CC BY-SA 4.0 (MaveDB deposit); underlying paper CC BY 4.0",
+   "identity_tsv": "manifests/identity_fgfr2_00001329-a-3.tsv",
+   "raw_scores_csv": "mavedb/scores_00001329-a-3.csv",
+   "n_rows": 2738,
+   "n_protein_unique": 2175,
+   "split_surface_id": "fgfr2_P21802_461_780",
+   "pool_unit": "deposited nt-level row (protein proxy keyed by (wt,pos,alt); no label aggregation pre-registered)",
+   "public_date": "2026-11-20 (MaveDB); analysis-prospective only",
+   "published_two_model_prior": {
+    "note": "FGFR2 absent from ProteinGym (0 benchmark rows); only class-level kinase prior (e.g. SRC_HUMAN_Ahler_2019 ESM2-8M/35M 0.447/0.486); no direct per-assay published two-model evidence"
+   },
+   "boot_seed": 20261207,
+   "rank": 2,
+   "split": {
+    "test_clusters": 70,
+    "dev_positions": 73,
+    "train_positions": 177,
+    "test_rows": 594,
+    "split_tsv": "manifests/split_fgfr2_P21802_461_780.tsv",
+    "split_tsv_sha256": "20ba797830e17112b3bee594acd274bc513223ee33413eefb54cf5ea89025f46",
+    "ge_30_test_clusters": true
+   }
+  }
+ },
+ "arms": {
+  "primary": {
+   "name": "esm35_ridge",
+   "hf_id": "facebook/esm2_t12_35M_UR50D",
+   "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+   "num_layers": 12,
+   "embedding_dim": 480,
+   "features_dim": 960,
+   "batch_size": 8,
+   "weight_sha256": {
+    "config.json": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+    "model.safetensors": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+    "pytorch_model.bin": "4e62e632f8e625ec86d5f82925afdab71fdf9f1378666a953ad3ab22f5f51b3e",
+    "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+    "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+    "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+   }
+  },
+  "secondary": {
+   "name": "esm8_ridge",
+   "hf_id": "facebook/esm2_t6_8M_UR50D",
+   "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+   "num_layers": 6,
+   "embedding_dim": 320,
+   "features_dim": 640,
+   "batch_size": 16,
+   "weight_sha256": {
+    "config.json": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+    "model.safetensors": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+    "pytorch_model.bin": "9edcf393212f3a26684cd68ca8095ec43c2c341ee0fcc3ba7a4d3a47c5dc138f",
+    "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+    "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+    "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+   }
+  },
+  "role_note": "primary9 = round9(esm35_ridge proxy score) deployed arm; secondary9 = round9(esm8_ridge proxy score) DAS-sec secondary key. Both arms must pass dev non-degeneracy audit. Ridge readout train-only alpha (CPU numpy float64 closed form).",
+  "inference": "EsmModel fp32 on real CUDA (assert torch.cuda.is_available(); CPU silent downgrade aborts), eval, no_grad, torch.manual_seed(0), padding with attention mask; last_hidden_state; residue token index = pos (BOS at 0); assert token at pos equals alt amino-acid id; reuse esm_common.extract_embeddings unchanged; HF_HUB_OFFLINE=1 with pinned cached weights; GPU shared: occupancy logged per attempt, OOM exit 75 wait-and-retry (<=5), batch sizes frozen above (no silent reduction)",
+  "checkpoint_reuse": "pinned HF revisions + weight sha256 reused read-only from prospective_double_arm_adrb2_frozen_protocol.json (same ESM2 t6_8M / t12_35M checkpoints)"
+ },
+ "dev_nondeg_audit": {
+  "per_arm": [
+   "round-9 unique values / max tie-group fraction / min positive gap (diagnostic, no adaptive re-round)",
+   "arm-level degeneracy: max tie-group fraction >= 0.5 -> degenerate (inherit v3.1)",
+   "boundary cut: dev descending score rank16 == rank17 (k=16); record boundary group size g and key-dependent slots m"
+  ],
+  "secondary_gate_G1": "secondary dev non-degenerate (max_tie<0.5) AND min_pos_gap>2e-10",
+  "secondary_gate_G2": "within dev boundary group Spearman(secondary,label) one-sided exact/permutation p<=0.05",
+  "rejection_rule": "if deployed arm degenerate and no informative secondary -> candidate REJECTED for C-METHOD; stop after dev_audit.json + rejection summary; honest disclosure (correct abstention is a positive result, v3.2 discipline)"
+ },
+ "decision_rules": {
+  "branch_A": "arm-level degeneracy >=0.5: arm decision inherits v3.1; DAS does not change arm selection; within-group tie-break DAS-uni; any gain flagged id-artifact candidate",
+  "branch_B": "dev boundary cut AND arm non-degenerate: G1\u2227G2 pass -> DAS-sec (test boundary group ordered by secondary9 desc, round9/id/row; sub-ties -> frozen-seed uniform expectation); fail -> DAS-uni (uniform randomization, analytic expectation)",
+  "branch_C": "no dev boundary cut: frozen (-score9, id, row) bitwise unchanged; test-side cut diagnostic only",
+  "main_contrast": "Delta = U(DAS) - U(B1); B1 = frozen id-lex (-score9, Sequence ID, row); regret diff = -Delta",
+  "success_M2": ">=1 power-adequate surface (>=30 test clusters, dev gate pass) with DAS-B1 paired cluster-bootstrap Holm-adjusted CI upper < 0 AND P6 zero-perturbation all pass -> C-METHOD confirmed",
+  "failure_F2": "all passing surfaces DAS-B1 CI contains 0 or direction reversed -> C-METHOD falsified; C-EVAL unaffected",
+  "multiplicity": "within-surface single contrast; cross-surface Holm alpha=0.05; Tier-2 reported separately from Tier-1, never merged; no heterogeneous mean-effect pooling"
+ },
+ "stop_rules": [
+  "input hash mismatch abort",
+  "test label access before freeze abort",
+  "no post-test threshold/seed/surface/interval tuning",
+  "no training/GPU/remote",
+  "GPU/remote scoring forbidden until explicit authorization; prefreeze swarm launches no GPU job",
+  "identity/split/hash manifest mismatch abort",
+  "first label access only via guarded postfreeze derived build AFTER prefreeze freeze"
+ ],
+ "predictions": {
+  "P1": "both arms non-degenerate on dev (max tie < 0.5); MET has direct published per-assay two-model prior (ESM2-8M/35M zero-shot Spearman 0.452/0.515, top-recall 0.143/0.148, official ProteinGym benchmark files re-read this run); FGFR2 has class-level kinase prior only (absent from ProteinGym)",
+  "P6": "non-boundary-cut surfaces bitwise zero-perturbation under id relabel / row permutation",
+  "P7": ">=1 NEW fresh surface shows DAS vs B1 decision shift or |caliber gap| CI excludes 0",
+  "P8": "C-METHOD aggregate significance testable only on Tier-2 power-adequate surfaces (>=30 test clusters); both candidates satisfy cluster count pre-freeze",
+  "falsification_discipline": "every prediction checked against frozen outputs; misses disclosed, never repaired by changing rules post-test"
+ },
+ "compute": {
+  "env": "/root/miniconda3/envs/lucaone_cu128/bin/python; CUBLAS_WORKSPACE_CONFIG=:4096:8; PYTHONPATH=checks; HF_HUB_OFFLINE=1",
+  "gpu": "real CUDA required (shared RTX 5090 32GB); occupancy at freeze 2026-12-06: 508MiB/32607MiB util 0% (logged; shared GPU, occupancy re-logged per extract attempt); OOM -> wait-and-retry wrapper logs nvidia-smi occupancy per attempt (initial attempt + <=5 retries); no silent CPU downgrade; frozen batch sizes kept",
+  "ridge_and_bootstrap": "CPU numpy float64 closed form; bootstrap seeds pinned",
+  "read_only_reuse": [
+   "checks/v11_methods/esm_common.py (extract_embeddings/select_alpha/ridge_fit/tie_robust/tail_recall/selected_regrets/order_for_seed/sign_p/spearman)",
+   "scripts/gate_cross_task/policy.py (best_rank_weights/utility/decide)",
+   "checks/v11_methods/run_prospective_double_arm.py (protocol/evaluation framework reference, NOT modified)"
+  ],
+  "no_modification": "no existing data/checkpoint/result deleted or overwritten; all outputs under paper1_das_v1_tier2b_fresh_inventory_v1/",
+  "remote_results_dir": "/teams/HoulabData_1788502323/liucunyu/proxy_function_gap/paper1_das_v1_tier2b_fresh_inventory_v1/"
+ },
+ "regime_criterion": {
+  "tau_sd": 0.02,
+  "competitive_regime": "abs(delta_dev) <= tau_sd; delta_dev = (U_tn(primary)-U_tn(fallback))/dev_label_sd (tie-neutral dev BoN-16 utility gap, SD-normalized)",
+  "dominant_regime": "otherwise -> dominant; single-arm dominance; C-METHOD net-increment NOT confirmable (Parkin power-ceiling lesson); disclosed, not repaired",
+  "inheritance": "tau_sd=0.02 inherited from prospective_double_arm_adrb2_frozen_protocol.json regime_criterion"
+ },
+ "runner": {
+  "script": "checks/v11_methods/run_das_v1_tier2b_fresh.py",
+  "estimand_module": "checks/v11_methods/das_estimand.py (verbatim DAS-v1 estimand reuse from run_das_v1.py)",
+  "postfreeze_builder": "checks/v11_methods/build_fresh_inventory_derived_postfreeze.py (FIRST label access, guarded one-shot)",
+  "dry_test": "checks/v11_methods/test_fresh_runner_dry.py (synthetic only; 13 groups pass)",
+  "stages": [
+   "prepare",
+   "extract",
+   "fit",
+   "dev_audit",
+   "deploy",
+   "summarize",
+   "combine"
+  ],
+  "stage_notes": {
+   "prepare": "prefreeze + protocol hash assertions; identity frame == frozen TSV; frozen split re-assertion; no label statistic",
+   "extract": "ESM2-35M/8M frozen embeddings on real CUDA (require_cuda assert; OOM exit 75 wait-and-retry)",
+   "fit": "train-only ridge alpha (esm_common.select_alpha 80/20 position-hash subval) + ridge_fit; raw float64 scores",
+   "dev_audit": "DAS dev boundary-tie + secondary-key G1/G2 audit BOTH arms + non-dominance regime gate BEFORE any test; degeneracy rejection stops run",
+   "deploy": "ONE-SHOT test: exact U_tn/U_id/U_DAS; caliber-matched cluster bootstrap B=5000; C-EVAL (caliber gap) and C-METHOD (DAS-B1) separate",
+   "summarize": "per-surface C-EVAL/C-METHOD verdicts + predictions P1/P6/P7/P8 + regime; one-shot summary.json",
+   "combine": "cross-surface Holm for C-METHOD; C-EVAL reported separately, never merged"
+  },
+  "framework_reuse": "esm_common.py (extract_embeddings/select_alpha/ridge_fit/spearman/dump_json) read-only; ADRB2/Parkin stage guards + one-shot + dev-before-test + regime gate; DAS-v1 estimand verbatim"
+ },
+ "commands": {
+  "launcher": ".pool_staging/fresh_inventory_prefreeze_staging/launch_fresh_inventory_confirmatory.sh",
+  "gpu_extract": "PY checks/v11_methods/run_das_v1_tier2b_fresh.py extract  (real CUDA, OOM rc=75 wait-and-retry <=6 attempts, occupancy logged; NOT launched in prefreeze swarm)",
+  "cpu_stages": "PY checks/v11_methods/run_das_v1_tier2b_fresh.py {prepare,fit,dev_audit,deploy,summarize} <surface>; then combine (cross-surface Holm)",
+  "first_label_access": "PY checks/v11_methods/build_fresh_inventory_derived_postfreeze.py (guarded one-shot, AFTER prefreeze freeze)",
+  "prefreeze_local_cpu": [
+   "python3 .pool_staging/fresh_inventory_prefreeze_staging/build_identity_manifests.py",
+   "python3 .pool_staging/fresh_inventory_prefreeze_staging/build_split_manifests.py",
+   "python3 .pool_staging/fresh_inventory_prefreeze_staging/audit_prefreeze.py",
+   "python3 .pool_staging/fresh_inventory_prefreeze_staging/build_fresh_inventory_protocol.py",
+   "python3 .pool_staging/fresh_inventory_prefreeze_staging/freeze_prefreeze.py"
+  ]
+ },
+ "disclosures": [
+  "analysis-prospective only (data already public); NOT publication-prospective blind test; protocol frozen before label access satisfies the executable prospective discipline but not blind wet-lab prospective.",
+  "FGFR2 cross-drug surfaces share one variant library -> NOT independent; 00001256 FGFR2 library is a strict subset of 00001329; aggregate denominators must use independent-protein/independent-lab caliber.",
+  "FGFR2 urn:mavedb:00001329-a-1 excluded (metadata inconsistency title/targetGene=FGFR3, n=2784).",
+  "Incidental single-row score exposure on -a-3 during endpoint format probe disclosed in prefreeze_audit.json; no label statistic computed; no decision used it.",
+  "Published ProteinGym zero-shot Spearman aggregates (MET 0.452/0.515) are external published priors, NOT computed from these inventories' labels; dev non-degeneracy audit is the actual first gate.",
+  "FGFR2 deposited reference = P21802 + C-terminal GSG tag; kinase window 461-780 identical to P21802 (offset 0). MET construct = P08581[1059:1345]."
+ ],
+ "prefreeze_freeze_pointer": ".pool_staging/fresh_inventory_prefreeze_staging/manifests/fresh_inventory_prefreeze_frozen.json",
+ "verification": {
+  "round1": "builder syntax + identity-only discipline self-check (no score column index accessed)",
+  "round2": "independent re-parse of identity columns + reference-allele re-assertion + split hash recompute",
+  "round3": "hash manifest three-path (hashlib/shasum/openssl) + deterministic rebuild byte-identity"
+ }
+}

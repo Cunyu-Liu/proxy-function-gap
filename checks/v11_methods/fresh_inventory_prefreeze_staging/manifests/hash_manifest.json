@@ -1,0 +1,126 @@
+{
+ "ProteinGym_DMS_substitutions_reference.csv": {
+  "sha256": "a8f498011532a74aa9fe556a50555a75e928c5837d19c06a87592ae04049b308",
+  "bytes": 208734
+ },
+ "ProteinGym_v1.3_DMS_ProteinGym_substitutions.zip": {
+  "sha256": "3a83766254ac9ac9984ec25cb73c6e010ea4418f5e35f143933e6b6e6473b921",
+  "bytes": 43021128
+ },
+ "proteingym_MET_HUMAN_Estevam_2023.csv": {
+  "sha256": "75d3a221eddf9fbb8cbb2236fe8f18fbfd05dc7e15e15fc1d2ebf67f29572578",
+  "bytes": 1692707
+ },
+ "mavedb/expset_00001329.json": {
+  "sha256": "bb8e263810eb8c6105d20df02bdfc8989eaaabd4f7e333428de15b28bcec3f44",
+  "bytes": 7247
+ },
+ "mavedb/expset_00001256.json": {
+  "sha256": "8e9e87a689e289aec50d5476ff697449bf59c454c3ebfe56195fbab129fdbc88",
+  "bytes": 11448
+ },
+ "mavedb/exp_00001329a_scoresets.json": {
+  "sha256": "0b05fb370769d53a2a0e67033de85817818f14f5ca58586398c8bb2e7ca0ec62",
+  "bytes": 159833
+ },
+ "mavedb/exp_00001256a_scoresets.json": {
+  "sha256": "26139feb876a98518ab433d4019a47ab27767a31c3ee42dfaff2181c6d716747",
+  "bytes": 252309
+ },
+ "mavedb/P21802.fasta": {
+  "sha256": "4f4fec55c8c4a20f1322fa8b17b0ec517ffa31946b9e0a0b7252794da82fdd7d",
+  "bytes": 937
+ },
+ "mavedb/P08581.fasta": {
+  "sha256": "2d486d35ada5e590e8b783ec25e09c2125c067ab944e091b3cc53c1f6c8412c3",
+  "bytes": 1510
+ },
+ "crossref/met_biorxiv.json": {
+  "sha256": "dd458d7c5b1937fb186ecf59e368d9f2463be2e82dee4de802a506f8e9d0dc30",
+  "bytes": 17004
+ },
+ "crossref/met_elife.json": {
+  "sha256": "36b8a2f6d8b9723522c930c3142670c9888c063c7d8d44dfc849c11ecaf323d1",
+  "bytes": 39836
+ },
+ "crossref/fgfr2_natgenet.json": {
+  "sha256": "a015ccc20ea57e46af93db9210907672ed4a534896ce4eb741f304ec9880b4da",
+  "bytes": 44703
+ },
+ "crossref/met_github_repo.json": {
+  "sha256": "4ffb5db2eaea3b4cadadc9858b95a0622d971239b052a30191c64dd0e17c8bde",
+  "bytes": 7435
+ },
+ "elife/elife-91619-v1.xml": {
+  "sha256": "f7c92838c81e0bf97f0fa6cf0102c5d16b228f0385505f36c0b39fd0f32e1fbd",
+  "bytes": 251412
+ },
+ "proteingym_bench/DMS_substitutions_Spearman_DMS_level.csv": {
+  "sha256": "f432423b87f79ac9778dfac86e3d95be041d246bc618dc0a406b35b0b7466437",
+  "bytes": 141235
+ },
+ "proteingym_bench/DMS_substitutions_Top_recall_DMS_level.csv": {
+  "sha256": "ab9cee646fbc8a92728bff83f1eefc5bf0097b07a12bbe64db9715403305d7de",
+  "bytes": 140046
+ },
+ "mavedb/search_fgfr2.json": {
+  "sha256": "0bdb156d5f2911345a374ebcba7f1bb094fdfbdd6960fbe19113ce1f3fc61d32",
+  "bytes": 290392
+ },
+ "mavedb/search_met.json": {
+  "sha256": "0f9fa145dd9c5a5403c7285f5c6535449844815e3201ceca4098493f624d4ac2",
+  "bytes": 195720
+ },
+ "mavedb/scores_00001256-a-1.csv": {
+  "sha256": "e40c25790419945a92c92ef8de765871575fdcb0d8c128ae41e86e8107626f3d",
+  "bytes": 266796
+ },
+ "mavedb/scores_00001256-a-7.csv": {
+  "sha256": "be203b77da4b6b7d70c360ffbd789fbbae1d28982058cfafe41a2a4e830016fd",
+  "bytes": 241738
+ },
+ "mavedb/scores_00001256-a-9.csv": {
+  "sha256": "95abe4afb8a7acee39f67e3ae1811643126ea895a05827b042975dec87459870",
+  "bytes": 241481
+ },
+ "mavedb/scores_00001329-a-2.csv": {
+  "sha256": "8d1090691020588d6a97c9316c9e3508d3be5f515224233ed4a7fa3f210ccb14",
+  "bytes": 312256
+ },
+ "mavedb/scores_00001329-a-3.csv": {
+  "sha256": "4c731c777d345010fef42d3c6feba685497d235ac9edf52928efce46c7f23e3b",
+  "bytes": 312272
+ },
+ "mavedb/scores_00001329-a-4.csv": {
+  "sha256": "736dc63f83a4433959b03cabe1574137fb5a3df771534a0d7895f4427fd6e558",
+  "bytes": 312232
+ },
+ "mavedb/scores_00001329-a-5.csv": {
+  "sha256": "1edc5880e144dd3a31c7537043bc01487a0af4ed2ba321f499f666b78b4f00fa",
+  "bytes": 312329
+ },
+ "mavedb/scores_00001329-a-6.csv": {
+  "sha256": "b237db7b491db8dfd07ce4997069aefc73da17136e2f4ee7e072b5f53b43771f",
+  "bytes": 312300
+ },
+ "mavedb/scores_00001329-a-7.csv": {
+  "sha256": "9e90c0d5332ec0544f6c378fc8c1eea1f6a3d465abb2785a814c66b6c1791c36",
+  "bytes": 312300
+ },
+ "mavedb/scores_00001329-a-8.csv": {
+  "sha256": "5f193bea6f956f1e085e0ad2e06769cddfa6323bab1ca7220cd24ffa9b14bae4",
+  "bytes": 312411
+ },
+ "mavedb/scores_00001329-a-9.csv": {
+  "sha256": "736af1b7be4342c812b3ff0b7853db7f9f711ad3bb5b3abba177b9884a35a584",
+  "bytes": 312193
+ },
+ "mavedb/scores_00001329-a-10.csv": {
+  "sha256": "61d1312b5ca684a41668f17043b5f073be2c46e10d26f8314033c4e37db66cb8",
+  "bytes": 315058
+ },
+ "mavedb/scores_00001329-a-11.csv": {
+  "sha256": "da7a96b9a4afd9e0fe933b547806f14a05cbdd6183eff2a460e25137132512d6",
+  "bytes": 315095
+ }
+}
