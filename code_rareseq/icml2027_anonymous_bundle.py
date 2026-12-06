@@ -63,6 +63,10 @@ CODE_EXCLUDE = {
     "e1_continuation_finalizer_test.py",
     "e1_readiness_finalizer.py",
     "e1_readiness_finalizer_test.py",
+    "e1_finetune_compact_release.py",
+    "e1_finetune_compact_release_test.py",
+    "e1_publish_final_release.py",
+    "e1_publish_final_release_test.py",
 }
 FIGURE_CODE_SCRIPT = ("code/Fig31_lora_matched_tail_control.py",
                       "figures/Fig31_lora_matched_tail_control.py")
@@ -115,6 +119,8 @@ RESULT_SELECTION = [
     ("results/suv3_gse301408/multiresbind/full_supv3l1.json", f"{_SUV3}/multiresbind/full_supv3l1.json"),
     ("results/suv3_gse301408/multiresbind/g6_supv3l1.json", f"{_SUV3}/multiresbind/g6_supv3l1.json"),
     ("results/suv3_gse301408/multiresbind/verification.json", f"{_SUV3}/multiresbind/verification.json"),
+    ("results/suv3_gse301408/multiresbind/gene_bootstrap_10k_supv3l1.json", f"{_SUV3}/multiresbind/gene_bootstrap_10k_supv3l1.json"),
+    ("results/suv3_gse301408/multiresbind/gene_bootstrap_10k_supv3l1.tsv", f"{_SUV3}/multiresbind/gene_bootstrap_10k_supv3l1.tsv"),
 ]
 FIGURE_SELECTION = [
     (f"figures/Fig30_spidr_external_models.{ext}", f"figures/Fig30_spidr_external_models.{ext}")

@@ -13,7 +13,7 @@ without touching any driver script, run marker, lock or log:
      folds 1-4 LoRA seed0).
   2. Ensure continuation_compact_release.zip exists on the cluster: adopt an
      existing archive only if it passes full verification, otherwise generate it
-     with the unchanged e1_finetune_compact_release.py (the only remote write is
+     with e1_finetune_compact_release.py (the only remote write is
      this finalizer's own zip).
   3. Pull the archive and re-verify every internal SHA256 (SHA256SUMS,
      MANIFEST.json per-file bytes/sha256, zip CRC) plus the transfer hash against

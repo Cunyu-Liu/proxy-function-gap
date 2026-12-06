@@ -43,6 +43,11 @@ python3 code_rareseq/e1_continuation_finalizer.py --interval 1800 --max-wait-hou
 python3 code_rareseq/e1_continuation_finalizer.py --once --dry-run
 # finalizer 会等待 ALL_DONE + continuation_verification.json passed，生成并核验
 # continuation_compact_release.zip，然后镜像 zip/verification/receipt 到本地结果目录。
+# 打包器已在集群部署脱敏版（SHA256 a748aae7…），公开资产不含集群租户/用户名/主机。
+
+# 本地镜像完成后，公开发布为 GitHub Release（默认 dry-run；--publish 才发布）：
+python3 code_rareseq/e1_publish_final_release.py --publish --target main
+# 发布器校验十 run 合同、zip SHA、远端 main=本地 HEAD，并上传 zip/verification/receipt/SHA256SUMS。
 
 # 手动兜底（仅在 finalizer 不可用时）：在集群 /home/ProxyFunctionGap/code_rareseq 下执行
 /root/miniconda3/envs/llr_env/bin/python e1_finetune_compact_release.py \

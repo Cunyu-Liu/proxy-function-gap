@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-06T11:22:23.677381+00:00",
-  "repo_head": "c320050e140ac3ff91200784648208f59e7d77f0",
+  "generated_at": "2026-12-06T14:35:58.737146+00:00",
+  "repo_head": "d9172d01d8fd0f9b20a62afeef0470ec317bda14",
   "audit_script_sha256": "4c124e1d69c48bd4eeb0430478b610f49e38cbaa8805607b192e4ddf54affcf4",
   "sanitize_replacements": null,
-  "anonymous_bundle_sha256": "0150fe7866d7b9495c255b4d0f8b28a074fa9ffa1ed34ba0fce1edab0b379a37",
+  "anonymous_bundle_sha256": "135e84d903ee048b02ec8cb19d1de3204ca5363b7ad65494d774fe33abb4d930",
   "checks": {
     "manifest_receipts": {
       "passed": true,
@@ -210,7 +210,7 @@
         },
         {
           "gate": "Final predictions",
-          "script": "code_rareseq/e1_finetune_compact_release.py",
+          "script": "code_rareseq/e1_publish_final_release.py",
           "unknown_flags": [],
           "missing_required_flags": [],
           "passed": true

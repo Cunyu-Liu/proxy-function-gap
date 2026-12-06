@@ -6,7 +6,7 @@
 - Code HEAD：`baa9e6c`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（35 pages；2026-12-06 增补 Limitations/AI 披露/待回填清单、TROVE2 替代背景敏感性与 SUPV3L1 GSE301408 第三 assay）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（271 个条目/253 个文件；SHA256 `0150fe7866d7b9495c255b4d0f8b28a074fa9ffa1ed34ba0fce1edab0b379a37`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（271 个条目/253 个文件；SHA256 `135e84d903ee048b02ec8cb19d1de3204ca5363b7ad65494d774fe33abb4d930`）
 - Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 
@@ -102,7 +102,7 @@ Location：`artifacts/backups/20261204/`
 |---|---|---|
 | LoRA matrix | fold0 seeds 0–2 and folds1–4×seed0 all pass train/eval/retention; continuation verification passed | `e1_finetune_verify.py --runs <comma-separated runs> --require-eval --out continuation_verification.json`；`e1_finetune_summary.py --root <run_root> --log <experiments.jsonl> --continuation` |
 | Full-capacity probe | Three full-probe seeds pass; R3 uses the 24-task matched baseline | `r3_capacity_verdict.py --baseline <original frozen results> --matched-baseline E1_强基线/results/e1_frozen_matched_probe24/modern_results.tsv --out <r3_out>` |
-| Final predictions | Compact release contains all verified runs and passes internal SHA256 checks | `e1_continuation_finalizer.py --interval 1800 --max-wait-hours 0`（等待 ALL_DONE + 十 run 验收，自动生成/核验/镜像；兜底 `e1_finetune_compact_release.py --verification continuation_verification.json --out <final.zip>`） |
+| Final predictions | Compact release contains all verified runs, passes internal SHA256/identity checks, and is published as a GitHub Release asset | `e1_continuation_finalizer.py --interval 1800 --max-wait-hours 0`（等待 ALL_DONE + 十 run 验收，脱敏打包/核验/镜像）；`e1_publish_final_release.py --publish --target main`（校验远端 main=本地 HEAD 后发布 zip/verification/receipt/SHA256SUMS） |
 | Manuscript numbers | v15 numeric receipt matches current result tables | `manuscript/v15_numeric_consistency_validation.json` |
 | Manuscript layout | 8-page ICML body, no undefined references, no replacement glyphs, all figures embedded | `tectonic -X compile manuscript/icml2027_prototype.tex`；`pdftotext` / `pdfinfo` checks |
 | Anonymity | Author names, institution, local paths, emails and cluster host absent from anonymous bundle | Identity scan over `manuscript/icml2027_anonymous_code.zip` |
@@ -113,5 +113,5 @@ Location：`artifacts/backups/20261204/`
 
 - LoRA fold0/seed1, seed2, full capacity probe and folds1–4×seed0.
 - Third novel protein / SPIDR peak coordinates (optional extension): public-source search exhausted (2026-12-06 deep check); the +4 equivalent-independent-assay branch is closed by the SUPV3L1 GSE301408 neuronal assay (claim limited to the neg1c source track; not a third novel protein). Contact authors for coordinates or accept the n=2 boundary for the central ordering-reversal claim.
-- Public release of derived predictions and final anonymous artifact; `e1_continuation_finalizer.py` is waiting for the ten-run contract and will mirror the verified compact release automatically.
+- Public release of derived predictions and final anonymous artifact; `e1_continuation_finalizer.py` is waiting for the ten-run contract, then `e1_submission_finalizer.py` refreshes the anonymous bundle and `e1_publish_final_release.py --publish --target main` publishes the verified compact release assets.
 - Final OpenReview reciprocal-reviewer and author-profile checks.
