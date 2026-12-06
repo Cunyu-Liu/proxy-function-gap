@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-06T08:03:03.263732+00:00",
-  "repo_head": "9e9490c834564ca91795f7a05a098b1bf47a5951",
-  "audit_script_sha256": "51933ef7c03884aae7ef180b4650ab146da4b26d608e9c05eb47caf32c689727",
+  "generated_at": "2026-12-06T09:03:54.934820+00:00",
+  "repo_head": "97d75ed966453bce6bf0699abe71bc882095dce7",
+  "audit_script_sha256": "4c124e1d69c48bd4eeb0430478b610f49e38cbaa8805607b192e4ddf54affcf4",
   "sanitize_replacements": null,
-  "anonymous_bundle_sha256": "8abef6b591a9fa1924963c20b3f74746f82a8ab15fb99e53d507c0f3f5866fcd",
+  "anonymous_bundle_sha256": "eb82bba3fbe437c7b4a7fdde44972562cfffee5a32ccf7ef699710127d055a2e",
   "checks": {
     "manifest_receipts": {
       "passed": true,

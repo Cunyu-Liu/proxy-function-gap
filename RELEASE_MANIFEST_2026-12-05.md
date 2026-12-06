@@ -6,7 +6,7 @@
 - Code HEAD：`baa9e6c`
 - Full preprint：`manuscript/preprint_draft_v15_directionA.pdf`（35 pages；2026-12-06 增补 Limitations/AI 披露/待回填清单、TROVE2 替代背景敏感性与 SUPV3L1 GSE301408 第三 assay）
 - ICML 2027 DEB prototype：`manuscript/icml2027_prototype.pdf`（4 pages）
-- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（269 个条目/251 个文件；SHA256 `8abef6b591a9fa1924963c20b3f74746f82a8ab15fb99e53d507c0f3f5866fcd`）
+- Anonymous code bundle：`manuscript/icml2027_anonymous_code.zip`（269 个条目/251 个文件；SHA256 `eb82bba3fbe437c7b4a7fdde44972562cfffee5a32ccf7ef699710127d055a2e`）
 - Compact SPIDR predictions：`manuscript/spidr_compact_predictions.zip`（SHA256 `0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31`）
 - Audit report：`ICML_2027_READINESS_REPORT.md`
 

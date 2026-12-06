@@ -19,14 +19,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 IDENTITY_TOKENS = [
-    b"liucunyu", b"tylcy", b"houlab", b"1788502323", b"/users/", b"zhejiang",
-    "浙江大学".encode("utf-8"),
+    b"liucunyu", b"cunyuliu", b"cunyu-liu", b"tylcy", b"houlab", b"1788502323",
+    b"/users/", b"zhejiang", "浙江大学".encode("utf-8"), b"zdlg6y",
 ]
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 TEXT_SUFFIXES = {".py", ".md", ".tsv", ".json", ".txt", ".sh", ".tex", ".bib",
                  ".csv", ".yaml", ".yml", ".svg", ".sty"}
 TENANT_PREFIX = b"/teams/HoulabData_1788502323/USER/ProxyFunctionGap"
 PLACEHOLDER = b"<CLUSTER_ROOT>"
+SANITIZE_RULES = [
+    (TENANT_PREFIX, PLACEHOLDER),
+    (b"-ZDLg6Y", b"-<CLUSTER_HOST>"),
+]
 
 
 def sha256_file(path):
@@ -83,10 +87,11 @@ def sanitize_anonymous(zip_path):
     temporary = zip_path.with_suffix(".zip.tmp")
     with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as out:
         for info, payload in entries:
-            count = payload.count(TENANT_PREFIX)
-            if count:
-                payload = payload.replace(TENANT_PREFIX, PLACEHOLDER)
-                replaced += count
+            for source, target in SANITIZE_RULES:
+                count = payload.count(source)
+                if count:
+                    payload = payload.replace(source, target)
+                    replaced += count
             out.writestr(info, payload)
     temporary.replace(zip_path)
     return replaced
