@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Gate, build, verify and promote the final ICML 2027 anonymous submission bundle.
 
-Read-only gate: the final LoRA release is admitted only when both continuation
-receipts under ``E1_强基线/results/e1_rnafm_finetune_strict3train_p20`` exist and
-report ``status=passed``. When gated in, the script builds a temporary anonymous
+Read-only hard gate: the final LoRA release is admitted only when, under
+``E1_强基线/results/e1_rnafm_finetune_strict3train_p20``, the compact-release
+receipt reports ``status=passed`` with ``gate.n_runs == 10`` and the full
+ten-run coverage contract, the verification report is a passed ``--require-eval``
+report covering the same ten runs with every train/eval check passed, and
+``continuation_compact_release.zip`` exists with SHA256 equal to the receipt's
+``archive_sha256``. When gated in, the script builds a temporary anonymous
 bundle (which auto-includes ``results/e1_final_release/``), independently verifies
-identity and MANIFEST, atomically promotes it to ``manuscript``, refreshes the
-anonymous SHA and the release-gate receipt hash in ``RELEASE_MANIFEST``, runs the
-release gate audit, and writes ``submission_finalizer_receipt.json``. A failing
-gate audit rolls the promotion and manifest edit back. The readiness score is
-never modified and no git commit is made.
+identity and MANIFEST, atomically promotes it to ``manuscript``, atomically
+refreshes the anonymous SHA and the release-gate receipt hash in
+``RELEASE_MANIFEST``, runs the release gate audit, and writes
+``submission_finalizer_receipt.json``. A failing gate audit rolls the promotion
+and manifest edit back. The receipt file is written only on a successful apply;
+dry-run, blocked and failed outcomes are printed to stdout only and leave every
+file untouched. The readiness score is never modified and no git commit is made.
 """
 import argparse
 import io
@@ -26,9 +32,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import icml2027_anonymous_bundle as bundle
+import e1_continuation_finalizer as contfin
 
 MANIFEST_REL = "RELEASE_MANIFEST_2026-12-05.md"
 DEFAULT_RECEIPT_REL = "manuscript/submission_finalizer_receipt.json"
+EXPECTED_COVERAGE = contfin.EXPECTED_COVERAGE
+CONT_RECEIPT_REL = bundle.FINAL_RELEASE_DIR + "/" + contfin.RECEIPT_NAME
+CONT_VERIFICATION_REL = bundle.FINAL_RELEASE_DIR + "/" + contfin.VERIFICATION_NAME
+CONT_ARCHIVE_REL = bundle.FINAL_RELEASE_DIR + "/" + contfin.ARCHIVE_NAME
 ANON_LINE_RE = re.compile(
     r"(Anonymous code bundle：`manuscript/icml2027_anonymous_code\.zip`（)\d+"
     r"( 个条目/)\d+( 个文件；SHA256 `)[0-9a-f]{64}(`）)")
@@ -40,22 +51,118 @@ def sha256_file(path):
     return bundle.sha256_file(path)
 
 
+def _load_json(path):
+    path = Path(path)
+    if not path.is_file():
+        return None, "missing"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as exc:
+        return None, f"unreadable: {exc}"
+
+
+def _coverage_set(rows):
+    coverage = set()
+    bad = False
+    for row in rows or []:
+        try:
+            coverage.add((row[0], int(row[1]), int(row[2])))
+        except (TypeError, ValueError, IndexError):
+            bad = True
+    return coverage, bad
+
+
+def check_continuation_receipt(repo_root):
+    entry = {"path": CONT_RECEIPT_REL, "exists": False, "status": None, "reasons": []}
+    receipt, error = _load_json(Path(repo_root) / CONT_RECEIPT_REL)
+    if error:
+        entry["reasons"].append(error)
+        entry["passed"] = False
+        return entry
+    entry["exists"] = True
+    entry["status"] = receipt.get("status")
+    if entry["status"] != "passed":
+        entry["reasons"].append("status_not_passed")
+    gate = receipt.get("gate") or {}
+    coverage, bad = _coverage_set(gate.get("coverage"))
+    if bad:
+        entry["reasons"].append("bad_coverage_row")
+    if coverage != EXPECTED_COVERAGE:
+        entry["reasons"].append("coverage_mismatch")
+    if gate.get("n_runs") != len(EXPECTED_COVERAGE):
+        entry["reasons"].append("n_runs_not_ten")
+    entry["coverage"] = sorted(coverage)
+    entry["n_runs"] = gate.get("n_runs")
+    entry["passed"] = not entry["reasons"]
+    return entry
+
+
+def check_continuation_verification(repo_root):
+    entry = {"path": CONT_VERIFICATION_REL, "exists": False, "status": None, "reasons": []}
+    report, error = _load_json(Path(repo_root) / CONT_VERIFICATION_REL)
+    if error:
+        entry["reasons"].append(error)
+        entry["passed"] = False
+        return entry
+    entry["exists"] = True
+    entry["status"] = report.get("status")
+    if entry["status"] != "passed":
+        entry["reasons"].append("status_not_passed")
+    if report.get("require_eval") is not True:
+        entry["reasons"].append("require_eval_not_set")
+    rows = report.get("runs") or []
+    if not rows:
+        entry["reasons"].append("no_runs")
+    coverage = set()
+    for row in rows:
+        if row.get("train_passed") is not True or row.get("eval_passed") is not True:
+            entry["reasons"].append("run_not_passed:" + str(row.get("run")))
+        try:
+            coverage.add((row["mode"], int(row["fold"]), int(row["seed"])))
+        except (KeyError, TypeError, ValueError):
+            entry["reasons"].append("bad_run_row:" + str(row.get("run")))
+    if rows and coverage != EXPECTED_COVERAGE:
+        entry["reasons"].append("coverage_mismatch")
+    entry["coverage"] = sorted(coverage)
+    entry["n_runs"] = len(rows)
+    entry["passed"] = not entry["reasons"]
+    return entry
+
+
+def check_continuation_archive(repo_root):
+    entry = {"path": CONT_ARCHIVE_REL, "exists": False, "sha256": None,
+             "expected_sha256": None, "reasons": []}
+    receipt, error = _load_json(Path(repo_root) / CONT_RECEIPT_REL)
+    if error:
+        entry["reasons"].append("receipt_" + error)
+    else:
+        entry["expected_sha256"] = receipt.get("archive_sha256")
+        if not entry["expected_sha256"]:
+            entry["reasons"].append("receipt_archive_sha256_missing")
+    path = Path(repo_root) / CONT_ARCHIVE_REL
+    if not path.is_file():
+        entry["reasons"].append("archive_missing")
+    else:
+        entry["exists"] = True
+        entry["sha256"] = sha256_file(path)
+        if entry["expected_sha256"] and entry["sha256"] != entry["expected_sha256"]:
+            entry["reasons"].append("archive_sha256_mismatch")
+    entry["passed"] = not entry["reasons"]
+    return entry
+
+
 def check_final_release_gate(repo_root):
     details = []
-    passed = True
     for bundle_rel, repo_rel in bundle.FINAL_RELEASE_SOURCES:
-        path = Path(repo_root) / repo_rel
-        entry = {"source": repo_rel, "bundle": bundle_rel,
-                 "exists": path.is_file(), "status": None}
-        if path.is_file():
-            try:
-                entry["status"] = json.loads(path.read_text(encoding="utf-8")).get("status")
-            except (json.JSONDecodeError, UnicodeDecodeError, OSError):
-                entry["status"] = "unreadable"
-        entry["passed"] = entry["exists"] and entry["status"] == "passed"
-        passed = passed and entry["passed"]
+        if repo_rel.endswith(contfin.RECEIPT_NAME):
+            entry = check_continuation_receipt(repo_root)
+        else:
+            entry = check_continuation_verification(repo_root)
+        entry = dict(entry, source=repo_rel, bundle=bundle_rel)
         details.append(entry)
-    return {"passed": passed, "files": details}
+    archive = check_continuation_archive(repo_root)
+    passed = all(entry["passed"] for entry in details) and archive["passed"]
+    return {"passed": passed, "files": details, "archive": archive}
 
 
 def verify_bundle(zip_path, build_receipt):
@@ -172,7 +279,7 @@ def _rollback(promotion, manifest_backup, manifest_path):
         shutil.copy2(promotion["backup"], promotion["target"])
         os.remove(promotion["backup"])
     if manifest_backup and os.path.exists(manifest_backup):
-        shutil.copy2(manifest_backup, manifest_path)
+        contfin.write_atomic(manifest_path, Path(manifest_backup).read_bytes())
         os.remove(manifest_backup)
 
 
@@ -205,7 +312,7 @@ def finalize(repo_root, source_root, out_path=None, dry_run=False):
         "gate_check": check_final_release_gate(repo_root),
     }
     if not receipt["gate_check"]["passed"]:
-        return _write_receipt(out_path, receipt)
+        return receipt
 
     manifest_orig = manifest_path.read_text(encoding="utf-8")
     readiness_before = READINESS_RE.findall(manifest_orig)
@@ -228,10 +335,10 @@ def finalize(repo_root, source_root, out_path=None, dry_run=False):
         receipt["verification"] = verification
         if build_receipt["status"] != "passed" or not verification["passed"]:
             receipt["status"] = "failed"
-            return _write_receipt(out_path, receipt)
+            return receipt
         if dry_run:
             receipt["status"] = "dry_run_passed"
-            return _write_receipt(out_path, receipt)
+            return receipt
 
         new_manifest = update_anonymous_sha(
             manifest_orig, build_receipt["entries_including_dirs"],
@@ -240,7 +347,7 @@ def finalize(repo_root, source_root, out_path=None, dry_run=False):
         shutil.copy2(manifest_path, manifest_backup)
         promotion = promote_bundle(temp_zip, repo_root)
         receipt["promotion"] = promotion
-        manifest_path.write_text(new_manifest, encoding="utf-8")
+        contfin.write_atomic(manifest_path, new_manifest.encode("utf-8"))
         receipt["manifest_update"] = {
             "path": str(manifest_path), "anonymous_sha_old": promotion["previous_sha256"],
             "anonymous_sha_new": build_receipt["output_sha256"],
@@ -261,7 +368,7 @@ def finalize(repo_root, source_root, out_path=None, dry_run=False):
             gate_sha = sha256_file(gate_out)
             updated = update_gate_receipt_sentence(
                 manifest_path.read_text(encoding="utf-8"), gate_rel, gate_sha)
-            manifest_path.write_text(updated, encoding="utf-8")
+            contfin.write_atomic(manifest_path, updated.encode("utf-8"))
             receipt["manifest_update"]["gate_receipt_path"] = gate_rel
             receipt["manifest_update"]["gate_receipt_sha256"] = gate_sha
 
@@ -272,7 +379,7 @@ def finalize(repo_root, source_root, out_path=None, dry_run=False):
             _cleanup_gate_receipt(gate_out, gate_preexisted, gate_backup)
             receipt["rolled_back"] = True
             receipt["status"] = "failed"
-            return _write_receipt(out_path, receipt)
+            return receipt
 
         if promotion.get("backup") and os.path.exists(promotion["backup"]):
             os.remove(promotion["backup"])
@@ -293,7 +400,7 @@ def finalize(repo_root, source_root, out_path=None, dry_run=False):
         receipt["rolled_back"] = recovered
         receipt["status"] = "failed"
         receipt["error"] = f"{type(exc).__name__}: {exc}"
-        return _write_receipt(out_path, receipt)
+        return receipt
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 
@@ -304,23 +411,33 @@ def main():
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--source", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None,
-                        help=f"finalizer receipt (default: <repo-root>/{DEFAULT_RECEIPT_REL})")
+                        help=f"finalizer receipt, written only on a successful apply "
+                             f"(default: <repo-root>/{DEFAULT_RECEIPT_REL})")
     parser.add_argument("--dry-run", action="store_true",
-                        help="gate, build and verify only; do not promote or edit the manifest")
+                        help="gate, build and verify only; do not promote, edit the manifest "
+                             "or write any receipt (print only)")
     args = parser.parse_args()
     repo_root = args.repo_root.resolve()
     source_root = (args.source or (repo_root / bundle.DEFAULT_SOURCE_REL)).resolve()
     receipt = finalize(repo_root, source_root, args.out, args.dry_run)
+    receipt_target = str(args.out.resolve()) if args.out else str(repo_root / DEFAULT_RECEIPT_REL)
     print(json.dumps({
         "status": receipt["status"],
         "gate_passed": receipt["gate_check"]["passed"],
+        "gate_reasons": {
+            "receipt": next((e["reasons"] for e in receipt["gate_check"]["files"]
+                             if e["source"] == CONT_RECEIPT_REL), []),
+            "verification": next((e["reasons"] for e in receipt["gate_check"]["files"]
+                                  if e["source"] == CONT_VERIFICATION_REL), []),
+            "archive": receipt["gate_check"]["archive"]["reasons"],
+        },
         "final_release_included": receipt.get("temp_bundle", {}).get("final_release_included"),
         "verification_passed": receipt.get("verification", {}).get("passed"),
         "gate_audit_status": receipt.get("gate_audit", {}).get("status"),
         "rolled_back": receipt["rolled_back"],
         "readiness_score_modified": receipt["readiness_score_modified"],
         "git_commit": receipt["git_commit"],
-        "receipt": str(Path(args.out).resolve()) if args.out else str(repo_root / DEFAULT_RECEIPT_REL),
+        "receipt_written": receipt_target if receipt["status"] == "passed" else None,
     }, indent=2, ensure_ascii=False))
     if receipt["status"] not in ("passed", "dry_run_passed"):
         raise SystemExit(1)

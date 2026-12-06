@@ -51,8 +51,8 @@ SANITIZE_RULES = [
 ]
 
 # Scripts that embed identity-detection patterns (the gate audit, this builder and
-# its test), release-engineering orchestrators (the submission finalizer and its
-# test) or cluster-specific SSH launch scripts are curated out of the bundle.
+# its test), release-engineering orchestrators (the submission/readiness finalizers
+# and their tests) or cluster-specific SSH launch scripts are curated out of the bundle.
 CODE_EXCLUDE = {
     "icml2027_release_gate_audit.py",
     "icml2027_anonymous_bundle.py",
@@ -61,6 +61,8 @@ CODE_EXCLUDE = {
     "e1_submission_finalizer_test.py",
     "e1_continuation_finalizer.py",
     "e1_continuation_finalizer_test.py",
+    "e1_readiness_finalizer.py",
+    "e1_readiness_finalizer_test.py",
 }
 FIGURE_CODE_SCRIPT = ("code/Fig31_lora_matched_tail_control.py",
                       "figures/Fig31_lora_matched_tail_control.py")

@@ -53,12 +53,32 @@ def make_fixture(root, continuation="passed"):
     if continuation != "absent":
         cont = repo / bundle.FINAL_RELEASE_DIR
         cont.mkdir(parents=True, exist_ok=True)
+        zip_path = cont / "continuation_compact_release.zip"
+        with zipfile.ZipFile(zip_path, "w") as z:
+            z.writestr("SHA256SUMS", "fixture compact release\n")
+        receipt = {
+            "status": "passed",
+            "gate": {"n_runs": len(fin.EXPECTED_COVERAGE),
+                     "coverage": [list(t) for t in sorted(fin.EXPECTED_COVERAGE)]},
+            "archive_sha256": fin.sha256_file(zip_path),
+        }
+        (cont / "continuation_compact_release_receipt.json").write_text(json.dumps(receipt))
         if continuation != "partial":
-            (cont / "continuation_verification.json").write_text(
-                json.dumps({"status": "failed" if continuation == "failed" else "passed"}))
-        (cont / "continuation_compact_release_receipt.json").write_text(
-            json.dumps({"status": "passed"}))
+            verification = {
+                "status": "failed" if continuation == "failed" else "passed",
+                "require_eval": True,
+                "runs": [{"run": f"r_{m}_{f}_{s}", "mode": m, "fold": f, "seed": s,
+                          "train_passed": True, "eval_passed": True}
+                         for m, f, s in sorted(fin.EXPECTED_COVERAGE)],
+            }
+            (cont / "continuation_verification.json").write_text(json.dumps(verification))
     return repo, source
+
+
+def rewrite_json(path, update):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    update(data)
+    Path(path).write_text(json.dumps(data), encoding="utf-8")
 
 
 def selection_patches():
@@ -89,11 +109,67 @@ class GateCheckTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 repo, _ = make_fixture(Path(tmp), continuation)
                 cont = repo / bundle.FINAL_RELEASE_DIR
-                before = {p.name: p.read_bytes() for p in cont.glob("*.json")} if cont.is_dir() else {}
+                before = {p.name: p.read_bytes() for p in cont.iterdir()} if cont.is_dir() else {}
                 gate = fin.check_final_release_gate(repo)
                 self.assertEqual(gate["passed"], expected, continuation)
-                after = {p.name: p.read_bytes() for p in cont.glob("*.json")} if cont.is_dir() else {}
+                after = {p.name: p.read_bytes() for p in cont.iterdir()} if cont.is_dir() else {}
                 self.assertEqual(before, after)
+
+    def _mutated_gate(self, mutate):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, _ = make_fixture(Path(tmp))
+            cont = repo / bundle.FINAL_RELEASE_DIR
+            mutate(repo)
+            before = {p.name: p.read_bytes() for p in cont.iterdir()}
+            gate = fin.check_final_release_gate(repo)
+            self.assertFalse(gate["passed"])
+            self.assertEqual({p.name: p.read_bytes() for p in cont.iterdir()}, before)
+            return gate
+
+    def test_strict_receipt_checks(self):
+        receipt = fin.CONT_RECEIPT_REL
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / receipt, lambda d: d["gate"].update(n_runs=9)))
+        self.assertIn("n_runs_not_ten", gate["files"][0]["reasons"])
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / receipt, lambda d: d["gate"]["coverage"].pop()))
+        self.assertIn("coverage_mismatch", gate["files"][0]["reasons"])
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / receipt, lambda d: d.update(status="failed")))
+        self.assertIn("status_not_passed", gate["files"][0]["reasons"])
+
+    def test_strict_verification_checks(self):
+        verification = fin.CONT_VERIFICATION_REL
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / verification, lambda d: d.update(require_eval=False)))
+        self.assertIn("require_eval_not_set", gate["files"][1]["reasons"])
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / verification,
+                                   lambda d: d["runs"][0].update(eval_passed=False)))
+        self.assertTrue(any(x.startswith("run_not_passed:") for x in gate["files"][1]["reasons"]))
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / verification,
+                                   lambda d: d["runs"][0].update(train_passed=False)))
+        self.assertTrue(any(x.startswith("run_not_passed:") for x in gate["files"][1]["reasons"]))
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / verification, lambda d: d["runs"].pop()))
+        self.assertIn("coverage_mismatch", gate["files"][1]["reasons"])
+
+    def test_strict_archive_checks(self):
+        archive = fin.CONT_ARCHIVE_REL
+        gate = self._mutated_gate(lambda r: (r / archive).unlink())
+        self.assertIn("archive_missing", gate["archive"]["reasons"])
+
+        def tamper(repo):
+            with open(repo / archive, "ab") as handle:
+                handle.write(b"tampered")
+
+        gate = self._mutated_gate(tamper)
+        self.assertIn("archive_sha256_mismatch", gate["archive"]["reasons"])
+        gate = self._mutated_gate(
+            lambda r: rewrite_json(r / fin.CONT_RECEIPT_REL,
+                                   lambda d: d.pop("archive_sha256")))
+        self.assertIn("receipt_archive_sha256_missing", gate["archive"]["reasons"])
 
 
 class ManifestUpdateTest(unittest.TestCase):
@@ -162,6 +238,7 @@ class FinalizeTest(unittest.TestCase):
             self.assertTrue(receipt["rolled_back"])
             self.assertEqual((repo / "manuscript" / "icml2027_anonymous_code.zip").read_bytes(), old_zip)
             self.assertEqual((repo / fin.MANIFEST_REL).read_text(), MANIFEST_TEXT)
+            self.assertFalse((root / "finalizer_receipt.json").exists())
 
     def test_blocked_when_not_passed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -172,6 +249,7 @@ class FinalizeTest(unittest.TestCase):
             self.assertNotIn("temp_bundle", receipt)
             self.assertEqual((repo / "manuscript" / "icml2027_anonymous_code.zip").read_bytes(), old_zip)
             self.assertEqual((repo / fin.MANIFEST_REL).read_text(), MANIFEST_TEXT)
+            self.assertFalse((root / "finalizer_receipt.json").exists())
 
     def test_dry_run_no_side_effects(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -182,6 +260,41 @@ class FinalizeTest(unittest.TestCase):
             self.assertNotIn("promotion", receipt)
             self.assertEqual((repo / "manuscript" / "icml2027_anonymous_code.zip").read_bytes(), old_zip)
             self.assertEqual((repo / fin.MANIFEST_REL).read_text(), MANIFEST_TEXT)
+            self.assertFalse((root / "finalizer_receipt.json").exists())
+            self.assertFalse((repo / fin.DEFAULT_RECEIPT_REL).exists())
+
+    def test_manifest_atomic_write_failure_rolls_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo, source = make_fixture(root, "passed")
+            old_zip = (repo / "manuscript" / "icml2027_anonymous_code.zip").read_bytes()
+            for patch in selection_patches():
+                patch.start()
+            real_replace = os.replace
+            attempts = {"n": 0}
+
+            def flaky_replace(src, dst):
+                if str(dst).endswith(fin.MANIFEST_REL):
+                    attempts["n"] += 1
+                    if attempts["n"] == 1:
+                        raise OSError("replace fail")
+                return real_replace(src, dst)
+
+            try:
+                with mock.patch.object(fin, "run_gate_audit", stub_gate("passed")), \
+                     mock.patch.object(fin.os, "replace", side_effect=flaky_replace):
+                    receipt = fin.finalize(repo, source, root / "r.json")
+            finally:
+                mock.patch.stopall()
+            self.assertEqual(receipt["status"], "failed")
+            self.assertTrue(receipt["rolled_back"])
+            self.assertIn("OSError", receipt["error"])
+            self.assertEqual((repo / fin.MANIFEST_REL).read_text(), MANIFEST_TEXT)
+            self.assertEqual((repo / "manuscript" / "icml2027_anonymous_code.zip").read_bytes(), old_zip)
+            self.assertFalse((root / "r.json").exists())
+            self.assertEqual(list(repo.glob("*.prev")), [])
+            self.assertEqual(list(repo.glob("*.tmp")), [])
+            self.assertEqual(list(repo.glob(fin.MANIFEST_REL + ".*")), [])
 
     def test_gate_failure_removes_new_gate_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
