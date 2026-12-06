@@ -221,6 +221,66 @@ class EndToEndTest(unittest.TestCase):
             self.assertEqual(receipt["status"], "passed")
 
 
+class FinalReleaseTest(unittest.TestCase):
+    CONT_DIR = "E1_强基线/results/e1_rnafm_finetune_strict3train_p20"
+
+    def _setup(self, root, receipt="passed", verification="passed",
+               write_receipt=True, write_verification=True):
+        repo, source = EndToEndTest._fixture(self, root)
+        if write_receipt or write_verification:
+            cont = repo / self.CONT_DIR
+            cont.mkdir(parents=True, exist_ok=True)
+            if write_receipt:
+                (cont / "continuation_compact_release_receipt.json").write_text(
+                    json.dumps({"status": receipt}))
+            if write_verification:
+                (cont / "continuation_verification.json").write_text(
+                    json.dumps({"status": verification}))
+        return repo, source
+
+    def _build(self, root, **kwargs):
+        repo, source = self._setup(root, **kwargs)
+        for patch in EndToEndTest._patches(self):
+            patch.start()
+        try:
+            return b.build_bundle(repo, source, root / "out.zip"), root / "out.zip"
+        finally:
+            mock.patch.stopall()
+
+    def test_included_when_both_passed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt, out = self._build(Path(tmp))
+            self.assertTrue(receipt["final_release_included"])
+            self.assertEqual(receipt["result_files"], 3)
+            with zipfile.ZipFile(out) as z:
+                names = z.namelist()
+                self.assertIn("icml2027_anonymous/results/e1_final_release/receipt.json", names)
+                self.assertIn("icml2027_anonymous/results/e1_final_release/verification.json", names)
+                man = z.read("icml2027_anonymous/results/MANIFEST.sha256").decode()
+                self.assertIn("./e1_final_release/receipt.json", man)
+                self.assertIn("./e1_final_release/verification.json", man)
+
+    def test_absent_keeps_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt, out = self._build(Path(tmp), write_receipt=False, write_verification=False)
+            self.assertFalse(receipt["final_release_included"])
+            self.assertEqual(receipt["result_files"], 1)
+            with zipfile.ZipFile(out) as z:
+                self.assertFalse(any("e1_final_release" in n for n in z.namelist()))
+
+    def test_not_passed_excluded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt, _ = self._build(Path(tmp), verification="failed")
+            self.assertFalse(receipt["final_release_included"])
+            self.assertEqual(receipt["result_files"], 1)
+
+    def test_partial_missing_excluded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt, _ = self._build(Path(tmp), write_verification=False)
+            self.assertFalse(receipt["final_release_included"])
+            self.assertEqual(receipt["result_files"], 1)
+
+
 class SelectionIntegrityTest(unittest.TestCase):
     def test_default_sources_exist(self):
         if not (REPO_ROOT / "code_rareseq").is_dir():

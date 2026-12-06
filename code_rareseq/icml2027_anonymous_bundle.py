@@ -51,11 +51,14 @@ SANITIZE_RULES = [
 ]
 
 # Scripts that embed identity-detection patterns (the gate audit, this builder and
-# its test) or are cluster-specific SSH launch scripts are curated out of the bundle.
+# its test), release-engineering orchestrators (the submission finalizer and its
+# test) or cluster-specific SSH launch scripts are curated out of the bundle.
 CODE_EXCLUDE = {
     "icml2027_release_gate_audit.py",
     "icml2027_anonymous_bundle.py",
     "icml2027_anonymous_bundle_test.py",
+    "e1_submission_finalizer.py",
+    "e1_submission_finalizer_test.py",
     "e1_continuation_finalizer.py",
     "e1_continuation_finalizer_test.py",
 }
@@ -120,6 +123,14 @@ FIGURE_SELECTION = [
 ]
 ENVIRONMENT_REPO_REL = "环境锁定_2026-12-05.md"
 README_SOURCE_REL = "README.md"
+
+# Optional final LoRA release: included only when both continuation receipts exist
+# and report status=passed; otherwise the bundle content is unchanged.
+FINAL_RELEASE_DIR = "E1_强基线/results/e1_rnafm_finetune_strict3train_p20"
+FINAL_RELEASE_SOURCES = [
+    ("results/e1_final_release/receipt.json", f"{FINAL_RELEASE_DIR}/continuation_compact_release_receipt.json"),
+    ("results/e1_final_release/verification.json", f"{FINAL_RELEASE_DIR}/continuation_verification.json"),
+]
 
 
 def sha256_bytes(data):
@@ -195,6 +206,20 @@ def _read_sanitized(path, label, sanitize_totals):
     return data
 
 
+def final_release_available(repo_root):
+    for _, repo_rel in FINAL_RELEASE_SOURCES:
+        path = Path(repo_root) / repo_rel
+        if not path.is_file():
+            return False
+        try:
+            status = json.loads(path.read_text(encoding="utf-8")).get("status")
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+            return False
+        if status != "passed":
+            return False
+    return True
+
+
 def collect_entries(repo_root, source_root):
     repo_root = Path(repo_root)
     source_root = Path(source_root)
@@ -236,6 +261,16 @@ def collect_entries(repo_root, source_root):
         entries[bundle_rel] = _read_sanitized(path, bundle_rel, sanitize_totals)
         provenance.append({"bundle": bundle_rel, "source": f"repo:{repo_rel}"})
 
+    final_release_included = final_release_available(repo_root)
+    if final_release_included:
+        for bundle_rel, repo_rel in FINAL_RELEASE_SOURCES:
+            path = repo_root / repo_rel
+            data = _read_sanitized(path, bundle_rel, sanitize_totals)
+            result_entries[bundle_rel[len("results/"):]] = data
+            entries[bundle_rel] = data
+            provenance.append({"bundle": bundle_rel, "source": f"repo:{repo_rel}",
+                               "conditional": "final_lora_release"})
+
     env_path = repo_root / ENVIRONMENT_REPO_REL
     if not env_path.is_file():
         env_path = source_root / "ENVIRONMENT.md"
@@ -257,7 +292,7 @@ def collect_entries(repo_root, source_root):
     manifest = make_manifest(result_entries)
     entries["results/MANIFEST.sha256"] = manifest
     provenance.append({"bundle": "results/MANIFEST.sha256", "source": "generated"})
-    return entries, provenance, sanitize_totals, len(result_entries)
+    return entries, provenance, sanitize_totals, len(result_entries), final_release_included
 
 
 def _arc(name):
@@ -332,7 +367,7 @@ def build_bundle(repo_root, source_root, output, receipt_path=None, force=False)
             if path.exists():
                 raise FileExistsError(f"output exists (use --force to overwrite): {path}")
 
-    entries, provenance, sanitize_totals, result_count = collect_entries(repo_root, source_root)
+    entries, provenance, sanitize_totals, result_count, final_release_included = collect_entries(repo_root, source_root)
     hits = {}
     for name in sorted(entries):
         scan_payload(entries[name], name, hits)
@@ -365,6 +400,7 @@ def build_bundle(repo_root, source_root, output, receipt_path=None, force=False)
         "figure_files": len([n for n in file_names if n.startswith("figures/")]),
         "doc_files": len([n for n in file_names if n in ("README.md", "ENVIRONMENT.md")]),
         "manifest_entries": result_count,
+        "final_release_included": final_release_included,
         "manifest_sha256": sha256_bytes(entries["results/MANIFEST.sha256"]),
         "sanitize_replacements": sanitize_totals,
         "identity_scan": {"passed": not hits, "hits": hits,
