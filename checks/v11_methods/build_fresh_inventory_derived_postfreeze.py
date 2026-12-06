@@ -187,7 +187,10 @@ def main(surface):
     raw_path = RAW / cfg["raw_csv"]
     # raw label-bearing file hash is locked in the prefreeze hash_manifest
     hashman = json.loads((PREFREEZE / "hash_manifest.json").read_text())
-    assert sha(raw_path) == hashman[cfg["raw_csv"]], "raw label-bearing file changed since prefreeze"
+    expected_raw_sha = hashman[cfg["raw_csv"]]
+    if isinstance(expected_raw_sha, dict):
+        expected_raw_sha = expected_raw_sha["sha256"]
+    assert sha(raw_path) == expected_raw_sha, "raw label-bearing file changed since prefreeze"
 
     if cfg["kind"] == "met":
         ref = met_reference()
