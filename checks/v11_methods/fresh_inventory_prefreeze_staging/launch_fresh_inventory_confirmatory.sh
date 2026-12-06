@@ -52,7 +52,13 @@ PYEOF
 nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv >> "$LOG" 2>&1
 
 # 1) FIRST label access (guarded one-shot) + 2) prepare
-for stage_cmd in "checks/v11_methods/build_fresh_inventory_derived_postfreeze.py $SURFACE" "$SCRIPT prepare $SURFACE"; do
+if [ -f "$ROOT/derived/postfreeze_manifest_${SURFACE}.json" ]; then
+  echo "=== reuse verified postfreeze derived $SURFACE $(date) ===" >> "$LOG"
+else
+  echo "=== stage checks/v11_methods/build_fresh_inventory_derived_postfreeze.py $SURFACE $(date) ===" >> "$LOG"
+  $PY checks/v11_methods/build_fresh_inventory_derived_postfreeze.py "$SURFACE" >> "$LOG" 2>&1 || { echo "STAGE_FAILED postfreeze $(date)" >> "$LOG"; exit 1; }
+fi
+for stage_cmd in "$SCRIPT prepare $SURFACE"; do
   echo "=== stage $stage_cmd $(date) ===" >> "$LOG"
   $PY $stage_cmd >> "$LOG" 2>&1
   rc=$?

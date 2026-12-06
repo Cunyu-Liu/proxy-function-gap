@@ -106,7 +106,7 @@ def load_inputs(surface):
     idman = json.loads((PREFREEZE / "identity_manifest.json").read_text())
     splitman = json.loads((PREFREEZE / "split_manifest.json").read_text())
     sp = splitman["surfaces"][cfg["split_surface_id"]]
-    frozen_id = pd.read_csv(PREFREEZE / cfg["identity_tsv"], sep="\t")
+    frozen_id = pd.read_csv(ROOT / "prefreeze" / cfg["identity_tsv"], sep="\t")
     if cfg["gene"] == "MET":
         assert frame["hgvs"].tolist() == frozen_id["mutant"].tolist()
         assert frame["pos"].tolist() == frozen_id["pos_construct"].tolist()
