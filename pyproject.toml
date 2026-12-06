@@ -34,6 +34,6 @@ include = ["proxy_function_gap*", "gate0_sample2019*", "gate0_leppek2022*", "gat
 namespaces = false
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "gate0", "runtime/src"]
+pythonpath = ["src", "checks", "gate0", "runtime/src"]
 testpaths = ["tests", "gate0/tests", "runtime/tests"]
 addopts = "-ra"
