@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-06T09:03:54.934820+00:00",
-  "repo_head": "97d75ed966453bce6bf0699abe71bc882095dce7",
+  "generated_at": "2026-12-06T11:22:23.677381+00:00",
+  "repo_head": "c320050e140ac3ff91200784648208f59e7d77f0",
   "audit_script_sha256": "4c124e1d69c48bd4eeb0430478b610f49e38cbaa8805607b192e4ddf54affcf4",
   "sanitize_replacements": null,
-  "anonymous_bundle_sha256": "eb82bba3fbe437c7b4a7fdde44972562cfffee5a32ccf7ef699710127d055a2e",
+  "anonymous_bundle_sha256": "0150fe7866d7b9495c255b4d0f8b28a074fa9ffa1ed34ba0fce1edab0b379a37",
   "checks": {
     "manifest_receipts": {
       "passed": true,
@@ -19,15 +19,15 @@
         {
           "path": "manuscript/preprint_draft_v15_layout_validation.json",
           "resolved_at": "repo",
-          "expected": "df29d74b0c88d09ab9344575456becf04bbf9fbf39d7e2adfe54ae2f9e8c2bd4",
-          "actual": "df29d74b0c88d09ab9344575456becf04bbf9fbf39d7e2adfe54ae2f9e8c2bd4",
+          "expected": "7b4f63b5f9586885a0ec69b378e857926820f220d840ac8bc7954ab6fb159df0",
+          "actual": "7b4f63b5f9586885a0ec69b378e857926820f220d840ac8bc7954ab6fb159df0",
           "passed": true
         },
         {
           "path": "manuscript/v15_numeric_consistency_validation.json",
           "resolved_at": "repo",
-          "expected": "7c28c86303bb83e9774439fae98780101cf6a09c050ba07ec06d0c9ab135190a",
-          "actual": "7c28c86303bb83e9774439fae98780101cf6a09c050ba07ec06d0c9ab135190a",
+          "expected": "c566785145b817057f79204ed82ae1cdf65bf7303f8cc33238728f657ee506cc",
+          "actual": "c566785145b817057f79204ed82ae1cdf65bf7303f8cc33238728f657ee506cc",
           "passed": true
         },
         {
@@ -92,6 +92,20 @@
           "expected": "dcc9cf1628216a145a59c794ee4a3f3946db309ca9a36b1630e62a532282b6bb",
           "actual": "dcc9cf1628216a145a59c794ee4a3f3946db309ca9a36b1630e62a532282b6bb",
           "passed": true
+        },
+        {
+          "path": "E5_OOD/results/suv3_gse301408/multiresbind/gene_bootstrap_10k_supv3l1.json",
+          "resolved_at": "repo",
+          "expected": "46c288355733f0725f51a8371ba089fb4ab7fcf1ca98d51743ca8c3223068f55",
+          "actual": "46c288355733f0725f51a8371ba089fb4ab7fcf1ca98d51743ca8c3223068f55",
+          "passed": true
+        },
+        {
+          "path": "E5_OOD/results/suv3_gse301408/multiresbind/gene_bootstrap_10k_supv3l1.tsv",
+          "resolved_at": "repo",
+          "expected": "ac63a893cdadfc9802a55204161a77a8e2195dab673ca355469e27e36fc08fd2",
+          "actual": "ac63a893cdadfc9802a55204161a77a8e2195dab673ca355469e27e36fc08fd2",
+          "passed": true
         }
       ]
     },
@@ -146,8 +160,8 @@
         {
           "receipt": "manuscript/preprint_draft_v15_layout_validation.json",
           "pdf": "manuscript/preprint_draft_v15_directionA.pdf",
-          "expected": "1a60e71459b1a712dd4543c2bc902067fa7053255ab645c11e91a77fa25fb805",
-          "actual": "1a60e71459b1a712dd4543c2bc902067fa7053255ab645c11e91a77fa25fb805",
+          "expected": "0d198e861bcda185148c29628baa1f8da7ed552752c1ae9dc1f6c67c878e6150",
+          "actual": "0d198e861bcda185148c29628baa1f8da7ed552752c1ae9dc1f6c67c878e6150",
           "passed": true
         }
       ]
@@ -155,8 +169,8 @@
     "anonymous_identity_scan": {
       "passed": true,
       "hits": {},
-      "entries_including_dirs": 269,
-      "files": 251,
+      "entries_including_dirs": 271,
+      "files": 253,
       "python_syntax_errors": []
     },
     "anonymous_python_syntax": {

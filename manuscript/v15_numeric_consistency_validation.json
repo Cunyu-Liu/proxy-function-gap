@@ -58,7 +58,21 @@
     "suv3_mrb_mean_order_changes": 3,
     "suv3_mrb_individual_order_changes": 31,
     "suv3_mrb_g6_status": "passed",
-    "suv3_mrb_head_source_track": "neg2_strict"
+    "suv3_mrb_head_source_track": "neg2_strict",
+    "suv3_mrb_10k_status": "passed",
+    "suv3_mrb_10k_draws": 10000,
+    "suv3_mrb_10k_mean_delta_ap": -0.0010052623343231835,
+    "suv3_mrb_10k_mean_ap_ci": [
+      -0.026895172992935947,
+      0.03404516366040172
+    ],
+    "suv3_mrb_10k_mean_delta_auroc": -0.0008315300241869645,
+    "suv3_mrb_10k_mean_auroc_ci": [
+      -0.027935187418129913,
+      0.03191674103422331
+    ],
+    "suv3_mrb_10k_point_estimates_match_1000draw_atol": 1e-12,
+    "suv3_mrb_10k_ci_excluding_zero_combos": 1
   },
   "source_tables": [
     "E1_强基线/results/e1_multiresbind_cross_cell_20261204/full_summary.tsv",
@@ -74,7 +88,9 @@
     "E5_OOD/results/suv3_gse301408/multiresbind/full_summary_supv3l1.tsv",
     "E5_OOD/results/suv3_gse301408/multiresbind/full_internal_external_by_source_supv3l1.tsv",
     "E5_OOD/results/suv3_gse301408/multiresbind/g6_supv3l1.json",
-    "E5_OOD/results/suv3_gse301408/multiresbind/full_supv3l1.json"
+    "E5_OOD/results/suv3_gse301408/multiresbind/full_supv3l1.json",
+    "E5_OOD/results/suv3_gse301408/multiresbind/gene_bootstrap_10k_supv3l1.tsv",
+    "E5_OOD/results/suv3_gse301408/multiresbind/gene_bootstrap_10k_supv3l1.json"
   ],
-  "note": "Recomputed 2026-12-06 after adding the descriptive optional Multi-resBind arm (neg2 strict heads; does not gate the neg1c primary endpoint; no cross-track claim). Compact receipts mirrored from repo artifacts/suv3/multiresbind/ to E5_OOD/results/suv3_gse301408/multiresbind/ in root and repo."
+  "note": "Recomputed 2026-12-06 after adding the independent 10,000-draw gene-bootstrap reproduction (mean AP CI [-0.026895,0.034045], AUROC CI [-0.027935,0.031917], both crossing zero; per-combo point estimates match the 1,000-draw receipt to 1e-12). Arm remains descriptive, neg2 strict heads, ungated."
 }
