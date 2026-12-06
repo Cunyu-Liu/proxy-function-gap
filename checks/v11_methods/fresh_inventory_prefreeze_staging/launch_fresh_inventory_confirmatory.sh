@@ -1,9 +1,7 @@
 #!/bin/bash
 # FGFR2/MET fresh-inventory DAS-v1 Tier-2b confirmatory launcher (TEMPLATE).
-# NOT EXECUTED in the prefreeze swarm. Confirmatory run is BLOCKED until GPU
-# scoring is explicitly authorized (shared RTX 5090 32GB; ~16.7/32.6GB used by
-# another project at assignment). Identity/split/hash + protocol are already
-# frozen by freeze_prefreeze.py BEFORE any label access.
+# GPU scoring authorized 2026-12-06. Identity/split/hash + protocol are frozen
+# before any label access; shared GPU occupancy is logged and OOM retries are bounded.
 #
 # Order: postfreeze derived build (FIRST label access, guarded one-shot) ->
 # prepare -> GPU extract (OOM wait-and-retry, occupancy logged per attempt) ->
@@ -39,7 +37,8 @@ SURFACE="${1:-met_estevam2023}"   # met_estevam2023 (rank1) | fgfr2_erdafitinib 
 # sources by the prefreeze builders / data_download scripts at authorization.
 cp "$COMMITTED/manifests/fresh_inventory_confirmatory_protocol.json" "$ROOT/protocol/" || exit 1
 $PY -c "import hashlib,pathlib; p=pathlib.Path('$ROOT/protocol/fresh_inventory_confirmatory_protocol.json'); pathlib.Path('$ROOT/protocol/protocol_sha256.txt').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'\n')"
-cp "$COMMITTED"/manifests/*.json "$COMMITTED"/manifests/*.tsv "$ROOT/prefreeze/manifests/" || exit 1
+cp "$COMMITTED"/manifests/*.json "$ROOT/prefreeze/manifests/" || exit 1
+# Identity TSVs and raw label-bearing files live only under /teams (not GitHub).
 
 echo "=== pipeline start $(date) surface=$SURFACE ===" >> "$LOG"
 # 0) assert prefreeze freeze hash BEFORE any label access
