@@ -181,7 +181,11 @@ def check_sentinel(combo, model, emb_dir, external_emb, panel_dir, rbp="SUPV3L1"
 def check_replay(combo, sources, track, args):
     import torch
     from e1_cross_cell_checkpoints import score_checkpoint
-    from e1_frozen_baselines import TaskLoader, metrics
+    from e1_frozen_baselines import TaskLoader, metrics, require_cuda
+    # Same device/precision path as evaluate and the frozen E1 run that produced
+    # modern_results.tsv: CUDA fp32. CPU replay drifts ~3e-7 and must not be used
+    # (agent706 F-fix 2026-12-06); the 2e-7 threshold is unchanged.
+    device, cuda_info = require_cuda()
     args.folds = ",".join(str(f) for f in FOLDS)
     args.tracks = track
     loader = TaskLoader(args)
@@ -193,14 +197,14 @@ def check_replay(combo, sources, track, args):
         for seed in range(N_SEEDS):
             folder = args.checkpoints / f"f{fold}_modern_bce_s{seed}"
             file = folder / f"checkpoints/{source}.f{fold}.{track}.best.pt"
-            own, _ = score_checkpoint(file, task, seed, own_x, np.zeros((1, own_x.shape[1]), dtype=np.float32), "cpu")
+            own, _ = score_checkpoint(file, task, seed, own_x, np.zeros((1, own_x.shape[1]), dtype=np.float32), device)
             ref = pd.read_csv(folder / "modern_results.tsv", sep="\t")
             reference = ref[(ref.experiment == source) & (ref.track == track) & (ref.split == "test")].iloc[0]
             diff = float(np.max(np.abs(metrics(own_y, own) - np.array([reference.auroc, reference.auprc]))))
             max_diff = max(max_diff, diff)
             if diff > 2e-7:
                 problems.append(f"own-test replay mismatch {source} f{fold} s{seed}: {diff}")
-    return problems, max_diff
+    return problems, max_diff, str(device)
 
 
 def verify_combo(args):
@@ -245,7 +249,7 @@ def _verify_combo_inner(args, combo, run_id):
     checks["G1"] = g1
     p4, cosines = check_sentinel(combo, args.model, args.emb_dir, args.external_emb, args.panel, args.rbp)
     checks["sentinel_replay"] = not p4
-    p5, replay_diff = check_replay(combo, sources, args.track, args)
+    p5, replay_diff, replay_device = check_replay(combo, sources, args.track, args)
     checks["own_test_replay"] = not p5
     cv = checkpoint_verification(args.checkpoints)
     checks["checkpoint_acceptance_artifact"] = bool(cv.get("passed"))
@@ -258,7 +262,8 @@ def _verify_combo_inner(args, combo, run_id):
                   code_version=sha256_file(__file__),
                   metric_recompute_max_abs_diff=max_diff, summary_recompute=summary_info,
                   sentinel_min_cosine=cosines,
-                  own_test_replay_max_abs_diff=replay_diff, checkpoint_verification=cv,
+                  own_test_replay_max_abs_diff=replay_diff, own_test_replay_device=replay_device,
+                  checkpoint_verification=cv,
                   checks=checks, problems=all_problems,
                   note="independent recomputation from saved NPZ (sklearn); readout gate per §7.7/C2/F2")
     (combo / "verification.json").write_text(json.dumps(report, indent=2) + "\n")

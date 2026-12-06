@@ -369,6 +369,78 @@ def test_bootstrap_math():
     print("bootstrap weighted metrics vs sklearn / pair carrying / draws: OK")
 
 
+def test_replay_device_path():
+    """Own-test replay must ride require_cuda()'s device (CUDA fp32, same as evaluate
+    and the frozen E1 run). CPU drift ~3.1e-7 would falsely fail the unchanged 2e-7
+    gate; no CPU fallback is allowed."""
+    import e1_frozen_baselines as fb
+    import e1_cross_cell_checkpoints as ck
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        for f in FOLDS:
+            for s in range(N_SEEDS):
+                d = root / f"f{f}_modern_bce_s{s}"
+                (d / "checkpoints").mkdir(parents=True)
+                pd.DataFrame([(src, "neg1c", "test", 0.8, 0.6) for src in SOURCES],
+                             columns=["experiment", "track", "split", "auroc", "auprc"]).to_csv(
+                    d / "modern_results.tsv", sep="\t", index=False)
+        calls, state = [], {"drift": 0.0, "force_drift": False}
+
+        class StubLoader:
+            def __init__(self, args):
+                pass
+
+            def tasks(self, srcs):
+                for src in srcs:
+                    for f in FOLDS:
+                        yield dict(experiment=src, fold=f,
+                                   splits=[(["a"], np.array([1])), (["b"], np.array([0])),
+                                           (["c", "d"], np.array([1, 0]))])
+
+            def embeddings(self, name, ids):
+                return np.zeros((len(ids), 4), dtype=np.float32)
+
+        def stub_metrics(y, pred):
+            return (0.8, 0.6 + state["drift"])
+
+        def stub_scp(path, task, seed, sx, tx, device):
+            calls.append(str(device))
+            state["drift"] = 3.102556878e-7 if (str(device) == "cpu" or state["force_drift"]) else 0.0
+            return np.zeros(2), np.zeros(1)
+
+        def stub_cuda():
+            return torch.device("cuda:0"), {"name": "stub"}
+
+        orig = (fb.require_cuda, fb.metrics, fb.TaskLoader, ck.score_checkpoint)
+        fb.require_cuda, fb.metrics, fb.TaskLoader, ck.score_checkpoint = stub_cuda, stub_metrics, StubLoader, stub_scp
+        args = Namespace(checkpoints=root)
+        try:
+            problems, max_diff, device = vf.check_replay(None, SOURCES, "neg1c", args)
+            assert not problems and max_diff == 0.0 and device == "cuda:0", (problems, max_diff, device)
+            assert len(calls) == len(SOURCES) * len(FOLDS) * N_SEEDS and all(c == "cuda:0" for c in calls)
+            # threshold unchanged: a 3.1e-7 drift on the CUDA path must still fail
+            state["force_drift"] = True
+            problems, max_diff, _ = vf.check_replay(None, SOURCES, "neg1c", args)
+            assert problems and max_diff > 2e-7
+            state["force_drift"] = False
+            # demonstrate the CPU-drift false-failure the fix removes
+            fb.require_cuda = lambda: (torch.device("cpu"), {})
+            problems, max_diff, device = vf.check_replay(None, SOURCES, "neg1c", args)
+            assert problems and abs(max_diff - 3.102556878e-7) < 1e-15 and device == "cpu"
+            # no silent CPU fallback: require_cuda failure propagates
+            def raise_cuda():
+                raise RuntimeError("CUDA is required for E1; CPU fallback is forbidden")
+            fb.require_cuda = raise_cuda
+            try:
+                vf.check_replay(None, SOURCES, "neg1c", args)
+                raise AssertionError("CPU fallback allowed")
+            except RuntimeError:
+                pass
+        finally:
+            fb.require_cuda, fb.metrics, fb.TaskLoader, ck.score_checkpoint = orig
+    print("replay device path (CUDA routing / 2e-7 threshold / no CPU fallback): OK")
+
+
 if __name__ == "__main__":
     test_c1_freeze()
     test_g1()
@@ -378,4 +450,5 @@ if __name__ == "__main__":
     test_full_matrix_gate()
     test_bootstrap_math()
     test_bootstrap_main_path()
-    print("ALL LOCAL C1-C3 + F1-F3 TESTS PASSED")
+    test_replay_device_path()
+    print("ALL LOCAL C1-C3 + F1-F3 + REPLAY-DEVICE TESTS PASSED")
