@@ -1,0 +1,156 @@
+{
+  "recheck_utc8": "2026-12-06T18:36:50+08:00 (single main batch; local write of evidence files at ~18:38)",
+  "method": "single multiplexed SSH connection (ControlMaster reuse, master pid 14298), read-only batch; no cluster state modified, no process restarted, no task launched; local writes limited to this JSON and its raw transcript",
+  "raw_transcript": "cluster_status_recheck_20261206_1836_raw.txt",
+  "supersedes_for_freshness": "cluster_status_recheck_20261206_0224.json; intermediate verbal checks at 12:33 (213/292) and 16:14 (232/292) were not persisted",
+  "processes": {
+    "continuation_driver": {
+      "pid": 2234605,
+      "alive": true,
+      "lstart": "Fri Dec  4 08:30:31 2026",
+      "cmdline": "bash run_e1_finetune_continuation.sh"
+    },
+    "watchdog": {
+      "pid": 2561816,
+      "alive": true,
+      "lstart": "Sat Dec  5 23:40:24 2026",
+      "cmdline": "bash run_e1_finetune_watchdog.sh 2234605",
+      "log_tail": "only WATCHDOG_START 2026-12-05T23:40:25+08:00; no restart events",
+      "nohup_log_bytes": 0
+    },
+    "lora_train_python": {
+      "pid": 2237190,
+      "alive": true,
+      "mode": "lora",
+      "fold": 0,
+      "seed": 1,
+      "lora_r": 16,
+      "encoder_lr": "3e-4",
+      "convergence_contract": "epochs=1000 patience=20 min_delta=1e-4 batch=256",
+      "gpu_mib": 3250
+    },
+    "recovery_takeover": false,
+    "recovery_lock_or_logs": "absent (e1_finetune_recovery.lock, e1_recovery_*, e1_finetune_recovery.nohup.* none exist; no RECOVERY token in status)",
+    "finalizer_or_verify_processes": "none running (pgrep over e1_finetune_verify / e1_finetune_summary / e1_finetune_compact_release / recovery / watchdog / continuation matched only driver, watchdog, train)"
+  },
+  "status_token": "CONTINUATION_START 2026-12-04T08:30:31+08:00 (still fold0 seed1 phase; driver has NOT entered seed2)",
+  "cuda_lock": "e1_lora_cuda.lock owner: train_f0_s1_lora ZDLg6Y 2234605 (live driver); e1_finetune_cuda_train.lock absent",
+  "seed1_verdict": {
+    "complete": false,
+    "action_per_contract": "progress recorded only; e1_finetune_verify --require-eval NOT triggered (condition: seed1 complete, not met); continuation_verification.json and gate/summary logs ABSENT",
+    "f0_lora_s1_tasks_complete": 243,
+    "f0_lora_s1_tasks_total": 292,
+    "f0_lora_s1_remaining_unfinished": 49,
+    "f0_lora_s1_remaining_to_train": 47,
+    "f0_lora_s1_task_dirs": 244,
+    "f0_lora_s1_test_tasks": 0,
+    "f0_lora_s1_run_markers": "none (.train_complete/.eval_complete/.retention_complete all absent)",
+    "current_task": "TRA2A_K562.f0.neg2 (TRAIN index 242 in progress): epoch 25 at 18:36, loss 0.341952 decreasing, val_auprc 0.890375, best epoch 9; last_lora_epoch.pt + history.jsonl mtime 18:36, atomic .pt.tmp mid-write observed (normal per-epoch resume checkpoint)",
+    "complete_count_composition": {
+      "current_invocation_train_lines": 241,
+      "train_line_count_check": "grep '^TRAIN ' = 241 and unanchored grep 'TRAIN [0-9]*/292' = 241 (consistent)",
+      "future_index_preexisting_remaining": "2 tasks TROVE2_HepG2.f0.neg1c / TROVE2_K562.f0.neg1c (.complete mtime 2026-12-04 10:02:16 / 09:53:54), alphabetically after current prefix, will be skipped when loop reaches them; contract_ok=true per f0_lora_s1_preexisting_contract_check_20261206.json",
+      "already_skipped_preexisting": "SSB_HepG2.f0.neg2 / SSB_K562.f0.neg2 reached and skipped by the loop before 16:14; 4 AGGF1 pre_exit137 skips inside TRAIN prefix as documented at 02:24",
+      "arithmetic": "243 = 241 processed + 2 future-index preexisting; 244 dirs = 242 prefix (incl. 1 in-progress) + 2 future dirs"
+    },
+    "complete_history": {
+      "2026-12-05T22:55": 163,
+      "2026-12-05T23:42": 165,
+      "2026-12-06T00:25": 167,
+      "2026-12-06T01:12": 170,
+      "2026-12-06T02:24": 175,
+      "2026-12-06T12:33": 213,
+      "2026-12-06T16:14": 232,
+      "2026-12-06T18:36": 243
+    },
+    "throughput": {
+      "window_1614_to_1836": "+11 completes / 142 min = ~12.9 min/task",
+      "recent_intervals_min": [14.8, 6.6, 5.5, 2.7, 2.7, 22.0, 22.3, 19.3, 21.0, 15.4],
+      "eta_central": "47 tasks x ~12.9 min ~= 10.1 h -> ~2026-12-07 04:45",
+      "eta_band_11_to_24_min_per_task": "2026-12-07 03:15 to 2026-12-07 13:30"
+    },
+    "s1_train_log": {
+      "path": "/home/ProxyFunctionGap/logs/e1_continuation_f0_lora_s1.log.train",
+      "mtime": "2026-12-06 18:36:30.768569557 +0800",
+      "size_bytes": 14002401,
+      "error_scan": {
+        "out of memory": 0,
+        "CUDA error": 0,
+        "Killed": 0,
+        "Traceback": 0,
+        "non-finite": 0,
+        "exit 137": 0,
+        "NaN": 0
+      },
+      "device_probe_latest": {
+        "device": "cuda:0",
+        "name": "NVIDIA GeForce RTX 5090",
+        "numeric_probe": [2.5, -6.0],
+        "backward_probe": "passed",
+        "optimizer_probe": "passed",
+        "torch": "2.11.0+cu128"
+      }
+    }
+  },
+  "seed2_verdict": {
+    "entered": false,
+    "f0_lora_s2_task_dirs": 4,
+    "f0_lora_s2_complete": 4,
+    "f0_lora_s2_test_tasks": 0,
+    "f0_lora_s2_run_markers": "none",
+    "s2_train_log": "ABSENT (e1_continuation_f0_lora_s2.log* none)",
+    "note": "4 preexisting tasks (SSB/TROVE2 x HepG2/K562) contract-verified 2026-12-05 (f0_lora_s2_preexisting_contract_check_20261205.json); formal seed2 training will skip them via .complete+metadata"
+  },
+  "other_runs": {
+    "f0_lora_r16_s0": "accepted artifacts untouched: task_dirs=292 complete=292 test_tasks=292, markers .train_complete .eval_complete .retention_complete all present",
+    "f0_fullprobe_s0_s1_s2": "ABSENT (not started)",
+    "f1_f2_f3_f4_lora_s0": "ABSENT (not started; the +5 readiness matrix item remains pending)"
+  },
+  "oom137_markers": {
+    "new_since_0224": "none",
+    "historical_only": [
+      "e1_continuation_f0_lora_s1.pre_exit137_20261204.log (Dec 4 04:50)",
+      "e1_finetune_continuation.pre_exit137_20261204.status (Dec 4 04:50)",
+      "e1_finetune_pilot_full_attempt4_parallel_cuda_oom.log (Nov 27)",
+      "e1_finetune_pilot_full_attempt5_serial_cuda_oom.log (Nov 27)",
+      "e1_finetune_pilot_lora_attempt3_cuda_oom.log (Nov 26)"
+    ]
+  },
+  "resources": {
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5090",
+      "memory_total_mib": 32607,
+      "memory_used_mib": 26032,
+      "memory_free_mib": 6079,
+      "utilization_pct": 100,
+      "train_pid_2237190_mib": 3250,
+      "cotenant_pid_2267656_mib": 16890,
+      "new_cotenant_pid_2797794_mib": 808,
+      "note": "free dropped 6893->6079 MiB vs 16:14 due to new co-tenant process 2797794 (808 MiB); our training footprint unchanged"
+    },
+    "memory_cgroup_v1": {
+      "usage_bytes": 64060612608,
+      "limit_bytes": 64424509440,
+      "total_inactive_file_bytes": 6953222144,
+      "effective_headroom_gib": 6.81,
+      "host_MemAvailable_kB": 41840048,
+      "note": "headroom ~6.8 GiB, still above LoRA 4 GiB warm-cache entry line; slightly tighter than 16:14 (~8.6 GiB)"
+    },
+    "storage_teams": {
+      "mount": "/teams/HoulabData_1788502323 (fuse.fx, df -B1 on run root)",
+      "free_bytes": 200978464768,
+      "free_gib": 187.2,
+      "note": "recovered from ~125 GiB at 12:33/16:14 (co-tenant released space); LoRA 22.6 GB and full-probe 31.6 GB storage gates both pass"
+    },
+    "full_probe_entry": "still blocked by co-tenancy: GPU free 6079 < 16000 MiB and headroom 6.8 < 12 GiB; watchdog+recovery mitigation in place, no immediate action needed"
+  },
+  "script_hashes_cluster": {
+    "run_e1_finetune_continuation.sh": "8d11b27449b841bf9c99846d4e68eedb6d35fce7e25a945d8d5a624829754b92",
+    "run_e1_finetune_watchdog.sh": "820cccd9a07b8f91ebf50215034c2c3127d3c709dfd7292ba79b1865cf7b7377",
+    "run_e1_finetune_recovery.sh": "d3b3052daf40ef0c82557abe2337955b4d0c7612cb3b3338979ca2cb85e58a1c",
+    "e1_finetune_verify.py": "77d620af7e3eb85177bc2359860fbded1459a4d2a235ba72cb200e75c7a9d4b4",
+    "match_deployment_records": true
+  },
+  "actions_not_taken": "no file modified on cluster; no process restarted; no verify triggered; locally only this JSON and raw transcript written; no other document touched; no git commit/push",
+  "next_check_recommendation": "seed1 ETA ~12-07 03:15-13:30; recheck 12-07 morning for acceptance receipt (continuation_verification.json + s1 three markers + 292 test_tasks) and seed2 entry evidence"
+}

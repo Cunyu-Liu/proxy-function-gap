@@ -77,7 +77,13 @@ python3 code_rareseq/e1_continuation_finalizer.py --once --dry-run
 - GPU 100%、cuda:0，无新 OOM/137；`/teams` 剩约 125 GiB，LoRA 与 full-probe 存储闸当前均可通过。
 - 已确认两个 driver 在 ALL_DONE 后均不自动生成最终 `continuation_compact_release.zip`；新增独立 `e1_continuation_finalizer.py` 关闭该缺口。7 项测试通过，集群只读 dry-run 正确返回 wait；常驻 finalizer 已启动，等待十 run 合同验收后自动打包、核验并镜像。
 
-### 4.4 部署时估计（2026-12-05，保留作历史）
+### 4.4 进度复核（2026-12-06 18:36 实测，证据 `results/lora_continuation_orchestration_20261205/cluster_status_recheck_20261206_1836.json` 及同名 `_raw.txt`）
+
+- seed1 **243/292** 完成，剩约 47 个实训任务，ETA **12-07 04:45**（11–24 分钟带宽为 03:15–13:30）。
+- driver/watchdog/训练进程均存活，recovery 未接管；seed1 尚未触发 `--require-eval`，seed2 未开始。
+- GPU 100%、cuda:0，无新 OOM/137；有效头部空间约 6.8 GiB，`/teams` 余量约 187 GiB。
+
+### 4.5 部署时估计（2026-12-05，保留作历史）
 
 - seed1 剩 127 任务（实测 11–24 分钟/任务，随共租波动），预计 12-07 完成；seed2 288 任务约 2.5–4 天；folds1–4 共 1168 任务约 10–16 天；full probe 72 任务约 24–40 GPU 时。按 01-05 前完成 folds1–4 的周计划门槛，当前吞吐可行，但容错低。
 - 未完成：seed1/seed2 与 folds1–4 的训练+验收、full probe、最终逐窗预测发布（打包管线已验证，矩阵 zip 将由 recovery 自动生成或按上面命令手动生成）。
