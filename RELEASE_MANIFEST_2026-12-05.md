@@ -98,7 +98,7 @@ Location：`artifacts/backups/20261204/`
 |---|---|---|
 | LoRA matrix | fold0 seeds 0–2 and folds1–4×seed0 all pass train/eval/retention; continuation verification passed | `e1_finetune_verify.py --runs <comma-separated runs> --require-eval --out continuation_verification.json`；`e1_finetune_summary.py --root <run_root> --log <experiments.jsonl> --continuation` |
 | Full-capacity probe | Three full-probe seeds pass; R3 uses the 24-task matched baseline | `r3_capacity_verdict.py --baseline <original frozen results> --matched-baseline E1_强基线/results/e1_frozen_matched_probe24/modern_results.tsv --out <r3_out>` |
-| Final predictions | Compact release contains all verified runs and passes internal SHA256 checks | `e1_finetune_compact_release.py --verification continuation_verification.json --out <final.zip>` |
+| Final predictions | Compact release contains all verified runs and passes internal SHA256 checks | `e1_continuation_finalizer.py --interval 1800 --max-wait-hours 0`（等待 ALL_DONE + 十 run 验收，自动生成/核验/镜像；兜底 `e1_finetune_compact_release.py --verification continuation_verification.json --out <final.zip>`） |
 | Manuscript numbers | v15 numeric receipt matches current result tables | `manuscript/v15_numeric_consistency_validation.json` |
 | Manuscript layout | 8-page ICML body, no undefined references, no replacement glyphs, all figures embedded | `tectonic -X compile manuscript/icml2027_prototype.tex`；`pdftotext` / `pdfinfo` checks |
 | Anonymity | Author names, institution, local paths, emails and cluster host absent from anonymous bundle | Identity scan over `manuscript/icml2027_anonymous_code.zip` |
@@ -109,5 +109,5 @@ Location：`artifacts/backups/20261204/`
 
 - LoRA fold0/seed1, seed2, full capacity probe and folds1–4×seed0.
 - Third novel protein / SPIDR peak coordinates (optional extension): public-source search exhausted (2026-12-06 deep check); the +4 equivalent-independent-assay branch is closed by the SUPV3L1 GSE301408 neuronal assay (claim limited to the neg1c source track; not a third novel protein). Contact authors for coordinates or accept the n=2 boundary for the central ordering-reversal claim.
-- Public release of derived predictions and final anonymous artifact.
+- Public release of derived predictions and final anonymous artifact; `e1_continuation_finalizer.py` is waiting for the ten-run contract and will mirror the verified compact release automatically.
 - Final OpenReview reciprocal-reviewer and author-profile checks.

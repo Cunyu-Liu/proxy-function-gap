@@ -37,8 +37,14 @@ ssh ... 'cd /home/ProxyFunctionGap/code_rareseq && \
   nohup bash run_e1_finetune_watchdog.sh $(cat /home/ProxyFunctionGap/logs/e1_finetune_watchdog.pid 2>/dev/null || echo 2234605) \
   >/home/ProxyFunctionGap/logs/e1_finetune_watchdog.nohup.log 2>&1 </dev/null &'
 
-# 矩阵完成后的最终发布（原 driver 路径为手动步骤；recovery 路径已自动生成矩阵 zip）
-# 在集群 /home/ProxyFunctionGap/code_rareseq 下：
+# 矩阵完成后的最终发布：优先使用独立 finalizer（不改运行中 driver）
+python3 code_rareseq/e1_continuation_finalizer.py --interval 1800 --max-wait-hours 0
+# 单次检查/干跑：
+python3 code_rareseq/e1_continuation_finalizer.py --once --dry-run
+# finalizer 会等待 ALL_DONE + continuation_verification.json passed，生成并核验
+# continuation_compact_release.zip，然后镜像 zip/verification/receipt 到本地结果目录。
+
+# 手动兜底（仅在 finalizer 不可用时）：在集群 /home/ProxyFunctionGap/code_rareseq 下执行
 /root/miniconda3/envs/llr_env/bin/python e1_finetune_compact_release.py \
   --verification "$ROOT/continuation_verification.json" \
   --out "$ROOT/continuation_compact_release.zip"
@@ -64,7 +70,14 @@ ssh ... 'cd /home/ProxyFunctionGap/code_rareseq && \
 - seed2 未开始（仅 4 预存任务，合同已于 12-05 核验）；folds1–4×seed0 与 full probe 3 seeds 均未开始；s0 已验收产物未触碰（292 任务/292 test/三标记齐全）。
 - 资源：GPU 空闲 6899 MiB、cgroup 有效头部空间 ~6.7 GiB（略低于 01:12 的 ~7.3 GiB，仍高于 LoRA 4 GiB 暖缓存入场线；训练 RSS 稳定 ~2.2 GiB），full probe 入场仍被共租阻塞（6899<16000 MiB、6.7<12 GiB），watchdog+recovery 缓解在位，无需即时动作；/teams 剩余 ~175 GiB（较 23:42 回升），两存储闸均可过；continuation/watchdog/recovery/verify 四脚本集群 SHA256 与部署/同步记录全部一致，未被改动。
 
-### 4.3 部署时估计（2026-12-05，保留作历史）
+### 4.3 进度与最终发布复核（2026-12-06 12:33 实测）
+
+- driver 2234605、watchdog 2561816、训练进程 2237190 均存活；recovery 未接管，状态仍 `CONTINUATION_START`。
+- seed1 **213/292** 完成，当前 SND1_K562 neg2 正常收敛；近 3 小时约 15 分钟/任务，剩约 75 个实训任务，ETA **12-07 07:00–09:00**。seed2、folds1–4 与 full probe 尚未开始。
+- GPU 100%、cuda:0，无新 OOM/137；`/teams` 剩约 125 GiB，LoRA 与 full-probe 存储闸当前均可通过。
+- 已确认两个 driver 在 ALL_DONE 后均不自动生成最终 `continuation_compact_release.zip`；新增独立 `e1_continuation_finalizer.py` 关闭该缺口。7 项测试通过，集群只读 dry-run 正确返回 wait；常驻 finalizer 已启动，等待十 run 合同验收后自动打包、核验并镜像。
+
+### 4.4 部署时估计（2026-12-05，保留作历史）
 
 - seed1 剩 127 任务（实测 11–24 分钟/任务，随共租波动），预计 12-07 完成；seed2 288 任务约 2.5–4 天；folds1–4 共 1168 任务约 10–16 天；full probe 72 任务约 24–40 GPU 时。按 01-05 前完成 folds1–4 的周计划门槛，当前吞吐可行，但容错低。
 - 未完成：seed1/seed2 与 folds1–4 的训练+验收、full probe、最终逐窗预测发布（打包管线已验证，矩阵 zip 将由 recovery 自动生成或按上面命令手动生成）。
