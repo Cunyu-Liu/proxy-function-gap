@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "rule": "G6: any empty fold (zero assigned or retained) or retained pairs < 200 -> infeasible/not run",
+  "min_retained": 200,
+  "reason": "five non-empty folds and retained >= 200",
+  "retained": 447,
+  "retained_genes": 293,
+  "empty_folds": [],
+  "per_fold": [
+    {
+      "rbp": "SUPV3L1",
+      "fold": 0,
+      "assigned": 42,
+      "retained": 42,
+      "genes": 26,
+      "same_tile": 0,
+      "multitask_overlap150": 0,
+      "multitask_exact150": 0,
+      "single_overlap101": 0,
+      "single_exact101": 0
+    },
+    {
+      "rbp": "SUPV3L1",
+      "fold": 1,
+      "assigned": 51,
+      "retained": 51,
+      "genes": 44,
+      "same_tile": 0,
+      "multitask_overlap150": 0,
+      "multitask_exact150": 0,
+      "single_overlap101": 0,
+      "single_exact101": 0
+    },
+    {
+      "rbp": "SUPV3L1",
+      "fold": 2,
+      "assigned": 74,
+      "retained": 74,
+      "genes": 51,
+      "same_tile": 0,
+      "multitask_overlap150": 0,
+      "multitask_exact150": 0,
+      "single_overlap101": 0,
+      "single_exact101": 0
+    },
+    {
+      "rbp": "SUPV3L1",
+      "fold": 3,
+      "assigned": 230,
+      "retained": 230,
+      "genes": 135,
+      "same_tile": 0,
+      "multitask_overlap150": 0,
+      "multitask_exact150": 0,
+      "single_overlap101": 0,
+      "single_exact101": 0
+    },
+    {
+      "rbp": "SUPV3L1",
+      "fold": 4,
+      "assigned": 50,
+      "retained": 50,
+      "genes": 37,
+      "same_tile": 0,
+      "multitask_overlap150": 0,
+      "multitask_exact150": 0,
+      "single_overlap101": 0,
+      "single_exact101": 0
+    }
+  ],
+  "losses": {
+    "retained": 447,
+    "outside_complete_grid": 1,
+    "ambiguous_or_boundary": 1
+  },
+  "scoring": "run"
+}

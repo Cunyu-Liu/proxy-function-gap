@@ -42,7 +42,23 @@
     "suv3_ngn2_neg1c_genes": 294,
     "suv3_nk_neg1c_pairs": 143,
     "suv3_nk_neg1c_genes": 94,
-    "suv3_ngn2_neg1c_to_neg2_sign_flips": 2
+    "suv3_ngn2_neg1c_to_neg2_sign_flips": 2,
+    "suv3_mrb_pairs": 447,
+    "suv3_mrb_genes": 293,
+    "suv3_mrb_comparisons": 60,
+    "suv3_mrb_bootstrap_draws": 1000,
+    "suv3_mrb_delta_ap_by_combo": {
+      "SUPV3L1_HepG2_rnafm": -0.02645390132114686,
+      "SUPV3L1_K562_rnafm": 0.06477119724331991,
+      "SUPV3L1_HepG2_rinalmo": -0.01570558550884821,
+      "SUPV3L1_K562_rinalmo": -0.026632759750617466
+    },
+    "suv3_mrb_mean_delta_ap": -0.0010052623343231575,
+    "suv3_mrb_ci_excluding_zero_combos": 1,
+    "suv3_mrb_mean_order_changes": 3,
+    "suv3_mrb_individual_order_changes": 31,
+    "suv3_mrb_g6_status": "passed",
+    "suv3_mrb_head_source_track": "neg2_strict"
   },
   "source_tables": [
     "E1_强基线/results/e1_multiresbind_cross_cell_20261204/full_summary.tsv",
@@ -54,7 +70,11 @@
     "E1_强基线/results/lora_r16_f0s0_20261204/paired_frozen/tasks.tsv",
     "E5_OOD/results/ro60_altbg_sensitivity_20261205/altbg_vs_primary.tsv",
     "E5_OOD/results/suv3_gse301408/endpoint_tables.json",
-    "E5_OOD/results/suv3_gse301408/bootstrap/bootstrap.tsv"
+    "E5_OOD/results/suv3_gse301408/bootstrap/bootstrap.tsv",
+    "E5_OOD/results/suv3_gse301408/multiresbind/full_summary_supv3l1.tsv",
+    "E5_OOD/results/suv3_gse301408/multiresbind/full_internal_external_by_source_supv3l1.tsv",
+    "E5_OOD/results/suv3_gse301408/multiresbind/g6_supv3l1.json",
+    "E5_OOD/results/suv3_gse301408/multiresbind/full_supv3l1.json"
   ],
-  "note": "Recomputed 2026-12-06 after adding the SUPV3L1 GSE301408 third-assay results (compact results mirrored from the authoritative repo to root E5_OOD/results/suv3_gse301408/). RNA-FM SPIDR region-bootstrap TSV lives in the authoritative repo."
+  "note": "Recomputed 2026-12-06 after adding the descriptive optional Multi-resBind arm (neg2 strict heads; does not gate the neg1c primary endpoint; no cross-track claim). Compact receipts mirrored from repo artifacts/suv3/multiresbind/ to E5_OOD/results/suv3_gse301408/multiresbind/ in root and repo."
 }

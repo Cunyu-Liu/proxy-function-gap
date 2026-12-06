@@ -1,4 +1,9 @@
-"""Assign SSB and TROVE2 external pairs to unseen, common source-model folds."""
+"""Assign external pairs (SSB, TROVE2, SUPV3L1) to unseen, common source-model folds.
+
+--rbps selects a subset of ASSAYS; the default (SSB TROVE2) reproduces the legacy
+run exactly. Non-default selections write suffixed receipts (inputs_<rbps>.json,
+fold_coverage_<rbps>.tsv) so the legacy receipts are never rewritten.
+"""
 
 import argparse
 import json
@@ -15,7 +20,9 @@ from e1_multiresbind_data import CELLS, TileMap, features
 ASSAYS = {
     "SSB": ("ecclip_panel/ssb_matched", "SSB_HEK293T_ecCLIP"),
     "TROVE2": ("ro60_iclip_2015/gm_matched", "TROVE2_GM12878_iCLIP"),
+    "SUPV3L1": ("suv3_gse301408/multiresbind_ngn2", "SUV3_Ngn2_ecCLIP"),
 }
+DEFAULT_RBPS = ("SSB", "TROVE2")
 
 
 def source_rows(e0, rbp):
@@ -150,7 +157,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("root", "e0", "genome"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument(
+        "--rbps", nargs="+", choices=sorted(ASSAYS), default=None,
+        help="assays to process (default: SSB TROVE2)",
+    )
     a = parser.parse_args()
+    rbps = tuple(a.rbps) if a.rbps else DEFAULT_RBPS
+    suffix = "" if rbps == DEFAULT_RBPS else "_" + "_".join(rbps).lower()
     work = a.root / "e1_multiresbind_cross_cell_20261204"
     out = a.root / "e5" / "external_multiresbind_20261204"
     mapper = TileMap(a.e0 / "splits/region_fold_map.id90.tsv")
@@ -165,15 +178,15 @@ def main():
     with pysam.FastaFile(str(a.genome)) as genome, pyBigWig.open(
         str(annotations / "rareseq-multi-resbind-plus.bw")
     ) as plus, pyBigWig.open(str(annotations / "rareseq-multi-resbind-minus.bw")) as minus:
-        for rbp in ASSAYS:
+        for rbp in rbps:
             rows, report = assay_inputs(
                 a.root, a.e0, work, out, mapper, genome, plus, minus, tile_table, source_sequences, rbp
             )
             summaries.append(report)
             by_fold.extend(rows)
             print(report, flush=True)
-    pd.DataFrame(by_fold).to_csv(out / "fold_coverage.tsv", sep="\t", index=False)
-    (out / "inputs.json").write_text(json.dumps(dict(status="passed", assays=summaries), indent=2) + "\n")
+    pd.DataFrame(by_fold).to_csv(out / f"fold_coverage{suffix}.tsv", sep="\t", index=False)
+    (out / f"inputs{suffix}.json").write_text(json.dumps(dict(status="passed", assays=summaries), indent=2) + "\n")
 
 
 if __name__ == "__main__":

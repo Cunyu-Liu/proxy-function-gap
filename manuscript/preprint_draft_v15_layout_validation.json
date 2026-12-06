@@ -6,22 +6,25 @@
   "blank_pages": 0,
   "out_of_page_text_blocks": 0,
   "replacement_glyphs": 0,
-  "sha256": "d8c7976222de534eb995fe0f30e4016b7c0f5bbc6f4d6ca3031c98cca360af25",
+  "sha256": "1a60e71459b1a712dd4543c2bc902067fa7053255ab645c11e91a77fa25fb805",
   "required_text_checked": [
-    "all six covered-tile RNA-FM region-bootstrap intervals crossed zero",
-    "two independently assayed proteins",
-    "Limitations",
-    "AI use disclosure",
-    "Pending results and backfill locations",
-    "All twelve head-minus-retrieval AP contrasts",
-    "A third assay repeats the retrieval comparison for a panel protein in neuronal cells",
     "2.37 AP points over retrieval in Ngn2",
     "4.41 points in NK",
     "not a third novel protein",
     "two of the four Ngn2 combinations changed sign",
-    "Multi-resBind was not run on this panel",
-    "Rhine",
-    "10.1101/2025.08.04.668575"
+    "The prespecified optional Multi-resBind arm",
+    "447 across 293 genes",
+    "60 comparisons",
+    "1,000 paired gene-bootstrap draws",
+    "frozen other-RBP-source (neg2) strict checkpoints",
+    "descriptive only",
+    "cannot be combined with the neg1c endpoint into a cross-track claim",
+    "31 of 60 individual fits changed sign",
+    "Multi-resBind showed no consistent advantage on this neuronal panel",
+    "Limitations",
+    "AI use disclosure",
+    "Pending results and backfill locations",
+    "Rhine"
   ],
-  "note": "Rebuilt 2026-12-06 (pandoc --citeproc + tectonic) after adding the SUPV3L1 GSE301408 third-assay results (neg1c-only claim), Rhine 2025 reference, Methods and Limitations updates. Required-text check tolerates line-break hyphenation."
+  "note": "Rebuilt 2026-12-06 (pandoc --citeproc + tectonic) after adding the descriptive optional Multi-resBind arm (neg2 strict heads, 447/293, 60 comparisons, 1000 draws) to the SUPV3L1 third-assay section; abstract/Limitations/Methods/Discussion updated consistently. Required-text check tolerates line-break hyphenation."
 }

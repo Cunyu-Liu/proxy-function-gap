@@ -1,0 +1,5 @@
+rbp	source	encoder	assay	folds	seeds	paired_fits	internal_multi_minus_head_ap50	external_multi_minus_head_ap	mean_order_changes	individual_order_changes
+SUPV3L1	SUPV3L1_HepG2	rinalmo	SUV3_Ngn2_ecCLIP	5	3	15	0.03561130440568176	-0.010054620902227633	True	8
+SUPV3L1	SUPV3L1_HepG2	rnafm	SUV3_Ngn2_ecCLIP	5	3	15	0.018985009023395852	-0.014428915361899849	True	9
+SUPV3L1	SUPV3L1_K562	rinalmo	SUV3_Ngn2_ecCLIP	5	3	15	0.03735887884672888	-0.012701409030412147	True	10
+SUPV3L1	SUPV3L1_K562	rnafm	SUV3_Ngn2_ecCLIP	5	3	15	0.04525510573423327	0.018113367309595504	False	4

@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-06T04:21:07.322358+00:00",
-  "repo_head": "baa9e6c88b135ab4a8925922ca317e78357f3860",
+  "generated_at": "2026-12-06T08:03:03.263732+00:00",
+  "repo_head": "9e9490c834564ca91795f7a05a098b1bf47a5951",
   "audit_script_sha256": "51933ef7c03884aae7ef180b4650ab146da4b26d608e9c05eb47caf32c689727",
   "sanitize_replacements": null,
-  "anonymous_bundle_sha256": "fcf06c02477cb9ca465fc7b1b8a87635f62b2f496097e33fe9f1a0f1423fb917",
+  "anonymous_bundle_sha256": "8abef6b591a9fa1924963c20b3f74746f82a8ab15fb99e53d507c0f3f5866fcd",
   "checks": {
     "manifest_receipts": {
       "passed": true,
@@ -12,22 +12,22 @@
         {
           "path": "manuscript/icml2027_prototype_validation.json",
           "resolved_at": "repo",
-          "expected": "779ae475c3327302baa085b2a1566a650ae1d96eb501a1410e98a8492d694fe5",
-          "actual": "779ae475c3327302baa085b2a1566a650ae1d96eb501a1410e98a8492d694fe5",
+          "expected": "30a20ec31ec40854739efacfa0dd8ce2ac093a6a3b665faeb4991378e0477b6c",
+          "actual": "30a20ec31ec40854739efacfa0dd8ce2ac093a6a3b665faeb4991378e0477b6c",
           "passed": true
         },
         {
           "path": "manuscript/preprint_draft_v15_layout_validation.json",
           "resolved_at": "repo",
-          "expected": "711c798234b244835a5e927d839eca145e46c14c4c428af975935e5d29cbdd64",
-          "actual": "711c798234b244835a5e927d839eca145e46c14c4c428af975935e5d29cbdd64",
+          "expected": "df29d74b0c88d09ab9344575456becf04bbf9fbf39d7e2adfe54ae2f9e8c2bd4",
+          "actual": "df29d74b0c88d09ab9344575456becf04bbf9fbf39d7e2adfe54ae2f9e8c2bd4",
           "passed": true
         },
         {
           "path": "manuscript/v15_numeric_consistency_validation.json",
           "resolved_at": "repo",
-          "expected": "4b557a89b5c8a518242182a05f713c85404ed70262bb3fb1a8ab5abbda066386",
-          "actual": "4b557a89b5c8a518242182a05f713c85404ed70262bb3fb1a8ab5abbda066386",
+          "expected": "7c28c86303bb83e9774439fae98780101cf6a09c050ba07ec06d0c9ab135190a",
+          "actual": "7c28c86303bb83e9774439fae98780101cf6a09c050ba07ec06d0c9ab135190a",
           "passed": true
         },
         {
@@ -78,6 +78,20 @@
           "expected": "446425c282750a9f5a98c8aa7abf6f5a89f4bfe5803dace42b8d2d3556bce281",
           "actual": "446425c282750a9f5a98c8aa7abf6f5a89f4bfe5803dace42b8d2d3556bce281",
           "passed": true
+        },
+        {
+          "path": "E5_OOD/results/suv3_gse301408/multiresbind/full_summary_supv3l1.tsv",
+          "resolved_at": "repo",
+          "expected": "f2f156ba36f52193dd656a0fdacfb6596d5048e7186b472cdbbbe71f51270176",
+          "actual": "f2f156ba36f52193dd656a0fdacfb6596d5048e7186b472cdbbbe71f51270176",
+          "passed": true
+        },
+        {
+          "path": "E5_OOD/results/suv3_gse301408/multiresbind/full_supv3l1.json",
+          "resolved_at": "repo",
+          "expected": "dcc9cf1628216a145a59c794ee4a3f3946db309ca9a36b1630e62a532282b6bb",
+          "actual": "dcc9cf1628216a145a59c794ee4a3f3946db309ca9a36b1630e62a532282b6bb",
+          "passed": true
         }
       ]
     },
@@ -125,15 +139,15 @@
         {
           "receipt": "manuscript/icml2027_prototype_validation.json",
           "pdf": "manuscript/icml2027_prototype.pdf",
-          "expected": "a17d2b813fa293ecb98c5b959ae0dbbcb4fae0cf1d91d16d15780b4a1371bd60",
-          "actual": "a17d2b813fa293ecb98c5b959ae0dbbcb4fae0cf1d91d16d15780b4a1371bd60",
+          "expected": "bb1c2446ab5c7f2640f30466ebd86ff88966cc2b7e2e2f2e02e030ce6f034770",
+          "actual": "bb1c2446ab5c7f2640f30466ebd86ff88966cc2b7e2e2f2e02e030ce6f034770",
           "passed": true
         },
         {
           "receipt": "manuscript/preprint_draft_v15_layout_validation.json",
           "pdf": "manuscript/preprint_draft_v15_directionA.pdf",
-          "expected": "d8c7976222de534eb995fe0f30e4016b7c0f5bbc6f4d6ca3031c98cca360af25",
-          "actual": "d8c7976222de534eb995fe0f30e4016b7c0f5bbc6f4d6ca3031c98cca360af25",
+          "expected": "1a60e71459b1a712dd4543c2bc902067fa7053255ab645c11e91a77fa25fb805",
+          "actual": "1a60e71459b1a712dd4543c2bc902067fa7053255ab645c11e91a77fa25fb805",
           "passed": true
         }
       ]
@@ -141,8 +155,8 @@
     "anonymous_identity_scan": {
       "passed": true,
       "hits": {},
-      "entries_including_dirs": 261,
-      "files": 244,
+      "entries_including_dirs": 269,
+      "files": 251,
       "python_syntax_errors": []
     },
     "anonymous_python_syntax": {
@@ -169,6 +183,13 @@
         {
           "gate": "Full-capacity probe",
           "script": "code_rareseq/r3_capacity_verdict.py",
+          "unknown_flags": [],
+          "missing_required_flags": [],
+          "passed": true
+        },
+        {
+          "gate": "Final predictions",
+          "script": "code_rareseq/e1_continuation_finalizer.py",
           "unknown_flags": [],
           "missing_required_flags": [],
           "passed": true

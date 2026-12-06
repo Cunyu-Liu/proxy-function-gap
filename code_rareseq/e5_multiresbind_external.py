@@ -1,4 +1,9 @@
-"""Compare strictly donor-restricted heads and Multi-resBind on region-held-out external pairs."""
+"""Compare strictly donor-restricted heads and Multi-resBind on region-held-out external pairs.
+
+--rbps selects a subset of ASSAYS; the default (SSB TROVE2) reproduces the legacy
+run exactly. Non-default selections read and write suffixed receipts so the
+legacy phase tables are never rewritten.
+"""
 
 import argparse
 import json
@@ -14,7 +19,7 @@ from e1_frozen_baselines import embedding_rows, require_cuda
 from e1_multiresbind import ResidualBind, independent_forward
 from e1_multiresbind_evaluate import checked_metrics
 from e1_multiresbind_specificity import predict
-from e5_multiresbind_external_data import ASSAYS
+from e5_multiresbind_external_data import ASSAYS, DEFAULT_RBPS
 from ecclip_ssb_evaluate import external_vectors
 from ro60_gene_uncertainty import ranked, weighted_metrics
 
@@ -74,7 +79,7 @@ def bootstrap(records, device):
     return original, np.quantile(np.concatenate(effects), [0.025, 0.975], axis=0)
 
 
-def compare_source_orderings(internal, external, out, phase):
+def compare_source_orderings(internal, external, out, phase, suffix=""):
     keys = ["source", "encoder", "fold", "seed"]
     internal = internal[internal.baseline.isin(["head_rnafm", "head_rinalmo"])].copy()
     internal["encoder"] = internal.baseline.str.removeprefix("head_")
@@ -99,7 +104,7 @@ def compare_source_orderings(internal, external, out, phase):
         *signs,
         "ordering_changes",
     ]
-    joined[cols].to_csv(out / f"{phase}_internal_external_same_source.tsv", sep="\t", index=False)
+    joined[cols].to_csv(out / f"{phase}_internal_external_same_source{suffix}.tsv", sep="\t", index=False)
     rows = []
     for (rbp, source, enc, assay), g in joined.groupby(["rbp", "source", "encoder", "assay"]):
         a, b = g[signs].mean()
@@ -118,19 +123,28 @@ def compare_source_orderings(internal, external, out, phase):
                 individual_order_changes=int(g.ordering_changes.sum()),
             )
         )
-    pd.DataFrame(rows).to_csv(out / f"{phase}_internal_external_by_source.tsv", sep="\t", index=False)
+    pd.DataFrame(rows).to_csv(out / f"{phase}_internal_external_by_source{suffix}.tsv", sep="\t", index=False)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--phase", choices=["pilot", "full"], required=True)
+    parser.add_argument(
+        "--rbps", nargs="+", choices=sorted(ASSAYS), default=None,
+        help="assays to score (default: SSB TROVE2)",
+    )
     a = parser.parse_args()
+    rbps = tuple(a.rbps) if a.rbps else DEFAULT_RBPS
+    suffix = "" if rbps == DEFAULT_RBPS else "_" + "_".join(rbps).lower()
     work = a.root / "e1_multiresbind_cross_cell_20261204"
     strict = a.root / "e1_tail_cross_cell_strict_20261204"
     out = a.root / "e5/external_multiresbind_20261204"
-    if json.loads((out / "inputs.json").read_text())["status"] != "passed":
+    inputs = json.loads((out / f"inputs{suffix}.json").read_text())
+    if inputs["status"] != "passed":
         raise ValueError("External pairs have not passed input verification")
+    if {s["rbp"] for s in inputs["assays"]} != set(rbps):
+        raise ValueError("Input verification receipt does not match the selected assays")
     full = a.phase == "full"
     if json.loads((work / f"{a.phase}.json").read_text())["source_models"] != (30 if full else 2):
         raise ValueError("Internal comparison incomplete")
@@ -140,7 +154,8 @@ def main():
     folds = range(5 if full else 1)
     seeds = range(3 if full else 1)
     tasks, summary = [], []
-    for rbp, (path, external) in ASSAYS.items():
+    for rbp in rbps:
+        path, external = ASSAYS[rbp]
         atlas = a.root / "e5" / path
         dest = out / rbp
         pairs = pd.read_csv(dest / "pairs.tsv.gz", sep="\t")
@@ -230,19 +245,19 @@ def main():
                         row["delta_" + m + "_lo"], row["delta_" + m + "_hi"] = ci[:, i]
                 summary.append(row)
             del emb
-    if len(tasks) != 8 * len(folds) * len(seeds):
+    if len(tasks) != 4 * len(rbps) * len(folds) * len(seeds):
         raise ValueError("Incomplete external assay, source and seed matrix")
     task_frame = pd.DataFrame(tasks)
-    task_frame.to_csv(out / f"{a.phase}_tasks.tsv", sep="\t", index=False)
+    task_frame.to_csv(out / f"{a.phase}_tasks{suffix}.tsv", sep="\t", index=False)
     internal = pd.read_csv(work / f"{a.phase}_tasks.tsv", sep="\t")
-    compare_source_orderings(internal, task_frame, out, a.phase)
+    compare_source_orderings(internal, task_frame, out, a.phase, suffix)
     table = pd.DataFrame(summary)
-    table.to_csv(out / f"{a.phase}_summary.tsv", sep="\t", index=False)
-    (out / f"{a.phase}.json").write_text(
+    table.to_csv(out / f"{a.phase}_summary{suffix}.tsv", sep="\t", index=False)
+    (out / f"{a.phase}{suffix}.json").write_text(
         json.dumps(
             dict(
                 status="passed",
-                assays=2,
+                assays=len(rbps),
                 model_comparisons=len(tasks),
                 gene_bootstraps=1000 if full else 0,
                 cuda=hw,

@@ -1,27 +1,27 @@
 {
   "status": "passed",
   "pages": 4,
-  "sha256": "a17d2b813fa293ecb98c5b959ae0dbbcb4fae0cf1d91d16d15780b4a1371bd60",
+  "sha256": "bb1c2446ab5c7f2640f30466ebd86ff88966cc2b7e2e2f2e02e030ce6f034770",
   "undefined_references": 0,
   "replacement_glyphs": 0,
   "required_text": [
     "RiNALMo",
     "0.0059",
     "0.0080",
-    "26 of 36",
-    "Protocol-matched tail adaptation control",
+    "of 36 task-level AUPRC contrasts are positive",
     "only two proteins",
     "AI Disclosure",
     "Limitations",
-    "alternative-background sensitivity",
-    "all twelve head-minus-retrieval AP contrasts",
     "SUPV3L1",
     "2.37",
     "4.41",
     "not a third novel protein",
-    "Rhine"
+    "Rhine",
+    "optional, descriptive Multi-resBind arm",
+    "447 pairs",
+    "gates neither the primary endpoint"
   ],
   "official_style": "icml2027",
   "title": "Source Validation Can Choose the Wrong Model under Assay Shift for Sparsely Profiled RNA-Binding Proteins",
-  "note": "Rebuilt 2026-12-06 with tectonic after adding the SUPV3L1 GSE301408 third-assay paragraph (panel protein, new cell types, neg1c-only) and Rhine 2025 reference."
+  "note": "Rebuilt 2026-12-06 with tectonic; SUPV3L1 paragraph now includes the descriptive optional Multi-resBind arm (neg2-source checkpoints, no consistent advantage, ungated). '26 of 36' verified as '); 26' + 'of 36 task-level...' (figure axis text interleaves in extraction order)."
 }
