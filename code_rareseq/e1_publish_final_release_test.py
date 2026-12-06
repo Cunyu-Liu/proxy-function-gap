@@ -329,6 +329,37 @@ class ValidationTest(PublisherFixture):
         self.assertEqual(self.gh_state()["releases"], {})
 
 
+class StandaloneSanitizationTest(PublisherFixture):
+    def test_standalone_json_assets_are_sanitized_before_publish(self):
+        mirror = self.copy_mirror()
+        receipt_path = mirror / RECEIPT_NAME
+        verification_path = mirror / VERIFICATION_NAME
+        receipt = json.loads(receipt_path.read_text())
+        verification = json.loads(verification_path.read_text())
+        marker = "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/example"
+        receipt["public_note"] = marker
+        verification["public_note"] = marker
+        verification_path.write_text(json.dumps(verification))
+        receipt["gate"]["verification_sha256"] = sha256_file(verification_path)
+        receipt_path.write_text(json.dumps(receipt))
+        original_receipt = receipt_path.read_bytes()
+        original_verification = verification_path.read_bytes()
+
+        proc = self.run_publisher("--publish", mirror=mirror)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        release = self.gh_state()["releases"]["e1-final-predictions-test"]
+        assets = {asset["name"]: base64.b64decode(asset["b64"]) for asset in release["assets"]}
+        for name in (RECEIPT_NAME, VERIFICATION_NAME):
+            self.assertNotIn(marker.encode(), assets[name])
+            self.assertIn(b"<CLUSTER_ROOT>", assets[name])
+        self.assertEqual(receipt_path.read_bytes(), original_receipt)
+        self.assertEqual(verification_path.read_bytes(), original_verification)
+        published = json.loads((self.out_dir / pub.PUBLISH_RECEIPT_NAME).read_text())
+        self.assertGreaterEqual(published["sanitization"]["total_replacements"], 2)
+        self.assertEqual(set(published["sanitization"]["files_modified"]),
+                         {RECEIPT_NAME, VERIFICATION_NAME})
+
+
 class TagTest(PublisherFixture):
     def test_invalid_tags_block_before_any_call(self):
         for tag in ["bad tag", "-leading", "foo..bar", "x.lock", "a/b", "tag;", ""]:

@@ -60,7 +60,7 @@ from e1_continuation_finalizer import (
     verify_archive,
     write_atomic,
 )
-from e1_finetune_compact_release import scan_archive
+from e1_finetune_compact_release import assert_clean_bytes, sanitize_text, scan_archive
 
 REPO = Path(__file__).resolve().parents[1]
 PUBLISH_RECEIPT_NAME = "e1_final_release_publish_receipt.json"
@@ -318,16 +318,29 @@ def plan_assets(gh, tag, staged):
 
 def stage_assets(archive_path, verification_path, receipt_path, staging):
     staged = {}
+    counts, modified = {}, []
     for source, name in ((archive_path, ARCHIVE_NAME),
                          (verification_path, VERIFICATION_NAME),
                          (receipt_path, RECEIPT_NAME)):
         target = Path(staging) / name
         shutil.copy2(source, target)
+        if name.endswith(".json"):
+            text = target.read_text(encoding="utf-8")
+            sanitized = sanitize_text(text, counts)
+            if sanitized != text:
+                target.write_text(sanitized, encoding="utf-8")
+                modified.append(name)
+        assert_clean_bytes(target.read_bytes(), name)
         staged[name] = target
     sums_text = build_sha256sums(staged)
     (Path(staging) / SHA256SUMS_NAME).write_text(sums_text, encoding="utf-8")
     staged[SHA256SUMS_NAME] = Path(staging) / SHA256SUMS_NAME
-    return staged, sums_text
+    sanitization = {
+        "replacements": counts,
+        "total_replacements": sum(counts.values()),
+        "files_modified": sorted(modified),
+    }
+    return staged, sums_text, sanitization
 
 
 def verify_remote_assets(gh, tag, staged):
@@ -346,13 +359,14 @@ def verify_remote_assets(gh, tag, staged):
     return final
 
 
-def publish(args, gh, staged, sums_text, evidence, target_info):
+def publish(args, gh, staged, sums_text, evidence, target_info, sanitization):
     plan = plan_assets(gh, args.tag, staged)
     if plan["conflicts"]:
         raise ConflictError("remote asset content differs; refusing to overwrite: "
                             + ", ".join(plan["conflicts"]))
     plan["validation"] = evidence
     plan["target"] = target_info
+    plan["sanitization"] = sanitization
     plan["sha256sums"] = sums_text
     if not args.publish:
         plan["mode"] = "dry_run"
@@ -385,6 +399,7 @@ def publish(args, gh, staged, sums_text, evidence, target_info):
         "release_url": final.get("url"),
         "title": args.title,
         "validation": evidence,
+        "sanitization": sanitization,
         "assets": plan["assets"],
         "sha256sums_path": str(sums_path),
         "sha256sums": sums_text,
@@ -446,9 +461,9 @@ def main():
     gh = GhClient(args.gh, args.repo)
     try:
         with tempfile.TemporaryDirectory(prefix=".e1_publish_stage_") as staging:
-            staged, sums_text = stage_assets(archive_path, verification_path,
-                                             receipt_path, staging)
-            plan = publish(args, gh, staged, sums_text, evidence, target_info)
+            staged, sums_text, sanitization = stage_assets(
+                archive_path, verification_path, receipt_path, staging)
+            plan = publish(args, gh, staged, sums_text, evidence, target_info, sanitization)
     except ConflictError as exc:
         print(json.dumps({"status": "conflict", "message": str(exc)},
                          ensure_ascii=False, indent=2))
