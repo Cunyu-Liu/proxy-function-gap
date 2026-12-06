@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "run_id": "E5-suv3_score_verify-20261206-023947-ZDLg6Y",
+  "combo": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rinalmo/SUV3_NK_ecCLIP_neg2",
+  "external_name": "SUV3_NK_ecCLIP",
+  "track": "neg2",
+  "model": "rinalmo-giga",
+  "retained_pairs": 143,
+  "G1": {
+    "n_pairs": 143,
+    "n_genes": 94,
+    "min_pairs": 120,
+    "min_genes": 60
+  },
+  "code_version": "2717669a483fa52e9c9a0ce4a1727ef0eef19802eecf6657c11f614baaf02008",
+  "metric_recompute_max_abs_diff": 0.0,
+  "summary_recompute": {
+    "n_groups": 8
+  },
+  "sentinel_min_cosine": {
+    "pos": 0.9999917373490854,
+    "neg": 0.9999782099920648
+  },
+  "own_test_replay_max_abs_diff": 0.0,
+  "own_test_replay_device": "cuda:0",
+  "checkpoint_verification": {
+    "present": true,
+    "passed": true,
+    "cv_metrics_recalculated": true,
+    "all_npz_finite": true,
+    "strict_train_and_cuda_audit_passed": true
+  },
+  "checks": {
+    "grid_15_rows_per_source_slice": true,
+    "metrics_recomputed_from_npz": true,
+    "source_summary_recomputed_15row_equal_weight": true,
+    "population_and_slices_match_frozen": true,
+    "G1": {
+      "n_pairs": 143,
+      "n_genes": 94,
+      "min_pairs": 120,
+      "min_genes": 60
+    },
+    "sentinel_replay": true,
+    "own_test_replay": true,
+    "checkpoint_acceptance_artifact": true
+  },
+  "problems": [],
+  "note": "independent recomputation from saved NPZ (sklearn); readout gate per \u00a77.7/C2/F2"
+}

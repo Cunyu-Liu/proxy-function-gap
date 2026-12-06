@@ -25,7 +25,24 @@
       -1.19
     ],
     "altbg_other_auroc_positive": true,
-    "altbg_variant_verifications_passed": 3
+    "altbg_variant_verifications_passed": 3,
+    "suv3_ngn2_neg1c_mean_gain": 0.023692418015568074,
+    "suv3_ngn2_neg1c_ci": [
+      0.0144563454779747,
+      0.0335813149622579
+    ],
+    "suv3_nk_neg1c_mean_gain": 0.04409391887210313,
+    "suv3_nk_neg1c_ci": [
+      0.0245618776987508,
+      0.063344724246503
+    ],
+    "suv3_ngn2_novel_gene_gain": 0.02433448643290645,
+    "suv3_ngn2_q05_gain": 0.030585041346761523,
+    "suv3_ngn2_neg1c_pairs": 449,
+    "suv3_ngn2_neg1c_genes": 294,
+    "suv3_nk_neg1c_pairs": 143,
+    "suv3_nk_neg1c_genes": 94,
+    "suv3_ngn2_neg1c_to_neg2_sign_flips": 2
   },
   "source_tables": [
     "E1_强基线/results/e1_multiresbind_cross_cell_20261204/full_summary.tsv",
@@ -35,7 +52,9 @@
     "proxy-function-gap/E5_OOD/results/spidr_multiresbind_signal/region_bootstrap.tsv",
     "E1_强基线/results/e1_frozen_matched_tail36/effect_summary.tsv",
     "E1_强基线/results/lora_r16_f0s0_20261204/paired_frozen/tasks.tsv",
-    "E5_OOD/results/ro60_altbg_sensitivity_20261205/altbg_vs_primary.tsv"
+    "E5_OOD/results/ro60_altbg_sensitivity_20261205/altbg_vs_primary.tsv",
+    "E5_OOD/results/suv3_gse301408/endpoint_tables.json",
+    "E5_OOD/results/suv3_gse301408/bootstrap/bootstrap.tsv"
   ],
-  "note": "Recomputed 2026-12-06 after adding the TROVE2 alternative-background sensitivity; RNA-FM SPIDR region-bootstrap TSV lives in the authoritative repo (root has only the JSON). Headline strings re-checked against the edited Markdown."
+  "note": "Recomputed 2026-12-06 after adding the SUPV3L1 GSE301408 third-assay results (compact results mirrored from the authoritative repo to root E5_OOD/results/suv3_gse301408/). RNA-FM SPIDR region-bootstrap TSV lives in the authoritative repo."
 }

@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "pages": 4,
-  "sha256": "e6b4bb4b5322a09576412c1b6b6d94ca5a4cfca1d90b52f304fb185708831664",
+  "sha256": "a17d2b813fa293ecb98c5b959ae0dbbcb4fae0cf1d91d16d15780b4a1371bd60",
   "undefined_references": 0,
   "replacement_glyphs": 0,
   "required_text": [
@@ -14,9 +14,14 @@
     "AI Disclosure",
     "Limitations",
     "alternative-background sensitivity",
-    "all twelve head-minus-retrieval AP contrasts"
+    "all twelve head-minus-retrieval AP contrasts",
+    "SUPV3L1",
+    "2.37",
+    "4.41",
+    "not a third novel protein",
+    "Rhine"
   ],
   "official_style": "icml2027",
   "title": "Source Validation Can Choose the Wrong Model under Assay Shift for Sparsely Profiled RNA-Binding Proteins",
-  "note": "Rebuilt 2026-12-06 with tectonic after adding the TROVE2 alternative-background sensitivity (background-definition evidence only)."
+  "note": "Rebuilt 2026-12-06 with tectonic after adding the SUPV3L1 GSE301408 third-assay paragraph (panel protein, new cell types, neg1c-only) and Rhine 2025 reference."
 }

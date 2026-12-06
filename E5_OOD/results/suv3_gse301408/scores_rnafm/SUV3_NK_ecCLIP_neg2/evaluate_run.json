@@ -1,0 +1,66 @@
+{
+  "run_id": "E5-suv3_external_score-20261206-023743-ZDLg6Y",
+  "sentinel_min_cosine": {
+    "pos": 0.9999978542327881,
+    "neg": 0.9999964237213135
+  },
+  "device": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5090",
+    "numeric_probe": [
+      2.5,
+      -6.0
+    ]
+  },
+  "encoder": "rnafm",
+  "own_test_replay_max_abs_diff": 0.0,
+  "checkpoint_verification": {
+    "present": true,
+    "passed": true,
+    "cv_metrics_recalculated": true,
+    "all_npz_finite": true,
+    "strict_train_and_cuda_audit_passed": true
+  },
+  "retained_pairs": 143,
+  "retained_genes": 94,
+  "retained_field": "excluded_strict_all_tracks",
+  "G1": {
+    "n_pairs": 143,
+    "n_genes": 94,
+    "min_pairs": 120,
+    "min_genes": 60
+  },
+  "slices": [
+    {
+      "slice": "all",
+      "n_pairs": 143,
+      "n_genes": 94,
+      "n_exonic": 8,
+      "n_chrm": 0
+    },
+    {
+      "slice": "novel_genes",
+      "n_pairs": 114,
+      "n_genes": 82,
+      "n_exonic": 8,
+      "n_chrm": 0
+    },
+    {
+      "slice": "q05",
+      "n_pairs": 105,
+      "n_genes": 66,
+      "n_exonic": 3,
+      "n_chrm": 0
+    },
+    {
+      "slice": "non_chrm",
+      "n_pairs": 143,
+      "n_genes": 94,
+      "n_exonic": 8,
+      "n_chrm": 0
+    }
+  ],
+  "scoring_performed": true,
+  "self_report": true,
+  "note": "independent verification by suv3_score_verify.py is required before readout"
+}

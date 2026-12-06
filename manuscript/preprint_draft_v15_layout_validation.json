@@ -1,22 +1,27 @@
 {
   "status": "passed",
-  "pages": 34,
+  "pages": 35,
   "expected_captions": 13,
   "missing_captions": 0,
   "blank_pages": 0,
   "out_of_page_text_blocks": 0,
   "replacement_glyphs": 0,
-  "sha256": "bfe52ea008d3caee21a4517e417e8c633a1af8a2d6134794d6caa5b2433474f7",
+  "sha256": "d8c7976222de534eb995fe0f30e4016b7c0f5bbc6f4d6ca3031c98cca360af25",
   "required_text_checked": [
     "all six covered-tile RNA-FM region-bootstrap intervals crossed zero",
     "two independently assayed proteins",
     "Limitations",
     "AI use disclosure",
     "Pending results and backfill locations",
-    "no cross-fold capacity conclusion is drawn here",
     "All twelve head-minus-retrieval AP contrasts",
-    "alternative background variants",
-    "does not remedy peak-selection bias"
+    "A third assay repeats the retrieval comparison for a panel protein in neuronal cells",
+    "2.37 AP points over retrieval in Ngn2",
+    "4.41 points in NK",
+    "not a third novel protein",
+    "two of the four Ngn2 combinations changed sign",
+    "Multi-resBind was not run on this panel",
+    "Rhine",
+    "10.1101/2025.08.04.668575"
   ],
-  "note": "Rebuilt 2026-12-06 (pandoc --citeproc + tectonic) after adding the prespecified TROVE2 alternative-background sensitivity (Results, Limitations, evidence index)."
+  "note": "Rebuilt 2026-12-06 (pandoc --citeproc + tectonic) after adding the SUPV3L1 GSE301408 third-assay results (neg1c-only claim), Rhine 2025 reference, Methods and Limitations updates. Required-text check tolerates line-break hyphenation."
 }

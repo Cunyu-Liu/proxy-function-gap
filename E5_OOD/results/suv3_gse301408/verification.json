@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "run_id": "E5-suv3_full_matrix_verify-20261206-023957-ZDLg6Y",
+  "code_version": "2717669a483fa52e9c9a0ce4a1727ef0eef19802eecf6657c11f614baaf02008",
+  "grid": "2 encoders x 2 experiments x 2 tracks; neg1c primary readout",
+  "combos": [
+    {
+      "encoder": "rnafm",
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg1c",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rnafm/SUV3_Ngn2_ecCLIP_neg1c",
+      "status": "passed",
+      "retained_pairs": 449,
+      "verification_sha256": "b2ab922f09827c361a2cc9a78c49cfa2b5628791802d7ea55470e733e4b50f67"
+    },
+    {
+      "encoder": "rnafm",
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg2",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rnafm/SUV3_Ngn2_ecCLIP_neg2",
+      "status": "passed",
+      "retained_pairs": 441,
+      "verification_sha256": "72baac71868ae75a031c300a11377c7ec9c714774f23d464f21f1bb91ae22b79"
+    },
+    {
+      "encoder": "rnafm",
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg1c",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rnafm/SUV3_NK_ecCLIP_neg1c",
+      "status": "passed",
+      "retained_pairs": 143,
+      "verification_sha256": "d5ceb2c85bd9b206d93c4dbe8d81d5cf865a083f078e14cba80a03f631d9ecad"
+    },
+    {
+      "encoder": "rnafm",
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg2",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rnafm/SUV3_NK_ecCLIP_neg2",
+      "status": "passed",
+      "retained_pairs": 143,
+      "verification_sha256": "6769552683edd642b1db5054f3a257a49c259096afa3e6a9929a6308153d2f02"
+    },
+    {
+      "encoder": "rinalmo",
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg1c",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rinalmo/SUV3_Ngn2_ecCLIP_neg1c",
+      "status": "passed",
+      "retained_pairs": 449,
+      "verification_sha256": "8e0db0ea1fc7547892ca6164a83a9ca89302e2de7896a39b7e550fcf74b8d06b"
+    },
+    {
+      "encoder": "rinalmo",
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg2",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rinalmo/SUV3_Ngn2_ecCLIP_neg2",
+      "status": "passed",
+      "retained_pairs": 441,
+      "verification_sha256": "c1fc5a948e4a394129fdbab71b4fd88b99c00a21882f43db4700377dc6b593e8"
+    },
+    {
+      "encoder": "rinalmo",
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg1c",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rinalmo/SUV3_NK_ecCLIP_neg1c",
+      "status": "passed",
+      "retained_pairs": 143,
+      "verification_sha256": "92078630face4c5fbdee8cba2f052adead465a2868079e3273f68c25b754fd75"
+    },
+    {
+      "encoder": "rinalmo",
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg2",
+      "path": "/teams/HoulabData_1788502323/liucunyu/ProxyFunctionGap/RARESeq/e5/suv3_gse301408/scores_rinalmo/SUV3_NK_ecCLIP_neg2",
+      "status": "passed",
+      "retained_pairs": 143,
+      "verification_sha256": "a4f5b6b8977530c9c0322a4982c852fc8fc78844ef8054a7a87b52cb42198779"
+    }
+  ],
+  "problems": [],
+  "note": "full-matrix gate; bootstrap and readout require status=passed"
+}

@@ -137,7 +137,7 @@ def check_gate_interfaces(root, manifest_text):
     return {"passed": all(r["passed"] for r in results), "commands": results}
 
 
-def check_scores(root):
+def check_scores(root, reference):
     docs = ["README.md", "ICML_2027_READINESS_REPORT.md", "RELEASE_MANIFEST_2026-12-05.md",
             "项目信息卡_2026-12-05.md", "周报/W10_2026-12-05.md"]
     results = []
@@ -146,8 +146,8 @@ def check_scores(root):
         text = (root / rel).read_text()
         current = declared.findall(text)
         results.append({"path": rel, "current_scores": sorted(set(current)),
-                        "passed": bool(current) and set(current) == {"90"}})
-    return {"passed": all(r["passed"] for r in results), "docs": results}
+                        "passed": bool(current) and set(current) == {reference}})
+    return {"passed": all(r["passed"] for r in results), "reference_score": reference, "docs": results}
 
 
 def main():
@@ -204,7 +204,8 @@ def main():
     }
     checks["anonymous_python_syntax"] = {"passed": not py_errors, "errors": py_errors}
     checks["gate_command_interfaces"] = check_gate_interfaces(root, manifest_text)
-    checks["readiness_score_consistency"] = check_scores(root)
+    reference_score = re.search(r"Readiness score[：:]\s*(\d+)\s*/\s*100", manifest_text).group(1)
+    checks["readiness_score_consistency"] = check_scores(root, reference_score)
 
     freeze_rel = "实验日志/environment_llr_env_freeze.txt"
     freeze_path = root / freeze_rel

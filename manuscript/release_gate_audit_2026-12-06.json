@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "generated_at": "2026-12-05T18:21:32.868931+00:00",
-  "repo_head": "b86772ad44a4cb3a1e976c68c3b81fec44fc169c",
-  "audit_script_sha256": "7b2aafd3363b311f2a1ba1f2e25f48db4ffa8958ab04671cd424322c5d714f96",
+  "generated_at": "2026-12-06T04:21:07.322358+00:00",
+  "repo_head": "baa9e6c88b135ab4a8925922ca317e78357f3860",
+  "audit_script_sha256": "51933ef7c03884aae7ef180b4650ab146da4b26d608e9c05eb47caf32c689727",
   "sanitize_replacements": null,
-  "anonymous_bundle_sha256": "4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5",
+  "anonymous_bundle_sha256": "fcf06c02477cb9ca465fc7b1b8a87635f62b2f496097e33fe9f1a0f1423fb917",
   "checks": {
     "manifest_receipts": {
       "passed": true,
@@ -12,22 +12,22 @@
         {
           "path": "manuscript/icml2027_prototype_validation.json",
           "resolved_at": "repo",
-          "expected": "96759150c3cdfec06eb9f8c36c9fe3ecddd13e654ea78782e6409b4f4b107007",
-          "actual": "96759150c3cdfec06eb9f8c36c9fe3ecddd13e654ea78782e6409b4f4b107007",
+          "expected": "779ae475c3327302baa085b2a1566a650ae1d96eb501a1410e98a8492d694fe5",
+          "actual": "779ae475c3327302baa085b2a1566a650ae1d96eb501a1410e98a8492d694fe5",
           "passed": true
         },
         {
           "path": "manuscript/preprint_draft_v15_layout_validation.json",
           "resolved_at": "repo",
-          "expected": "c534c7ba705d398411816e6badc05c3059a0d7af26f92dc82ef8586ef118067a",
-          "actual": "c534c7ba705d398411816e6badc05c3059a0d7af26f92dc82ef8586ef118067a",
+          "expected": "711c798234b244835a5e927d839eca145e46c14c4c428af975935e5d29cbdd64",
+          "actual": "711c798234b244835a5e927d839eca145e46c14c4c428af975935e5d29cbdd64",
           "passed": true
         },
         {
           "path": "manuscript/v15_numeric_consistency_validation.json",
           "resolved_at": "repo",
-          "expected": "fcd928f4b0d40c331c45ec76478bf6915ecd705ca86a88eff798427ad1189885",
-          "actual": "fcd928f4b0d40c331c45ec76478bf6915ecd705ca86a88eff798427ad1189885",
+          "expected": "4b557a89b5c8a518242182a05f713c85404ed70262bb3fb1a8ab5abbda066386",
+          "actual": "4b557a89b5c8a518242182a05f713c85404ed70262bb3fb1a8ab5abbda066386",
           "passed": true
         },
         {
@@ -64,6 +64,20 @@
           "expected": "e2762291ec455bf897dd9a8ea7575df0010cd5d80a33848df6a15f483983dac1",
           "actual": "e2762291ec455bf897dd9a8ea7575df0010cd5d80a33848df6a15f483983dac1",
           "passed": true
+        },
+        {
+          "path": "E5_OOD/results/suv3_gse301408/endpoint_tables.json",
+          "resolved_at": "repo",
+          "expected": "d001be3318d956bd7a1c9ded2dbff7256d8566f8cc1176ff64b89d1ba11eb5cb",
+          "actual": "d001be3318d956bd7a1c9ded2dbff7256d8566f8cc1176ff64b89d1ba11eb5cb",
+          "passed": true
+        },
+        {
+          "path": "E5_OOD/results/suv3_gse301408/verification.json",
+          "resolved_at": "repo",
+          "expected": "446425c282750a9f5a98c8aa7abf6f5a89f4bfe5803dace42b8d2d3556bce281",
+          "actual": "446425c282750a9f5a98c8aa7abf6f5a89f4bfe5803dace42b8d2d3556bce281",
+          "passed": true
         }
       ]
     },
@@ -97,13 +111,6 @@
       "passed": true,
       "files": [
         {
-          "path": "manuscript/icml2027_anonymous_code.zip",
-          "resolved_at": "repo",
-          "expected": "4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5",
-          "actual": "4a87b110ad153235b4b5d2553a9b946140398015c0b98d66438bacf96aa891e5",
-          "passed": true
-        },
-        {
           "path": "manuscript/spidr_compact_predictions.zip",
           "resolved_at": "repo",
           "expected": "0372b790272becbafac732100136771c1718bee96ad58594d83cc4509531ab31",
@@ -118,15 +125,15 @@
         {
           "receipt": "manuscript/icml2027_prototype_validation.json",
           "pdf": "manuscript/icml2027_prototype.pdf",
-          "expected": "e6b4bb4b5322a09576412c1b6b6d94ca5a4cfca1d90b52f304fb185708831664",
-          "actual": "e6b4bb4b5322a09576412c1b6b6d94ca5a4cfca1d90b52f304fb185708831664",
+          "expected": "a17d2b813fa293ecb98c5b959ae0dbbcb4fae0cf1d91d16d15780b4a1371bd60",
+          "actual": "a17d2b813fa293ecb98c5b959ae0dbbcb4fae0cf1d91d16d15780b4a1371bd60",
           "passed": true
         },
         {
           "receipt": "manuscript/preprint_draft_v15_layout_validation.json",
           "pdf": "manuscript/preprint_draft_v15_directionA.pdf",
-          "expected": "bfe52ea008d3caee21a4517e417e8c633a1af8a2d6134794d6caa5b2433474f7",
-          "actual": "bfe52ea008d3caee21a4517e417e8c633a1af8a2d6134794d6caa5b2433474f7",
+          "expected": "d8c7976222de534eb995fe0f30e4016b7c0f5bbc6f4d6ca3031c98cca360af25",
+          "actual": "d8c7976222de534eb995fe0f30e4016b7c0f5bbc6f4d6ca3031c98cca360af25",
           "passed": true
         }
       ]
@@ -134,8 +141,8 @@
     "anonymous_identity_scan": {
       "passed": true,
       "hits": {},
-      "entries_including_dirs": 248,
-      "files": 233,
+      "entries_including_dirs": 261,
+      "files": 244,
       "python_syntax_errors": []
     },
     "anonymous_python_syntax": {
@@ -177,39 +184,40 @@
     },
     "readiness_score_consistency": {
       "passed": true,
+      "reference_score": "94",
       "docs": [
         {
           "path": "README.md",
           "current_scores": [
-            "90"
+            "94"
           ],
           "passed": true
         },
         {
           "path": "ICML_2027_READINESS_REPORT.md",
           "current_scores": [
-            "90"
+            "94"
           ],
           "passed": true
         },
         {
           "path": "RELEASE_MANIFEST_2026-12-05.md",
           "current_scores": [
-            "90"
+            "94"
           ],
           "passed": true
         },
         {
           "path": "项目信息卡_2026-12-05.md",
           "current_scores": [
-            "90"
+            "94"
           ],
           "passed": true
         },
         {
           "path": "周报/W10_2026-12-05.md",
           "current_scores": [
-            "90"
+            "94"
           ],
           "passed": true
         }

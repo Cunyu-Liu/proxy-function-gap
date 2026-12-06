@@ -1,0 +1,136 @@
+{
+  "run_id": "E5-suv3_bootstrap-20261206-024000-ZDLg6Y",
+  "device": "cuda",
+  "draws": 10000,
+  "seed": 20261204,
+  "groups": [
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg1c",
+      "slice": "all",
+      "status": "bootstrapped",
+      "genes": 294,
+      "pairs": 449
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg1c",
+      "slice": "novel_genes",
+      "status": "bootstrapped",
+      "genes": 259,
+      "pairs": 324
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg1c",
+      "slice": "q05",
+      "status": "bootstrapped",
+      "genes": 194,
+      "pairs": 301
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg1c",
+      "slice": "non_chrm",
+      "status": "bootstrapped",
+      "genes": 293,
+      "pairs": 448
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg2",
+      "slice": "all",
+      "status": "bootstrapped",
+      "genes": 290,
+      "pairs": 441
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg2",
+      "slice": "novel_genes",
+      "status": "bootstrapped",
+      "genes": 256,
+      "pairs": 320
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg2",
+      "slice": "q05",
+      "status": "bootstrapped",
+      "genes": 191,
+      "pairs": 295
+    },
+    {
+      "external_name": "SUV3_Ngn2_ecCLIP",
+      "track": "neg2",
+      "slice": "non_chrm",
+      "status": "bootstrapped",
+      "genes": 290,
+      "pairs": 441
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg1c",
+      "slice": "all",
+      "status": "bootstrapped",
+      "genes": 94,
+      "pairs": 143
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg1c",
+      "slice": "novel_genes",
+      "status": "bootstrapped",
+      "genes": 82,
+      "pairs": 114
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg1c",
+      "slice": "q05",
+      "status": "bootstrapped",
+      "genes": 66,
+      "pairs": 105
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg1c",
+      "slice": "non_chrm",
+      "status": "bootstrapped",
+      "genes": 94,
+      "pairs": 143
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg2",
+      "slice": "all",
+      "status": "bootstrapped",
+      "genes": 94,
+      "pairs": 143
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg2",
+      "slice": "novel_genes",
+      "status": "bootstrapped",
+      "genes": 82,
+      "pairs": 114
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg2",
+      "slice": "q05",
+      "status": "bootstrapped",
+      "genes": 66,
+      "pairs": 105
+    },
+    {
+      "external_name": "SUV3_NK_ecCLIP",
+      "track": "neg2",
+      "slice": "non_chrm",
+      "status": "bootstrapped",
+      "genes": 94,
+      "pairs": 143
+    }
+  ]
+}

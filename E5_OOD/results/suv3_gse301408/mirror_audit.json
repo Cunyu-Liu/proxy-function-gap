@@ -1,0 +1,20 @@
+{
+  "sha_files_checked": 131,
+  "sha_mismatch": 0,
+  "full_matrix_status": "passed",
+  "bootstrap_rows": 80,
+  "bootstrap_groups": 16,
+  "metric_recompute_max_abs_diff": 5.551115123125783e-17,
+  "recompute_problems": [],
+  "retained_populations": {
+    "rnafm/SUV3_Ngn2_ecCLIP_neg1c": 449,
+    "rnafm/SUV3_Ngn2_ecCLIP_neg2": 441,
+    "rnafm/SUV3_NK_ecCLIP_neg1c": 143,
+    "rnafm/SUV3_NK_ecCLIP_neg2": 143,
+    "rinalmo/SUV3_Ngn2_ecCLIP_neg1c": 449,
+    "rinalmo/SUV3_Ngn2_ecCLIP_neg2": 441,
+    "rinalmo/SUV3_NK_ecCLIP_neg1c": 143,
+    "rinalmo/SUV3_NK_ecCLIP_neg2": 143
+  },
+  "bootstrap_problems": []
+}
